@@ -25,6 +25,17 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.14.27',
+    date: '2026-11-28',
+    delivery: 'automatic',
+    title: 'School links that work, and Fraser ratings',
+    improved: [
+      'Schools in My Markham show the school’s Fraser Institute rating, out of 10, when there is one.',
+      'Invite a neighbour in the menu is shorter: just the name and the minutes you earn.',
+    ],
+    fixed: ['Website links for some York Region District School Board schools didn’t open. They now go to the school’s site.'],
+  },
+  {
     version: '1.14.26',
     date: '2026-11-28',
     delivery: 'automatic',
