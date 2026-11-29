@@ -25,6 +25,25 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.14.28',
+    date: '2026-11-29',
+    delivery: 'automatic',
+    title: 'More of the app in Chinese and French',
+    improved: [
+      'What’s Happening in My Markham shows City news and event titles in French, Simplified or Traditional Chinese once they’ve been translated. Street and facility names stay as the City writes them.',
+      'Notifications about City news, events and alerts arrive in the language you chose.',
+      'Weather warnings and watches from Environment Canada show their names in Chinese.',
+      'What goes where keeps the item you tapped in your language in the search box.',
+      'Following has a ? beside its title: tap it to see how following works.',
+      'Read-aloud minutes in Settings also shows how many voice questions you have left today. When they’re used up, the app says you can still type, and more come at midnight.',
+    ],
+    fixed: [
+      'A saved school’s Fraser rating no longer disappears after the app restarts.',
+      'Local updates in My Markham no longer loads forever when your home couldn’t be looked up. It says “Not available right now”.',
+      'Signing in on a stalled connection now stops after 20 seconds and says the service can’t be reached.',
+    ],
+  },
+  {
     version: '1.14.27',
     date: '2026-11-28',
     delivery: 'automatic',
