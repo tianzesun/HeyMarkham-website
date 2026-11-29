@@ -25,6 +25,24 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.14.30',
+    date: '2026-11-29',
+    delivery: 'automatic',
+    title: 'A clear word when read-aloud takes a break',
+    improved: [
+      'If Hey Markham’s read-aloud voice is paused for the rest of the month, the app tells you once a day, and your phone’s own voice reads answers until it’s back.',
+    ],
+  },
+  {
+    version: '1.14.29',
+    date: '2026-11-29',
+    delivery: 'automatic',
+    title: 'A new look for Hey Markham',
+    improved: [
+      'The new Hey Markham logo appears on the sign-in screen, beside answers, in Settings › About and on the home-screen widget.',
+    ],
+  },
+  {
     version: '1.14.28',
     date: '2026-11-29',
     delivery: 'automatic',
