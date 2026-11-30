@@ -25,6 +25,15 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.14.31',
+    date: '2026-11-29',
+    delivery: 'automatic',
+    title: 'A morning brief for your day in Markham',
+    new: [
+      'Morning brief: one notification each morning, at a time you choose, with what matters that day: snow in the forecast, your garbage pickup, property tax due, closures and new road work near home, Council meetings and events. On a morning with nothing to tell you, it stays quiet. Turn it on in Settings › Notifications › Morning brief, or from My Markham.',
+    ],
+  },
+  {
     version: '1.14.30',
     date: '2026-11-29',
     delivery: 'automatic',
