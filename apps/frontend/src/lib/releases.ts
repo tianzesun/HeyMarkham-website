@@ -25,6 +25,18 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.14.33',
+    date: '2026-12-01',
+    delivery: 'automatic',
+    title: 'Today’s brief, one tap from the morning brief',
+    new: [
+      'Tap the morning brief to open Today’s brief: the weather and any alerts, snow, your pickup, property tax due and Council, every closure and road work near home with how far, all of today’s events, the City’s latest news and your unread messages. Tap any of them to go straight there. You can also open it from Settings › Morning brief.',
+    ],
+    fixed: [
+      'Tapping a notification while the app was closed could close the app instead of opening it.',
+    ],
+  },
+  {
     version: '1.14.32',
     date: '2026-11-30',
     delivery: 'automatic',
