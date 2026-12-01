@@ -25,6 +25,19 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.14.32',
+    date: '2026-11-30',
+    delivery: 'automatic',
+    title: 'Less to read',
+    improved: [
+      'Shorter, clearer text across My Markham, Follows, memory, the morning brief and read-aloud minutes, in all four languages.',
+    ],
+    fixed: [
+      'Garbage day reminders no longer reschedule before your saved choice has loaded when the app opens.',
+      'The pickup day picker no longer starts with “Or” when there’s no home address or location to look up from.',
+    ],
+  },
+  {
     version: '1.14.31',
     date: '2026-11-29',
     delivery: 'automatic',
