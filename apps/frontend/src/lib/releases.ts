@@ -25,6 +25,21 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.14.35',
+    date: '2026-12-02',
+    delivery: 'automatic',
+    title: 'York Region news, and fewer “new” messages on a new phone',
+    improved: [
+      'My Markham’s News now lists York Region’s news about Markham beside the City’s, and each item says where it’s from: markham.ca or york.ca.',
+      'On a new install, the inbox no longer shows weeks of old messages as new. They’re still there to read, but without a dot or a count on the bell.',
+    ],
+    fixed: [
+      'My Markham could stay black when the phone was slow to read your saved home address. It now shows a spinner, and carries on after a few seconds.',
+      'On the home screen, tapping outside the keyboard now puts it away.',
+      'Smaller fixes: the invite screen’s “Copied” is for the code you copied, City events follow a change of language, and you’re no longer asked to add a home address you’ve already saved while your ward loads.',
+    ],
+  },
+  {
     version: '1.14.34',
     date: '2026-12-02',
     delivery: 'automatic',
