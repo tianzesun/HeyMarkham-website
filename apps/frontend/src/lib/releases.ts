@@ -25,6 +25,19 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.14.34',
+    date: '2026-12-02',
+    delivery: 'automatic',
+    title: 'A simpler Settings, and sign-in buttons in colour',
+    improved: [
+      'Account is simpler: tap your card to edit your profile. Delete account is now a small line at the end of the page, and it still asks before deleting anything.',
+      'About shows the version under the app’s name, and every row fits on one line. “About Hey Markham” is now called Website.',
+      'In Settings, Messages & notifications comes right after Language. To share the app, use the home screen’s menu.',
+      'My Markham’s winter section is shorter: weather alerts and City announcements, snow plow status and winter parking come first, and the rest is under “More winter services”. What’s Happening’s tabs are now News, Events and Near you, so their names fit.',
+      'The Google, Microsoft and email sign-in buttons are white, with their logos in full colour.',
+    ],
+  },
+  {
     version: '1.14.33',
     date: '2026-12-01',
     delivery: 'automatic',
