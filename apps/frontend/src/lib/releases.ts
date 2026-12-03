@@ -25,6 +25,20 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.14.36',
+    date: '2026-12-03',
+    delivery: 'automatic',
+    title: 'GO train notifications for commuters',
+    new: [
+      'In Messages & notifications, a new Commute (GO train) choice tells you about Stouffville line delays, cancellations and service alerts. It’s off until you turn it on.',
+    ],
+    fixed: [
+      'A new chat or a temporary chat keeps the microphone in the message bar.',
+      'A level-up notice you closed no longer comes back, and coming back to the app on a new day shows that day’s “Which bin?” question.',
+      'A notification choice or language change made while offline is now sent the next time you open the app.',
+    ],
+  },
+  {
     version: '1.14.35',
     date: '2026-12-02',
     delivery: 'automatic',
