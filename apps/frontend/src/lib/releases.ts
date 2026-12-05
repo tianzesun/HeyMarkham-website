@@ -25,6 +25,15 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.15.0',
+    date: '2026-12-05',
+    delivery: 'store',
+    title: 'Notifications now reach Android phones',
+    fixed: [
+      'On Android, notifications for things you follow, new inbox messages and reminders now reach your phone. Install this version and open the app once to turn them on.',
+    ],
+  },
+  {
     version: '1.14.37',
     date: '2026-12-05',
     delivery: 'automatic',
