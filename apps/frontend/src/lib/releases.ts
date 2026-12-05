@@ -25,6 +25,23 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.14.37',
+    date: '2026-12-05',
+    delivery: 'automatic',
+    title: 'York Region and GO Transit as sources, and a steadier inbox',
+    improved: [
+      'Settings › Data sources now lists York Region (news and road closures) and Metrolinx (GO train news) beside the City’s sources.',
+      'A translated message now suggests checking the English original, since messages also come from York Region and Metrolinx, not only the City.',
+    ],
+    fixed: [
+      'After updating, a phone that already had notifications no longer has all its messages marked as read.',
+      'Turning a notification choice on and off quickly now keeps the last choice you made.',
+      'A past chat that finished loading after you started a new or temporary chat no longer replaced it.',
+      'Searching Your chats ignores accents and curly quotes, so “ecole” finds “école”.',
+      'Smaller fixes: Saved and the read-aloud and memory settings try again instead of spinning after a failed load, VoiceOver can close the home menu, and an invite link with a typo no longer causes trouble.',
+    ],
+  },
+  {
     version: '1.14.36',
     date: '2026-12-03',
     delivery: 'automatic',
