@@ -25,6 +25,23 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.16.0',
+    date: '2026-12-06',
+    delivery: 'store',
+    title: 'Deals from local businesses, and an easier Create account',
+    new: [
+      'My Markham’s What’s Happening now has a Deals tab: offers from Markham businesses, just for app users. Tap one to get a code to show at the till. You’ll see the same code whenever you come back. All deals lists every offer and the codes you’ve got.',
+      'Create account now asks for your password twice, and can suggest a strong one for you.',
+    ],
+    improved: [
+      'Road work and closures near your home now have their own section, just below What’s Happening.',
+      'If Google sign-in doesn’t work, the message now says which step went wrong, so it’s easier to get help.',
+    ],
+    fixed: [
+      'On iPhone, putting the keyboard away after typing a question no longer closes the app.',
+    ],
+  },
+  {
     version: '1.15.0',
     date: '2026-12-05',
     delivery: 'store',
