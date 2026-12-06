@@ -25,6 +25,20 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.16.1',
+    date: '2026-12-06',
+    delivery: 'automatic',
+    title: 'Use a deal at the till, and tell your neighbours when snow is coming',
+    new: [
+      'At the till, slide “Slide to use” on your deal in front of the staff. The card turns green with a ticking clock, so they can see it’s really yours, and nothing is needed at the business.',
+      'Every deal now has its own artwork, so “1+1”, “15% off” or a free gift stands out at a glance. All deals opens with a featured offer.',
+      'When snow is on the way, My Winter Markham lets you share the parking and bin rules and the City’s plow map with your neighbours, in your language.',
+    ],
+    improved: [
+      'Answers you share now end with a link to get Hey Markham, so whoever you send them to can ask their own questions.',
+    ],
+  },
+  {
     version: '1.16.0',
     date: '2026-12-06',
     delivery: 'store',
