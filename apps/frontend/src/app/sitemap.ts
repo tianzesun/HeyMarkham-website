@@ -119,6 +119,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       alternates: languages('/answers'),
     },
     ...translations('/answers', { lastModified: new Date(), changeFrequency: 'weekly', priority: 0.7 }),
+    {
+      url: 'https://heymarkham.vercel.app/winter',
+      lastModified: new Date(),
+      changeFrequency: 'weekly',
+      priority: 0.7,
+      alternates: languages('/winter'),
+    },
+    ...translations('/winter', { lastModified: new Date(), changeFrequency: 'weekly', priority: 0.7 }),
     ...(await answerEntries()),
   ]
 }

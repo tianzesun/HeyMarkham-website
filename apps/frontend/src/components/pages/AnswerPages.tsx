@@ -21,6 +21,9 @@ import {
   type PublicAnswer,
 } from '@/lib/answers'
 import { languageAlternates } from '@/lib/i18n'
+import { isWinterSeason } from '@/lib/winter'
+
+import { WinterGuideLink } from './WinterPage'
 
 // The public answer pages (lib/answers.ts), shared by /answers and /zh/answers.
 
@@ -58,6 +61,7 @@ export async function AnswersIndexPage({ lang }: { lang: AnswerLang }) {
       <article className="max-w-3xl mx-auto px-6 py-16 md:py-20 text-slate-700 dark:text-slate-300 leading-relaxed">
         <h1 className="text-3xl md:text-4xl font-serif font-bold text-slate-900 dark:text-white mb-4">{t.indexTitle}</h1>
         <p className="mb-8 text-lg">{t.indexIntro}</p>
+        {isWinterSeason() && <WinterGuideLink lang={lang} />}
         {answers.length === 0 ? (
           <p className="mb-8">{t.empty}</p>
         ) : (
