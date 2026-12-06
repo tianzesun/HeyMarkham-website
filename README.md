@@ -66,6 +66,28 @@ environment settings:
 Without the first two, the form tells applicants to email their application instead. The form's privacy
 notice says applications are kept for 12 months; each email states the date to delete it by.
 
+### Merchant QR codes and campaign links
+
+These pages count where app installs come from, without cookies or tracking. Each one passes the
+channel to the store's own campaign fields. The design is in the HeyMarkham repo's
+`docs/growth-measurement.md`.
+
+| Page | What it does |
+| --- | --- |
+| `/m/<code>` | A merchant's QR code at the till: the shop's app-only deals (English or Chinese, from the browser's language), the store buttons, and **Open in Hey Markham** (`heymarkham://m/<code>`) |
+| `/m/<code>/poster` | A till card to print: the shop's QR code with its deal, in Chinese and English, on one page |
+| `/get?c=<campaign>` | For ads, posts and flyers: a phone goes straight to its store with the campaign; a computer goes to the home page |
+
+The Play link carries the channel in its install referrer, which the app reads on first launch. The App Store
+link is an App Store Connect campaign link (`pt`, `ct`), counted under App Analytics → Campaigns. Settings:
+
+| Where | Setting | Value |
+| --- | --- | --- |
+| Vercel | `HEYMARKHAM_API_URL` | The Hey Markham API, e.g. `https://api.example.ca`; the merchant pages read the shop's deals from `GET /api/deals/merchant/<code>`. Without it they show the buttons only |
+| Vercel | `NEXT_PUBLIC_SITE_URL` | This site's address, which the poster's QR code points at; defaults to `https://heymarkham.vercel.app` |
+| `src/lib/links.ts` | `GOOGLE_PLAY_URL`, `APP_STORE_URL` | The store listings (until then, the buttons say "Coming soon" and `/get` goes to the home page) |
+| `src/lib/links.ts` | `APP_STORE_PROVIDER_TOKEN` | The `pt` from any campaign link made in App Store Connect |
+
 ## Project structure
 
 ```

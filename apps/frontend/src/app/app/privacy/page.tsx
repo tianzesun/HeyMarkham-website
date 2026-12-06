@@ -72,6 +72,13 @@ export default function AppPrivacyPage() {
           only, to take back bonus minutes from an invite that is abused.
         </p>
         <p>
+          <b>Merchant deals.</b> Deals are offers from local businesses, marked as sponsored, not from the City of
+          Markham. To get one you sign in. We record that your account got that deal, with its code and when you got it
+          and used it, so you get one code per deal and can see it again; this is deleted when you delete your
+          account. Businesses see only counts (how often their deal was shown, opened, got and used each day), never
+          who. Showing and opening deals are counted without any identifier.
+        </p>
+        <p>
           <b>Your account (signed in only).</b> Your sign-in is managed by Google Identity Platform, which holds your
           email address and how you sign in (Google, Apple, Microsoft, or email and password). We never see or store your
           password. Our service stores only a random account identifier, your question history (up to the most recent
@@ -153,8 +160,11 @@ export default function AppPrivacyPage() {
           days (your phone works this out and keeps those dates itself), and which row of the home screen&rsquo;s Today
           card was tapped. Each count carries only the platform (iOS or Android) and the app&rsquo;s version. There is
           no device identifier, no account, nothing you typed, and the network address isn&rsquo;t stored with it, so a
-          count can&rsquo;t be traced to you. Turn off &ldquo;Share anonymous usage counts&rdquo; in Settings to stop
-          them.
+          count can&rsquo;t be traced to you. A new install also counts, once each, whether it went on to ask a
+          question, add a home address, come back the next week, sign in and get a deal, with where the install came
+          from (a campaign link or a business&rsquo;s QR code, read from the app store&rsquo;s own install information
+          or the link you opened) and the week it was installed, not the day. Turn off &ldquo;Share anonymous usage
+          counts&rdquo; in Settings to stop them.
         </p>
         <p>
           <b>Server logs.</b> Like most online services, our servers record when each request arrives and the network
