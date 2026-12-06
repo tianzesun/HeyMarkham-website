@@ -25,6 +25,17 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.16.3',
+    date: '2026-12-06',
+    delivery: 'automatic',
+    title: 'Easier to read, and a cleaner Services page',
+    improved: [
+      'The whole app now uses Atkinson Hyperlegible, a typeface drawn for people with low vision, so letters like I, l and 1 never look alike.',
+      'Headings are easier to read, and anything urgent today, like a weather alert or snow on the way, now stands out in amber.',
+      'Services is simpler: each service is just its icon and name, so you can find the one you need at a glance.',
+    ],
+  },
+  {
     version: '1.16.2',
     date: '2026-12-06',
     delivery: 'automatic',
