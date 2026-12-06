@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next'
 
+import { answerAlternates, answerPath, fetchPublicAnswers, type AnswerLang } from '@/lib/answers'
 import { availableLocales, languageAlternates, localisePath } from '@/lib/i18n'
 import { latestRelease } from '@/lib/releases'
 
@@ -18,7 +19,27 @@ const translations = (path: string, entry: Omit<MetadataRoute.Sitemap[number], '
     .filter(locale => locale !== 'en')
     .map(locale => ({ ...entry, url: `${SITE}${localisePath(path, locale)}`, alternates: languages(path) }))
 
-export default function sitemap(): MetadataRoute.Sitemap {
+// Each verified answer page (lib/answers.ts), in each language it has, dated when it was last checked
+async function answerEntries(): Promise<MetadataRoute.Sitemap> {
+  const answers = await fetchPublicAnswers()
+  return answers.flatMap((answer) => {
+    const alternates = {
+      languages: Object.fromEntries(Object.entries(answerAlternates(answer)).map(([lang, href]) => [lang, `${SITE}${href}`])),
+    }
+    return (Object.keys(answer.locales) as AnswerLang[]).map((lang) => ({
+      url: `${SITE}${answerPath(answer, lang)}`,
+      lastModified: new Date(`${answer.locales[lang]!.verifiedAt}T12:00:00Z`),
+      changeFrequency: 'monthly' as const,
+      priority: 0.6,
+      alternates,
+    }))
+  })
+}
+
+// Re-read hourly, with the answers
+export const revalidate = 3600
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     {
       url: 'https://heymarkham.vercel.app',
@@ -90,5 +111,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
       priority: 0.5,
     },
+    {
+      url: 'https://heymarkham.vercel.app/answers',
+      lastModified: new Date(),
+      changeFrequency: 'weekly',
+      priority: 0.7,
+      alternates: languages('/answers'),
+    },
+    ...translations('/answers', { lastModified: new Date(), changeFrequency: 'weekly', priority: 0.7 }),
+    {
+      url: 'https://heymarkham.vercel.app/winter',
+      lastModified: new Date(),
+      changeFrequency: 'weekly',
+      priority: 0.7,
+      alternates: languages('/winter'),
+    },
+    ...translations('/winter', { lastModified: new Date(), changeFrequency: 'weekly', priority: 0.7 }),
+    ...(await answerEntries()),
   ]
 }
