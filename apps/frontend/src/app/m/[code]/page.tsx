@@ -3,6 +3,7 @@ import { headers } from 'next/headers'
 import Link from 'next/link'
 
 import { StoreButton } from '@/components/HeroTryLive'
+import { InfoTip } from '@/components/InfoTip'
 import { appStoreUrl, merchantChannel, merchantDeepLink, playStoreUrl, sanitizeRefCode } from '@/lib/attribution'
 import { APP_STORE_PROVIDER_TOKEN, APP_STORE_URL, GOOGLE_PLAY_URL } from '@/lib/links'
 import { fetchMerchantPage, MERCHANT_TEXT, pickLang } from '@/lib/merchant-page'
@@ -48,7 +49,9 @@ export default async function MerchantPage({
           <p className="mb-8 text-lg">{t.missing}</p>
         ) : (
           <>
-            <p className="mb-8 text-lg">{t.intro}</p>
+            {known?.demo && (
+              <p className="mb-6 inline-block rounded-full bg-slate-100 dark:bg-slate-900 px-3 py-1 text-sm">{t.demo}</p>
+            )}
 
             {known && known.deals.length > 0 && (
               <ul className="mb-8 space-y-3">
@@ -60,33 +63,21 @@ export default async function MerchantPage({
                 ))}
               </ul>
             )}
-            {known?.demo && (
-              <p className="mb-8 rounded-xl bg-slate-100 dark:bg-slate-900 p-4 text-sm">{t.demo}</p>
-            )}
-
-            <ol className="mb-8 list-decimal pl-6 space-y-1">
-              {t.steps.map((step) => (
-                <li key={step}>{step}</li>
-              ))}
-            </ol>
 
             {code && (
-              <>
+              <p className="flex items-center gap-2">
                 <a href={merchantDeepLink(code)} className={button}>
                   {t.open}
                 </a>
-                <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">{t.openNote}</p>
-              </>
+                <InfoTip label={t.info} text={t.openTip} />
+              </p>
             )}
           </>
         )}
 
         {/* Dark, because the store buttons are styled for a dark background, as on the home page */}
         <div className="mt-10 rounded-2xl bg-slate-900 border border-slate-800 px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
-          <div>
-            <h2 className="text-xl font-semibold text-white mb-1">{t.get}</h2>
-            <p className="text-sm text-slate-400">{t.getNote}</p>
-          </div>
+          <h2 className="text-xl font-semibold text-white">{t.get}</h2>
           <div className="flex flex-wrap justify-center gap-3 flex-shrink-0">
             <StoreButton href={playStoreUrl(GOOGLE_PLAY_URL, channel, 'merchant')} store="Google Play" lead="Get it on" />
             <StoreButton
@@ -97,7 +88,6 @@ export default async function MerchantPage({
           </div>
         </div>
 
-        <p className="mt-10 text-sm">{t.disclaimer(known?.name ?? 'the business')}</p>
         <p className="mt-6">
           <Link href="/" className="text-primary-600 dark:text-primary-400 font-medium hover:underline">
             &larr; Hey Markham

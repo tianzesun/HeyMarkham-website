@@ -236,47 +236,42 @@ export const ANSWER_TEXT: Record<
   {
     indexTitle: string
     indexDescription: string
-    indexIntro: string
     empty: string
     eyebrow: string
     sources: string
     verified: (date: string) => string
     check: string
     cta: string
-    ctaNote: string
+    askInApp: string
     all: string
-    disclaimer: string
+    info: string
   }
 > = {
   en: {
     indexTitle: 'Markham questions, answered',
     indexDescription:
       'Answers to the questions Markham residents ask most, each checked against the official City of Markham page it comes from.',
-    indexIntro:
-      'The questions residents ask Hey Markham most often. Each answer was checked by a person against the official page it links to.',
-    empty: 'The answers are being updated. Please check back soon.',
+    empty: 'No answers here yet.',
     eyebrow: 'Markham answers',
     sources: 'Official source',
-    verified: (date) => `Last verified ${date}.`,
-    check: 'Rules and dates can change: check the official page before you act.',
-    cta: 'Get reminders in the app',
-    ctaNote: 'Reminders for your pickup day and property tax due dates, for your address.',
+    verified: (date) => `Last verified ${date}`,
+    check: 'Checked by a person against the official page. Rules and dates can change: check the page before you act.',
+    cta: 'Get pickup and tax reminders',
+    askInApp: 'Ask in the app',
     all: 'More Markham questions',
-    disclaimer:
-      'Hey Markham is an independent service by Aydenait Solutions and is not affiliated with or endorsed by the City of Markham.',
+    info: 'More information',
   },
   zh: {
     indexTitle: '万锦市常见问题解答',
     indexDescription: '万锦居民最常问的问题，每条答案都已对照万锦市政府的官方网页核对。',
-    indexIntro: '居民最常问 Hey Markham 的问题。每条答案都由工作人员对照所附的官方网页核对过。',
-    empty: '答案正在更新，请稍后再来。',
+    empty: '这里还没有答案。',
     eyebrow: '万锦问答',
     sources: '官方来源',
-    verified: (date) => `最近核对：${date}。`,
-    check: '规定和日期可能会变，办事前请先查看官方网页。',
-    cta: '在 App 里获取提醒',
-    ctaNote: '按您的地址，提醒收垃圾日和地税截止日期。',
+    verified: (date) => `最近核对：${date}`,
+    check: '由工作人员对照官方网页核对。规定和日期可能会变，办事前请先查看官方网页。',
+    cta: '获取收垃圾和地税提醒',
+    askInApp: '在 App 里提问',
     all: '更多万锦问答',
-    disclaimer: 'Hey Markham 是 Aydenait Solutions 提供的独立服务，与万锦市没有隶属关系，也未获得万锦市的背书。',
+    info: '更多信息',
   },
 }
