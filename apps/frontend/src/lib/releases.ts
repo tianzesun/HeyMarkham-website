@@ -25,6 +25,15 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.16.2',
+    date: '2026-12-06',
+    delivery: 'automatic',
+    title: 'A QR code for your deal codes',
+    new: [
+      'Your deal code now comes with a QR code, so a shop with a scanner can read it straight from your phone.',
+    ],
+  },
+  {
     version: '1.16.1',
     date: '2026-12-06',
     delivery: 'automatic',
