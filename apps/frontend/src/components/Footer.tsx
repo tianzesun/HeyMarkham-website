@@ -15,6 +15,7 @@ const copy: Record<Locale, {
   whatsNew: string;
   forMunicipalities: string;
   careers: string;
+  answers: string;
   about: string;
   resources: string;
   citySite: string;
@@ -33,6 +34,7 @@ const copy: Record<Locale, {
     whatsNew: 'What’s new in the app',
     forMunicipalities: 'For Municipalities',
     careers: 'Careers',
+    answers: 'Common questions',
     about: 'About Aydenait Solutions',
     resources: 'Resources',
     citySite: 'City of Markham (official site)',
@@ -51,6 +53,7 @@ const copy: Record<Locale, {
     whatsNew: '应用更新日志',
     forMunicipalities: '面向市政机构',
     careers: '加入我们',
+    answers: '常见问题',
     about: '关于 Aydenait Solutions',
     resources: '相关资源',
     citySite: '万锦市官网',
@@ -69,6 +72,7 @@ const copy: Record<Locale, {
     whatsNew: 'Nouveautés de l’application (en anglais)',
     forMunicipalities: 'Pour les municipalités',
     careers: 'Carrières',
+    answers: 'Questions fréquentes (en anglais)',
     about: 'À propos d’Aydenait Solutions',
     resources: 'Ressources',
     citySite: 'Ville de Markham (site officiel)',
@@ -112,6 +116,7 @@ export const Footer: React.FC = () => {
               <li><Link href={internal('/#features')} className="text-sm text-slate-500 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">{t.features}</Link></li>
               <li><a href={LIVE_URL} target="_blank" rel="noopener noreferrer" className="text-sm text-slate-500 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">{t.tryItLive}</a></li>
               <li><Link href={internal('/#app')} className="text-sm text-slate-500 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">{t.getApp}</Link></li>
+              <li><Link href={internal('/answers')} className="text-sm text-slate-500 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">{t.answers}</Link></li>
               <li><Link href={internal('/app/releases')} className="text-sm text-slate-500 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">{t.whatsNew}</Link></li>
               <li><Link href={internal('/#contact')} className="text-sm text-slate-500 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">{t.forMunicipalities}</Link></li>
               <li><Link href={internal('/about')} className="text-sm text-slate-500 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">{t.about}</Link></li>

@@ -67,7 +67,7 @@ export function localeOf(pathname: string): Locale {
  * (app/zh/... or app/fr/...); links to any other page stay on the English version instead of a 404.
  */
 export const TRANSLATED_PATHS: Record<Exclude<Locale, 'en'>, readonly string[]> = {
-  zh: ['/', '/app/support', '/app/journey', '/careers', '/about'],
+  zh: ['/', '/app/support', '/app/journey', '/careers', '/about', '/answers'],
   fr: ['/', '/app/support', '/app/journey', '/careers', '/about'],
 }
 

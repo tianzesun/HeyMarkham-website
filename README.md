@@ -66,6 +66,16 @@ environment settings:
 Without the first two, the form tells applicants to email their application instead. The form's privacy
 notice says applications are kept for 12 months; each email states the date to delete it by.
 
+### Answer pages
+
+`/answers` and `/zh/answers` publish the questions residents ask most, from the Hey Markham API's
+`GET /api/answers/public`. That endpoint lists only answers a person verified against the official page.
+Each page leads with the answer, then its official sources and the date it was last verified, with FAQPage
+structured data and a **Get reminders in the app** link (`/get?c=seo_en` or `seo_zh`). The pages,
+`/sitemap.xml` and `/llms.txt` re-read the answers hourly. Without `HEYMARKHAM_API_URL`, the list is empty.
+An address keeps working when a question is reworded: the key at its end finds the answer, and the old words
+redirect to the new ones.
+
 ### Merchant QR codes and campaign links
 
 These pages count where app installs come from, without cookies or tracking. Each one passes the
