@@ -48,7 +48,7 @@ The website explains what Hey Markham does, links to the live assistant, drives 
 
 - **Sources shown, no guessing.** Answers cite official markham.ca pages. Saying "I don't know" is part of the product.
 - **Independence.** Hey Markham is independent and isn't affiliated with or endorsed by the City of Markham. Never use City branding or imply endorsement. The disclaimer stays on the site.
-- **Language parity.** English, French and Chinese pages carry the same content, and copy and layouts must work in all three.
+- **Language parity.** English, French and Chinese pages carry the same content, and copy and layouts must work in all three. Known gap: French has no `/fr/answers` or `/fr/winter` pages yet; they should be added to match English and Chinese.
 - **Claims match releases.** Every feature claim must match a release note in `src/lib/releases.ts` or the app and API code.
 - Made by Aydenait Solutions, a Toronto-based AI company.
 - Voice: plain and concrete. Specific everyday tasks ("Missed blue box pickup? Tells you it's Miller Waste now"), not abstract benefits.
@@ -71,4 +71,4 @@ The website explains what Hey Markham does, links to the live assistant, drives 
 
 ## Accessibility & Inclusion
 
-Multilingual residents, including Chinese-speaking seniors, are a core audience. The site has a skip link, light and dark themes, and scroll-reveal styles that only apply when scripts run. No formal conformance level has been set yet (an open decision). Residents who use voice or Listen in the app are part of who this serves.
+Multilingual residents, including Chinese-speaking seniors, are a core audience. The site has a skip link, light and dark themes, and scroll-reveal styles that only apply when scripts run. The target is WCAG 2.1 AA, which also covers Ontario's AODA requirement (WCAG 2.0 AA). Residents who use voice or Listen in the app are part of who this serves.
