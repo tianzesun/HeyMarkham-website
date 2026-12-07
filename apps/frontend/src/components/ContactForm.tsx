@@ -179,15 +179,15 @@ export const ContactForm = ({ locale }: { locale: Locale }) => {
           <button 
             type="submit"
             disabled={isSubmittingContact}
-            className="w-full flex items-center justify-center gap-2 px-6 py-3 bg-white hover:bg-primary-50 text-primary-700 rounded-lg font-medium transition-all shadow-lg hover:shadow-xl disabled:opacity-60 disabled:cursor-not-allowed"
+            className="w-full flex items-center justify-center gap-2 px-6 py-3 bg-white hover:bg-primary-50 text-primary-700 rounded-lg font-medium transition-all shadow-lg hover:shadow-xl disabled:opacity-60 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-4 focus-visible:ring-white/50"
           >
             {isSubmittingContact ? t.sending : t.send}
-            <ArrowRight size={18} />
+            <ArrowRight size={18} aria-hidden="true" />
           </button>
         </div>
         
          {/* Status message */}
-         <div className="text-center text-sm min-h-[20px]">
+         <div role="status" aria-live="polite" className="text-center text-sm min-h-[20px]">
           {optimisticContact.status === 'idle' && (
             <p className="text-primary-200">
               {t.idle}

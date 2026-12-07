@@ -29,7 +29,9 @@ export const ThemeToggle = ({ locale }: { locale: Locale }) => {
   useEffect(() => {
     const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
     const handleChange = (e: MediaQueryListEvent) => {
-      if (!localStorage.getItem('theme')) document.documentElement.classList.toggle('dark', e.matches);
+      let saved: string | null = null;
+      try { saved = localStorage.getItem('theme'); } catch {}
+      if (!saved) document.documentElement.classList.toggle('dark', e.matches);
     };
     mediaQuery.addEventListener('change', handleChange);
     return () => mediaQuery.removeEventListener('change', handleChange);
@@ -37,7 +39,7 @@ export const ThemeToggle = ({ locale }: { locale: Locale }) => {
 
   const toggleTheme = () => {
     const newTheme: Theme = theme === 'light' ? 'dark' : 'light';
-    localStorage.setItem('theme', newTheme);
+    try { localStorage.setItem('theme', newTheme); } catch {}
     document.documentElement.classList.toggle('dark', newTheme === 'dark');
   };
 

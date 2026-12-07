@@ -109,14 +109,14 @@ export function HeroTryLive({ locale = 'en' }: { locale?: Locale }) {
       <div className="max-w-4xl mx-auto relative z-10 text-center">
         <div className="animate-fade-up">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-primary-600/20 rounded-full text-primary-300 text-sm font-medium mb-6 border border-primary-500/30">
-            <Sparkles className="w-4 h-4" />
+            <Sparkles className="w-4 h-4" aria-hidden="true" />
             {t.badge}
           </div>
         </div>
 
         <h1 className="animate-rise text-4xl md:text-6xl font-bold text-white mb-6 leading-tight text-balance">
           {t.titleLead}{' '}
-          <span className="block text-balance text-transparent bg-clip-text bg-gradient-to-r from-primary-400 to-primary-300">
+          <span className="block text-balance text-primary-300">
             {t.titleRest}
           </span>
         </h1>
@@ -173,7 +173,7 @@ export function StoreButton({ href, store, lead, soon = 'Coming soon to' }: { hr
   const base = 'min-w-[11rem] px-5 py-2.5 rounded-xl border text-left leading-tight'
   if (!href) {
     return (
-      <span aria-disabled="true" className={`${base} border-slate-600 bg-slate-800/60 opacity-70 cursor-default`}>
+      <span aria-disabled="true" className={`${base} border-dashed border-slate-600 bg-slate-800/60 cursor-default`}>
         {body}
       </span>
     )

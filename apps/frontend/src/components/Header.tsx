@@ -92,6 +92,16 @@ export const Header: React.FC = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // Escape closes the phone menu
+  useEffect(() => {
+    if (!isMenuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsMenuOpen(false);
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [isMenuOpen]);
+
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-[100] border-b bg-slate-900/[0.97] transition-[box-shadow,border-color] duration-300 ${
@@ -101,16 +111,14 @@ export const Header: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center gap-3 h-16">
           {/* Logo */}
-          <div className="animate-fade-up flex items-center gap-3">
-            <div className="w-9 h-9 bg-primary-600 rounded-lg flex items-center justify-center">
+          <Link href={home} className="animate-fade-up flex items-center gap-3 rounded-lg">
+            <span className="w-9 h-9 bg-primary-600 rounded-lg flex items-center justify-center" aria-hidden="true">
               <Mic className="text-white" size={18} />
-            </div>
-            <Link href={home} className="flex items-center">
-              <span className="text-lg font-bold text-white whitespace-nowrap">
-                Hey Markham
-              </span>
-            </Link>
-          </div>
+            </span>
+            <span className="text-lg font-bold text-white whitespace-nowrap">
+              Hey Markham
+            </span>
+          </Link>
 
           {/* Desktop navigation: from lg up (xl for French, see `desktop`) */}
           <nav className={`${desktop.show} items-center gap-3 xl:gap-6`}>
@@ -139,7 +147,7 @@ export const Header: React.FC = () => {
               className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-primary-600 hover:bg-primary-700 text-white rounded-lg font-medium text-sm whitespace-nowrap transition-all shadow-sm hover:-translate-y-0.5"
             >
               {t.tryItLive}
-              <ArrowUpRight size={16} />
+              <ArrowUpRight size={16} aria-hidden="true" />
             </a>
           </div>
 
@@ -182,10 +190,11 @@ export const Header: React.FC = () => {
                 <a
                   href={LIVE_URL}
                   target="_blank" rel="noopener noreferrer"
-                  className="block mx-4 bg-primary-600 hover:bg-primary-700 text-white px-5 py-2.5 rounded-lg font-medium text-sm text-center transition-colors"
+                  className="mx-4 flex items-center justify-center gap-2 bg-primary-600 hover:bg-primary-700 text-white px-5 py-2.5 rounded-lg font-medium text-sm transition-colors"
                   onClick={() => setIsMenuOpen(false)}
                 >
                   {t.tryItLive}
+                  <ArrowUpRight size={16} aria-hidden="true" />
                 </a>
               </div>
             </div>

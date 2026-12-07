@@ -61,8 +61,8 @@ function ReleaseEntry({ release, latest }: { release: Release; latest: boolean }
           <a href={`#${id}`} className="group inline-flex items-center gap-2">
             Version {release.version}
             <Link2
-              className="h-4 w-4 text-slate-400 opacity-0 transition-opacity group-hover:opacity-100 group-focus:opacity-100"
-              aria-label={`Link to version ${release.version}`}
+              className="h-4 w-4 text-slate-400 opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
+              aria-hidden="true"
             />
           </a>
         </h2>
