@@ -16,6 +16,7 @@ const copy: Record<Locale, {
   tryItLive: string;
   openMenu: string;
   closeMenu: string;
+  navLabel: string;
 }> = {
   en: {
     nav: [
@@ -29,6 +30,7 @@ const copy: Record<Locale, {
     tryItLive: 'Try it live',
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
+    navLabel: 'Main',
   },
   zh: {
     nav: [
@@ -42,6 +44,7 @@ const copy: Record<Locale, {
     tryItLive: '在线体验',
     openMenu: '打开菜单',
     closeMenu: '关闭菜单',
+    navLabel: '主导航',
   },
   fr: {
     nav: [
@@ -55,6 +58,7 @@ const copy: Record<Locale, {
     tryItLive: 'Essayer en ligne',
     openMenu: 'Ouvrir le menu',
     closeMenu: 'Fermer le menu',
+    navLabel: 'Navigation principale',
   },
 };
 
@@ -121,7 +125,7 @@ export const Header: React.FC = () => {
           </Link>
 
           {/* Desktop navigation: from lg up (xl for French, see `desktop`) */}
-          <nav className={`${desktop.show} items-center gap-3 xl:gap-6`}>
+          <nav aria-label={t.navLabel} className={`${desktop.show} items-center gap-3 xl:gap-6`}>
             {navigation.map((item, index) => (
               <Link
                 key={item.name}
@@ -174,7 +178,7 @@ export const Header: React.FC = () => {
           inert={!isMenuOpen}
         >
           <div className="overflow-hidden">
-            <div className="py-4 space-y-1 border-t border-slate-800">
+            <nav aria-label={t.navLabel} className="py-4 space-y-1 border-t border-slate-800">
               {navigation.map((item) => (
                 <Link
                   key={item.name}
@@ -197,7 +201,7 @@ export const Header: React.FC = () => {
                   <ArrowUpRight size={16} aria-hidden="true" />
                 </a>
               </div>
-            </div>
+            </nav>
           </div>
         </div>
       </div>

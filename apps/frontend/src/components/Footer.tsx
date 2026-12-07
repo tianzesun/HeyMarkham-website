@@ -6,6 +6,11 @@ import { Mic } from 'lucide-react';
 import { LIVE_URL } from '../lib/links';
 import { localeOf, localisePath, type Locale } from '../lib/i18n';
 
+// Footer links: slate-500 on white (4.8:1), slate-400 on slate-950 (7.9:1)
+const link = 'text-sm text-slate-500 dark:text-slate-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors';
+// Column headings are h2s (the footer starts a new section of the page), sized as before
+const heading = 'text-base font-semibold text-slate-900 dark:text-white mb-4';
+
 const copy: Record<Locale, {
   tagline: string;
   explore: string;
@@ -99,7 +104,7 @@ export const Footer: React.FC = () => {
           {/* Company */}
           <div>
             <div className="flex items-center gap-2 mb-4">
-              <div className="w-8 h-8 bg-primary-600 rounded-lg flex items-center justify-center">
+              <div className="w-8 h-8 bg-primary-600 rounded-lg flex items-center justify-center" aria-hidden="true">
                 <Mic className="text-white" size={16} />
               </div>
               <span className="font-bold text-slate-900 dark:text-white">Hey Markham</span>
@@ -110,36 +115,36 @@ export const Footer: React.FC = () => {
           </div>
 
           {/* Explore: the app, then the company */}
-          <div>
-            <h4 className="font-semibold text-slate-900 dark:text-white mb-4">{t.explore}</h4>
+          <nav aria-labelledby="footer-explore">
+            <h2 id="footer-explore" className={heading}>{t.explore}</h2>
             <ul className="space-y-2">
-              <li><Link href={internal('/#features')} className="text-sm text-slate-500 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">{t.features}</Link></li>
-              <li><a href={LIVE_URL} target="_blank" rel="noopener noreferrer" className="text-sm text-slate-500 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">{t.tryItLive}</a></li>
-              <li><Link href={internal('/#app')} className="text-sm text-slate-500 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">{t.getApp}</Link></li>
-              <li><Link href={internal('/answers')} className="text-sm text-slate-500 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">{t.answers}</Link></li>
-              <li><Link href={internal('/app/releases')} className="text-sm text-slate-500 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">{t.whatsNew}</Link></li>
-              <li><Link href={internal('/#contact')} className="text-sm text-slate-500 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">{t.forMunicipalities}</Link></li>
-              <li><Link href={internal('/about')} className="text-sm text-slate-500 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">{t.about}</Link></li>
-              <li><Link href={internal('/careers')} className="text-sm text-slate-500 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">{t.careers}</Link></li>
+              <li><Link href={internal('/#features')} className={link}>{t.features}</Link></li>
+              <li><a href={LIVE_URL} target="_blank" rel="noopener noreferrer" className={link}>{t.tryItLive}</a></li>
+              <li><Link href={internal('/#app')} className={link}>{t.getApp}</Link></li>
+              <li><Link href={internal('/answers')} className={link}>{t.answers}</Link></li>
+              <li><Link href={internal('/app/releases')} className={link}>{t.whatsNew}</Link></li>
+              <li><Link href={internal('/#contact')} className={link}>{t.forMunicipalities}</Link></li>
+              <li><Link href={internal('/about')} className={link}>{t.about}</Link></li>
+              <li><Link href={internal('/careers')} className={link}>{t.careers}</Link></li>
             </ul>
-          </div>
+          </nav>
 
           {/* Resources */}
-          <div>
-            <h4 className="font-semibold text-slate-900 dark:text-white mb-4">{t.resources}</h4>
+          <nav aria-labelledby="footer-resources">
+            <h2 id="footer-resources" className={heading}>{t.resources}</h2>
             <ul className="space-y-2">
-              <li><a href="https://www.markham.ca" target="_blank" rel="noopener noreferrer" className="text-sm text-slate-500 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">{t.citySite}</a></li>
-              <li><Link href={internal('/privacy')} className="text-sm text-slate-500 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">{t.privacy}</Link></li>
-              <li><Link href={internal('/app/support')} className="text-sm text-slate-500 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">{t.appHelp}</Link></li>
+              <li><a href="https://www.markham.ca" target="_blank" rel="noopener noreferrer" className={link}>{t.citySite}</a></li>
+              <li><Link href={internal('/privacy')} className={link}>{t.privacy}</Link></li>
+              <li><Link href={internal('/app/support')} className={link}>{t.appHelp}</Link></li>
             </ul>
-          </div>
+          </nav>
 
           {/* Contact */}
           <div>
-            <h4 className="font-semibold text-slate-900 dark:text-white mb-4">{t.contact}</h4>
+            <h2 className={heading}>{t.contact}</h2>
             <ul className="space-y-2">
-              <li><a href="mailto:contact@aydenait.com" className="text-sm text-slate-500 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">contact@aydenait.com</a></li>
-              <li><a href="tel:+12898599523" className="text-sm text-slate-500 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">289-859-9523</a></li>
+              <li><a href="mailto:contact@aydenait.com" className={link}>contact@aydenait.com</a></li>
+              <li><a href="tel:+12898599523" className={link}>289-859-9523</a></li>
             </ul>
           </div>
         </div>
