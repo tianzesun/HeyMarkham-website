@@ -125,13 +125,12 @@ export const WINTER_TEXT: Record<
   {
     title: string
     description: string
-    intro: string
     rulesTitle: string
     source: string
     checked: string
+    check: string
     questionsTitle: string
     cta: string
-    ctaNote: string
     guideLink: string
   }
 > = {
@@ -139,26 +138,23 @@ export const WINTER_TEXT: Record<
     title: 'Winter in Markham: parking, plows and snow clearing',
     description:
       'Markham’s winter parking rules, how long snow clearing takes and where to follow the plows, each with the City of Markham page it comes from.',
-    intro:
-      'What Markham residents most need to know when it snows: where you can park, how long clearing takes and where to follow the plows.',
     rulesTitle: 'When it snows',
     source: 'Source:',
-    checked: 'Checked against the City’s pages in November 2026. Rules can change: check the City’s page before you act.',
+    checked: 'Last checked November 2026',
+    check: 'Checked against the City’s pages. Rules can change: check the City’s page before you act.',
     questionsTitle: 'Winter questions residents ask',
-    cta: 'Get snow alerts in the app',
-    ctaNote: 'A notification when snow is forecast, with the parking rules, so your car isn’t ticketed or towed.',
+    cta: 'Get snow alerts',
     guideLink: 'Winter guide: parking, plows and snow clearing',
   },
   zh: {
     title: '万锦冬季指南：停车、铲雪与清雪',
     description: '万锦冬季停车规定、清雪需要多久、在哪里查看铲雪进度，每条都附万锦市政府的官方网页。',
-    intro: '下雪时万锦居民最需要知道的事：哪里能停车、清雪需要多久、在哪里查看铲雪进度。',
     rulesTitle: '下雪时',
     source: '来源：',
-    checked: '2026 年 11 月已对照市政府网页核对。规定可能会变，行动前请查看市政府网页。',
+    checked: '最近核对：2026 年 11 月',
+    check: '已对照市政府网页核对。规定可能会变，行动前请查看市政府网页。',
     questionsTitle: '居民常问的冬季问题',
-    cta: '在 App 里接收下雪提醒',
-    ctaNote: '预报有雪时发送通知并附上停车规定，免得被罚款或拖车。',
+    cta: '接收下雪提醒',
     guideLink: '冬季指南：停车、铲雪与清雪',
   },
 }
