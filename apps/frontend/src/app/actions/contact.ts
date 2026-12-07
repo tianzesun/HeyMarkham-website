@@ -55,6 +55,11 @@ const copy: Record<Locale, {
   },
 };
 
+export type ContactField = 'name' | 'email' | 'subject' | 'message';
+const CONTACT_FIELDS: readonly ContactField[] = ['name', 'email', 'subject', 'message'];
+
+export type ContactResult = { success: boolean; error: string | null; field?: ContactField | null };
+
 function contactSchema(locale: Locale) {
   const t = copy[locale];
   return z.object({
@@ -68,7 +73,7 @@ function contactSchema(locale: Locale) {
 export async function submitContactForm(
   formData: FormData,
   requestedLocale: Locale = 'en'
-) {
+): Promise<ContactResult> {
   // The locale comes from the browser, so don't trust it to be one we have copy for
   const locale: Locale = isLocale(requestedLocale) ? requestedLocale : 'en';
   const t = copy[locale];
@@ -91,10 +96,14 @@ export async function submitContactForm(
   });
 
   if (!validatedFields.success) {
-    // Say which field to fix: the schema's messages name it ("Message must be at least 10 characters")
+    // Say which field to fix: the schema's messages name it ("Message must be at least 10 characters"),
+    // and `field` lets the form mark that input invalid and move focus to it
+    const issue = validatedFields.error.issues[0];
+    const field = CONTACT_FIELDS.find((name) => name === issue?.path[0]) ?? null;
     return {
       success: false,
-      error: validatedFields.error.issues[0]?.message ?? t.fallback,
+      error: issue?.message ?? t.fallback,
+      field,
     };
   }
 
