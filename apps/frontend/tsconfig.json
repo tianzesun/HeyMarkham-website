@@ -26,9 +26,6 @@
     "paths": {
       "@/*": [
         "./src/*"
-      ],
-      "@heymarkham/ui/*": [
-        "../../packages/ui/src/*"
       ]
     }
   },

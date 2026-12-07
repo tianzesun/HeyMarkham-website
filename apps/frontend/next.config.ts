@@ -25,7 +25,7 @@ const contentSecurityPolicy = [
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
-  transpilePackages: ['@heymarkham/ui', 'lucide-react'],
+  transpilePackages: ['lucide-react'],
   serverExternalPackages: ['sharp'],
   compress: true,
   poweredByHeader: false,
@@ -43,12 +43,8 @@ const nextConfig: NextConfig = {
     },
   },
   images: {
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: '**',
-      },
-    ],
+    // Only the site's own files (public/screenshots) are optimised. No remotePatterns: allowing any
+    // host would let anyone use /_next/image to fetch and resize other sites' images on our quota.
     formats: ['image/avif', 'image/webp'],
     minimumCacheTTL: 31536000,
   },
