@@ -25,6 +25,19 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.16.4',
+    date: '2026-12-07',
+    delivery: 'automatic',
+    title: 'Cleaner, less cluttered screens',
+    improved: [
+      'Screens are simpler: fewer lines of explanation, and anything worth knowing is a tap away behind ⓘ.',
+    ],
+    fixed: [
+      'A deal you used now changes from the green Used card to “Used on …” after 15 minutes, even if you keep the deal open.',
+      'VoiceOver reads out the “Which bin?” result only right after you answer.',
+    ],
+  },
+  {
     version: '1.16.3',
     date: '2026-12-06',
     delivery: 'automatic',
