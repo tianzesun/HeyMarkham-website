@@ -33,6 +33,9 @@ const nextConfig: NextConfig = {
   productionBrowserSourceMaps: false,
   experimental: {
     optimizePackageImports: ['lucide-react'],
+    // Each language has its own root layout (app/(en), app/zh, app/fr), so unknown URLs need
+    // app/global-not-found.tsx: there's no single root layout to wrap a 404 in.
+    globalNotFound: true,
     // Job applications carry a résumé and a cover letter (2 MB each, see lib/careers.ts); the default
     // 1 MB limit would refuse them. 4.5 MB is also the most Vercel accepts in one request.
     serverActions: {
