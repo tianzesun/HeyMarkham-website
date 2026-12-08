@@ -11,9 +11,9 @@ export const metadata: Metadata = {
 }
 
 const groups = [
-  { key: 'new', label: 'New', Icon: Sparkles, tone: 'text-emerald-600 dark:text-emerald-400' },
+  { key: 'new', label: 'New', Icon: Sparkles, tone: 'text-emerald-700 dark:text-emerald-400' },
   { key: 'improved', label: 'Improved', Icon: ThumbsUp, tone: 'text-primary-600 dark:text-primary-400' },
-  { key: 'fixed', label: 'Fixed', Icon: Wrench, tone: 'text-amber-600 dark:text-amber-400' },
+  { key: 'fixed', label: 'Fixed', Icon: Wrench, tone: 'text-amber-700 dark:text-amber-400' },
 ] as const
 
 const delivery: Record<Release['delivery'], string> = {

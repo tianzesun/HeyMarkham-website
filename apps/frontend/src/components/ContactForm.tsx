@@ -1,10 +1,8 @@
 'use client';
 
-import { useState } from 'react';
-import { 
-  ArrowRight
-} from 'lucide-react';
-import { submitContactForm } from '../app/actions/contact';
+import { useEffect, useRef, useState } from 'react';
+import { AlertCircle, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { submitContactForm, type ContactField } from '../app/actions/contact';
 import type { Locale } from '../lib/i18n';
 
 const copy: Record<Locale, {
@@ -73,35 +71,66 @@ const copy: Record<Locale, {
   },
 };
 
+type Status =
+  | { state: 'idle' }
+  | { state: 'success' }
+  | { state: 'error'; message: string; field: ContactField | null };
+
+// Same treatment for every field; the invalid one gets a red border and points at the error.
+// A deeper fill than the panel keeps the placeholder above 4.5:1 and apart from typed (white) text.
+const field = (invalid: boolean) =>
+  `w-full px-4 py-3 bg-primary-900/30 border rounded-lg text-white placeholder-primary-200 focus:outline-none focus:ring-2 focus:ring-white/60 transition-[border-color,box-shadow] ${
+    invalid ? 'border-red-300' : 'border-white/25'
+  }`;
+
 export const ContactForm = ({ locale }: { locale: Locale }) => {
   const t = copy[locale];
-  // Optimistic update for contact form
-  const [isSubmittingContact, setIsSubmittingContact] = useState(false);
-  const [optimisticContact, setOptimisticContact] = useState<{ status: 'idle' | 'success' | 'error'; error: string | null }>(
-    { status: 'idle', error: null }
-  );
+  const formRef = useRef<HTMLFormElement>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [status, setStatus] = useState<Status>({ state: 'idle' });
+
+  const errorField = status.state === 'error' ? status.field : null;
+  const invalid = (name: ContactField) => errorField === name;
+  // The invalid field is described by the error, so a screen reader reads why when it gets focus
+  const a11y = (name: ContactField) =>
+    invalid(name) ? { 'aria-invalid': true, 'aria-describedby': 'contact-error' } : {};
+
+  // Move focus to the field the server rejected
+  useEffect(() => {
+    if (!errorField) return;
+    formRef.current?.querySelector<HTMLElement>(`[name="${errorField}"]`)?.focus();
+  }, [errorField, status]);
+
+  // Editing the rejected field clears its error
+  const clearIfInvalid = (e: React.FormEvent<HTMLFormElement>) => {
+    const name = (e.target as HTMLInputElement).name;
+    if (errorField && name === errorField) setStatus({ state: 'idle' });
+  };
 
   return (
     <div data-reveal style={{ transitionDelay: '0.2s' }}>
-      <form 
+      <form
+        ref={formRef}
+        onInput={clearIfInvalid}
         onSubmit={async (e) => {
           e.preventDefault();
-          if (isSubmittingContact) return;
+          if (isSubmitting) return;
           const form = e.currentTarget;
           const formData = new FormData(form);
-          setIsSubmittingContact(true);
+          setIsSubmitting(true);
           try {
             const result = await submitContactForm(formData, locale);
             if (result.success) {
-              setOptimisticContact({ status: 'success', error: null });
+              setStatus({ state: 'success' });
               form.reset();
             } else {
-              setOptimisticContact({ status: 'error', error: result.error || t.failed });
+              // What they typed stays in the form, so they only fix what's wrong
+              setStatus({ state: 'error', message: result.error || t.failed, field: result.field ?? null });
             }
           } catch {
-            setOptimisticContact({ status: 'error', error: t.failedToSend });
+            setStatus({ state: 'error', message: t.failedToSend, field: null });
           } finally {
-            setIsSubmittingContact(false);
+            setIsSubmitting(false);
           }
         }}
         className="space-y-5 bg-white/10 p-6 rounded-xl border border-white/20"
@@ -120,11 +149,12 @@ export const ContactForm = ({ locale }: { locale: Locale }) => {
             id="name"
             name="name"
             autoComplete="name"
-            className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-primary-200 focus:outline-none focus:ring-2 focus:ring-white/50 transition-all"
+            className={field(invalid('name'))}
             placeholder={t.namePlaceholder}
             required
             minLength={2}
             maxLength={100}
+            {...a11y('name')}
           />
         </div>
         <div>
@@ -136,13 +166,14 @@ export const ContactForm = ({ locale }: { locale: Locale }) => {
             id="email"
             name="email"
             autoComplete="email"
-            className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-primary-200 focus:outline-none focus:ring-2 focus:ring-white/50 transition-all"
+            className={field(invalid('email'))}
             placeholder="your@email.com"
             required
             maxLength={254}
+            {...a11y('email')}
           />
         </div>
-        
+
         <div>
           <label htmlFor="subject" className="block text-sm font-medium text-primary-100 mb-2">
             {t.subject}
@@ -151,59 +182,64 @@ export const ContactForm = ({ locale }: { locale: Locale }) => {
             type="text"
             id="subject"
             name="subject"
-            className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-primary-200 focus:outline-none focus:ring-2 focus:ring-white/50 transition-all"
+            className={field(invalid('subject'))}
             placeholder={t.subjectPlaceholder}
             required
             minLength={3}
             maxLength={200}
+            {...a11y('subject')}
           />
         </div>
-        
+
         <div>
           <label htmlFor="message" className="block text-sm font-medium text-primary-100 mb-2">
             {t.message}
           </label>
-           <textarea
-             id="message"
-             name="message"
-             rows={4}
-             className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-primary-200 focus:outline-none focus:ring-2 focus:ring-white/50 transition-all resize-none"
-             placeholder={t.messagePlaceholder}
-             required
-             minLength={10}
-             maxLength={5000}
-           />
+          <textarea
+            id="message"
+            name="message"
+            rows={4}
+            className={`${field(invalid('message'))} resize-none`}
+            placeholder={t.messagePlaceholder}
+            required
+            minLength={10}
+            maxLength={5000}
+            {...a11y('message')}
+          />
         </div>
-        
+
         <div>
-          <button 
+          <button
             type="submit"
-            disabled={isSubmittingContact}
+            disabled={isSubmitting}
             className="w-full flex items-center justify-center gap-2 px-6 py-3 bg-white hover:bg-primary-50 text-primary-700 rounded-lg font-medium transition-all shadow-lg hover:shadow-xl disabled:opacity-60 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-4 focus-visible:ring-white/50"
           >
-            {isSubmittingContact ? t.sending : t.send}
+            {isSubmitting ? t.sending : t.send}
             <ArrowRight size={18} aria-hidden="true" />
           </button>
         </div>
-        
-         {/* Status message */}
-         <div role="status" aria-live="polite" className="text-center text-sm min-h-[20px]">
-          {optimisticContact.status === 'idle' && (
-            <p className="text-primary-200">
-              {t.idle}
-            </p>
-          )}
-          {optimisticContact.status === 'success' && (
-            <p className="text-green-300">
-              {t.success}
-            </p>
-          )}
-          {optimisticContact.status === 'error' && (
-            <p className="text-red-300">
-              {optimisticContact.error || t.failedToSend}
-            </p>
-          )}
-        </div>
+
+        {/* Errors interrupt (alert); the idle hint and success are announced politely */}
+        {status.state === 'error' ? (
+          <p
+            id="contact-error"
+            role="alert"
+            className="flex items-start gap-2 rounded-lg border border-red-300/50 bg-red-950/40 px-4 py-3 text-sm text-red-100"
+          >
+            <AlertCircle className="w-4 h-4 mt-0.5 flex-shrink-0" aria-hidden="true" />
+            <span className="break-words min-w-0">{status.message}</span>
+          </p>
+        ) : (
+          <div role="status" aria-live="polite" className="text-center text-sm min-h-[20px]">
+            {status.state === 'idle' && <p className="text-primary-100">{t.idle}</p>}
+            {status.state === 'success' && (
+              <p className="inline-flex items-center gap-2 text-green-200">
+                <CheckCircle2 className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
+                {t.success}
+              </p>
+            )}
+          </div>
+        )}
       </form>
     </div>
   );

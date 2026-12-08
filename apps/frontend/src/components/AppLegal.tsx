@@ -1,6 +1,7 @@
 import Link from 'next/link'
 
 import { localeHome, localisePath, type Locale } from '../lib/i18n'
+import { NewTabHint } from './NewTabHint'
 
 // Shared pieces for the mobile app's pages (/app/privacy, /app/terms, /app/delete-account,
 // /app/support, /app/releases). The App Store and Google Play link to these, and the app links to them from its
@@ -122,7 +123,7 @@ export function Mail() {
 export function A({ href, locale = 'en', children }: { href: string; locale?: Locale; children: React.ReactNode }) {
   const external = href.startsWith('http')
   return external ? (
-    <a href={href} target="_blank" rel="noopener noreferrer" className={link}>{children}</a>
+    <a href={href} target="_blank" rel="noopener noreferrer" className={link}>{children}<NewTabHint /></a>
   ) : (
     <Link href={localisePath(href, locale)} className={link}>{children}</Link>
   )

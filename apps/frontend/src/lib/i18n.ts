@@ -3,13 +3,14 @@
 //
 // How a component learns its locale:
 // - Pages (server) receive it from their route file: app/zh/app/support/page.tsx passes 'zh'.
-// - Global chrome rendered by the root layout (Header, Footer, SkipLink) can't get props from
-//   the layout (it doesn't know the route), so those client components read it from usePathname().
-// - <html lang> is set pre-paint by public/lang-init.js; hreflang alternates come from each
-//   route's metadata (alternates.languages below).
+// - Each language has its own root layout (app/(en), app/zh, app/fr), which renders RootDocument
+//   and so sets <html lang> in the server HTML; hreflang alternates come from each route's metadata
+//   (alternates.languages below).
+// - Global chrome inside RootDocument (Header, Footer, SkipLink) is shared by all three layouts,
+//   so those client components read the locale from usePathname().
 //
 // Adding a language: add it to Locale, LOCALES, htmlLang, hreflang, localeName and TRANSLATED_PATHS,
-// then TypeScript lists every `copy` object that needs the new strings. Update lang-init.js too.
+// then TypeScript lists every `copy` object that needs the new strings. Add its root layout under app/.
 //
 // Translation notes for UI copy:
 // - Proper nouns: "Hey Markham", "markham.ca", "Aydenait Solutions" and app or product names stay in English;
@@ -31,7 +32,7 @@ export function isLocale(value: unknown): value is Locale {
   return typeof value === 'string' && (LOCALES as readonly string[]).includes(value)
 }
 
-/** <html lang> for each locale; lang-init.js applies these before first paint */
+/** <html lang> for each locale, set by that locale's root layout */
 export const htmlLang: Record<Locale, string> = {
   en: 'en-CA',
   zh: 'zh-Hans',

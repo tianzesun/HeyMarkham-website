@@ -15,6 +15,7 @@ import { AnswerSource } from '../AnswerSource';
 import { APP_STORE_URL, GOOGLE_PLAY_URL, LIVE_URL } from '../../lib/links';
 import { latestRelease } from '../../lib/releases';
 import { localeHome, localisePath, type Locale } from '../../lib/i18n';
+import { NewTabHint } from '../NewTabHint';
 
 // /, /zh and /fr. One structure, every language: every string lives in `en` / `zh` below, and icons,
 // links and layout stay in the JSX. List items line up by position with the icon lists in the
@@ -939,13 +940,13 @@ const roadmapStyles = [
 // Per-stage colours: Now is live (green), Next is in progress (amber), Later is planned (slate)
 const roadmapTones: Record<string, { node: string; badge: string; card: string; icon: string }> = {
   now: {
-    node: 'bg-green-500 text-white ring-green-100 dark:ring-green-900/60',
+    node: 'bg-green-600 text-white ring-green-100 dark:ring-green-900/60',
     badge: 'bg-green-100 text-green-800 dark:bg-green-900/50 dark:text-green-300',
     card: 'border-green-300 dark:border-green-700 shadow-lg shadow-green-900/5',
     icon: 'bg-green-50 text-green-700 dark:bg-green-900/40 dark:text-green-300',
   },
   next: {
-    node: 'bg-amber-400 text-white ring-amber-100 dark:ring-amber-900/60',
+    node: 'bg-amber-600 text-white ring-amber-100 dark:ring-amber-900/60',
     badge: 'bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300',
     card: 'border-slate-200 dark:border-slate-700',
     icon: 'bg-amber-50 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300',
@@ -1121,7 +1122,7 @@ export function HomePage({ locale }: { locale: Locale }) {
             </div>
             <p className="mt-6 text-center text-sm text-slate-500 dark:text-slate-400">
               {t.appOnlyStart}
-              <a href={LIVE_URL} target="_blank" rel="noopener noreferrer" className="underline hover:no-underline">{t.appOnlyLink}</a>
+              <a href={LIVE_URL} target="_blank" rel="noopener noreferrer" className="underline hover:no-underline">{t.appOnlyLink}<NewTabHint /></a>
               {t.appOnlyEnd}
             </p>
           </div>
@@ -1295,10 +1296,11 @@ export function HomePage({ locale }: { locale: Locale }) {
                     href={PET_LICENCE_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full bg-green-600 hover:bg-green-700 text-white text-sm font-semibold px-5 py-2.5 transition-colors focus:outline-none focus-visible:ring-4 focus-visible:ring-green-300"
+                    className="inline-flex items-center gap-2 rounded-full bg-green-700 hover:bg-green-800 text-white text-sm font-semibold px-5 py-2.5 transition-colors focus:outline-none focus-visible:ring-4 focus-visible:ring-green-300"
                   >
                     {t.workedExample.action}
                     <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                    <NewTabHint />
                   </a>
                 </div>
 
@@ -1385,11 +1387,11 @@ export function HomePage({ locale }: { locale: Locale }) {
 
                 <div className="space-y-3 mb-4 text-sm">
                   <div className="rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-700 px-3 py-2.5">
-                    <p className="text-xs text-slate-500 dark:text-slate-400 mb-1">{t.searchYouSearch}</p>
+                    <p className="text-xs text-slate-600 dark:text-slate-400 mb-1">{t.searchYouSearch}</p>
                     <p className="text-slate-900 dark:text-white" lang="en-CA">{SEARCHED_FOR}</p>
                   </div>
                   <div className="rounded-lg bg-red-50 dark:bg-red-900/20 border border-red-100 dark:border-red-900/40 px-3 py-2.5">
-                    <p className="text-xs text-slate-500 dark:text-slate-400 mb-1">{t.searchReturns}</p>
+                    <p className="text-xs text-slate-600 dark:text-slate-400 mb-1">{t.searchReturns}</p>
                     <p className="text-red-700 dark:text-red-300 font-medium">{t.searchNoResults}</p>
                   </div>
                 </div>
@@ -1446,6 +1448,7 @@ export function HomePage({ locale }: { locale: Locale }) {
                 >
                   {t.tryLive}
                   <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                  <NewTabHint />
                 </a>
                 <Link
                   href={`${home}#trust`}
@@ -1560,7 +1563,7 @@ export function HomePage({ locale }: { locale: Locale }) {
               </ol>
             </div>
 
-            <p className="mt-10 text-center text-sm text-slate-500 dark:text-slate-400">
+            <p className="mt-10 text-center text-sm text-slate-600 dark:text-slate-400">
               {t.roadmapNote}
             </p>
           </div>
@@ -1589,6 +1592,7 @@ export function HomePage({ locale }: { locale: Locale }) {
               >
                 {t.closingAsk}
                 <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                <NewTabHint />
               </a>
               <Link
                 href={`${home}#contact`}
@@ -1630,7 +1634,7 @@ export function HomePage({ locale }: { locale: Locale }) {
         </section>
 
         {/* Contact Section */}
-        <section id="contact" className="py-16 md:py-20 px-6 bg-primary-700 dark:bg-primary-900">
+        <section id="contact" className="surface-blue py-16 md:py-20 px-6 bg-primary-700 dark:bg-primary-900">
           <div className="max-w-5xl mx-auto">
             <div className="text-center mb-12">
               <p className="text-sm font-semibold uppercase tracking-wider text-primary-200 mb-3">
@@ -1742,7 +1746,7 @@ function StepBadge({ n, label, done = false }: { n: number; label: string; done?
   return (
     <span
       className={`w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0 text-xs font-bold ${
-        done ? 'bg-green-500 text-white' : 'bg-primary-600 text-white'
+        done ? 'bg-green-700 text-white' : 'bg-primary-600 text-white'
       }`}
       aria-label={label.replace('{n}', String(n))}
     >

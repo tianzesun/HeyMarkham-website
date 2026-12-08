@@ -3,6 +3,7 @@ import { ArrowUpRight, Smartphone, Sparkles } from 'lucide-react'
 import { APP_STORE_URL, GOOGLE_PLAY_URL, LIVE_URL } from '../lib/links'
 
 import { quote, type Locale } from '../lib/i18n'
+import { NewTabHint } from './NewTabHint'
 
 const copy: Record<Locale, {
   badge: string
@@ -143,6 +144,7 @@ export function HeroTryLive({ locale = 'en' }: { locale?: Locale }) {
           >
             {t.tryLive}
             <ArrowUpRight className="w-5 h-5" aria-hidden="true" />
+            <NewTabHint />
           </a>
           <p className="text-sm text-slate-400 -mt-3">{t.tryLiveNote}</p>
 
@@ -186,6 +188,7 @@ export function StoreButton({ href, store, lead, soon = 'Coming soon to' }: { hr
       className={`${base} border-slate-500 bg-black hover:border-slate-300 transition-colors focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-300`}
     >
       {body}
+      <NewTabHint />
     </a>
   )
 }

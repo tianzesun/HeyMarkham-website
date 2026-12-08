@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { NewTabHint } from '@/components/NewTabHint'
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',
@@ -65,7 +66,7 @@ export default function PrivacyPage() {
             and city), your device type, and your browser and operating system. Visitors are told apart
             only by a hash of the request, which is discarded after 24 hours, and we see the results only
             as totals. It does not record what you type into the contact form. See{' '}
-            <a href="https://vercel.com/docs/analytics/privacy-policy" target="_blank" rel="noopener noreferrer" className="text-primary-600 dark:text-primary-400 underline">Vercel&rsquo;s Web Analytics privacy information</a>{' '}
+            <a href="https://vercel.com/docs/analytics/privacy-policy" target="_blank" rel="noopener noreferrer" className="text-primary-600 dark:text-primary-400 underline">Vercel&rsquo;s Web Analytics privacy information<NewTabHint /></a>{' '}
             for details.
           </p>
 
@@ -81,7 +82,7 @@ export default function PrivacyPage() {
             We keep contact messages only as long as needed to respond and follow up. When they are no
             longer needed, or when you ask us to, we delete them from both our inbox and our Formspree
             account. Formspree may keep its own technical logs under its{' '}
-            <a href="https://formspree.io/legal/privacy-policy/" target="_blank" rel="noopener noreferrer" className="text-primary-600 dark:text-primary-400 underline">privacy policy</a>.
+            <a href="https://formspree.io/legal/privacy-policy/" target="_blank" rel="noopener noreferrer" className="text-primary-600 dark:text-primary-400 underline">privacy policy<NewTabHint /></a>.
           </p>
         </Section>
 
@@ -94,7 +95,7 @@ export default function PrivacyPage() {
           <p>
             We handle personal information in line with Canada&rsquo;s Personal Information Protection and
             Electronic Documents Act (PIPEDA). If you are not satisfied with our response, you can
-            contact the <a href="https://www.priv.gc.ca" target="_blank" rel="noopener noreferrer" className="text-primary-600 dark:text-primary-400 underline">Office of the Privacy Commissioner of Canada</a>.
+            contact the <a href="https://www.priv.gc.ca" target="_blank" rel="noopener noreferrer" className="text-primary-600 dark:text-primary-400 underline">Office of the Privacy Commissioner of Canada<NewTabHint /></a>.
           </p>
         </Section>
 
