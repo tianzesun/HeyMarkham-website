@@ -25,6 +25,28 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.16.6',
+    date: '2026-12-08',
+    delivery: 'automatic',
+    title: 'Tabs along the bottom, and quicker answers',
+    new: [
+      'Home, Inbox, Deals and Services now sit in a bar along the bottom, one tap away from anywhere. Inbox shows how many messages are unread.',
+      'Deleted a message by mistake? Tap Undo in the note that appears.',
+      'Home suggests two questions people ask this time of year, with More for the rest.',
+    ],
+    improved: [
+      'Answers start with the short answer, in larger text, and the official sources fold away until you want them.',
+      'The home screen sky is calmer, and at large text sizes today’s items come before the suggested questions.',
+      'Buttons, notices, forms and empty pages look the same everywhere, and Services and Your profile are laid out like Settings.',
+      'A show with several performances is one message in Inbox, listing every date.',
+    ],
+    fixed: [
+      'In Chinese, dates in Inbox and elsewhere showed in English on Android. They’re now in Chinese.',
+      'Switches on Android look right, with a white knob.',
+      'A shop’s QR code no longer shows “No deals right now” right under that shop’s deals.',
+    ],
+  },
+  {
     version: '1.16.5',
     date: '2026-12-07',
     delivery: 'automatic',
