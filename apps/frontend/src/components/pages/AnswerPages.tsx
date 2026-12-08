@@ -23,15 +23,13 @@ import {
 import { languageAlternates } from '@/lib/i18n'
 import { isWinterSeason } from '@/lib/winter'
 
-import { WinterGuideLink } from './WinterPage'
+import { AppButton, PageFoot, WinterGuideLink } from './PageParts'
 
 // The public answer pages (lib/answers.ts), shared by /answers and /zh/answers.
 
 const SITE = 'https://heymarkham.vercel.app'
 const htmlLang = (lang: AnswerLang) => (lang === 'zh' ? 'zh-Hans' : 'en-CA')
 
-const button =
-  'inline-flex items-center justify-center rounded-xl bg-primary-600 hover:bg-primary-700 px-6 py-3 text-base font-semibold text-white focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-300'
 const link = 'text-primary-600 dark:text-primary-400 font-medium hover:underline'
 
 /** The answers that have this language, most asked first */
@@ -59,27 +57,30 @@ export async function AnswersIndexPage({ lang }: { lang: AnswerLang }) {
   return (
     <div className="bg-white dark:bg-slate-950" lang={htmlLang(lang)}>
       <article className="max-w-3xl mx-auto px-6 py-16 md:py-20 text-slate-700 dark:text-slate-300 leading-relaxed">
-        <h1 className="text-3xl md:text-4xl font-serif font-bold text-slate-900 dark:text-white mb-4">{t.indexTitle}</h1>
-        <p className="mb-8 text-lg">{t.indexIntro}</p>
+        <h1 className="text-3xl md:text-4xl font-serif font-bold text-slate-900 dark:text-white mb-8">{t.indexTitle}</h1>
         {isWinterSeason() && <WinterGuideLink lang={lang} />}
         {answers.length === 0 ? (
-          <p className="mb-8">{t.empty}</p>
+          <div className="mb-8 space-y-4">
+            <p>{t.empty}</p>
+            <AppButton href={appLink(lang)} label={t.askInApp} />
+          </div>
         ) : (
-          <ul className="mb-10 divide-y divide-slate-200 dark:divide-slate-800 border-y border-slate-200 dark:border-slate-800">
-            {answers.map((a) => (
-              <li key={a.key}>
-                <Link
-                  href={answerPath(a, lang)}
-                  className="block py-4 text-slate-900 dark:text-white hover:text-primary-600 dark:hover:text-primary-400"
-                >
-                  {a.locales[lang]!.question}
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <>
+            <ul className="mb-10 divide-y divide-slate-200 dark:divide-slate-800 border-y border-slate-200 dark:border-slate-800">
+              {answers.map((a) => (
+                <li key={a.key}>
+                  <Link
+                    href={answerPath(a, lang)}
+                    className="block py-4 text-slate-900 dark:text-white hover:text-primary-600 dark:hover:text-primary-400"
+                  >
+                    {a.locales[lang]!.question}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <AppButton href={appLink(lang)} label={t.cta} />
+          </>
         )}
-        <AppCta lang={lang} />
-        <p className="mt-10 text-sm">{t.disclaimer}</p>
       </article>
     </div>
   )
@@ -155,15 +156,10 @@ export async function AnswerPage({ lang, slug }: { lang: AnswerLang; slug: strin
               </li>
             ))}
           </ol>
-          <p className="mt-3 text-sm">
-            <time dateTime={text.verifiedAt}>{t.verified(formatDate(text.verifiedAt, lang))}</time>
-            {lang === 'zh' ? '' : ' '}
-            {t.check}
-          </p>
         </section>
 
         <div className="mt-10">
-          <AppCta lang={lang} />
+          <AppButton href={appLink(lang)} label={t.cta} />
         </div>
 
         {related.length > 0 && (
@@ -181,21 +177,10 @@ export async function AnswerPage({ lang, slug }: { lang: AnswerLang; slug: strin
           </section>
         )}
 
-        <p className="mt-10 text-sm">{t.disclaimer}</p>
+        <PageFoot info={t.info} tip={t.check}>
+          <time dateTime={text.verifiedAt}>{t.verified(formatDate(text.verifiedAt, lang))}</time>
+        </PageFoot>
       </article>
-    </div>
-  )
-}
-
-function AppCta({ lang }: { lang: AnswerLang }) {
-  const t = ANSWER_TEXT[lang]
-  return (
-    <div className="rounded-2xl bg-slate-100 dark:bg-slate-900 px-6 py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-      <p>{t.ctaNote}</p>
-      {/* A plain link: /get is a route that redirects to the visitor's store */}
-      <a href={appLink(lang)} className={`${button} flex-shrink-0`}>
-        {t.cta}
-      </a>
     </div>
   )
 }
