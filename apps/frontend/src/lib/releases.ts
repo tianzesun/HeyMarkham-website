@@ -25,6 +25,22 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.16.5',
+    date: '2026-12-07',
+    delivery: 'automatic',
+    title: 'Easier to read, in light and dark',
+    improved: [
+      'Lists like My reports and Popular questions are cleaner: plain rows, without boxes and shadows.',
+      'Bin colours on the pickup calendar and the home-screen widget are a little deeper, so their icons are easier to see.',
+      'Bold text looks properly bold on Android, and at large text sizes shop addresses and level names wrap instead of being cut off.',
+    ],
+    fixed: [
+      'In dark mode, Delete buttons and the unread count on the bell are easier to read.',
+      'With Reduce Motion on, the chat and My Markham jump instead of scrolling, and the microphone stays still.',
+      'The ⓘ buttons are easier to tap, and VoiceOver and TalkBack name the button that closes your chats.',
+    ],
+  },
+  {
     version: '1.16.4',
     date: '2026-12-07',
     delivery: 'automatic',
