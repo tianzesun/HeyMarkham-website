@@ -15,6 +15,7 @@ import { AnswerSource } from '../AnswerSource';
 import { APP_STORE_URL, GOOGLE_PLAY_URL, LIVE_URL } from '../../lib/links';
 import { latestRelease } from '../../lib/releases';
 import { localeHome, localisePath, type Locale } from '../../lib/i18n';
+import { NewTabHint } from '../NewTabHint';
 
 // /, /zh and /fr. One structure, every language: every string lives in `en` / `zh` below, and icons,
 // links and layout stay in the JSX. List items line up by position with the icon lists in the
@@ -1121,7 +1122,7 @@ export function HomePage({ locale }: { locale: Locale }) {
             </div>
             <p className="mt-6 text-center text-sm text-slate-500 dark:text-slate-400">
               {t.appOnlyStart}
-              <a href={LIVE_URL} target="_blank" rel="noopener noreferrer" className="underline hover:no-underline">{t.appOnlyLink}</a>
+              <a href={LIVE_URL} target="_blank" rel="noopener noreferrer" className="underline hover:no-underline">{t.appOnlyLink}<NewTabHint /></a>
               {t.appOnlyEnd}
             </p>
           </div>
@@ -1299,6 +1300,7 @@ export function HomePage({ locale }: { locale: Locale }) {
                   >
                     {t.workedExample.action}
                     <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                    <NewTabHint />
                   </a>
                 </div>
 
@@ -1446,6 +1448,7 @@ export function HomePage({ locale }: { locale: Locale }) {
                 >
                   {t.tryLive}
                   <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                  <NewTabHint />
                 </a>
                 <Link
                   href={`${home}#trust`}
@@ -1589,6 +1592,7 @@ export function HomePage({ locale }: { locale: Locale }) {
               >
                 {t.closingAsk}
                 <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                <NewTabHint />
               </a>
               <Link
                 href={`${home}#contact`}

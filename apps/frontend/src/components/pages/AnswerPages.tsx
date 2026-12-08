@@ -24,6 +24,7 @@ import { languageAlternates } from '@/lib/i18n'
 import { isWinterSeason } from '@/lib/winter'
 
 import { AppButton, PageFoot, WinterGuideLink } from './PageParts'
+import { NewTabHint } from '../NewTabHint'
 
 // The public answer pages (lib/answers.ts), shared by /answers and /zh/answers.
 
@@ -152,6 +153,7 @@ export async function AnswerPage({ lang, slug }: { lang: AnswerLang; slug: strin
               <li key={source.url + i} id={`source-${i + 1}`}>
                 <a href={source.url} target="_blank" rel="noopener noreferrer" className={`${link} break-words`}>
                   {source.title}
+                  <NewTabHint />
                 </a>
               </li>
             ))}

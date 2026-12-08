@@ -5,6 +5,7 @@ import {
 } from 'lucide-react';
 import { RevealOnScroll } from '../RevealOnScroll';
 import { localisePath, type Locale } from '../../lib/i18n';
+import { NewTabHint } from '../NewTabHint';
 
 // /about, /zh/about and /fr/about: the company behind Hey Markham. Facts come from the company site
 // (aydenait-website.vercel.app: home, /about, /services, /products, read November 27, 2026): Toronto-based,
@@ -194,6 +195,7 @@ export function AboutPage({ locale }: { locale: Locale }) {
           >
             {t.leadLink}
             <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+            <NewTabHint />
           </a>
         </div>
       </section>
@@ -249,6 +251,7 @@ export function AboutPage({ locale }: { locale: Locale }) {
             <a href={`${COMPANY_SITE}/products`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary-600 dark:text-primary-400 hover:underline">
               {t.allProducts}
               <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+              <NewTabHint />
             </a>
           </p>
         </div>
@@ -286,6 +289,7 @@ export function AboutPage({ locale }: { locale: Locale }) {
             <CalendarCheck className="w-4 h-4" aria-hidden="true" />
             {t.ctaBook}
             <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+            <NewTabHint />
           </a>
           <p className="mt-4 text-sm text-slate-400">
             {t.ctaEmail}{' '}

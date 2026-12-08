@@ -1,5 +1,6 @@
 import { LIVE_URL } from '../lib/links'
 import type { Locale } from '../lib/i18n'
+import { NewTabHint } from './NewTabHint'
 
 const copy: Record<Locale, { label: string; title: string; text: string; tryLive: string }> = {
   en: {
@@ -36,6 +37,7 @@ export function NotFound({ locale }: { locale: Locale }) {
         <div className="flex flex-wrap justify-center gap-3">
           <a href={LIVE_URL} target="_blank" rel="noopener noreferrer" className="px-5 py-2.5 bg-primary-600 hover:bg-primary-700 text-white rounded-lg font-medium text-sm transition-colors">
             {t.tryLive}
+            <NewTabHint />
           </a>
         </div>
       </div>

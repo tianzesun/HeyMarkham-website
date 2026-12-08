@@ -1,4 +1,5 @@
 import type { Locale } from '../lib/i18n';
+import { NewTabHint } from './NewTabHint';
 
 const copy: Record<Locale, { checked: (host: string) => string; view: string }> = {
   en: { checked: (host) => `Checked against ${host}.`, view: 'View source' },
@@ -20,6 +21,7 @@ export const AnswerSource = ({
     {copy[locale].checked(new URL(source).hostname.replace(/^www\./, ''))}{' '}
     <a href={source} target="_blank" rel="noopener noreferrer" className={`underline ${linkClassName}`}>
       {copy[locale].view}
+      <NewTabHint />
     </a>
   </>
 );

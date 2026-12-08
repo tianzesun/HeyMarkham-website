@@ -6,6 +6,7 @@ import { languageAlternates } from '@/lib/i18n'
 import { WINTER_RULES, WINTER_TEXT, winterAnswers, winterAppLink, winterPath } from '@/lib/winter'
 
 import { AppButton, PageFoot } from './PageParts'
+import { NewTabHint } from '../NewTabHint'
 
 // The winter guide (lib/winter.ts), shared by /winter and /zh/winter.
 
@@ -54,6 +55,7 @@ export async function WinterPage({ lang }: { lang: AnswerLang }) {
                     className={`${link} text-sm whitespace-nowrap`}
                   >
                     {rule.source.title[lang].replace(/（.*）$/, '')} ↗
+                    <NewTabHint />
                   </a>
                 </p>
               </li>

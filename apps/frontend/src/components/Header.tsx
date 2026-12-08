@@ -8,6 +8,7 @@ import { ThemeToggle } from './ThemeToggle';
 import { LIVE_URL } from '../lib/links';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { localeHome, localeOf, localisePath, type Locale } from '../lib/i18n';
+import { NewTabHint } from './NewTabHint';
 
 const copy: Record<Locale, {
   nav: { name: string; href: string }[];
@@ -152,6 +153,7 @@ export const Header: React.FC = () => {
             >
               {t.tryItLive}
               <ArrowUpRight size={16} aria-hidden="true" />
+              <NewTabHint />
             </a>
           </div>
 
@@ -199,6 +201,7 @@ export const Header: React.FC = () => {
                 >
                   {t.tryItLive}
                   <ArrowUpRight size={16} aria-hidden="true" />
+                  <NewTabHint />
                 </a>
               </div>
             </nav>

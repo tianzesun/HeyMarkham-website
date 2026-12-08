@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { Mic } from 'lucide-react';
 import { LIVE_URL } from '../lib/links';
 import { localeOf, localisePath, type Locale } from '../lib/i18n';
+import { NewTabHint } from './NewTabHint';
 
 // Footer links: slate-500 on white (4.8:1), slate-400 on slate-950 (7.9:1)
 const link = 'text-sm text-slate-500 dark:text-slate-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors';
@@ -119,7 +120,7 @@ export const Footer: React.FC = () => {
             <h2 id="footer-explore" className={heading}>{t.explore}</h2>
             <ul className="space-y-2">
               <li><Link href={internal('/#features')} className={link}>{t.features}</Link></li>
-              <li><a href={LIVE_URL} target="_blank" rel="noopener noreferrer" className={link}>{t.tryItLive}</a></li>
+              <li><a href={LIVE_URL} target="_blank" rel="noopener noreferrer" className={link}>{t.tryItLive}<NewTabHint /></a></li>
               <li><Link href={internal('/#app')} className={link}>{t.getApp}</Link></li>
               <li><Link href={internal('/answers')} className={link}>{t.answers}</Link></li>
               <li><Link href={internal('/app/releases')} className={link}>{t.whatsNew}</Link></li>
@@ -133,7 +134,7 @@ export const Footer: React.FC = () => {
           <nav aria-labelledby="footer-resources">
             <h2 id="footer-resources" className={heading}>{t.resources}</h2>
             <ul className="space-y-2">
-              <li><a href="https://www.markham.ca" target="_blank" rel="noopener noreferrer" className={link}>{t.citySite}</a></li>
+              <li><a href="https://www.markham.ca" target="_blank" rel="noopener noreferrer" className={link}>{t.citySite}<NewTabHint /></a></li>
               <li><Link href={internal('/privacy')} className={link}>{t.privacy}</Link></li>
               <li><Link href={internal('/app/support')} className={link}>{t.appHelp}</Link></li>
             </ul>
@@ -151,7 +152,7 @@ export const Footer: React.FC = () => {
 
         <div className="pt-8 border-t border-slate-200 dark:border-slate-800 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-sm text-slate-500 dark:text-slate-400">
-            © {currentYear} <a href="https://aydenait-website.vercel.app" target="_blank" rel="noopener noreferrer" className="text-primary-600 dark:text-primary-400 underline hover:no-underline">Aydenait Solutions</a>. {t.rights}
+            © {currentYear} <a href="https://aydenait-website.vercel.app" target="_blank" rel="noopener noreferrer" className="text-primary-600 dark:text-primary-400 underline hover:no-underline">Aydenait Solutions<NewTabHint /></a>. {t.rights}
           </p>
         </div>
 
