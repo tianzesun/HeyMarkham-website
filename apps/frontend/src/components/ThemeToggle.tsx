@@ -46,7 +46,7 @@ export const ThemeToggle = ({ locale }: { locale: Locale }) => {
   return (
     <button
       onClick={toggleTheme}
-      className="p-2 rounded-lg bg-white/10 text-slate-200 transition-all hover:bg-white/20 hover:text-white hover:scale-105 active:scale-95"
+      className="p-2 rounded-lg bg-white/10 text-slate-200 transition-all hover:bg-white/20 hover:text-white hover:scale-105 active:scale-95 motion-reduce:hover:scale-100 motion-reduce:active:scale-100"
       aria-label={ariaLabel[locale](theme === 'light' ? 'dark' : 'light')}
     >
       {theme === 'light' ? (
