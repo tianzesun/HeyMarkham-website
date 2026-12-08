@@ -38,8 +38,14 @@ async function answersIn(lang: AnswerLang): Promise<PublicAnswer[]> {
   return (await fetchPublicAnswers()).filter((a) => a.locales[lang])
 }
 
+// Every answer page is prerendered (the slug routes set dynamicParams = false, so unknown slugs get
+// the real 404 page in the HTML, not an empty shell). The bare key (/answers/<key>) is prerendered
+// too, so key-only links keep redirecting to the worded address.
 export async function answerParams(lang: AnswerLang): Promise<{ slug: string }[]> {
-  return (await answersIn(lang)).map((a) => ({ slug: answerSlug(a) }))
+  return (await answersIn(lang)).flatMap((a) => {
+    const slug = answerSlug(a)
+    return slug === a.key ? [{ slug }] : [{ slug }, { slug: a.key }]
+  })
 }
 
 export function answersIndexMetadata(lang: AnswerLang): Metadata {
