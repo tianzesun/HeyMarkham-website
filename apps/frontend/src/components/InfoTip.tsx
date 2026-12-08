@@ -7,6 +7,9 @@ import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
  * An ⓘ that shows a short explanation in a bubble, hidden until it's tapped, hovered or focused.
  * Escape, a tap elsewhere or moving away closes it. (A click only opens it: hover and focus have
  * already opened it by then, so a toggle would shut it.)
+ *
+ * The bubble is always in the page, hidden while closed, and the button is always described by it:
+ * a screen reader reads the explanation as soon as the ⓘ gets focus, without waiting for a re-render.
  */
 export function InfoTip({ text, label }: { text: string; label: string }) {
   const [open, setOpen] = useState(false)
@@ -49,8 +52,7 @@ export function InfoTip({ text, label }: { text: string; label: string }) {
       <button
         type="button"
         aria-label={label}
-        aria-expanded={open}
-        aria-describedby={open ? id : undefined}
+        aria-describedby={id}
         onClick={() => setOpen(true)}
         onFocus={() => setOpen(true)}
         onBlur={() => setOpen(false)}
@@ -58,17 +60,16 @@ export function InfoTip({ text, label }: { text: string; label: string }) {
       >
         <Info className="h-4 w-4" aria-hidden="true" />
       </button>
-      {open && (
-        <span
-          ref={bubble}
-          id={id}
-          role="tooltip"
-          style={{ marginLeft: shift }}
-          className="absolute bottom-full left-1/2 z-20 mb-2 w-64 max-w-[80vw] -translate-x-1/2 rounded-lg bg-slate-900 px-3 py-2 text-sm leading-snug text-white shadow-lg dark:bg-slate-700"
-        >
-          {text}
-        </span>
-      )}
+      <span
+        ref={bubble}
+        id={id}
+        role="tooltip"
+        hidden={!open}
+        style={{ marginLeft: shift }}
+        className="absolute bottom-full left-1/2 z-20 mb-2 w-64 max-w-[80vw] -translate-x-1/2 rounded-lg bg-slate-900 px-3 py-2 text-sm leading-snug text-white shadow-lg dark:bg-slate-700"
+      >
+        {text}
+      </span>
     </span>
   )
 }
