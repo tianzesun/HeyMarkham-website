@@ -25,6 +25,22 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.16.7',
+    date: '2026-12-08',
+    delivery: 'automatic',
+    title: 'A calmer home screen',
+    improved: [
+      'Home keeps to the weather, the microphone, your next pickup and the one thing worth knowing today: a City alert, a closure near home, or the day’s top City news.',
+      'Trending questions open from the flame at the top of Home.',
+      '“Remember your chats?” is now asked in My Markham instead of on Home.',
+      'Answers have clearer headings for their sources and what to ask next.',
+    ],
+    fixed: [
+      'The items on Home no longer show cut off above the microphone.',
+      'In Chinese, lists like pickup items use 、 instead of an English comma.',
+    ],
+  },
+  {
     version: '1.16.6',
     date: '2026-12-08',
     delivery: 'automatic',
