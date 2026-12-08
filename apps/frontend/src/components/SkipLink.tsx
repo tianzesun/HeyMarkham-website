@@ -17,7 +17,7 @@ export function SkipLink() {
   return (
     <a
       href="#main-content"
-      className="fixed top-0 left-0 z-[10000] bg-primary-600 text-white px-4 py-3 -translate-y-full focus:translate-y-0 transition-transform"
+      className="fixed top-0 left-0 z-[10000] bg-primary-600 text-white px-4 py-3 -translate-y-full focus:translate-y-0 transition-transform motion-reduce:transition-none"
     >
       {label[localeOf(pathname)]}
     </a>

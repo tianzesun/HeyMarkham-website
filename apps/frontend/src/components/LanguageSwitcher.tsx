@@ -74,7 +74,7 @@ export function LanguageSwitcher({ pathname, locale, compact = false }: {
       >
         <Globe size={16} aria-hidden="true" />
         <span>{compact ? shortName[locale] : localeName[locale]}</span>
-        <ChevronDown size={14} aria-hidden="true" className={`transition-transform ${open ? 'rotate-180' : ''}`} />
+        <ChevronDown size={14} aria-hidden="true" className={`transition-transform motion-reduce:transition-none ${open ? 'rotate-180' : ''}`} />
       </button>
 
       {open && (
