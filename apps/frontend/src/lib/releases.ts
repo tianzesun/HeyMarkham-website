@@ -25,6 +25,17 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.16.9',
+    date: '2026-12-08',
+    delivery: 'automatic',
+    title: 'A tidier Services page',
+    improved: [
+      'Services starts its questions higher up, and “Ask your own question” sits after them for when none fits.',
+      'Other organizations now show one row each, with the phone number underneath and a call button.',
+    ],
+    fixed: ['The last row on Services no longer hides under the tab bar.'],
+  },
+  {
     version: '1.16.8',
     date: '2026-12-08',
     delivery: 'automatic',
