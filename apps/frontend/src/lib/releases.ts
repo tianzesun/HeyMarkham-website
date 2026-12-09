@@ -25,6 +25,30 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.0',
+    date: '2026-12-09',
+    delivery: 'store',
+    title: 'A friendlier first start, and deals that read like a local guide',
+    new: [
+      'The first time you open the app, pick your language and set home from your location, then see your next pickup.',
+      'The home sky marks the seasons and holidays, from the calendar and the weather.',
+      '“Around Markham” under Today shows up to three service updates, GO and road notices. Tap one to read it.',
+      'With no connection, the Inbox and My Markham open on the copy saved on your phone, and say when it was saved.',
+      'In a chat, swipe from the left edge to go back home.',
+    ],
+    improved: [
+      'Deals show the offer, the shop and how far it is from home.',
+      'On the home screen, the mic sits inside the question bar.',
+      'Buttons, sheets and chips look the same everywhere in the app.',
+      'Chinese text has more room between lines, and French labels no longer get cut off.',
+      'City messages show their headings, links and lists properly.',
+    ],
+    fixed: [
+      'The weather sky no longer shows a moon after sunrise.',
+      'The note about local businesses shows only when there are deals.',
+    ],
+  },
+  {
     version: '1.16.10',
     date: '2026-12-09',
     delivery: 'automatic',
