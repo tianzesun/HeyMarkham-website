@@ -25,6 +25,23 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.16.10',
+    date: '2026-12-09',
+    delivery: 'automatic',
+    title: 'Chats that are easier to follow',
+    new: [
+      'Left a chat for the home screen? “Continue your chat” takes you back to it for 30 minutes.',
+      'When you’re signed in, your next reminders show at the top of the Inbox.',
+      'Each item in the sorting guide ends with “Ask Hey Markham about it”.',
+    ],
+    improved: [
+      'In a chat, only the latest answer stays open. Earlier ones fold under their question, and a tap opens them again.',
+      'The mic sits beside the question bar in a chat, and speaking opens a panel from the bottom, so the chat stays in view.',
+      'On the home screen, the greeting and Today sit right under the weather.',
+    ],
+    fixed: ['The keyboard goes away when you start speaking a question.'],
+  },
+  {
     version: '1.16.9',
     date: '2026-12-08',
     delivery: 'automatic',
