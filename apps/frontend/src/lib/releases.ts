@@ -25,6 +25,23 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.16.8',
+    date: '2026-12-08',
+    delivery: 'automatic',
+    title: 'Fewer ways to the same page, and small fixes',
+    improved: [
+      'Services opens from its tab along the bottom; the panel that slid in from the right edge is gone.',
+      'Deals now sit right under the page title.',
+    ],
+    fixed: [
+      'Account details that couldn’t load no longer show a placeholder for ever; they’re tried again when you come back.',
+      'Memory settings that couldn’t load say so instead of spinning.',
+      'A deal that was taken down before you used its code now says so.',
+      '“Copied” shows only when copying worked.',
+      'In Chinese, page titles are bold again.',
+    ],
+  },
+  {
     version: '1.16.7',
     date: '2026-12-08',
     delivery: 'automatic',
