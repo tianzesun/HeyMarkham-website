@@ -25,6 +25,20 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.16',
+    date: '2026-12-10',
+    delivery: 'automatic',
+    title: 'Your chats, tidied up',
+    improved: [
+      'On a partly cloudy day the weather shows the sun behind a cloud, and the moon at night.',
+      'Each chat and saved question in Your chats has a ⋯ button with its actions: open, save, share or delete.',
+      'Your chats lines up with the home screen, and its buttons sit clear of the swipe bar.',
+    ],
+    fixed: [
+      'Voice questions that mishear Markham’s Chinese name are put right.',
+    ],
+  },
+  {
     version: '1.17.15',
     date: '2026-12-10',
     delivery: 'automatic',
