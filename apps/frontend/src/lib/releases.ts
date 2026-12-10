@@ -25,6 +25,24 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.12',
+    date: '2026-12-10',
+    delivery: 'automatic',
+    title: 'PDF page numbers, bakeries and a local deal on the home screen',
+    new: [
+      'When an answer cites a PDF, the source shows the page number, and View page opens the PDF at that page.',
+      'Deals now include bakeries, and a deal’s sheet shows whether the shop is open now and where to park.',
+      'The home screen can show one local deal under the city updates.',
+      'City updates has a See all link when there are more than three.',
+    ],
+    improved: [
+      'Deal cards show the deal’s main conditions, and questions you ask from a deal stay about that shop.',
+      'The weather on the home screen has its own block, with a large temperature and the sky’s icon.',
+      'The microphone button in the question bar is easier to see.',
+      'In Chinese, English letters and numbers look cleaner.',
+    ],
+  },
+  {
     version: '1.17.11',
     date: '2026-12-10',
     delivery: 'automatic',
