@@ -25,6 +25,22 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.11',
+    date: '2026-12-10',
+    delivery: 'automatic',
+    title: 'Feels-like weather and a sheet for each deal',
+    new: [
+      'Tap a deal to open its sheet: the shop’s address, the code to show at the till, the terms, questions to ask about the shop, and directions.',
+      'Filter deals in My Markham, including a Walkable filter for shops near you.',
+    ],
+    improved: [
+      'The home screen shows a larger temperature, how cold it feels, and the chance of rain or snow.',
+      'Weather warnings such as fog or a storm stand out in amber.',
+      'When something goes wrong in the chat, it says what happened and what to do, with a clear Retry button.',
+      'The + in the question bar is gone; an answer that needs your location asks for it.',
+    ],
+  },
+  {
     version: '1.17.10',
     date: '2026-12-10',
     delivery: 'automatic',
