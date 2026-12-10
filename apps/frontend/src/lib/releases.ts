@@ -25,6 +25,16 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.7',
+    date: '2026-12-09',
+    delivery: 'automatic',
+    title: 'Neater pickup tags and a clearer trending button',
+    improved: [
+      'Your next pickup’s tags sit neatly together and no longer run into the edge of the screen.',
+      'The trending button at the top of the home screen now says “Popular” beside the flame.',
+    ],
+  },
+  {
     version: '1.17.6',
     date: '2026-12-09',
     delivery: 'automatic',
