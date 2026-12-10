@@ -25,6 +25,20 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.15',
+    date: '2026-12-10',
+    delivery: 'automatic',
+    title: 'A home screen that follows the weather',
+    new: [
+      'Small handles at the left and right edges of the home screen open your chats and city services.',
+    ],
+    improved: [
+      'The home screen turns a pale sky on a bright day and deep navy at night or in cloud, rain or snow.',
+      'The question bar sits a little higher, clear of the swipe bar at the bottom of the screen.',
+      'Tags on the home screen are easier to read.',
+    ],
+  },
+  {
     version: '1.17.14',
     date: '2026-12-10',
     delivery: 'automatic',
