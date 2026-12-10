@@ -25,6 +25,20 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.13',
+    date: '2026-12-10',
+    delivery: 'automatic',
+    title: 'A tidier home screen',
+    improved: [
+      'The weather shows the daytime sky when the greeting says good morning, even before a winter sunrise.',
+      'The local deal is tagged Offer and stands out from the city updates, and City updates always ends with a link to your Inbox.',
+      'Press and hold an icon at the top of the home screen to see what it is.',
+    ],
+    fixed: [
+      'On a small screen, items hidden to save room come back once there’s space.',
+    ],
+  },
+  {
     version: '1.17.12',
     date: '2026-12-10',
     delivery: 'automatic',
