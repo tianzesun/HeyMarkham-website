@@ -25,6 +25,20 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.18',
+    date: '2026-12-10',
+    delivery: 'automatic',
+    title: 'Search your chats',
+    improved: [
+      'Your chats has search across the top, with the words you searched for highlighted.',
+      'New chat sits beside the title, and your name and Settings are at the bottom of Your chats.',
+      'In dark mode, Your chats matches the home screen’s navy.',
+    ],
+    fixed: [
+      'The sun and moon catch up when you come back to the app, so the moon no longer lingers into the afternoon.',
+    ],
+  },
+  {
     version: '1.17.17',
     date: '2026-12-10',
     delivery: 'automatic',
