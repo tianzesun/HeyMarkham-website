@@ -25,6 +25,16 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.17',
+    date: '2026-12-10',
+    delivery: 'automatic',
+    title: 'The home screen follows the sun',
+    improved: [
+      'The home screen switches to the moon and night sky at Markham’s real sunset, and back to the sun at sunrise.',
+      'The greeting says “Good afternoon” until sunset and “Good evening” after it.',
+    ],
+  },
+  {
     version: '1.17.16',
     date: '2026-12-10',
     delivery: 'automatic',
