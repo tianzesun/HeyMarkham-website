@@ -25,6 +25,19 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.2',
+    date: '2026-12-09',
+    delivery: 'automatic',
+    title: 'Quick questions, and a calmer home screen',
+    new: [
+      'Above the question bar, three quick questions (pickup calendar, community centre hours, YRT buses) ask in one tap.',
+    ],
+    improved: [
+      'Today no longer repeats a closure or road that the city updates below it already mention.',
+      'Hanukkah’s candles glow warmly, and the sky deepens a touch towards the bottom.',
+    ],
+  },
+  {
     version: '1.17.1',
     date: '2026-12-09',
     delivery: 'automatic',
