@@ -25,6 +25,17 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.5',
+    date: '2026-12-09',
+    delivery: 'automatic',
+    title: 'A leaner home screen',
+    improved: [
+      'Your next pickup shows what goes out as small coloured tags, and a holiday change is said first.',
+      'City updates on the home screen show up to three at a glance, each tagged with its kind, such as traffic or GO train. The rest are in Inbox.',
+      'Two quick questions to start: this week’s events and YRT.',
+    ],
+  },
+  {
     version: '1.17.4',
     date: '2026-12-09',
     delivery: 'automatic',
