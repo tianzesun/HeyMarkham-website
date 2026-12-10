@@ -25,6 +25,18 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.3',
+    date: '2026-12-09',
+    delivery: 'automatic',
+    title: 'The home sky behind your chats',
+    improved: [
+      'A chat keeps the home screen’s sky softly behind it: its colour, a clear night’s stars and the season’s candles.',
+      'Sources fold into one line under an answer, and follow-up questions sit in a single row beneath it.',
+      'A road is mentioned once on the home screen, not again in the city updates.',
+      'Chinese text reads more evenly next to numbers and English words.',
+    ],
+  },
+  {
     version: '1.17.2',
     date: '2026-12-09',
     delivery: 'automatic',
