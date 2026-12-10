@@ -25,6 +25,21 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.1',
+    date: '2026-12-09',
+    delivery: 'automatic',
+    title: 'Deals on cards, and Settings a swipe away',
+    new: [
+      'On the home screen, swipe from the right edge to open Settings.',
+      '“Picked for you” at the top of Deals: one deal for this time of day, close to home.',
+    ],
+    improved: [
+      'Each deal sits on its own card with the shop’s photo, and shows how many days or how many are left.',
+      'Filter deals by kind of business, or by the nearest.',
+      'The edges of the home screen are easier to swipe from.',
+    ],
+  },
+  {
     version: '1.17.0',
     date: '2026-12-09',
     delivery: 'store',
