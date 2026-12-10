@@ -25,6 +25,17 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.6',
+    date: '2026-12-09',
+    delivery: 'automatic',
+    title: 'Tidier home screen details',
+    improved: [
+      'Two more quick questions: sorting your waste, and power outages.',
+      'Chinese dates are more compact, and the temperature reads more clearly.',
+      'Hanukkah keeps its greeting without candles over the sky.',
+    ],
+  },
+  {
     version: '1.17.5',
     date: '2026-12-09',
     delivery: 'automatic',
