@@ -25,6 +25,24 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.8',
+    date: '2026-12-09',
+    delivery: 'automatic',
+    title: 'One simple screen, and a smarter question bar',
+    new: [
+      'Tap + in the question bar to send your location with a question.',
+      'Seasonal quick questions: snow clearing in winter, outdoor pools in summer.',
+    ],
+    improved: [
+      'No more tabs at the bottom: everything starts from the home screen. Your inbox is under the bell, and Services is in the menu.',
+      'The question bar grows as you type, and the mic turns into Send once you’ve written something.',
+      'Sources in answers are small numbers you can tap, and suggested follow-ups sit just above the question bar.',
+    ],
+    fixed: [
+      'Swiping from the left edge to open your chats keeps working, however often you use it.',
+    ],
+  },
+  {
     version: '1.17.7',
     date: '2026-12-09',
     delivery: 'automatic',
