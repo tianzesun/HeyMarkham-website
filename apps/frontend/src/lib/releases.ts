@@ -25,6 +25,25 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.10',
+    date: '2026-12-10',
+    delivery: 'automatic',
+    title: 'Tidier chats, source previews and a night-sky dark mode',
+    new: [
+      'Tap a source number in an answer to preview the page (who published it, a quote and when it was updated) without leaving the app.',
+      'In dark mode, every page has the home screen’s night sky.',
+    ],
+    improved: [
+      'Long chats stay tidy: only your newest question is open, and earlier ones fold away until you need them.',
+      'Long answers show their opening first, with Show full answer; long lists show four items and Show more.',
+      'The weather is at the top left of the home screen, and swiping from the right edge opens Services again.',
+    ],
+    fixed: [
+      'A message you open from the home screen is marked read in your inbox too.',
+      'Send my location keeps anything you type while it finds you, and no longer cuts off an answer that’s coming in.',
+    ],
+  },
+  {
     version: '1.17.9',
     date: '2026-12-10',
     delivery: 'automatic',
