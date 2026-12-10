@@ -25,6 +25,20 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.9',
+    date: '2026-12-10',
+    delivery: 'automatic',
+    title: 'Pickup day up front, and a cleaner chat',
+    new: [
+      'If Hey Markham doesn’t know where you are, the answer offers Use my location or a quick pick of Markham neighbourhoods.',
+    ],
+    improved: [
+      'Your next curbside pickup is the main card on the home screen, with what goes out and when (Today, Tomorrow, or the day).',
+      'City updates are colour-coded by urgency and show the first line of each message.',
+      'The chat is a plain, light page; older questions fold away, and share, save and remind sit in a ⋯ menu under each answer.',
+    ],
+  },
+  {
     version: '1.17.8',
     date: '2026-12-09',
     delivery: 'automatic',
