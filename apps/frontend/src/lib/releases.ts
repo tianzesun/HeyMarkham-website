@@ -25,6 +25,20 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.14',
+    date: '2026-12-10',
+    delivery: 'automatic',
+    title: 'Clearer home screen buttons and deals',
+    improved: [
+      'The local deal shows the shop’s photo and a View button.',
+      'The weather on the home screen shows just the temperature and its icon. Tap it for the full forecast.',
+      'The buttons at the top of the home screen are larger and easier to tap.',
+    ],
+    fixed: [
+      'On a small screen, pickup days that don’t fit show as +1, +2 and so on instead of disappearing.',
+    ],
+  },
+  {
     version: '1.17.13',
     date: '2026-12-10',
     delivery: 'automatic',
