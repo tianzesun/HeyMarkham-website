@@ -25,6 +25,18 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.4',
+    date: '2026-12-09',
+    delivery: 'automatic',
+    title: 'A dark glass tab bar',
+    improved: [
+      'The tab bar at the bottom is dark glass on every screen, and the current tab stands out in white.',
+      'The first quick question shows this week’s community events.',
+      'Events on the home screen get an icon for what they are, such as swimming, books or a class.',
+      'The sky’s name sits centred under its weather icon.',
+    ],
+  },
+  {
     version: '1.17.3',
     date: '2026-12-09',
     delivery: 'automatic',
