@@ -25,6 +25,20 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.20',
+    date: '2026-12-10',
+    delivery: 'automatic',
+    title: 'Ask about a message',
+    new: [
+      'Open a message from your inbox to ask Hey Markham about it, such as a detour around a road closure, or add a date it mentions to your calendar.',
+      'Press and hold a message to select several, then mark them as read or delete them.',
+    ],
+    improved: [
+      'Filter your inbox by unread or by kind of message.',
+      'Tapping a Trending question puts it in the question bar, so you can change it before you send it.',
+    ],
+  },
+  {
     version: '1.17.19',
     date: '2026-12-10',
     delivery: 'automatic',
