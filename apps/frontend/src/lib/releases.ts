@@ -25,6 +25,16 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.22',
+    date: '2026-12-10',
+    delivery: 'automatic',
+    title: 'One look on every page',
+    improved: [
+      'Every page uses the same rounded cards as Services, in light and dark mode; the home screen keeps its sky.',
+      'My Markham and Settings are easier to scan, with quieter section headings.',
+    ],
+  },
+  {
     version: '1.17.21',
     date: '2026-12-10',
     delivery: 'automatic',
