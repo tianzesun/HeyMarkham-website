@@ -25,6 +25,18 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.19',
+    date: '2026-12-10',
+    delivery: 'automatic',
+    title: 'Trending, as a sheet',
+    improved: [
+      'Trending opens as a sheet over the home screen; pull it down or tap the home to close it.',
+      'Trending has fewer, clearer labels (hot, rising, new), each in its own colour, and you can ask your own question from the bottom.',
+      'Your chats is cleaner, with no icon before each chat.',
+      'City updates rows are easier to tell apart, and the offer card glows softly in the evening.',
+    ],
+  },
+  {
     version: '1.17.18',
     date: '2026-12-10',
     delivery: 'automatic',
