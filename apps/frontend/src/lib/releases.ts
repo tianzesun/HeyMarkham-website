@@ -25,6 +25,17 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.30',
+    date: '2026-12-11',
+    delivery: 'automatic',
+    title: 'Simpler deal cards',
+    improved: [
+      'Deal cards are tidier: the shop’s details fit on one line, with fewer labels and a smaller icon, and you can tap anywhere on a card to open the deal.',
+      'Themes in Settings → Appearance sit in one row you can swipe through.',
+      'About links to the Aydenait Solutions website.',
+    ],
+  },
+  {
     version: '1.17.29',
     date: '2026-12-11',
     delivery: 'automatic',
