@@ -25,6 +25,21 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.26',
+    date: '2026-12-11',
+    delivery: 'store',
+    title: 'Four themes',
+    new: [
+      'Choose Light, Sand, Dark or Midnight in Settings → Appearance, or let the app follow your phone.',
+    ],
+    improved: [
+      'Not interested on a Home offer hides just that offer, and the next one takes its place. Settings can show hidden offers again.',
+      'On Android, the back button in a chat takes you to Home instead of closing the app.',
+      'On Android, page titles sit closer to the back arrow.',
+      'In the Inbox, the calendar button simply reads Add to Calendar.',
+    ],
+  },
+  {
     version: '1.17.25',
     date: '2026-12-11',
     delivery: 'automatic',
