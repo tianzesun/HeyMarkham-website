@@ -83,6 +83,12 @@ const nextConfig: NextConfig = {
         },
       ],
     },
+    {
+      // The till page scans residents' QR codes with this site's own camera access (a later
+      // match replaces the header above)
+      source: '/till',
+      headers: [{ key: 'Permissions-Policy', value: 'camera=(self), microphone=(), geolocation=()' }],
+    },
   ],
 }
 
