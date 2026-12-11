@@ -12,7 +12,7 @@ import { NewTabHint } from '../NewTabHint';
 // AI for education, civic services and finance, six products, the services below, and a free 30-minute
 // first consultation. Keep to what that site says; no client names, awards or figures it doesn't state.
 
-const COMPANY_SITE = 'https://aydenait-website.vercel.app';
+const COMPANY_SITE = 'https://www.aydenait.com';
 const BOOKING_URL = 'https://calendly.com/aydenait/';
 const EMAIL = 'contact@aydenait.com';
 

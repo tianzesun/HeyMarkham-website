@@ -48,6 +48,16 @@ const nextConfig: NextConfig = {
     formats: ['image/avif', 'image/webp'],
     minimumCacheTTL: 31536000,
   },
+  // The old Vercel address sends every path (and its query string) to the real domain. Only this
+  // exact host matches, so preview deployments on other *.vercel.app addresses still load.
+  redirects: async () => [
+    {
+      source: '/:path*',
+      has: [{ type: 'host', value: 'heymarkham.vercel.app' }],
+      destination: 'https://heymarkham.aydenait.com/:path*',
+      permanent: true,
+    },
+  ],
   headers: async () => [
     {
       source: '/(.*)',

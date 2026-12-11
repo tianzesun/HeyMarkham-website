@@ -28,7 +28,7 @@ import { NewTabHint } from '../NewTabHint'
 
 // The public answer pages (lib/answers.ts), shared by /answers and /zh/answers.
 
-const SITE = 'https://heymarkham.vercel.app'
+const SITE = 'https://heymarkham.aydenait.com'
 const htmlLang = (lang: AnswerLang) => (lang === 'zh' ? 'zh-Hans' : 'en-CA')
 
 const link = 'text-primary-600 dark:text-primary-400 font-medium hover:underline'

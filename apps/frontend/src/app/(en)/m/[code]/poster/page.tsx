@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 }
 
-const SITE = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://heymarkham.vercel.app').replace(/\/+$/, '')
+const SITE = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://heymarkham.aydenait.com').replace(/\/+$/, '')
 
 export default async function MerchantPoster({ params }: { params: Promise<{ code: string }> }) {
   const code = sanitizeRefCode((await params).code)
