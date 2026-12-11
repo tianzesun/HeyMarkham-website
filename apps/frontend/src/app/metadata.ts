@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://heymarkham.vercel.app'),
+  metadataBase: new URL('https://heymarkham.aydenait.com'),
   title: {
     default: 'Hey Markham: Your City Life Assistant for Markham',
     template: '%s | Hey Markham',
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Hey Markham: Your City Life Assistant for Markham',
     description: 'Say what you need. Hey Markham finds out from official City pages, points you the right way, and helps you get it done. On the web or in the app.',
-    url: 'https://heymarkham.vercel.app',
+    url: 'https://heymarkham.aydenait.com',
     siteName: 'Hey Markham',
     locale: 'en_CA',
     type: 'website',

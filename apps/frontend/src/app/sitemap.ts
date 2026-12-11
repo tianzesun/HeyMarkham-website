@@ -4,7 +4,7 @@ import { answerAlternates, answerPath, fetchPublicAnswers, type AnswerLang } fro
 import { availableLocales, languageAlternates, localisePath } from '@/lib/i18n'
 import { latestRelease } from '@/lib/releases'
 
-const SITE = 'https://heymarkham.vercel.app'
+const SITE = 'https://heymarkham.aydenait.com'
 
 // hreflang links for a page, one per language it exists in
 const languages = (path: string) => ({
@@ -42,7 +42,7 @@ export const revalidate = 3600
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     {
-      url: 'https://heymarkham.vercel.app',
+      url: 'https://heymarkham.aydenait.com',
       lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 1,
@@ -50,31 +50,31 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     ...translations('/', { lastModified: new Date(), changeFrequency: 'monthly', priority: 0.9 }),
     {
-      url: 'https://heymarkham.vercel.app/privacy',
+      url: 'https://heymarkham.aydenait.com/privacy',
       lastModified: new Date(),
       changeFrequency: 'yearly',
       priority: 0.3,
     },
     {
-      url: 'https://heymarkham.vercel.app/app/privacy',
+      url: 'https://heymarkham.aydenait.com/app/privacy',
       lastModified: new Date(),
       changeFrequency: 'yearly',
       priority: 0.3,
     },
     {
-      url: 'https://heymarkham.vercel.app/app/terms',
+      url: 'https://heymarkham.aydenait.com/app/terms',
       lastModified: new Date(),
       changeFrequency: 'yearly',
       priority: 0.3,
     },
     {
-      url: 'https://heymarkham.vercel.app/app/delete-account',
+      url: 'https://heymarkham.aydenait.com/app/delete-account',
       lastModified: new Date(),
       changeFrequency: 'yearly',
       priority: 0.3,
     },
     {
-      url: 'https://heymarkham.vercel.app/app/support',
+      url: 'https://heymarkham.aydenait.com/app/support',
       lastModified: new Date(),
       changeFrequency: 'yearly',
       priority: 0.3,
@@ -82,7 +82,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     ...translations('/app/support', { lastModified: new Date(), changeFrequency: 'yearly', priority: 0.3 }),
     {
-      url: 'https://heymarkham.vercel.app/app/journey',
+      url: 'https://heymarkham.aydenait.com/app/journey',
       lastModified: new Date(),
       changeFrequency: 'yearly',
       priority: 0.3,
@@ -90,7 +90,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     ...translations('/app/journey', { lastModified: new Date(), changeFrequency: 'yearly', priority: 0.3 }),
     {
-      url: 'https://heymarkham.vercel.app/careers',
+      url: 'https://heymarkham.aydenait.com/careers',
       lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.6,
@@ -98,7 +98,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     ...translations('/careers', { lastModified: new Date(), changeFrequency: 'monthly', priority: 0.6 }),
     {
-      url: 'https://heymarkham.vercel.app/about',
+      url: 'https://heymarkham.aydenait.com/about',
       lastModified: new Date(),
       changeFrequency: 'yearly',
       priority: 0.5,
@@ -106,13 +106,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     ...translations('/about', { lastModified: new Date(), changeFrequency: 'yearly', priority: 0.5 }),
     {
-      url: 'https://heymarkham.vercel.app/app/releases',
+      url: 'https://heymarkham.aydenait.com/app/releases',
       lastModified: new Date(`${latestRelease.date}T12:00:00Z`),
       changeFrequency: 'monthly',
       priority: 0.5,
     },
     {
-      url: 'https://heymarkham.vercel.app/answers',
+      url: 'https://heymarkham.aydenait.com/answers',
       lastModified: new Date(),
       changeFrequency: 'weekly',
       priority: 0.7,
@@ -120,7 +120,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     ...translations('/answers', { lastModified: new Date(), changeFrequency: 'weekly', priority: 0.7 }),
     {
-      url: 'https://heymarkham.vercel.app/winter',
+      url: 'https://heymarkham.aydenait.com/winter',
       lastModified: new Date(),
       changeFrequency: 'weekly',
       priority: 0.7,

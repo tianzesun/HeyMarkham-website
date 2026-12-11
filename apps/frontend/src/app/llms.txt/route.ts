@@ -5,7 +5,7 @@ import { llmsText } from '@/lib/llms'
 // assistants. Re-read hourly with the answers.
 export const revalidate = 3600
 
-const SITE = 'https://heymarkham.vercel.app'
+const SITE = 'https://heymarkham.aydenait.com'
 
 export async function GET() {
   const answers = await fetchPublicAnswers()

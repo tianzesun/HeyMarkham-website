@@ -1,6 +1,6 @@
 # Hey Markham Website
 
-The website for Hey Markham, a city life assistant for Markham residents: https://heymarkham.vercel.app
+The website for Hey Markham, a city life assistant for Markham residents: https://heymarkham.aydenait.com
 
 Residents say what they need, by voice or text. Hey Markham finds the answer in official City of Markham
 information and shows its sources, points them to whoever handles it (including agencies that aren't the
@@ -94,7 +94,7 @@ link is an App Store Connect campaign link (`pt`, `ct`), counted under App Analy
 | Where | Setting | Value |
 | --- | --- | --- |
 | Vercel | `HEYMARKHAM_API_URL` | The Hey Markham API, e.g. `https://api.example.ca`; the merchant pages read the shop's deals from `GET /api/deals/merchant/<code>`. Without it they show the buttons only |
-| Vercel | `NEXT_PUBLIC_SITE_URL` | This site's address, which the poster's QR code points at; defaults to `https://heymarkham.vercel.app` |
+| Vercel | `NEXT_PUBLIC_SITE_URL` | This site's address, which the poster's QR code points at; defaults to `https://heymarkham.aydenait.com` |
 | `src/lib/links.ts` | `GOOGLE_PLAY_URL`, `APP_STORE_URL` | The store listings (until then, the buttons say "Coming soon" and `/get` goes to the home page) |
 | `src/lib/links.ts` | `APP_STORE_PROVIDER_TOKEN` | The `pt` from any campaign link made in App Store Connect |
 
@@ -133,4 +133,4 @@ Vercel deploys every push to `main`. Production only goes live after the GitHub 
 ---
 
 Hey Markham is independent and isn't affiliated with the City of Markham. Built by
-[Aydenait Solutions](https://aydenait.com).
+[Aydenait Solutions](https://www.aydenait.com).
