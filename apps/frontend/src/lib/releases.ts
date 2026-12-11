@@ -25,6 +25,30 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.25',
+    date: '2026-12-11',
+    delivery: 'automatic',
+    title: 'Trending in your language',
+    improved: [
+      'Trending shows residents’ questions in the language you use the app in.',
+      'Icons on Settings and About are softer at night.',
+    ],
+  },
+  {
+    version: '1.17.24',
+    date: '2026-12-11',
+    delivery: 'store',
+    title: 'A new logo',
+    new: [
+      'A new Hey Markham logo on your home screen, the start-up screen and notifications.',
+      'Swipe the offer on Home left, or press and hold it, to stop showing offers there. Undo brings it back, and so does a switch in Settings.',
+    ],
+    improved: [
+      'The offer on Home is a simple white card.',
+      'The question bar suggests real questions, like “Is it green bin day today?”',
+    ],
+  },
+  {
     version: '1.17.23',
     date: '2026-12-11',
     delivery: 'automatic',
