@@ -25,6 +25,20 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.27',
+    date: '2026-12-11',
+    delivery: 'automatic',
+    title: 'Three more themes',
+    new: [
+      'Sage, Lavender and Forest join the themes in Settings → Appearance.',
+    ],
+    improved: [
+      'City updates on Home show a coloured icon for each kind of update.',
+      'In the Inbox, the road reopening button simply reads Reopening Reminder.',
+      'Links in the app go to the website’s new address, heymarkham.aydenait.com.',
+    ],
+  },
+  {
     version: '1.17.26',
     date: '2026-12-11',
     delivery: 'store',
