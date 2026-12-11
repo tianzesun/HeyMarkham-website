@@ -25,6 +25,20 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.21',
+    date: '2026-12-10',
+    delivery: 'automatic',
+    title: 'Services, easier to search',
+    new: [
+      'Search Services at the top; if no topic fits, ask Hey Markham what you typed.',
+      'Report a problem, Property tax and Permits can start a question for Hey Markham, ready for you to change or send.',
+    ],
+    improved: [
+      'Waste, roads and snow, parking and school buses sit as tiles at the top of Services.',
+      'Services is easier to read in dark mode.',
+    ],
+  },
+  {
     version: '1.17.20',
     date: '2026-12-10',
     delivery: 'automatic',
