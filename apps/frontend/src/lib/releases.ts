@@ -25,6 +25,25 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.29',
+    date: '2026-12-11',
+    delivery: 'automatic',
+    title: 'Easier-to-read text',
+    improved: [
+      'Text is the same size wherever it does the same job, and the cards on Home are easier to read.',
+    ],
+  },
+  {
+    version: '1.17.28',
+    date: '2026-12-11',
+    delivery: 'automatic',
+    title: 'A tidier menu',
+    improved: [
+      'The Home menu sorts its items into clear groups and dims the page behind it.',
+      'Trending questions line up neatly, and each one shows an arrow you can tap.',
+    ],
+  },
+  {
     version: '1.17.27',
     date: '2026-12-11',
     delivery: 'automatic',
