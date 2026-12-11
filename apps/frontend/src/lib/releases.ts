@@ -25,6 +25,26 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.23',
+    date: '2026-12-11',
+    delivery: 'automatic',
+    title: 'Deals that work like coupons',
+    new: [
+      'A deal’s code now shows like a coupon, with a large QR code and the live time; your screen brightens while it’s open.',
+      'Deal codes stay on your phone, so you can show them without a connection. A code turns to Used by itself once the shop scans it.',
+      'Tap a Trending question to ask it straight away, or ask your own by typing or by voice.',
+    ],
+    improved: [
+      'Pull a message up to read it in full; web addresses in it open with a tap.',
+      'Dark mode uses a deep night-sky colour on every page.',
+      'The bell on Home shows a red dot when something is unread.',
+      'The Deals page is simpler, without filters.',
+    ],
+    fixed: [
+      'Closing a message you had asked about no longer asks the question again.',
+    ],
+  },
+  {
     version: '1.17.22',
     date: '2026-12-10',
     delivery: 'automatic',
