@@ -25,6 +25,13 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.45',
+    date: '2026-12-12',
+    delivery: 'automatic',
+    title: 'The top four services as app icons',
+    improved: ['On Services, Waste, Roads, Parking and School bus are colourful icons, with your next pickup day and snow alerts on their corners.'],
+  },
+  {
     version: '1.17.44',
     date: '2026-12-12',
     delivery: 'automatic',
