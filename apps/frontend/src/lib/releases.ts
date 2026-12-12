@@ -25,6 +25,13 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.39',
+    date: '2026-12-12',
+    delivery: 'automatic',
+    title: 'A roomier home screen',
+    improved: ['The home screen has more space around the weather and the greeting, so it is easier to take in at a glance.'],
+  },
+  {
     version: '1.17.38',
     date: '2026-12-12',
     delivery: 'automatic',
