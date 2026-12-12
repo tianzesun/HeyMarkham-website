@@ -25,6 +25,25 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.36',
+    date: '2026-12-12',
+    delivery: 'automatic',
+    title: 'Home cards open in place, with questions to ask',
+    new: [
+      'Tap a card on the home screen to see it in full without leaving home, with questions to ask about it: which bin things go in, how to pay your tax, what else is open, how to get around road work.',
+      'Swipe a card left to be reminded in 2 hours or to hide it. Undo is right there, and Settings brings hidden cards back.',
+      'Touch and hold a card to ask about it, hide it for today, or manage that kind of notification.',
+      'The home weather shows today’s high and tonight’s low, how cold it feels and the chance of rain or snow.',
+    ],
+    improved: [
+      'The buttons at the top of the home screen are smaller, and My Markham has a clearer icon.',
+      'The sun on the home screen is sharp, without a blurry shadow.',
+    ],
+    fixed: [
+      'The home screen no longer shows the moon during the day after installing a new version.',
+    ],
+  },
+  {
     version: '1.17.35',
     date: '2026-12-11',
     delivery: 'automatic',
