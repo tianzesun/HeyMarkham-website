@@ -25,6 +25,62 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.38',
+    date: '2026-12-12',
+    delivery: 'automatic',
+    title: 'A tidier home screen and Services page',
+    improved: [
+      'Continue your chat shows the question you asked in full, so you can pick up where you left off.',
+      'The quick questions above the question box show more of the last one, with a faint bar that tells you there are more to scroll to.',
+      'On Services, Roads & snow has a snowflake, and the last topics are no longer greyed out at the bottom of the screen.',
+      'The home screen only shows real local offers. Demo offers stay in Deals.',
+    ],
+  },
+  {
+    version: '1.17.37',
+    date: '2026-12-12',
+    delivery: 'automatic',
+    title: 'Pickup opens straight away, and typing in a card works on Android',
+    improved: [
+      'Tapping your pickup on the home screen opens the pickup page straight away. Touch and hold it to ask about it.',
+    ],
+    fixed: [
+      'On Android, the question box at the bottom of a home card or Inbox message stays above the keyboard instead of being covered by it.',
+    ],
+  },
+  {
+    version: '1.17.36',
+    date: '2026-12-12',
+    delivery: 'automatic',
+    title: 'Home cards open in place, with questions to ask',
+    new: [
+      'Tap a card on the home screen to see it in full without leaving home, with questions to ask about it: which bin things go in, how to pay your tax, what else is open, how to get around road work.',
+      'Swipe a card left to be reminded in 2 hours or to hide it. Undo is right there, and Settings brings hidden cards back.',
+      'Touch and hold a card to ask about it, hide it for today, or manage that kind of notification.',
+      'The home weather shows today’s high and tonight’s low, how cold it feels and the chance of rain or snow.',
+    ],
+    improved: [
+      'The buttons at the top of the home screen are smaller, and My Markham has a clearer icon.',
+      'The sun on the home screen is sharp, without a blurry shadow.',
+    ],
+    fixed: [
+      'The home screen no longer shows the moon during the day after installing a new version.',
+    ],
+  },
+  {
+    version: '1.17.35',
+    date: '2026-12-11',
+    delivery: 'automatic',
+    title: 'A tidier Services page',
+    improved: [
+      'Customizing Services shows just the topics you can move or hide.',
+      'With one of the top four services hidden, the rest keep their size.',
+    ],
+    fixed: [
+      'In the dark themes, Not interested no longer shows through a deal on the home screen until you swipe it.',
+    ],
+  },
+  {
     version: '1.17.34',
     date: '2026-12-11',
     delivery: 'automatic',
