@@ -25,6 +25,14 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.44',
+    date: '2026-12-12',
+    delivery: 'automatic',
+    title: 'Your own first on Services',
+    improved: ['On Services, My Markham and your address come first, before Contact the City and Report a problem.'],
+    fixed: ['The Services panel you swipe in from the home screen has room under its last topic again.'],
+  },
+  {
     version: '1.17.43',
     date: '2026-12-12',
     delivery: 'automatic',
