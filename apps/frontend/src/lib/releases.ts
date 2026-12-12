@@ -25,6 +25,18 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.37',
+    date: '2026-12-12',
+    delivery: 'automatic',
+    title: 'Pickup opens straight away, and typing in a card works on Android',
+    improved: [
+      'Tapping your pickup on the home screen opens the pickup page straight away. Touch and hold it to ask about it.',
+    ],
+    fixed: [
+      'On Android, the question box at the bottom of a home card or Inbox message stays above the keyboard instead of being covered by it.',
+    ],
+  },
+  {
     version: '1.17.36',
     date: '2026-12-12',
     delivery: 'automatic',
