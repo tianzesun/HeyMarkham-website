@@ -25,6 +25,21 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.44',
+    date: '2026-12-12',
+    delivery: 'automatic',
+    title: 'Your own first on Services',
+    improved: ['On Services, My Markham and your address come first, before Contact the City and Report a problem.'],
+    fixed: ['The Services panel you swipe in from the home screen has room under its last topic again.'],
+  },
+  {
+    version: '1.17.43',
+    date: '2026-12-12',
+    delivery: 'automatic',
+    title: 'A simpler problem report',
+    improved: ['Report a problem has no mic button in the details box. Type the details, or use your keyboard’s own dictation.'],
+  },
+  {
     version: '1.17.42',
     date: '2026-12-12',
     delivery: 'automatic',
