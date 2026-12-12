@@ -25,6 +25,15 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.33',
+    date: '2026-12-11',
+    delivery: 'automatic',
+    title: 'A cleaner Services page',
+    improved: [
+      'Services is simpler: the settings button and the Ask AI tags are gone. Settings is still in the menu on the home screen.',
+    ],
+  },
+  {
     version: '1.17.32',
     date: '2026-12-11',
     delivery: 'automatic',
