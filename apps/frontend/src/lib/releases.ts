@@ -25,6 +25,16 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.42',
+    date: '2026-12-12',
+    delivery: 'automatic',
+    title: 'A lighter Services page',
+    improved: [
+      'The four top services sit straight on the page, a little wider, with their status in the same corner of each.',
+      'Report a problem stands out with a stronger orange icon.',
+    ],
+  },
+  {
     version: '1.17.41',
     date: '2026-12-12',
     delivery: 'automatic',
