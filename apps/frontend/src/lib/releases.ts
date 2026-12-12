@@ -25,6 +25,13 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.49',
+    date: '2026-12-12',
+    delivery: 'automatic',
+    title: 'A link to who makes the app',
+    improved: ['On About, tap Aydenait Solutions to open its website.'],
+  },
+  {
     version: '1.17.48',
     date: '2026-12-12',
     delivery: 'automatic',
