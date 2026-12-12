@@ -25,6 +25,13 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.47',
+    date: '2026-12-12',
+    delivery: 'automatic',
+    title: 'Sun behind the cloud',
+    improved: ['On mostly cloudy days, the weather shows the sun behind a cloud (the moon at night).'],
+  },
+  {
     version: '1.17.46',
     date: '2026-12-12',
     delivery: 'automatic',
