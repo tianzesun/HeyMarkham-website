@@ -25,6 +25,19 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.35',
+    date: '2026-12-11',
+    delivery: 'automatic',
+    title: 'A tidier Services page',
+    improved: [
+      'Customizing Services shows just the topics you can move or hide.',
+      'With one of the top four services hidden, the rest keep their size.',
+    ],
+    fixed: [
+      'In the dark themes, Not interested no longer shows through a deal on the home screen until you swipe it.',
+    ],
+  },
+  {
     version: '1.17.34',
     date: '2026-12-11',
     delivery: 'automatic',
