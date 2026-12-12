@@ -25,6 +25,16 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.41',
+    date: '2026-12-12',
+    delivery: 'automatic',
+    title: 'The top four services in one row',
+    improved: [
+      'On Services, Waste, Roads, Parking and School bus sit side by side, so more of the list fits on the screen.',
+      'Waste shows the day of your next pickup, and Roads shows a dot when snow is on the way.',
+    ],
+  },
+  {
     version: '1.17.40',
     date: '2026-12-12',
     delivery: 'automatic',
