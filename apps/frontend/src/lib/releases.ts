@@ -25,6 +25,15 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.32',
+    date: '2026-12-11',
+    delivery: 'automatic',
+    title: 'A fix for Trending',
+    fixed: [
+      'The Trending title and handle are no longer covered when the list is long.',
+    ],
+  },
+  {
     version: '1.17.31',
     date: '2026-12-11',
     delivery: 'store',
