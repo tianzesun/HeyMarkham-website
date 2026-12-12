@@ -25,6 +25,16 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.34',
+    date: '2026-12-11',
+    delivery: 'automatic',
+    title: 'Quieter search and updates',
+    improved: [
+      'Searching in Services finds services only, without an Ask AI suggestion.',
+      'City updates on the home screen show just their title. Tap one to read it.',
+    ],
+  },
+  {
     version: '1.17.33',
     date: '2026-12-11',
     delivery: 'automatic',
