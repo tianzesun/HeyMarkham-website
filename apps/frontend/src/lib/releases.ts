@@ -25,6 +25,23 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.31',
+    date: '2026-12-11',
+    delivery: 'store',
+    title: 'Fixes for times, answers and sign-in',
+    improved: [
+      'Lists and the Home screen line up better, and the History drawer matches your dark theme at night.',
+    ],
+    fixed: [
+      'Pickup days, reminders and the morning greeting follow Markham time, even if your phone is set to another time zone.',
+      'Links inside bold text in answers work, and an answer that gets cut off shows Retry.',
+      'Answers are read aloud in the language you asked in.',
+      'Inbox dates near the new year show the right year.',
+      'A report you’re writing isn’t lost if you swipe back by accident.',
+      'Signing out clears your deal codes from the phone.',
+    ],
+  },
+  {
     version: '1.17.30',
     date: '2026-12-11',
     delivery: 'automatic',
