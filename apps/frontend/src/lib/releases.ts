@@ -25,6 +25,25 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.46',
+    date: '2026-12-12',
+    delivery: 'automatic',
+    title: 'Services, polished',
+    improved: [
+      'School bus is a brighter colour, and every service icon is easier to read.',
+      'Roads shows a yellow ! while it’s snowing, and a blue dot when snow is on the way.',
+      'The search box stands out more and sits closer under the title.',
+      'My Markham has a card of its own at the top.',
+    ],
+  },
+  {
+    version: '1.17.45',
+    date: '2026-12-12',
+    delivery: 'automatic',
+    title: 'The top four services as app icons',
+    improved: ['On Services, Waste, Roads, Parking and School bus are colourful icons, with your next pickup day and snow alerts on their corners.'],
+  },
+  {
     version: '1.17.44',
     date: '2026-12-12',
     delivery: 'automatic',
