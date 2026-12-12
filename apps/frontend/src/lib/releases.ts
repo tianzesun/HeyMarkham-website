@@ -25,6 +25,18 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.38',
+    date: '2026-12-12',
+    delivery: 'automatic',
+    title: 'A tidier home screen and Services page',
+    improved: [
+      'Continue your chat shows the question you asked in full, so you can pick up where you left off.',
+      'The quick questions above the question box show more of the last one, with a faint bar that tells you there are more to scroll to.',
+      'On Services, Roads & snow has a snowflake, and the last topics are no longer greyed out at the bottom of the screen.',
+      'The home screen only shows real local offers. Demo offers stay in Deals.',
+    ],
+  },
+  {
     version: '1.17.37',
     date: '2026-12-12',
     delivery: 'automatic',
