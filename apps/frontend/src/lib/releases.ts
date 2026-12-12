@@ -25,6 +25,13 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.48',
+    date: '2026-12-12',
+    delivery: 'automatic',
+    title: 'A simpler Contact the City',
+    improved: ['Contact the City no longer has a home button at the top; Back takes you where you were.'],
+  },
+  {
     version: '1.17.47',
     date: '2026-12-12',
     delivery: 'automatic',
