@@ -1,10 +1,14 @@
+import { readFile } from 'node:fs/promises'
+import { join } from 'node:path'
 import { ImageResponse } from 'next/og'
 
 export const alt = 'Hey Markham - Voice Assistant for Markham Residents'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
-export default function OpengraphImage() {
+export default async function OpengraphImage() {
+  // Same mark as the app icon and the header logo
+  const logo = `data:image/png;base64,${(await readFile(join(process.cwd(), 'public/logo.png'))).toString('base64')}`
   return new ImageResponse(
     (
       <div
@@ -21,24 +25,7 @@ export default function OpengraphImage() {
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: '24px', marginBottom: '40px' }}>
-          <div
-            style={{
-              width: '88px',
-              height: '88px',
-              borderRadius: '20px',
-              background: '#486581',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-            }}
-          >
-            {/* Microphone mark */}
-            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
-              <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
-              <line x1="12" x2="12" y1="19" y2="22" />
-            </svg>
-          </div>
+          <img src={logo} width={88} height={88} alt="" style={{ borderRadius: '20px' }} />
           <div style={{ fontSize: '56px', fontWeight: 700 }}>Hey Markham</div>
         </div>
         <div style={{ fontSize: '64px', fontWeight: 700, lineHeight: 1.1, marginBottom: '28px' }}>

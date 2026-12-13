@@ -3,7 +3,8 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState, useEffect } from 'react';
-import { Mic, Menu, X, ArrowUpRight } from 'lucide-react';
+import Image from 'next/image';
+import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { ThemeToggle } from './ThemeToggle';
 import { LIVE_URL } from '../lib/links';
 import { LanguageSwitcher } from './LanguageSwitcher';
@@ -117,9 +118,7 @@ export const Header: React.FC = () => {
         <div className="flex justify-between items-center gap-3 h-16">
           {/* Logo */}
           <Link href={home} className="animate-fade-up flex items-center gap-3 rounded-lg">
-            <span className="w-9 h-9 bg-primary-600 rounded-lg flex items-center justify-center" aria-hidden="true">
-              <Mic className="text-white" size={18} />
-            </span>
+            <Image src="/logo.png" alt="" width={36} height={36} priority className="w-9 h-9 rounded-lg" />
             <span className="text-lg font-bold text-white whitespace-nowrap">
               Hey Markham
             </span>
