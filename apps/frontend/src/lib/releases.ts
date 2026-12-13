@@ -25,6 +25,20 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.51',
+    date: '2026-12-12',
+    delivery: 'automatic',
+    title: 'A tidier Home and Deals',
+    improved: [
+      'Fewer, fainter stars on a clear night, kept to the top of the sky.',
+      'Older city updates on Home show the day they were posted.',
+      'Deals open with a tap anywhere on the card; the Show deal button is gone.',
+      'In the menu, Temporary chat sits right under Your chats.',
+      'In Your chats, tap your name to open your account; the gear opens Settings.',
+      'My Markham no longer has a home button at the top.',
+    ],
+  },
+  {
     version: '1.17.50',
     date: '2026-12-12',
     delivery: 'automatic',
