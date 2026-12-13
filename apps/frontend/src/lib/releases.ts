@@ -25,6 +25,20 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.54',
+    date: '2026-12-13',
+    delivery: 'automatic',
+    title: 'Clouds that drift',
+    new: [
+      'A saved matter you haven’t touched in over 3 months asks whether you’re still working on it, or lets you mark it done.',
+    ],
+    improved: [
+      'With Weather background on, the clouds behind Home now drift slowly across the sky.',
+      'In the Light, Sand, Sage and Lavender themes, Home shows the weather in the background too.',
+      'A reminder for a saved matter opens that matter.',
+    ],
+  },
+  {
     version: '1.17.53',
     date: '2026-12-12',
     delivery: 'automatic',
