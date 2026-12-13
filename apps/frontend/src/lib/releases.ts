@@ -25,6 +25,17 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.57',
+    date: '2026-12-13',
+    delivery: 'automatic',
+    title: 'A tidier Services page',
+    improved: [
+      'On Services, Customise is at the top right, and the search box stays in view as you scroll.',
+      'When snow is on the way, the Parking tile shows it too: there’s no street parking while the City clears snow.',
+      'Every topic’s icon now has the same weight, so the list is easier to scan.',
+    ],
+  },
+  {
     version: '1.17.56',
     date: '2026-12-13',
     delivery: 'automatic',
