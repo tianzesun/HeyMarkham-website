@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function AppPrivacyPage() {
   return (
-    <AppLegalPage title="Privacy Policy">
+    <AppLegalPage title="Privacy Policy" updated="December 2026">
       <p className="mb-8 text-lg">
         This policy explains how Aydenait Solutions (AydenAIT Solution Inc., &ldquo;we&rdquo;) handles personal
         information in the Hey Markham app for iPhone and Android. We handle personal information in accordance with
@@ -203,11 +203,47 @@ export default function AppPrivacyPage() {
           your history if you are signed in.
         </p>
         <p>
-          <b>Remembered facts (signed in, only if you turn memory on).</b> With memory on, the service can keep a few
-          facts so answers fit you: your pickup zone (from the app when you ask a question), and your ward, area and
-          preferred language if you set them. They are encrypted (AES-256-GCM), used only to answer your questions, never
-          sent to the AI model, and never read or saved in a private chat. Turning memory off or deleting your account
-          deletes them, and a fact not updated for 12 months is deleted.
+          <b>Memory (signed in, only if you turn it on).</b> Memory is off until you choose to turn it on; the app asks
+          once after you sign in. With memory on, the service keeps only what you tell it to remember, say about
+          yourself in a chat (&ldquo;I live in Ward 3&rdquo;, &ldquo;keep answers short&rdquo;, &ldquo;以后用中文回答&rdquo;),
+          set in Settings, Memory, or accept when the app suggests it:
+        </p>
+        <ul>
+          <li>
+            <b>Facts:</b> your pickup zone (from the app when you ask a question), and your ward, area and the language
+            you want answers in
+          </li>
+          <li>
+            <b>Answer preferences:</b> short or detailed answers, the official link first, and notes about City
+            services you use (&ldquo;I swim at Angus Glen&rdquo;)
+          </li>
+          <li>
+            <b>Things you&rsquo;re working on:</b> for example an application, with its steps, dates and a reminder
+            date you choose
+          </li>
+          <li>
+            <b>Earlier conversations:</b> when you ask about &ldquo;last time&rdquo;, the service looks through your
+            question history for the conversation you mean
+          </li>
+        </ul>
+        <p>
+          It never keeps health, immigration, religion, ethnicity, sexual orientation, political, criminal or
+          financial details, or identity numbers, even if you ask it to, and it never guesses things about you.
+          Memory only changes how your question is understood and answered; the information in answers still comes
+          from the City&rsquo;s current sources. Facts are not sent to the AI model. Your answer preference is given
+          to the AI model as an instruction, and when you ask about &ldquo;my application&rdquo; the title of the
+          matter you saved (with amounts and contact details removed) is added to your question so the right City
+          information is found. Everything memory keeps is encrypted (AES-256-GCM), used only for your own answers,
+          never shared with other residents, and never read or saved in a private chat. Answers that memory shaped say
+          &ldquo;Used:&rdquo; underneath. Each change to your memory is recorded, without what was remembered, so you
+          can see what changed and why in Settings, Memory, Activity.
+        </p>
+        <p>
+          In Settings, Memory you can see everything memory keeps, change or delete any item, turn off one kind
+          (preferences, things you&rsquo;re working on, earlier conversations or suggestions), download it, or ask
+          &ldquo;what do you remember about me?&rdquo; in a chat. Saying &ldquo;forget that&rdquo; deletes the latest
+          thing kept from that chat. Turning memory off deletes your facts, preferences and waiting suggestions; things
+          you&rsquo;re working on stay, unused, until you delete them. Deleting your account deletes all of it.
         </p>
         <p>
           <b>Calendar (only if you add your pickups to it).</b> If you tap &ldquo;Add to my calendar&rdquo;, the app
@@ -315,6 +351,10 @@ export default function AppPrivacyPage() {
           {/* CONFIRM: backup retention (30 days assumed). */}
           Deleted data can remain in backups for up to 30 days before it is removed. Anonymous usage counts are daily
           totals with nothing about any one person, and are kept for two years.
+          With memory on, a remembered fact is deleted 12 months after you last set or confirmed it, an answer
+          preference 12 months after you last set or used it, and a service note 12 months after you last set it;
+          things you&rsquo;re working on stay until you delete them. The record of changes to your memory, which never
+          includes what was remembered, is kept for two years.
           Deleting your account deletes your read-aloud minutes, bonus minutes and invite code, and removes your account
           from any invite, so no record links you to the person who invited you or the people you invited. The
           scrambled copy of your sign-in identifier from an invite is kept, so the same person can&rsquo;t earn an
@@ -330,6 +370,7 @@ export default function AppPrivacyPage() {
           <li>Turn crash reports and anonymous usage counts off (or back on) in Settings</li>
           <li>View and change your profile in Settings, Your profile</li>
           <li>Delete single questions or your whole history in Your questions</li>
+          <li>Turn memory on or off, see what it keeps, and delete any of it in Settings, Memory</li>
           <li>
             Delete your account in the app (Settings, Manage account) or by request, as explained on the{' '}
             <A href="/app/delete-account">account deletion page</A>
