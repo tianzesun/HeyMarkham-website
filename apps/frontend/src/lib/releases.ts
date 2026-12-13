@@ -25,6 +25,77 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.53',
+    date: '2026-12-12',
+    delivery: 'automatic',
+    title: 'Pick up where you left off',
+    new: [
+      'Signed in with memory on, Home shows the next step of what you were working on; tap it to open it.',
+      'From a saved matter, Continue in chat goes back to the chat it came from.',
+    ],
+    improved: [
+      'My Markham’s button at the top is a simple map pin.',
+      'In the Sage theme, the mic button is a deep green to match.',
+    ],
+  },
+  {
+    version: '1.17.52',
+    date: '2026-12-12',
+    delivery: 'automatic',
+    title: 'Home answers your touch',
+    improved: [
+      'Cards on Home react when you press them, and their arrow nudges toward where they go.',
+      'Holding a card opens its menu a little sooner.',
+    ],
+  },
+  {
+    version: '1.17.51',
+    date: '2026-12-12',
+    delivery: 'automatic',
+    title: 'A tidier Home and Deals',
+    improved: [
+      'Fewer, fainter stars on a clear night, kept to the top of the sky.',
+      'Older city updates on Home show the day they were posted.',
+      'Deals open with a tap anywhere on the card; the Show deal button is gone.',
+      'In the menu, Temporary chat sits right under Your chats.',
+      'In Your chats, tap your name to open your account; the gear opens Settings.',
+      'My Markham no longer has a home button at the top.',
+    ],
+  },
+  {
+    version: '1.17.50',
+    date: '2026-12-12',
+    delivery: 'automatic',
+    title: 'Next bus near home',
+    new: [
+      'Home shows the next bus from the stop closest to home, and when the one after it comes. Tap it to see the stops near you and the nearest GO train.',
+      'Choose up to four stops of your own, or turn the bus off Home.',
+      'Memory: turn each kind on or off, forget a preference, keep or decline suggestions, see recent activity and export what Hey Markham remembers.',
+    ],
+    improved: ['Reminders open their matter, with steps you can tick off.'],
+  },
+  {
+    version: '1.17.49',
+    date: '2026-12-12',
+    delivery: 'automatic',
+    title: 'A link to who makes the app',
+    improved: ['On About, tap Aydenait Solutions to open its website.'],
+  },
+  {
+    version: '1.17.48',
+    date: '2026-12-12',
+    delivery: 'automatic',
+    title: 'A simpler Contact the City',
+    improved: ['Contact the City no longer has a home button at the top; Back takes you where you were.'],
+  },
+  {
+    version: '1.17.47',
+    date: '2026-12-12',
+    delivery: 'automatic',
+    title: 'Sun behind the cloud',
+    improved: ['On mostly cloudy days, the weather shows the sun behind a cloud (the moon at night).'],
+  },
+  {
     version: '1.17.46',
     date: '2026-12-12',
     delivery: 'automatic',
