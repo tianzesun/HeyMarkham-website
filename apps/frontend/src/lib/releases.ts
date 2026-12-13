@@ -25,6 +25,16 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.52',
+    date: '2026-12-12',
+    delivery: 'automatic',
+    title: 'Home answers your touch',
+    improved: [
+      'Cards on Home react when you press them, and their arrow nudges toward where they go.',
+      'Holding a card opens its menu a little sooner.',
+    ],
+  },
+  {
     version: '1.17.51',
     date: '2026-12-12',
     delivery: 'automatic',
