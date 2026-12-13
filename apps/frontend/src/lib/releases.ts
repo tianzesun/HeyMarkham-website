@@ -25,6 +25,18 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.50',
+    date: '2026-12-12',
+    delivery: 'automatic',
+    title: 'Next bus near home',
+    new: [
+      'Home shows the next bus from the stop closest to home, and when the one after it comes. Tap it to see the stops near you and the nearest GO train.',
+      'Choose up to four stops of your own, or turn the bus off Home.',
+      'Memory: turn each kind on or off, forget a preference, keep or decline suggestions, see recent activity and export what Hey Markham remembers.',
+    ],
+    improved: ['Reminders open their matter, with steps you can tick off.'],
+  },
+  {
     version: '1.17.49',
     date: '2026-12-12',
     delivery: 'automatic',
