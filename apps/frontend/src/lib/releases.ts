@@ -25,6 +25,17 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.59',
+    date: '2026-12-13',
+    delivery: 'automatic',
+    title: 'A clearer Notifications page',
+    improved: [
+      'On Android, switches fill completely when they’re on, so it’s easy to tell on from off.',
+      'In Notifications, Offers & ads has its own card, apart from City news and alerts, and stays off until you turn it on.',
+      'Follow streets and events shows how many you follow.',
+    ],
+  },
+  {
     version: '1.17.58',
     date: '2026-12-13',
     delivery: 'automatic',
