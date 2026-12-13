@@ -94,42 +94,43 @@ export function HeroTryLive({ locale = 'en' }: { locale?: Locale }) {
   return (
     <section
       id="try"
-      className="relative pt-12 pb-16 md:pt-20 md:pb-24 px-4 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 overflow-hidden"
+      className="relative pt-12 pb-16 md:pt-20 md:pb-24 px-4 bg-gradient-to-br from-primary-50 via-white to-primary-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900 overflow-hidden"
     >
       {/* Old links to /#demo land here too */}
       <span id="demo" className="absolute -top-16" aria-hidden="true" />
       {/* Radial gradient instead of a blur filter: same soft glow, far cheaper to paint */}
       <div className="absolute left-1/2 top-1/2 w-[700px] h-[700px] -translate-x-1/2 -translate-y-1/2 rounded-full pointer-events-none bg-[radial-gradient(circle,rgba(98,125,152,0.18)_0%,transparent_65%)]" />
-      <div className="absolute inset-0 opacity-5">
+      {/* Dot grid: slate dots on light, white dots on dark */}
+      <div className="absolute inset-0 opacity-[0.07] text-slate-900 dark:opacity-5 dark:text-white">
         <div
           className="absolute inset-0"
-          style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, white 1px, transparent 0)', backgroundSize: '40px 40px' }}
+          style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, currentColor 1px, transparent 0)', backgroundSize: '40px 40px' }}
         />
       </div>
 
       <div className="max-w-4xl mx-auto relative z-10 text-center">
         <div className="animate-fade-up">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-primary-600/20 rounded-full text-primary-300 text-sm font-medium mb-6 border border-primary-500/30">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-white text-primary-700 border-primary-200 dark:bg-primary-600/20 rounded-full dark:text-primary-300 text-sm font-medium mb-6 border dark:border-primary-500/30">
             <Sparkles className="w-4 h-4" aria-hidden="true" />
             {t.badge}
           </div>
         </div>
 
-        <h1 className="animate-rise text-4xl md:text-6xl font-bold text-white mb-6 leading-tight text-balance">
+        <h1 className="animate-rise text-4xl md:text-6xl font-bold text-slate-900 dark:text-white mb-6 leading-tight text-balance">
           {t.titleLead}{' '}
-          <span className="block text-balance text-primary-300">
+          <span className="block text-balance text-primary-600 dark:text-primary-300">
             {t.titleRest}
           </span>
         </h1>
 
-        <p className="animate-rise text-xl md:text-2xl text-slate-300 mb-6 max-w-2xl mx-auto [animation-delay:100ms]">
+        <p className="animate-rise text-xl md:text-2xl text-slate-600 dark:text-slate-300 mb-6 max-w-2xl mx-auto [animation-delay:100ms]">
           {t.intro}
         </p>
 
         {/* The kinds of things residents ask, so the range shows before the first scroll */}
         <ul className="animate-rise [animation-delay:150ms] flex flex-wrap justify-center gap-2 mb-10 max-w-2xl mx-auto" aria-label={t.examplesLabel}>
           {t.examples.map(example => (
-            <li key={example} className="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-sm text-slate-300">
+            <li key={example} className="px-3 py-1.5 rounded-full bg-white border border-slate-200 text-slate-700 dark:bg-white/5 dark:border-white/10 text-sm dark:text-slate-300">
               {quote(example, locale)}
             </li>
           ))}
@@ -140,16 +141,16 @@ export function HeroTryLive({ locale = 'en' }: { locale?: Locale }) {
             href={LIVE_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-primary-600 hover:bg-primary-700 text-white text-lg font-semibold shadow-lg shadow-primary-900/40 transition-colors focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-300"
+            className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-primary-600 hover:bg-primary-700 text-white text-lg font-semibold shadow-lg shadow-primary-600/25 dark:shadow-primary-900/40 transition-colors focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-300"
           >
             {t.tryLive}
             <ArrowUpRight className="w-5 h-5" aria-hidden="true" />
             <NewTabHint />
           </a>
-          <p className="text-sm text-slate-400 -mt-3">{t.tryLiveNote}</p>
+          <p className="text-sm text-slate-600 dark:text-slate-400 -mt-3">{t.tryLiveNote}</p>
 
           <div className="flex flex-col items-center gap-3">
-            <p className="flex items-center gap-2 text-sm font-medium text-slate-300">
+            <p className="flex items-center gap-2 text-sm font-medium text-slate-700 dark:text-slate-300">
               <Smartphone className="w-4 h-4" aria-hidden="true" />
               {t.getApp}
             </p>
@@ -168,14 +169,14 @@ export function HeroTryLive({ locale = 'en' }: { locale?: Locale }) {
 export function StoreButton({ href, store, lead, soon = 'Coming soon to' }: { href: string; store: string; lead: string; soon?: string }) {
   const body = (
     <>
-      <span className="block text-[11px] uppercase tracking-wide text-slate-400">{href ? lead : soon}</span>
-      <span className="block text-base font-semibold text-white">{store}</span>
+      <span className={`block text-[11px] uppercase tracking-wide ${href ? 'text-slate-400' : 'text-slate-500 dark:text-slate-400'}`}>{href ? lead : soon}</span>
+      <span className={`block text-base font-semibold ${href ? 'text-white' : 'text-slate-700 dark:text-white'}`}>{store}</span>
     </>
   )
   const base = 'min-w-[11rem] px-5 py-2.5 rounded-xl border text-left leading-tight'
   if (!href) {
     return (
-      <span aria-disabled="true" className={`${base} border-dashed border-slate-600 bg-slate-800/60 cursor-default`}>
+      <span aria-disabled="true" className={`${base} border-dashed border-slate-300 bg-white/70 dark:border-slate-600 dark:bg-slate-800/60 cursor-default`}>
         {body}
       </span>
     )
@@ -185,7 +186,7 @@ export function StoreButton({ href, store, lead, soon = 'Coming soon to' }: { hr
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className={`${base} border-slate-500 bg-black hover:border-slate-300 transition-colors focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-300`}
+      className={`${base} border-slate-900 dark:border-slate-500 bg-black hover:border-slate-500 dark:hover:border-slate-300 transition-colors focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-300`}
     >
       {body}
       <NewTabHint />

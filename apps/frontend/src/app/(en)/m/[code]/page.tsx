@@ -75,9 +75,9 @@ export default async function MerchantPage({
           </>
         )}
 
-        {/* Dark, because the store buttons are styled for a dark background, as on the home page */}
-        <div className="mt-10 rounded-2xl bg-slate-900 border border-slate-800 px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
-          <h2 className="text-xl font-semibold text-white">{t.get}</h2>
+        {/* Download band, as on the home page */}
+        <div className="mt-10 rounded-2xl bg-primary-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
+          <h2 className="text-xl font-semibold text-slate-900 dark:text-white">{t.get}</h2>
           <div className="flex flex-wrap justify-center gap-3 flex-shrink-0">
             <StoreButton href={playStoreUrl(GOOGLE_PLAY_URL, channel, 'merchant')} store="Google Play" lead="Get it on" />
             <StoreButton

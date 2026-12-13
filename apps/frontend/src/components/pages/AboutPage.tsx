@@ -182,16 +182,16 @@ export function AboutPage({ locale }: { locale: Locale }) {
       <RevealOnScroll />
 
       {/* Who we are */}
-      <section className="relative px-6 pt-14 pb-16 md:pt-20 md:pb-20 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 overflow-hidden">
+      <section className="relative px-6 pt-14 pb-16 md:pt-20 md:pb-20 bg-gradient-to-br from-primary-50 dark:from-slate-900 via-white dark:via-slate-800 to-primary-50 dark:to-slate-900 overflow-hidden">
         <div className="absolute left-1/2 top-1/2 w-[700px] h-[700px] -translate-x-1/2 -translate-y-1/2 rounded-full pointer-events-none bg-[radial-gradient(circle,rgba(98,125,152,0.18)_0%,transparent_65%)]" />
         <div className="relative z-10 max-w-3xl mx-auto text-center">
-          <p className="animate-fade-up text-sm font-semibold uppercase tracking-wider text-primary-300 mb-3">{t.eyebrow}</p>
-          <h1 className="animate-rise text-3xl md:text-5xl font-serif font-bold text-white mb-5 text-balance">{t.title}</h1>
-          <p className="animate-rise [animation-delay:100ms] text-lg md:text-xl text-slate-300 text-pretty">{t.lead}</p>
+          <p className="animate-fade-up text-sm font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-300 mb-3">{t.eyebrow}</p>
+          <h1 className="animate-rise text-3xl md:text-5xl font-serif font-bold text-slate-900 dark:text-white mb-5 text-balance">{t.title}</h1>
+          <p className="animate-rise [animation-delay:100ms] text-lg md:text-xl text-slate-600 dark:text-slate-300 text-pretty">{t.lead}</p>
           <a
             href={COMPANY_SITE}
             target="_blank" rel="noopener noreferrer"
-            className="animate-fade-up [animation-delay:150ms] mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-primary-200 hover:text-white transition-colors"
+            className="animate-fade-up [animation-delay:150ms] mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-primary-700 dark:text-primary-200 hover:text-slate-900 dark:hover:text-white transition-colors"
           >
             {t.leadLink}
             <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
@@ -278,9 +278,9 @@ export function AboutPage({ locale }: { locale: Locale }) {
 
       {/* Get in touch */}
       <section className="py-14 md:py-20 px-6">
-        <div data-reveal className="max-w-3xl mx-auto rounded-2xl bg-slate-900 border border-slate-800 px-6 py-8 md:px-10 text-center">
-          <h2 className="text-xl md:text-2xl font-semibold text-white mb-2">{t.ctaTitle}</h2>
-          <p className="text-slate-400 mb-6 text-pretty">{t.ctaText}</p>
+        <div data-reveal className="max-w-3xl mx-auto rounded-2xl bg-primary-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-6 py-8 md:px-10 text-center">
+          <h2 className="text-xl md:text-2xl font-semibold text-slate-900 dark:text-white mb-2">{t.ctaTitle}</h2>
+          <p className="text-slate-600 dark:text-slate-400 mb-6 text-pretty">{t.ctaText}</p>
           <a
             href={BOOKING_URL}
             target="_blank" rel="noopener noreferrer"
@@ -291,12 +291,12 @@ export function AboutPage({ locale }: { locale: Locale }) {
             <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
             <NewTabHint />
           </a>
-          <p className="mt-4 text-sm text-slate-400">
+          <p className="mt-4 text-sm text-slate-600 dark:text-slate-400">
             {t.ctaEmail}{' '}
-            <a href={`mailto:${EMAIL}`} className="text-primary-200 hover:text-white underline">{EMAIL}</a>
+            <a href={`mailto:${EMAIL}`} className="text-primary-700 dark:text-primary-200 hover:text-slate-900 dark:hover:text-white underline">{EMAIL}</a>
           </p>
           <p className="mt-6 text-sm">
-            <Link href={localisePath('/careers', locale)} className="inline-flex items-center gap-1 text-primary-300 hover:underline">
+            <Link href={localisePath('/careers', locale)} className="inline-flex items-center gap-1 text-primary-600 dark:text-primary-300 hover:underline">
               {t.careers}
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>

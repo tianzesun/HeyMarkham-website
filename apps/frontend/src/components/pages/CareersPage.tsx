@@ -1162,21 +1162,21 @@ export function CareersPage({ locale }: { locale: Locale }) {
       <RevealOnScroll />
 
       {/* Intro, with the open roles one tap away */}
-      <section className="relative px-6 pt-14 pb-16 md:pt-20 md:pb-20 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 overflow-hidden">
+      <section className="relative px-6 pt-14 pb-16 md:pt-20 md:pb-20 bg-gradient-to-br from-primary-50 dark:from-slate-900 via-white dark:via-slate-800 to-primary-50 dark:to-slate-900 overflow-hidden">
         <div className="absolute left-1/2 top-1/2 w-[700px] h-[700px] -translate-x-1/2 -translate-y-1/2 rounded-full pointer-events-none bg-[radial-gradient(circle,rgba(98,125,152,0.18)_0%,transparent_65%)]" />
         <div className="relative z-10 max-w-4xl mx-auto text-center">
-          <p className="animate-fade-up text-sm font-semibold uppercase tracking-wider text-primary-300 mb-3">{t.eyebrow}</p>
-          <h1 className="animate-rise text-3xl md:text-5xl font-serif font-bold text-white mb-5 text-balance">{t.title}</h1>
-          <p className="animate-rise [animation-delay:100ms] text-lg md:text-xl text-slate-300 max-w-3xl mx-auto text-pretty">{t.subtitle}</p>
+          <p className="animate-fade-up text-sm font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-300 mb-3">{t.eyebrow}</p>
+          <h1 className="animate-rise text-3xl md:text-5xl font-serif font-bold text-slate-900 dark:text-white mb-5 text-balance">{t.title}</h1>
+          <p className="animate-rise [animation-delay:100ms] text-lg md:text-xl text-slate-600 dark:text-slate-300 max-w-3xl mx-auto text-pretty">{t.subtitle}</p>
 
           <nav aria-label={t.jumpLabel} className="animate-fade-up [animation-delay:200ms] mt-10">
-            <p className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">{t.jumpLabel}</p>
+            <p className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-3">{t.jumpLabel}</p>
             <ul className="flex flex-wrap justify-center gap-2">
               {ROLES.map((role, i) => (
                 <li key={role.id}>
                   <a
                     href={`#${role.id}`}
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary-600/20 border border-primary-500/30 text-sm font-medium text-primary-100 hover:bg-primary-600/40 transition-colors"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white dark:bg-primary-600/20 border border-primary-200 dark:border-primary-500/30 text-sm font-medium text-slate-700 dark:text-primary-100 hover:bg-primary-50 dark:hover:bg-primary-600/40 transition-colors"
                   >
                     <role.Icon className="w-4 h-4" aria-hidden="true" />
                     {t.roles[i].title}

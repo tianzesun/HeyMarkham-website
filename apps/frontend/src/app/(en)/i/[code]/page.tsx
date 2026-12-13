@@ -73,11 +73,11 @@ export default async function InvitePage({ params }: { params: Promise<{ code: s
           </>
         )}
 
-        {/* Dark, because the store buttons are styled for a dark background, as on the home page */}
-        <div className="mt-10 rounded-2xl bg-slate-900 border border-slate-800 px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
+        {/* Download band, as on the home page */}
+        <div className="mt-10 rounded-2xl bg-primary-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
           <div>
-            <h2 className="text-xl font-semibold text-white mb-1">Get the Hey Markham app</h2>
-            <p className="text-sm text-slate-400">
+            <h2 className="text-xl font-semibold text-slate-900 dark:text-white mb-1">Get the Hey Markham app</h2>
+            <p className="text-sm text-slate-600 dark:text-slate-400">
               {code
                 ? 'Install it, then come back to this page and tap Open in Hey Markham.'
                 : 'Use it as a guest, or sign in to keep your questions and settings.'}

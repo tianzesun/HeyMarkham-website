@@ -110,8 +110,8 @@ export const Header: React.FC = () => {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-[100] border-b bg-slate-900/[0.97] transition-[box-shadow,border-color] duration-300 ${
-        isScrolled ? 'border-slate-700/80 shadow-[0_4px_20px_-5px_rgba(0,0,0,0.25)]' : 'border-transparent'
+      className={`fixed top-0 left-0 right-0 z-[100] border-b bg-white/[0.97] dark:bg-slate-900/[0.97] transition-[box-shadow,border-color] duration-300 ${
+        isScrolled ? 'border-slate-200 dark:border-slate-700/80 shadow-[0_4px_20px_-5px_rgba(15,23,42,0.08)] dark:shadow-[0_4px_20px_-5px_rgba(0,0,0,0.25)]' : 'border-transparent'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -119,7 +119,7 @@ export const Header: React.FC = () => {
           {/* Logo */}
           <Link href={home} className="animate-fade-up flex items-center gap-3 rounded-lg">
             <Image src="/logo.png" alt="" width={36} height={36} priority className="w-9 h-9 rounded-lg" />
-            <span className="text-lg font-bold text-white whitespace-nowrap">
+            <span className="text-lg font-bold text-slate-900 dark:text-white whitespace-nowrap">
               Hey Markham
             </span>
           </Link>
@@ -131,7 +131,7 @@ export const Header: React.FC = () => {
                 key={item.name}
                 href={item.href}
                 aria-current={item.current ? 'page' : undefined}
-                className="animate-fade-up whitespace-nowrap text-sm font-medium text-white hover:text-primary-200 transition-colors"
+                className="animate-fade-up whitespace-nowrap text-sm font-medium text-slate-700 hover:text-primary-600 dark:text-white dark:hover:text-primary-200 transition-colors"
                 style={{ animationDelay: `${index * 0.08}s` }}
               >
                 {item.name}
@@ -164,7 +164,7 @@ export const Header: React.FC = () => {
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               aria-label={isMenuOpen ? t.closeMenu : t.openMenu}
               aria-expanded={isMenuOpen}
-              className="p-2 text-slate-300 hover:text-white transition-colors"
+              className="p-2 text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white transition-colors"
             >
               {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
@@ -179,19 +179,19 @@ export const Header: React.FC = () => {
           inert={!isMenuOpen}
         >
           <div className="overflow-hidden">
-            <nav aria-label={t.navLabel} className="py-4 space-y-1 border-t border-slate-800">
+            <nav aria-label={t.navLabel} className="py-4 space-y-1 border-t border-slate-200 dark:border-slate-800">
               {navigation.map((item) => (
                 <Link
                   key={item.name}
                   href={item.href}
                   aria-current={item.current ? 'page' : undefined}
-                  className="block px-4 py-2.5 text-sm font-medium text-white"
+                  className="block px-4 py-2.5 text-sm font-medium text-slate-800 dark:text-white"
                   onClick={() => setIsMenuOpen(false)}
                 >
                   {item.name}
                 </Link>
               ))}
-              <div className="pt-3 mt-3 border-t border-slate-800">
+              <div className="pt-3 mt-3 border-t border-slate-200 dark:border-slate-800">
                 <a
                   href={LIVE_URL}
                   target="_blank" rel="noopener noreferrer"
