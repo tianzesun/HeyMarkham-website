@@ -25,6 +25,20 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.53',
+    date: '2026-12-12',
+    delivery: 'automatic',
+    title: 'Pick up where you left off',
+    new: [
+      'Signed in with memory on, Home shows the next step of what you were working on; tap it to open it.',
+      'From a saved matter, Continue in chat goes back to the chat it came from.',
+    ],
+    improved: [
+      'My Markham’s button at the top is a simple map pin.',
+      'In the Sage theme, the mic button is a deep green to match.',
+    ],
+  },
+  {
     version: '1.17.52',
     date: '2026-12-12',
     delivery: 'automatic',
