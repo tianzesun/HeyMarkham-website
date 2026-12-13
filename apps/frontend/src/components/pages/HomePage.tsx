@@ -988,37 +988,37 @@ export function HomePage({ locale }: { locale: Locale }) {
         <HeroTryLive locale={locale} />
 
         {/* Positioning: not a search box but an assistant, shown as the three jobs it does */}
-        <section className="py-16 md:py-20 px-6 bg-slate-900 dark:bg-slate-950 border-t border-slate-800">
+        <section className="py-16 md:py-20 px-6 bg-primary-50 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800">
           <div className="max-w-7xl mx-auto">
             <div className="text-center max-w-3xl mx-auto mb-12">
-              <p data-reveal className="text-sm font-semibold uppercase tracking-wider text-primary-300 mb-3">
+              <p data-reveal className="text-sm font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-300 mb-3">
                 {t.pillarsEyebrow}
               </p>
-              <h2 data-reveal className="text-2xl md:text-4xl font-serif font-bold text-white mb-4 text-balance">
+              <h2 data-reveal className="text-2xl md:text-4xl font-serif font-bold text-slate-900 dark:text-white mb-4 text-balance">
                 {t.pillarsTitle}
               </h2>
-              <p data-reveal className="text-lg text-slate-300 text-pretty" style={{ transitionDelay: '0.1s' }}>
+              <p data-reveal className="text-lg text-slate-600 dark:text-slate-300 text-pretty" style={{ transitionDelay: '0.1s' }}>
                 {t.pillarsSubtitle}
               </p>
             </div>
 
             <ol className="grid lg:grid-cols-3 gap-6">
               {t.pillars.map((pillar, i) => (
-                <li data-reveal key={pillar.verb} className="flex flex-col p-6 md:p-8 rounded-2xl bg-slate-800/60 border border-slate-700" style={{ transitionDelay: `${i * 0.1}s` }}>
+                <li data-reveal key={pillar.verb} className="flex flex-col p-6 md:p-8 rounded-2xl bg-white dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700" style={{ transitionDelay: `${i * 0.1}s` }}>
                   <div className="flex items-center gap-3 mb-5">
-                    <span className="w-12 h-12 rounded-xl bg-primary-600/30 text-primary-200 flex items-center justify-center flex-shrink-0">
+                    <span className="w-12 h-12 rounded-xl bg-primary-100 dark:bg-primary-600/30 text-primary-700 dark:text-primary-200 flex items-center justify-center flex-shrink-0">
                       {pillarIcons[i]}
                     </span>
                     <div>
-                      <p className="text-xs font-semibold uppercase tracking-wider text-primary-300">{i + 1}. {pillar.verb}</p>
-                      <h3 className="text-lg font-semibold text-white">{pillar.title}</h3>
+                      <p className="text-xs font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-300">{i + 1}. {pillar.verb}</p>
+                      <h3 className="text-lg font-semibold text-slate-900 dark:text-white">{pillar.title}</h3>
                     </div>
                   </div>
-                  <p className="text-sm text-slate-300 leading-relaxed mb-5">{pillar.description}</p>
+                  <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5">{pillar.description}</p>
                   <ul className="mt-auto space-y-2">
                     {pillar.examples.map(example => (
-                      <li key={example} className="flex gap-2 text-sm text-slate-200">
-                        <CheckCircle2 className="w-4 h-4 mt-0.5 flex-shrink-0 text-green-400" aria-hidden="true" />
+                      <li key={example} className="flex gap-2 text-sm text-slate-700 dark:text-slate-200">
+                        <CheckCircle2 className="w-4 h-4 mt-0.5 flex-shrink-0 text-green-600 dark:text-green-400" aria-hidden="true" />
                         {example}
                       </li>
                     ))}
@@ -1129,12 +1129,12 @@ export function HomePage({ locale }: { locale: Locale }) {
         </section>
 
         {/* Trust Bar */}
-        <section className="py-6 bg-primary-800 dark:bg-primary-950 border-b border-primary-700">
+        <section className="py-6 bg-primary-50 dark:bg-primary-950 border-b border-primary-100 dark:border-primary-700">
           <div className="max-w-7xl mx-auto px-6">
-            <div className="flex flex-wrap justify-center gap-8 text-primary-200 text-sm">
+            <div className="flex flex-wrap justify-center gap-8 text-primary-700 dark:text-primary-200 text-sm">
               {t.trustBar.map(item => (
                 <div key={item} className="flex items-center gap-2">
-                  <ShieldCheck size={18} className="text-green-400" />
+                  <ShieldCheck size={18} className="text-green-600 dark:text-green-400" />
                   <span>{item}</span>
                 </div>
               ))}
@@ -1208,15 +1208,15 @@ export function HomePage({ locale }: { locale: Locale }) {
               })}
             </div>
 
-            {/* Download band, dark because the store buttons are styled for the hero's dark background */}
-            <div data-reveal className="mt-8 rounded-2xl bg-slate-900 border border-slate-800 px-6 py-8 md:px-10 flex flex-col lg:flex-row items-center justify-between gap-6 text-center lg:text-left">
+            {/* Download band: white on the section's light tint, dark in dark mode */}
+            <div data-reveal className="mt-8 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-6 py-8 md:px-10 flex flex-col lg:flex-row items-center justify-between gap-6 text-center lg:text-left">
               <div>
-                <h3 className="text-xl font-semibold text-white mb-1">{t.downloadTitle}</h3>
-                <p className="text-sm text-slate-400">
+                <h3 className="text-xl font-semibold text-slate-900 dark:text-white mb-1">{t.downloadTitle}</h3>
+                <p className="text-sm text-slate-600 dark:text-slate-400">
                   {t.downloadText}
                 </p>
                 {/* The release notes are English-only, so every language links to the same page */}
-                <Link href="/app/releases" className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-primary-300 hover:underline">
+                <Link href="/app/releases" className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-primary-600 dark:text-primary-300 hover:underline">
                   {t.whatsNew.replace('{version}', latestRelease.version)}
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </Link>
@@ -1433,11 +1433,11 @@ export function HomePage({ locale }: { locale: Locale }) {
             </p>
 
             {/* The payoff: the section's own question, answered */}
-            <div data-reveal className="mt-8 rounded-2xl bg-slate-900 dark:bg-slate-800 border border-slate-800 dark:border-slate-700 px-6 py-8 md:px-10 text-center">
-              <h3 className="text-xl md:text-2xl font-serif font-bold text-white mb-2 text-balance">
+            <div data-reveal className="mt-8 rounded-2xl bg-primary-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-6 py-8 md:px-10 text-center">
+              <h3 className="text-xl md:text-2xl font-serif font-bold text-slate-900 dark:text-white mb-2 text-balance">
                 {t.payoffTitle}
               </h3>
-              <p className="text-slate-300 max-w-2xl mx-auto text-sm md:text-base leading-relaxed">
+              <p className="text-slate-600 dark:text-slate-300 max-w-2xl mx-auto text-sm md:text-base leading-relaxed">
                 {t.payoffText}
               </p>
               <div className="mt-6 flex flex-wrap justify-center gap-3">
@@ -1452,7 +1452,7 @@ export function HomePage({ locale }: { locale: Locale }) {
                 </a>
                 <Link
                   href={`${home}#trust`}
-                  className="inline-flex items-center gap-2 px-6 py-3 border border-slate-700 hover:border-slate-500 text-slate-200 rounded-lg font-medium text-sm transition-colors"
+                  className="inline-flex items-center gap-2 px-6 py-3 border border-slate-200 dark:border-slate-700 hover:border-slate-400 dark:hover:border-slate-500 text-slate-700 dark:text-slate-200 rounded-lg font-medium text-sm transition-colors"
                 >
                   {t.seeHowItChecks}
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -1570,18 +1570,18 @@ export function HomePage({ locale }: { locale: Locale }) {
         </section>
 
         {/* Closing pitch for residents, before the municipal contact form */}
-        <section className="py-16 px-6 bg-slate-900 dark:bg-slate-950 border-t border-slate-800">
+        <section className="py-16 px-6 bg-primary-50 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800">
           <div className="max-w-3xl mx-auto text-center">
-            <p data-reveal className="text-sm font-semibold uppercase tracking-wider text-primary-300 mb-3">
+            <p data-reveal className="text-sm font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-300 mb-3">
               {t.closingEyebrow}
             </p>
-            <h2 data-reveal className="text-2xl md:text-4xl font-serif font-bold text-white mb-4 text-balance">
+            <h2 data-reveal className="text-2xl md:text-4xl font-serif font-bold text-slate-900 dark:text-white mb-4 text-balance">
               {t.closingTitle}
             </h2>
-            <p data-reveal className="text-lg text-slate-300 text-pretty" style={{ transitionDelay: '0.1s' }}>
+            <p data-reveal className="text-lg text-slate-600 dark:text-slate-300 text-pretty" style={{ transitionDelay: '0.1s' }}>
               {t.closingText}
             </p>
-            <p data-reveal className="mt-4 text-lg font-medium text-primary-300" style={{ transitionDelay: '0.2s' }}>
+            <p data-reveal className="mt-4 text-lg font-medium text-primary-600 dark:text-primary-300" style={{ transitionDelay: '0.2s' }}>
               {t.closingTagline}
             </p>
             <div data-reveal className="mt-7 flex flex-wrap justify-center gap-3" style={{ transitionDelay: '0.3s' }}>
@@ -1596,7 +1596,7 @@ export function HomePage({ locale }: { locale: Locale }) {
               </a>
               <Link
                 href={`${home}#contact`}
-                className="inline-flex items-center gap-2 px-6 py-3 border border-slate-700 hover:border-slate-500 text-slate-200 rounded-lg font-medium text-sm transition-colors"
+                className="inline-flex items-center gap-2 px-6 py-3 border border-slate-200 dark:border-slate-700 hover:border-slate-400 dark:hover:border-slate-500 text-slate-700 dark:text-slate-200 rounded-lg font-medium text-sm transition-colors"
               >
                 {t.closingContact}
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -1634,19 +1634,19 @@ export function HomePage({ locale }: { locale: Locale }) {
         </section>
 
         {/* Contact Section */}
-        <section id="contact" className="surface-blue py-16 md:py-20 px-6 bg-primary-700 dark:bg-primary-900">
+        <section id="contact" className="surface-blue py-16 md:py-20 px-6 bg-primary-50 dark:bg-primary-900">
           <div className="max-w-5xl mx-auto">
             <div className="text-center mb-12">
-              <p className="text-sm font-semibold uppercase tracking-wider text-primary-200 mb-3">
+              <p className="text-sm font-semibold uppercase tracking-wider text-primary-700 dark:text-primary-200 mb-3">
                 {t.contactEyebrow}
               </p>
-              <h2 data-reveal className="text-2xl md:text-3xl font-serif font-bold text-white mb-4 text-balance">
+              <h2 data-reveal className="text-2xl md:text-3xl font-serif font-bold text-slate-900 dark:text-white mb-4 text-balance">
                 {t.contactTitle}
               </h2>
-              <p data-reveal className="text-primary-100" style={{ transitionDelay: '0.1s' }}>
+              <p data-reveal className="text-slate-700 dark:text-primary-100" style={{ transitionDelay: '0.1s' }}>
                 {t.contactSubtitle}
               </p>
-              <p className="mt-3 text-sm text-primary-200">
+              <p className="mt-3 text-sm text-primary-700 dark:text-primary-200">
                 {t.contactResidents}
               </p>
             </div>
@@ -1655,18 +1655,18 @@ export function HomePage({ locale }: { locale: Locale }) {
               {/* Contact Info */}
               <div data-reveal className="space-y-8">
                 <div className="text-left">
-                  <h3 className="text-xl font-bold text-white mb-4">{t.whyTitle}</h3>
+                  <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-4">{t.whyTitle}</h3>
                   <div className="space-y-4">
                     {t.why.map((reason, i) => {
                       const Icon = whyIcons[i];
                       return (
                         <div key={reason.title} className="flex gap-4">
-                          <div className="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center flex-shrink-0">
-                            <Icon className="w-5 h-5 text-primary-200" />
+                          <div className="w-10 h-10 bg-white dark:bg-white/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <Icon className="w-5 h-5 text-primary-700 dark:text-primary-200" />
                           </div>
                           <div>
-                            <h4 className="text-white font-medium">{reason.title}</h4>
-                            <p className="text-primary-200 text-sm">{reason.description}</p>
+                            <h4 className="text-slate-900 dark:text-white font-medium">{reason.title}</h4>
+                            <p className="text-primary-700 dark:text-primary-200 text-sm">{reason.description}</p>
                           </div>
                         </div>
                       );
@@ -1675,15 +1675,15 @@ export function HomePage({ locale }: { locale: Locale }) {
                 </div>
 
                 <div className="pt-6">
-                  <h3 className="text-xl font-bold text-white mb-4">{t.getInTouchTitle}</h3>
+                  <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-4">{t.getInTouchTitle}</h3>
                   <div className="space-y-3">
-                    <div className="flex items-center gap-3 text-primary-200">
+                    <div className="flex items-center gap-3 text-primary-700 dark:text-primary-200">
                       <Mail className="w-5 h-5" />
-                      <a href="mailto:contact@aydenait.com" className="hover:text-white transition-colors">contact@aydenait.com</a>
+                      <a href="mailto:contact@aydenait.com" className="hover:text-slate-900 dark:hover:text-white transition-colors">contact@aydenait.com</a>
                     </div>
-                    <div className="flex items-center gap-3 text-primary-200">
+                    <div className="flex items-center gap-3 text-primary-700 dark:text-primary-200">
                       <Phone className="w-5 h-5" />
-                      <a href="tel:+12898599523" className="hover:text-white transition-colors">289-859-9523</a>
+                      <a href="tel:+12898599523" className="hover:text-slate-900 dark:hover:text-white transition-colors">289-859-9523</a>
                     </div>
                   </div>
                 </div>

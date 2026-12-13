@@ -13,8 +13,8 @@ html {
     outline-offset: 2px;
   }
 
-  /* On the deep blue sections (primary-700 and darker) the default outline drops to 2:1; a light one keeps 5:1+ */
-  .surface-blue :focus-visible {
+  /* On the deep blue sections (dark theme only) the default outline drops to 2:1; a light one keeps 5:1+ */
+  .dark .surface-blue :focus-visible {
     outline-color: theme('colors.primary.200');
   }
 

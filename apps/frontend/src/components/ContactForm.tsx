@@ -77,10 +77,11 @@ type Status =
   | { state: 'error'; message: string; field: ContactField | null };
 
 // Same treatment for every field; the invalid one gets a red border and points at the error.
-// A deeper fill than the panel keeps the placeholder above 4.5:1 and apart from typed (white) text.
+// Light: white fields on the white panel. Dark: a deeper fill than the panel keeps the placeholder
+// above 4.5:1 and apart from typed (white) text.
 const field = (invalid: boolean) =>
-  `w-full px-4 py-3 bg-primary-900/30 border rounded-lg text-white placeholder-primary-200 focus:outline-none focus:ring-2 focus:ring-white/60 transition-[border-color,box-shadow] ${
-    invalid ? 'border-red-300' : 'border-white/25'
+  `w-full px-4 py-3 bg-white dark:bg-primary-900/30 border rounded-lg text-slate-900 dark:text-white placeholder-slate-500 dark:placeholder-primary-200 focus:outline-none focus:ring-2 focus:ring-primary-500/40 dark:focus:ring-white/60 transition-[border-color,box-shadow] ${
+    invalid ? 'border-red-500 dark:border-red-300' : 'border-slate-300 dark:border-white/25'
   }`;
 
 export const ContactForm = ({ locale }: { locale: Locale }) => {
@@ -133,7 +134,7 @@ export const ContactForm = ({ locale }: { locale: Locale }) => {
             setIsSubmitting(false);
           }
         }}
-        className="space-y-5 bg-white/10 p-6 rounded-xl border border-white/20"
+        className="space-y-5 bg-white dark:bg-white/10 p-6 rounded-xl border border-slate-200 dark:border-white/20"
       >
         {/* Spam trap: hidden from people and screen readers, but bots fill it in */}
         <div className="absolute -left-[9999px] w-px h-px overflow-hidden" aria-hidden="true">
@@ -141,7 +142,7 @@ export const ContactForm = ({ locale }: { locale: Locale }) => {
           <input type="text" id="contact_hp" name="contact_hp" tabIndex={-1} autoComplete="off" />
         </div>
         <div>
-          <label htmlFor="name" className="block text-sm font-medium text-primary-100 mb-2">
+          <label htmlFor="name" className="block text-sm font-medium text-slate-700 dark:text-primary-100 mb-2">
             {t.name}
           </label>
           <input
@@ -158,7 +159,7 @@ export const ContactForm = ({ locale }: { locale: Locale }) => {
           />
         </div>
         <div>
-          <label htmlFor="email" className="block text-sm font-medium text-primary-100 mb-2">
+          <label htmlFor="email" className="block text-sm font-medium text-slate-700 dark:text-primary-100 mb-2">
             {t.email}
           </label>
           <input
@@ -175,7 +176,7 @@ export const ContactForm = ({ locale }: { locale: Locale }) => {
         </div>
 
         <div>
-          <label htmlFor="subject" className="block text-sm font-medium text-primary-100 mb-2">
+          <label htmlFor="subject" className="block text-sm font-medium text-slate-700 dark:text-primary-100 mb-2">
             {t.subject}
           </label>
           <input
@@ -192,7 +193,7 @@ export const ContactForm = ({ locale }: { locale: Locale }) => {
         </div>
 
         <div>
-          <label htmlFor="message" className="block text-sm font-medium text-primary-100 mb-2">
+          <label htmlFor="message" className="block text-sm font-medium text-slate-700 dark:text-primary-100 mb-2">
             {t.message}
           </label>
           <textarea
@@ -212,7 +213,7 @@ export const ContactForm = ({ locale }: { locale: Locale }) => {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full flex items-center justify-center gap-2 px-6 py-3 bg-white hover:bg-primary-50 text-primary-700 rounded-lg font-medium transition-all shadow-lg hover:shadow-xl disabled:opacity-60 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-4 focus-visible:ring-white/50"
+            className="w-full flex items-center justify-center gap-2 px-6 py-3 bg-primary-600 hover:bg-primary-700 text-white dark:bg-white dark:hover:bg-primary-50 dark:text-primary-700 rounded-lg font-medium transition-all shadow-lg hover:shadow-xl disabled:opacity-60 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-300 dark:focus-visible:ring-white/50"
           >
             {isSubmitting ? t.sending : t.send}
             <ArrowRight size={18} aria-hidden="true" />
@@ -224,16 +225,16 @@ export const ContactForm = ({ locale }: { locale: Locale }) => {
           <p
             id="contact-error"
             role="alert"
-            className="flex items-start gap-2 rounded-lg border border-red-300/50 bg-red-950/40 px-4 py-3 text-sm text-red-100"
+            className="flex items-start gap-2 rounded-lg border border-red-200 dark:border-red-300/50 bg-red-50 dark:bg-red-950/40 px-4 py-3 text-sm text-red-800 dark:text-red-100"
           >
             <AlertCircle className="w-4 h-4 mt-0.5 flex-shrink-0" aria-hidden="true" />
             <span className="break-words min-w-0">{status.message}</span>
           </p>
         ) : (
           <div role="status" aria-live="polite" className="text-center text-sm min-h-[20px]">
-            {status.state === 'idle' && <p className="text-primary-100">{t.idle}</p>}
+            {status.state === 'idle' && <p className="text-slate-700 dark:text-primary-100">{t.idle}</p>}
             {status.state === 'success' && (
-              <p className="inline-flex items-center gap-2 text-green-200">
+              <p className="inline-flex items-center gap-2 text-green-700 dark:text-green-200">
                 <CheckCircle2 className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
                 {t.success}
               </p>
