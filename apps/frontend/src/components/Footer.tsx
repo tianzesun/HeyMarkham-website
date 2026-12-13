@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Mic } from 'lucide-react';
+import Image from 'next/image';
 import { LIVE_URL } from '../lib/links';
 import { localeOf, localisePath, type Locale } from '../lib/i18n';
 import { NewTabHint } from './NewTabHint';
@@ -105,9 +105,7 @@ export const Footer: React.FC = () => {
           {/* Company */}
           <div>
             <div className="flex items-center gap-2 mb-4">
-              <div className="w-8 h-8 bg-primary-600 rounded-lg flex items-center justify-center" aria-hidden="true">
-                <Mic className="text-white" size={16} />
-              </div>
+              <Image src="/logo.png" alt="" width={32} height={32} className="w-8 h-8 rounded-lg" />
               <span className="font-bold text-slate-900 dark:text-white">Hey Markham</span>
             </div>
             <p className="text-sm text-slate-500 dark:text-slate-400">
