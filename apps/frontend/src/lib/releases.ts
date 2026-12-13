@@ -25,6 +25,15 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.56',
+    date: '2026-12-13',
+    delivery: 'automatic',
+    title: 'Three new dark themes',
+    new: [
+      'Three new dark themes in Settings: Dracula, Nord and Monokai, each with its own colours and accent.',
+    ],
+  },
+  {
     version: '1.17.55',
     date: '2026-12-13',
     delivery: 'automatic',
