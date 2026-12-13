@@ -16,6 +16,8 @@ Two primary audiences, given equal weight:
 Secondary audiences, each with its own surface:
 
 - **Merchants and their customers**: `/m/<code>` till QR pages and printable posters showing app-only deals.
+- **Merchant staff**: `/till`, used at the counter to check and redeem residents' deal codes, in English or Chinese. Not indexed.
+- **Residents arriving from a seasonal campaign**: `/winter` (English and Chinese), a winter landing page reached from campaign links such as `/get?c=…_winter`.
 - **Job applicants**: `/careers`, where applications are emailed through Resend and nothing is stored on the site.
 - **Existing app users**: `/app/*` release notes, support, privacy, terms, account deletion and the Community Journey, `/i/<code>` invites.
 
@@ -52,6 +54,7 @@ The website explains what Hey Markham does, links to the live assistant, drives 
 - **Claims match releases.** Every feature claim must match a release note in `src/lib/releases.ts` or the app and API code.
 - Made by Aydenait Solutions, a Toronto-based AI company.
 - Voice: plain and concrete. Specific everyday tasks ("Missed blue box pickup? Tells you it's Miller Waste now"), not abstract benefits.
+- Copy is minimal. The six UI copy and layout rules in `CLAUDE.md` (set by the product owner, December 2026) are binding on every page and screen, in every language.
 
 ## Evidence on Hand
 

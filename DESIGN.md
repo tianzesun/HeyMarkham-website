@@ -1,0 +1,311 @@
+---
+name: Hey Markham
+description: A city life assistant for Markham residents, with its sources shown.
+colors:
+  counter-slate: "#486581"
+  counter-slate-deep: "#334e68"
+  counter-slate-soft: "#829ab1"
+  counter-slate-ring: "#9fb3c8"
+  counter-slate-haze: "#bcccdc"
+  counter-slate-mist: "#f0f4f8"
+  counter-slate-ink: "#102a43"
+  counter-slate-night: "#0a1929"
+  paper: "#ffffff"
+  paper-tint: "#f8fafc"
+  rule: "#e2e8f0"
+  rule-strong: "#cbd5e1"
+  ink-faint: "#64748b"
+  ink-muted: "#475569"
+  ink-body: "#334155"
+  ink: "#0f172a"
+  night-raised: "#1e293b"
+  night-panel: "#0f172a"
+  night: "#020617"
+  done-green: "#15803d"
+  stop-red: "#b91c1c"
+  stop-red-edge: "#ef4444"
+  caution-amber: "#b45309"
+typography:
+  display:
+    fontFamily: "Source Sans 3, system-ui, sans-serif"
+    fontSize: "3.75rem"
+    fontWeight: 700
+    lineHeight: 1.25
+  headline:
+    fontFamily: "Merriweather, Georgia, serif"
+    fontSize: "2.25rem"
+    fontWeight: 700
+    lineHeight: 1.25
+  title:
+    fontFamily: "Merriweather, Georgia, serif"
+    fontSize: "1.875rem"
+    fontWeight: 700
+    lineHeight: 1.2
+  lead:
+    fontFamily: "Source Sans 3, system-ui, sans-serif"
+    fontSize: "1.25rem"
+    fontWeight: 400
+    lineHeight: 1.5
+  body:
+    fontFamily: "Source Sans 3, system-ui, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 400
+    lineHeight: 1.625
+  body-sm:
+    fontFamily: "Source Sans 3, system-ui, sans-serif"
+    fontSize: "0.875rem"
+    fontWeight: 400
+    lineHeight: 1.43
+  label:
+    fontFamily: "Source Sans 3, system-ui, sans-serif"
+    fontSize: "0.875rem"
+    fontWeight: 600
+    lineHeight: 1.43
+    letterSpacing: "0.05em"
+rounded:
+  sm: "8px"
+  md: "12px"
+  lg: "16px"
+  full: "9999px"
+spacing:
+  gutter: "24px"
+  card: "24px"
+  card-lg: "32px"
+  header: "64px"
+  section: "64px"
+  section-lg: "80px"
+components:
+  button-primary:
+    backgroundColor: "{colors.counter-slate}"
+    textColor: "{colors.paper}"
+    rounded: "{rounded.sm}"
+    padding: "12px 24px"
+  button-primary-hover:
+    backgroundColor: "{colors.counter-slate-deep}"
+  button-hero:
+    backgroundColor: "{colors.counter-slate}"
+    textColor: "{colors.paper}"
+    rounded: "{rounded.full}"
+    padding: "16px 32px"
+  button-hero-hover:
+    backgroundColor: "{colors.counter-slate-deep}"
+  button-secondary:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.ink-body}"
+    rounded: "{rounded.sm}"
+    padding: "12px 24px"
+  button-secondary-hover:
+    backgroundColor: "{colors.paper-tint}"
+  chip-example:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.ink-body}"
+    rounded: "{rounded.full}"
+    padding: "6px 12px"
+  badge:
+    backgroundColor: "{colors.counter-slate-mist}"
+    textColor: "{colors.counter-slate-deep}"
+    typography: "{typography.body-sm}"
+    rounded: "{rounded.full}"
+    padding: "2px 10px"
+  card:
+    backgroundColor: "{colors.paper}"
+    rounded: "{rounded.lg}"
+    padding: "{spacing.card}"
+  card-tinted:
+    backgroundColor: "{colors.paper-tint}"
+    rounded: "{rounded.lg}"
+    padding: "{spacing.card}"
+  icon-tile:
+    backgroundColor: "{colors.counter-slate-mist}"
+    textColor: "{colors.counter-slate}"
+    rounded: "{rounded.sm}"
+    size: "40px"
+  input:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.sm}"
+    padding: "12px 16px"
+  tooltip:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.paper}"
+    typography: "{typography.body-sm}"
+    rounded: "{rounded.sm}"
+    padding: "8px 12px"
+    width: "256px"
+  chat-bubble-resident:
+    backgroundColor: "{colors.counter-slate-deep}"
+    textColor: "{colors.paper}"
+    rounded: "{rounded.lg}"
+    padding: "12px 16px"
+  chat-bubble-answer:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.lg}"
+    padding: "12px 16px"
+  nav-header:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.ink-body}"
+    height: "{spacing.header}"
+---
+
+# Design System: Hey Markham
+
+## Overview
+
+**Creative North Star: "The Front Counter"**
+
+Hey Markham looks like a good service counter: calm, well lit, one clear next step, and someone who will tell you which counter to go to when it isn't this one. A resident walks up with a question about their pickup day or a parking ticket. The answer comes first, its sources sit beside it, and the next step is a single filled button. Nothing competes for attention, because the people at this counter include Chinese-speaking seniors, busy parents and municipal staff judging whether it can be trusted.
+
+The palette is one quiet blue-grey (Counter Slate) on white and slate, with no second brand colour. Headings are set in Merriweather and everything else in Source Sans 3: the serif gives the page the steadiness of a printed notice, and the sans keeps it easy to read in English, French and Chinese. The shapes are friendly rather than official. Pill-shaped example chips, a pill on the hero's main button, chat bubbles with one tight corner and softly rounded cards make it feel approachable, while thin borders keep it orderly. Surfaces stay flat. Structure comes from borders and tinted bands, and a shadow means something sits above the page.
+
+Dark mode is a full theme, not an afterthought. Every surface has a dark pairing, set with Tailwind's `dark:` class, and the saved or system theme is applied before first paint.
+
+This is not a glossy AI startup. No purple-blue gradients, glowing orbs, sparkle-heavy hero sections or "magic" styling. It is also never mistaken for an official City of Markham page.
+
+**Key Characteristics:**
+- One brand colour, Counter Slate, used for actions, links and small labels; everything else is white and slate.
+- Merriweather bold headings over Source Sans 3 text.
+- Friendly shapes: pills for chips and the hero action, chat bubbles, 16px card corners.
+- Flat surfaces with 1px slate borders; shadows only for raised or featured things.
+- Light and dark themes are equal, with matching pairs on every surface.
+- Calm motion: content rises 12–20px into place, with reduced-motion fallbacks that fade instead.
+
+## Colors
+
+A single muted blue-grey on white and cool slate, with green, red and amber used only to report a state.
+
+### Primary
+- **Counter Slate** (`counter-slate`): the one action colour. Filled buttons, links, section eyebrows, icons inside icon tiles, the hero headline's second line. In dark mode, links and eyebrows step up to **Counter Slate Soft** (`counter-slate-soft`) or the haze shade so they stay readable on slate-950.
+- **Counter Slate Deep** (`counter-slate-deep`): hover and pressed state for filled buttons; the resident's chat bubble; eyebrows on the tinted contact band.
+- **Counter Slate Mist** (`counter-slate-mist`): the light tint behind feature bands, the contact section, icon tiles, badges and the hero gradient.
+- **Counter Slate Haze** (`counter-slate-haze`) and **Ring** (`counter-slate-ring`): text selection, borders on tinted pills, and the 4px focus ring on buttons.
+- **Counter Slate Ink / Night** (`counter-slate-ink`, `counter-slate-night`): the deep blue surfaces in dark mode only (the contact band, the hero badge), marked with `.surface-blue` so focus outlines switch to the haze shade there.
+
+### Neutral
+- **Paper** (`paper`) and **Paper Tint** (`paper-tint`): page background and the alternate band and tinted card fill.
+- **Rule** (`rule`) and **Rule Strong** (`rule-strong`): 1px borders on cards, the header, the footer and section joins; the stronger rule edges form fields and secondary buttons.
+- **Ink** (`ink`): headings and primary text. **Ink Body** (`ink-body`) for nav links and chips, **Ink Muted** (`ink-muted`) for leads and supporting text, **Ink Faint** (`ink-faint`) for footer links, metadata and the ⓘ icon.
+- **Night** (`night`), **Night Panel** (`night-panel`), **Night Raised** (`night-raised`): the dark theme's page, panel and raised-card surfaces, with slate-700/800 borders.
+
+### Status
+- **Done Green** (`done-green`): success messages and confirmed states.
+- **Stop Red** (`stop-red`, edge `stop-red-edge`): form errors; an invalid field gets the red edge and is described by its error message.
+- **Caution Amber** (`caution-amber`): warnings, with a pale amber fill.
+
+### Named Rules
+**The One Counter Rule.** Counter Slate is the only brand colour. The warm taupe `accent` scale in `tailwind.config.ts` is not part of the system; don't use it.
+
+**The Status Is Not Decoration Rule.** Green, red and amber appear only when they report a real state (sent, invalid, needs attention), never as accents for variety.
+
+## Typography
+
+**Display Font:** Source Sans 3 (with system-ui, sans-serif)
+**Heading Font:** Merriweather, bold only (with Georgia, serif)
+**Body Font:** Source Sans 3 (with system-ui, sans-serif)
+
+**Character:** Merriweather's sturdy serif gives headings the weight of a printed public notice; Source Sans 3 is plain, open and legible at small sizes and across languages. Only Merriweather 700 is loaded, so every serif on the site is a bold heading.
+
+### Hierarchy
+- **Display** (Source Sans 3 700, 2.25rem → 3.75rem from `md`, line-height 1.25): the home hero headline only, with its second line in Counter Slate.
+- **Headline** (Merriweather 700, 1.875rem → 2.25rem, up to 3rem on About): page titles (`h1`) on About, Careers, answers and the winter page.
+- **Title** (Merriweather 700, 1.5rem → 1.875rem, 2.25rem on the bands that open and close the home page): section headings, with `text-balance`.
+- **Lead** (Source Sans 3 400, 1.125rem → 1.25rem): the line under a page title or section heading, when it carries content.
+- **Body** (Source Sans 3 400, 1rem, line-height 1.625): running text; answer bodies run at 1.125rem. Reading columns are capped at `max-w-3xl` (48rem).
+- **Body Small** (0.875rem): the default for cards, nav, footer, forms and metadata; the most used size on the site.
+- **Label / Eyebrow** (Source Sans 3 600, 0.875rem, uppercase, letter-spacing 0.05em): the small label above a section title, in Counter Slate; 0.75rem inside cards.
+
+### Named Rules
+**The Serif Means Heading Rule.** Merriweather is for headings only, and only in bold. Body copy, buttons, labels and numbers are always Source Sans 3.
+
+**The Small-Sizes-Carry-Content Rule.** 0.875rem is the working size for UI text, so keep it at Ink Muted or darker on light surfaces (slate-400 or lighter in dark mode) to stay at WCAG AA contrast.
+
+## Layout
+
+The site shell is a fixed 64px header over a centred `max-w-7xl` (80rem) container with 16 / 24 / 32px gutters at phone / `sm` / `lg`. Home page sections are full-width bands with 64px vertical padding (80px from `md`) and 24px side padding, alternating Paper, Paper Tint and Counter Slate Mist (slate-950, slate-900 and the deep blue in dark mode) and joined by a 1px rule. A section's eyebrow, title and lead sit centred in `max-w-3xl`; its content below goes to `max-w-5xl`–`max-w-7xl` in 2–4 column grids that fall to one column on phones. Reading pages (answers, winter, legal, support) are a single `max-w-3xl` column.
+
+Breakpoints are Tailwind's defaults (640 / 768 / 1024 / 1280px). Desktop navigation appears at 1024px, or at 1280px for French, whose longer labels need the room. Below that the header shows a menu button that opens a full-width panel.
+
+Every page ends the same way: the one line saying when it was checked or updated, with an ⓘ, then the site footer carrying the independence notice once.
+
+### Named Rules
+**The Once At The Foot Rule.** The independence notice and "last checked/updated" appear once per page, at the bottom, never per section (see CLAUDE.md).
+
+## Elevation & Depth
+
+Flat by default. Cards and panels sit on the page with a 1px Rule border and a fill one step off the background; bands are separated by tint and a 1px rule, not by shadow. Shadows mark something that floats or that you should look at first.
+
+### Shadow Vocabulary
+- **Button rest** (`shadow-sm`): filled header and call-to-action buttons, paired with a 2px hover lift.
+- **Header on scroll** (`box-shadow: 0 4px 20px -5px rgba(15,23,42,0.08)`, `rgba(0,0,0,0.25)` in dark): the fixed header gains this soft shadow and a 1px rule only after the page scrolls under it.
+- **Hero action** (`shadow-lg` tinted Counter Slate at 25%): the one pill button in the home hero.
+- **Floating** (`shadow-lg` / `shadow-xl`): the language menu, the ⓘ tooltip, the example chat panel and the featured card in a row of options.
+
+### Named Rules
+**The Flat-By-Default Rule.** A card at rest has a border, not a shadow. Add a shadow only when the element floats above the page or is the one featured choice in its row.
+
+## Shapes
+
+Friendly, rounded and consistent. Four corners cover everything: 8px for buttons, fields, icon tiles, the tooltip and logo; 12px for menus and the buttons on reading and till pages; 16px for cards, panels and chat bubbles; and full pills for example chips, badges, step numbers, the hero action and some store and share buttons. Chat bubbles tighten one corner to 2px on the speaker's side (top right for the resident, top left for the answer). Borders are 1px slate; a featured card uses a 2px Counter Slate border. Icons are Lucide line icons at 16–20px, set in 36–40px icon tiles inside cards.
+
+### Named Rules
+**The Pill Means Invitation Rule.** Pills are for things a resident can try or recognise at a glance (example questions, badges, the hero's "try it" action). Working buttons in forms and panels keep the 8–12px corner.
+
+## Components
+
+### Buttons
+Friendly and direct. Each label is the action it performs ("Get snow alerts", "Check code").
+- **Shape:** gently rounded (8px); 12px on reading and till pages.
+- **Primary:** Counter Slate fill, white Source Sans 3 500–600 text, 12px × 24px padding (10px × 20px in the header), `shadow-sm`.
+- **Hover / Focus:** fill deepens to Counter Slate Deep and the button lifts 2px (no lift under reduced motion); keyboard focus shows a 4px Counter Slate Ring.
+- **Hero:** a full pill, 16px × 32px, 1.125rem semibold, with an up-right arrow when it opens the live assistant in a new tab.
+- **Secondary:** white with a Rule Strong border and Ink Body text; hover fills Paper Tint. Used for "Cancel" and "Scan again" on the till page and the language switcher.
+- **Store buttons:** live badges are black with a white store name; a store not yet listed shows a dashed-border "Coming soon" badge that isn't a link.
+
+### Chips
+- **Example chips:** white pills with a 1px Rule border and Ink Body text, listing real questions under the hero. They are a list, not buttons.
+- **Badges:** small Counter Slate Mist pills with Counter Slate Deep text for short status, such as "Latest" on the release notes.
+
+### Cards / Containers
+- **Corner Style:** 16px.
+- **Background:** Paper on tinted bands, Paper Tint on white bands; Night Raised at 60% or Night Panel in dark mode.
+- **Shadow Strategy:** none at rest (see Elevation); the featured card in a set gets a 2px Counter Slate border and `shadow-xl`.
+- **Border:** 1px Rule (slate-700/800 in dark).
+- **Internal Padding:** 24px, 32px from `md` on the larger feature cards.
+
+### Inputs / Fields
+- **Style:** white fill, 1px Rule Strong border, 8px corners, 12px × 16px padding, slate-500 placeholder. Labels sit above in Body Small 500.
+- **Focus:** a 2px Counter Slate ring at 40% (white at 60% on the dark blue band).
+- **Error:** the border turns Stop Red Edge and the field is described by its error message.
+
+### Navigation
+- **Header:** fixed, 64px, 97% white (slate-900 in dark). Logo and wordmark on the left; Body Small 500 links in Ink Body that turn Counter Slate on hover; theme toggle, language switcher and one primary button on the right.
+- **Mobile:** a menu button opens a full-width panel of stacked links with the primary button at the bottom; the panel's height animates, and under reduced motion it only fades.
+- **Footer:** a four-column link grid (two on phones) on Paper with a top rule, Body Small links in Ink Faint that turn Counter Slate on hover, and the independence notice once at the foot.
+
+### ⓘ Info Tip (signature)
+The one place for explanations (rule 6 in CLAUDE.md). A 24px round button with a 16px Lucide info icon in Ink Faint; on hover, focus or tap it opens a 256px Ink tooltip (Body Small, white, 8px corners, `shadow-lg`) above the icon, nudged in from the screen edge. It always sits outside a `<label>`. Component: `apps/frontend/src/components/InfoTip.tsx`.
+
+### Chat Example (signature)
+A 16px-corner Paper Tint panel with `shadow-xl` holding a real exchange: the resident's message in a Counter Slate Deep bubble on the right, and the answer in a bordered white bubble on the left with its official source underneath. It shows how the product works rather than describing it.
+
+### Section Eyebrow
+Uppercase Label in Counter Slate above a Merriweather section title. It names the section in two or three words and never repeats the title.
+
+## Do's and Don'ts
+
+### Do:
+- **Do** use Counter Slate for every action and link, and keep each area to one filled button.
+- **Do** set every heading in Merriweather 700 and everything else in Source Sans 3.
+- **Do** give every light surface its dark pairing, and check both themes.
+- **Do** use 1px slate borders and tinted bands for structure; keep cards flat at rest.
+- **Do** keep reading columns within `max-w-3xl` and check layouts in English, French and Chinese; French needs the wider breakpoint for navigation.
+- **Do** keep movement calm (12–20px rises, a 2px hover lift, `cubic-bezier(0.22, 1, 0.36, 1)`) and give it a reduced-motion version that fades instead.
+- **Do** put any necessary explanation in the ⓘ Info Tip.
+
+### Don't:
+- **Don't** use the warm taupe `accent` scale or introduce a second brand colour.
+- **Don't** drift toward a glossy AI startup look: no purple-blue gradients, glowing orbs, sparkle-heavy heroes or "magic" styling. The hero's faint radial glow and dot grid are the ceiling.
+- **Don't** borrow City of Markham colours, crest-like marks or page layouts, or anything that implies endorsement.
+- **Don't** add a resting shadow to ordinary cards, or stack shadows to create hierarchy.
+- **Don't** use Merriweather for body text, buttons or labels, or load other Merriweather weights.
+- **Don't** add explanatory lines under headings, cards or fields, or a subtitle that restates the title (see CLAUDE.md).
