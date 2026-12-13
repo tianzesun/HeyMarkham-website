@@ -25,6 +25,17 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.58',
+    date: '2026-12-13',
+    delivery: 'automatic',
+    title: 'One look across every page',
+    improved: [
+      'Cards on every page now share the home screen’s look, with a soft edge and shadow.',
+      'Icons sit on lighter tiles of their own colour, as on the home screen, and stay easy to see in every theme.',
+      'Highlights follow the theme you chose, so a theme looks the same from page to page.',
+    ],
+  },
+  {
     version: '1.17.57',
     date: '2026-12-13',
     delivery: 'automatic',
