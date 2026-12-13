@@ -25,6 +25,25 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.55',
+    date: '2026-12-13',
+    delivery: 'automatic',
+    title: 'Four new themes',
+    new: [
+      'Four new themes in Settings: Catppuccin, Rosé Pine, Gruvbox and Solarized, each with its own accent colour.',
+    ],
+    improved: [
+      'Home has a lighter, calmer look: softer cards, frosted quick questions that fade out at the edge, and a glassier question bar.',
+      'In the Forest theme, Home’s cards and question bar are layered glass, with a green mic.',
+      '“Feels like” and today’s high and low are larger and darker, easier to read in bright sun.',
+      'In Inbox, messages you’ve read have a lighter title, so unread ones stand out.',
+    ],
+    fixed: [
+      'After Try again, a saved matter that loads no longer shows “Something went wrong” under it.',
+      'Spoken bus times say “in 1 minute”, not “in 1 minutes”.',
+    ],
+  },
+  {
     version: '1.17.54',
     date: '2026-12-13',
     delivery: 'automatic',
