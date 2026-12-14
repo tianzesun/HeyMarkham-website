@@ -28,7 +28,12 @@ export const releases: Release[] = [
     version: '1.17.60',
     date: '2026-12-13',
     delivery: 'automatic',
-    title: 'Services and My Markham, tidied',
+    title: 'Answers that remember for you',
+    new: [
+      'Under an answer that used your saved ward, “Not Ward 3?” lets you fix or forget it in one tap.',
+      'When you mention your ward, Hey Markham can offer to remember it. Nothing is kept unless you say yes.',
+      'Hey Markham can suggest marking a step done in something you’re working on, and Continue on Home picks up your next step.',
+    ],
     improved: [
       'Services and My Markham now match the look of every other page.',
       'On Android, the last card on these pages no longer sits under the navigation bar.',
