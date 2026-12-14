@@ -25,6 +25,16 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.60',
+    date: '2026-12-13',
+    delivery: 'automatic',
+    title: 'Services and My Markham, tidied',
+    improved: [
+      'Services and My Markham now match the look of every other page.',
+      'On Android, the last card on these pages no longer sits under the navigation bar.',
+    ],
+  },
+  {
     version: '1.17.59',
     date: '2026-12-13',
     delivery: 'automatic',
