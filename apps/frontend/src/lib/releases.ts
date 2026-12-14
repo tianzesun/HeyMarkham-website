@@ -25,6 +25,16 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.61',
+    date: '2026-12-13',
+    delivery: 'automatic',
+    title: 'Clearer Services icons',
+    improved: [
+      'In Services, My Markham has a single, cleaner icon: a house with a pin.',
+      'The School bus shortcut’s icon is a little bigger, so all four shortcuts look the same weight.',
+    ],
+  },
+  {
     version: '1.17.60',
     date: '2026-12-13',
     delivery: 'automatic',
