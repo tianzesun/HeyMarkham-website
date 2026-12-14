@@ -25,6 +25,19 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.63',
+    date: '2026-12-14',
+    delivery: 'automatic',
+    title: 'More small fixes',
+    fixed: [
+      'A suggestion under an answer that you already answered in Memory no longer says “Kept in Memory”. It says it’s no longer there.',
+      'When an answer offers both a suggestion and to remember your ward, both now show.',
+      'Next bus: “Your home address wasn’t found” stays on screen instead of turning back into a loading spinner every few minutes.',
+      'A reminder you just deleted no longer comes back when the list refreshes.',
+      'On iPhone, the memory file you export is removed even if sharing doesn’t go through.',
+    ],
+  },
+  {
     version: '1.17.62',
     date: '2026-12-13',
     delivery: 'automatic',
