@@ -25,6 +25,20 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.62',
+    date: '2026-12-13',
+    delivery: 'automatic',
+    title: 'Small fixes across the app',
+    fixed: [
+      'Next bus: after a failure, Try again now shows it’s loading instead of the same message, and two buses leaving at the same minute in different directions both show.',
+      'Home updates show the right date in Markham, whatever your phone’s settings.',
+      'Opening a reminder that has been deleted now says so, with a button back to your reminders.',
+      'The Reminders list is up to date when you come back from a reminder you changed.',
+      'In Memory, a change you make while the page is still loading is no longer undone.',
+      'On iPhone, the memory file you export is removed from the phone once you’ve shared it.',
+    ],
+  },
+  {
     version: '1.17.61',
     date: '2026-12-13',
     delivery: 'automatic',
