@@ -25,6 +25,17 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.64',
+    date: '2026-12-14',
+    delivery: 'automatic',
+    title: 'A few more small fixes',
+    fixed: [
+      'On a reminder that’s been deleted, “See reminders” takes you back to your list instead of opening a second one.',
+      'Services shows how many services you’ve hidden again, with a tap to bring them back.',
+      'On Home, the quick questions no longer show a coloured strip at the right edge over a weather or season background.',
+    ],
+  },
+  {
     version: '1.17.63',
     date: '2026-12-14',
     delivery: 'automatic',
