@@ -25,6 +25,23 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.65',
+    date: '2026-12-14',
+    delivery: 'automatic',
+    title: 'Clearer Next bus, and polish everywhere',
+    improved: [
+      'In Next bus, each time has a small timetable mark, so you know it’s the scheduled time, not a live arrival.',
+      'Choose stops is now at the top right of Next bus.',
+      'Pages that can’t load now say so in one line with Try again, instead of a blank or a spinner.',
+      'Lists, switches and cards look the same on every page, with larger tap targets and text that fits at large sizes.',
+    ],
+    fixed: [
+      'Deleting a reminder or ticking a step can no longer be undone by a refresh that was already on its way.',
+      'If the City’s events can’t load in Services, you can now try again.',
+      'The notification permission pop-up now appears even if the phone has trouble setting up notification channels.',
+    ],
+  },
+  {
     version: '1.17.64',
     date: '2026-12-14',
     delivery: 'automatic',
