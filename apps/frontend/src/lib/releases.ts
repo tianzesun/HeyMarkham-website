@@ -25,6 +25,16 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.66',
+    date: '2026-12-14',
+    delivery: 'automatic',
+    title: 'Quick questions that fit the day',
+    improved: [
+      'On Home, three quick questions sit across the bottom, with nothing to scroll. They change with the day: holiday hours before a holiday, snow clearing while it snows, road closures in the rain, and what’s on this weekend from Thursday.',
+      'The quick questions are lighter, so the cards above them stand out.',
+    ],
+  },
+  {
     version: '1.17.65',
     date: '2026-12-14',
     delivery: 'automatic',
