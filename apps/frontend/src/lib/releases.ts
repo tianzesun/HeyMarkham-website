@@ -25,6 +25,18 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.71',
+    date: '2026-12-15',
+    delivery: 'automatic',
+    title: 'Small fixes',
+    fixed: [
+      'Without a connection, your morning brief keeps the reminders you already have instead of losing the pickup line.',
+      'After Not interested on a Home offer, the next offer no longer appears half swiped.',
+      'In voice, “Anything else?” now comes after the answer, not before it.',
+      'Clear history now shows the empty list, even after an earlier error.',
+    ],
+  },
+  {
     version: '1.17.70',
     date: '2026-12-14',
     delivery: 'automatic',
