@@ -25,6 +25,18 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.67',
+    date: '2026-12-14',
+    delivery: 'automatic',
+    title: 'Clearer city updates on Home',
+    improved: [
+      'City updates on Home say how long ago they were posted, like “Yesterday” or “3d ago”, so a date isn’t mistaken for when something happens.',
+      'Older notices step off Home after a week (GO train notices after a day). You’ll still find them in Inbox.',
+      'Longer titles on Home get a second line instead of being cut off.',
+      'Zeros are now plain ovals, without a slash through them.',
+    ],
+  },
+  {
     version: '1.17.66',
     date: '2026-12-14',
     delivery: 'automatic',
