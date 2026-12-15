@@ -25,6 +25,17 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.68',
+    date: '2026-12-14',
+    delivery: 'automatic',
+    title: 'Keep tapping, no typing',
+    improved: [
+      'After you tap a suggested question, more questions to tap appear under the answer, so you can keep going without typing.',
+      'Every kind of answer now suggests what to ask next, like the forecast after the weather or what goes in which bin after your pickup day, in your language.',
+      'A question you’ve already asked in the chat isn’t suggested again.',
+    ],
+  },
+  {
     version: '1.17.67',
     date: '2026-12-14',
     delivery: 'automatic',
