@@ -25,6 +25,16 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.69',
+    date: '2026-12-14',
+    delivery: 'automatic',
+    title: 'Quick questions when they matter',
+    improved: [
+      'The quick questions above the question bar on Home now appear only when they’re timely: holiday hours before a holiday, snow clearing when it snows, road closures in the rain, power outages in a storm, and what’s on this weekend from Thursday.',
+      'On an ordinary day there are none, so Home is calmer.',
+    ],
+  },
+  {
     version: '1.17.68',
     date: '2026-12-14',
     delivery: 'automatic',
