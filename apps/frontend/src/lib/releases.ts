@@ -25,6 +25,16 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.70',
+    date: '2026-12-14',
+    delivery: 'automatic',
+    title: 'Planning and trees in Services',
+    new: [
+      'Planning & development in Services: see what’s planned near you on the City’s map, check your property’s zoning or heritage status, and find out how to comment on an application or speak at a Committee of Adjustment hearing.',
+      'Trees in Services: when you need a permit to remove a tree, how to ask for a new street tree or pruning, how to report a damaged City tree, discounted backyard trees, and spongy moth.',
+    ],
+  },
+  {
     version: '1.17.69',
     date: '2026-12-14',
     delivery: 'automatic',
