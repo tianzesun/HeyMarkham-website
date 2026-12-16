@@ -25,6 +25,15 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.75',
+    date: '2026-12-16',
+    delivery: 'automatic',
+    title: 'Library on the Services screen',
+    improved: [
+      'Library now has its own tile at the top of Services, beside Waste, Roads and School bus. Parking is in the list below.',
+    ],
+  },
+  {
     version: '1.17.74',
     date: '2026-12-16',
     delivery: 'automatic',
