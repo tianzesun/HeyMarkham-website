@@ -25,6 +25,19 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.73',
+    date: '2026-12-16',
+    delivery: 'automatic',
+    title: 'Markham’s time, everywhere',
+    fixed: [
+      'Council meetings, weather alerts, snow, next bus, your morning brief, property-tax reminders, events and message times now follow Markham’s time, even when your phone is set to another time zone.',
+      'An invite is counted once, whether it comes from a link or a typed code.',
+      'Tapping a calendar suggestion twice no longer adds the event twice.',
+      'Saving your home address and loading My deals show a plain message if something goes wrong, and My deals has Try again.',
+      'The refresh spinner on Follows stops when you remove one while it refreshes, and “York Region” is translated in Local updates.',
+    ],
+  },
+  {
     version: '1.17.72',
     date: '2026-12-16',
     delivery: 'automatic',
