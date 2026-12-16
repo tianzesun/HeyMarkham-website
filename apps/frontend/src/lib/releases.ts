@@ -25,6 +25,22 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.72',
+    date: '2026-12-16',
+    delivery: 'automatic',
+    title: 'Planning near your home',
+    new: [
+      'My Markham now lists planning applications and public meetings near your home, with the address, the meeting or received date and the file number. A planning notification opens My Markham.',
+    ],
+    fixed: [
+      'Reinstalling the app on iPhone no longer signs you back in by itself, and signing out stops notifications to that phone.',
+      'In voice, retrying a question reads the answer, and a second tap on the mic on Home finishes your question.',
+      'Chat stays at the latest message when the keyboard opens.',
+      'Home’s deal refreshes at 6 PM and midnight, the bus row follows a new address, and Today uses Markham’s time.',
+      'Turning Memory off now asks first, plus smaller fixes in Matters, Follows, invites and My reports.',
+    ],
+  },
+  {
     version: '1.17.71',
     date: '2026-12-15',
     delivery: 'automatic',
