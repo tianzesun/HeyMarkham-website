@@ -25,6 +25,19 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.74',
+    date: '2026-12-16',
+    delivery: 'automatic',
+    title: 'Simpler screens',
+    improved: [
+      'How memory works is now in the ⓘ beside the memory switch, instead of a list on the page.',
+      'In Report a problem, where your report goes is in an ⓘ beside Send.',
+      'The ⓘ on a general (not official) answer opens a short tip instead of a pop-up.',
+      'What goes where items and deals show their name once, and the journey quiz has no extra lines under your result.',
+    ],
+    fixed: ['Public meeting times in Local updates now read in your language.'],
+  },
+  {
     version: '1.17.73',
     date: '2026-12-16',
     delivery: 'automatic',
