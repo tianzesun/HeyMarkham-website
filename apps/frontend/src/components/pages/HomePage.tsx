@@ -14,7 +14,6 @@ import { APP_STORE_URL, GOOGLE_PLAY_URL, LIVE_URL } from '../../lib/links';
 import { latestRelease } from '../../lib/releases';
 import { localeHome, localisePath, type Locale } from '../../lib/i18n';
 import { NewTabHint } from '../NewTabHint';
-import { InfoTip } from '../InfoTip';
 
 // /, /zh and /fr. One structure, every language: every string lives in `en` / `zh` below, and icons,
 // links and layout stay in the JSX. List items line up by position with the icon lists in the
@@ -63,38 +62,51 @@ const en = {
   ],
 
 
-  // The everyday jobs residents come back for. Keep each "does" item to what a release note says
+  // The four things residents come back for, in the owner's order: pickup, snow, buses and GO, City news.
+  // Keep each "does" item to what a release note says
   featuresEyebrow: 'What it does',
-  featuresTitle: 'Built for the things you do every week',
+  featuresTitle: 'The things you check every week',
   scenarios: [
     {
-      title: 'Garbage & recycling',
-      ask: '“Does this go in the blue box? And when is my next pickup?”',
+      title: 'Pickup days',
+      ask: '“When is my next pickup?”',
+      shotAlt: 'The Hey Markham app’s Curbside pickup card: today, garbage, green bin and three more',
       does: [
-        'Finds your exact pickup day from your address, with a calendar of the coming months',
-        'Reminds you the night before or the morning of, and warns you when a holiday moves your pickup',
-        'Names an item from a photo and shows where it goes, from the City’s sorting guide',
-        'Missed blue box pickup? Tells you it’s Miller Waste now, and how to reach them',
+        'Your next pickup is the main card on the home screen: what goes out, and when',
+        'Your exact pickup day from your address, with a calendar of the coming months',
+        'A reminder the night before or the morning of, and a warning when a holiday moves your pickup',
+        'Your next pickup on an Android home-screen widget',
       ],
     },
     {
-      title: 'Report & repair',
-      ask: '“There’s a pothole on my street.”',
+      title: 'Snow & plows',
+      ask: '“Are the plows out? Can I park on the street tonight?”',
+      shotAlt: 'My winter Markham in the app: snow plow status, no street parking during snow clearing, and overnight parking',
       does: [
-        'Take a photo: Hey Markham suggests the type of problem and drafts the details',
-        'Use where I am adds the exact spot and street address; say the details instead of typing',
-        'You check it and send it to the City from your own email; photo location data is removed first',
-        'My reports keeps what you sent, so you can follow up, track it or call in one tap',
+        'Snow plow status and the City’s plow map, with its latest snow announcement and its date',
+        'A heads-up when snow is on the way: no street parking while the City clears snow',
+        'Weather alerts from Environment Canada, sidewalk clearing and road conditions',
+        'Share the parking and bin rules and the plow map with your neighbours, in your language',
       ],
     },
     {
-      title: 'Permits & licences',
-      ask: '“Do I need a permit to build a deck?”',
+      title: 'School buses & GO trains',
+      ask: '“Is my school bus late? Any delays on the GO train?”',
       does: [
-        'Building permits: decks, basement second suites and the documents a permit needs',
-        'Business licences and renewals, home businesses, and lottery and raffle licences',
-        'Pet licences and overnight street parking exemptions',
-        'Then straight to the City page to apply',
+        'Stouffville line delays, cancellations and service alerts, when you turn on GO train notifications',
+        'School bus delays and cancellations, your bus stop and email alerts, from Student Transportation Services of York Region',
+        'The next YRT bus from the stop closest to home, and the nearest GO train',
+      ],
+    },
+    {
+      title: 'City news',
+      ask: '“What’s new from the City this week?”',
+      shotAlt: 'A City news message in the app’s Inbox: Markham City Clerk certifies 2026 municipal election results',
+      does: [
+        'City news and York Region’s news about Markham, each saying where it’s from',
+        'Closures, road work and service updates in your Inbox',
+        'Ask about a message, like a detour around a road closure, or add its date to your calendar',
+        'You choose which notifications you get',
       ],
     },
   ],
@@ -102,11 +114,11 @@ const en = {
   moreLife: [
     { title: 'Property tax', description: 'The due dates the City has published, with a reminder a week or a day before.' },
     { title: 'Parking & traffic', description: 'Parking regulations, permits, tickets and road restrictions.' },
-    { title: 'Winter', description: 'Winter parking rules, the plow tracker and windrow clearing for seniors, with a heads-up when snow is coming.' },
+    { title: 'Report a problem', description: 'Snap a pothole, graffiti or a missed pickup: Hey Markham drafts the report, and you send it to the City from your own email.' },
     { title: 'Parks & places', description: 'The nearest park, splash pads and trails, and directions to libraries and community centres. Or ask by neighbourhood: “parks in Cornell”.' },
     { title: 'Events', description: 'What’s on at the City this week, with dates, times and places.' },
     { title: 'Your ward', description: 'Your ward, your councillor, the mayor and your regional councillors.' },
-    { title: 'School buses', description: 'Bus delays and cancellations, and your bus stop, with the team that runs them.' },
+    { title: 'Permits & licences', description: 'Building permits, business and pet licences and overnight parking exemptions, then straight to the City page to apply.' },
     { title: 'Business services', description: 'Business licensing, zoning and operating requirements.' },
   ],
   appOnlyStart: 'Reminders, photos, My Markham and reports are in the app. Anyone can ask questions ',
@@ -121,34 +133,30 @@ const en = {
   spotlights: {
     answer: {
       title: 'Answers you can check',
-      description: 'Ask by voice or text and get a short answer, with every official markham.ca page it came from. Tap Listen to hear it read aloud.',
       alt: 'Hey Markham answering "When is yard waste picked up?", with five official markham.ca sources and a Listen button',
     },
     report: {
       title: 'Report a problem with a photo',
-      description: 'Snap a pothole, graffiti or a missed pickup. Hey Markham suggests the type of problem and drafts the details; you check them and send the report to the City from your own email.',
       alt: 'Hey Markham Report a problem screen with Take a photo, a problem type, details and Use where I am',
     },
     events: {
       title: 'What’s on around the city',
-      description: 'Upcoming City events from markham.ca, with dates, times and places.',
       alt: 'Hey Markham Events screen listing upcoming City events with dates, times and places',
     },
     inbox: {
       title: 'Service updates in your inbox',
-      description: 'Closures, road work and City news, and you choose which notifications you get.',
       alt: 'Hey Markham Inbox with service updates such as a facility closure and road work, and City news',
     },
   },
   appExtras: [
-    { title: 'Today, on your home screen', description: 'The few things worth knowing today: a weather warning, your next pickup, tax due, road work near home.' },
-    { title: 'My Markham', description: 'Add your home address once, and “nearest park” or “who is my councillor” is answered for your home. It’s saved on your phone, not in your account.' },
-    { title: 'Ask out loud, hear it back', description: 'Speak your question and hear the answer read aloud in a natural voice you choose.' },
-    { title: 'Four languages', description: 'English, French, Mandarin or Cantonese, for menus, answers and reading aloud. City messages are translated too.' },
-    { title: 'Directions to nearby places', description: 'Parks, libraries, community centres and recycling depots, in Apple Maps or Google Maps.' },
-    { title: 'You choose what it remembers', description: 'Turn memory of earlier chats on or off, or use a temporary chat that isn’t saved to your chats or remembered.' },
-    { title: 'Widgets & shortcuts', description: 'Your next pickup on an Android home-screen widget, and app icon shortcuts.' },
-    { title: 'Use it as a guest', description: 'Ask without an account, or sign in with Apple, Google or email to keep your chats and settings.' },
+    { title: 'Today, on your home screen' },
+    { title: 'My Markham' },
+    { title: 'Ask out loud, hear it back' },
+    { title: 'Four languages' },
+    { title: 'Directions to nearby places' },
+    { title: 'You choose what it remembers' },
+    { title: 'Widgets & shortcuts' },
+    { title: 'Use it as a guest' },
   ],
 
   downloadTitle: 'Get the Hey Markham app',
@@ -164,19 +172,15 @@ const en = {
   answerSteps: [
     {
       title: 'Understands what you mean',
-      description: 'Ask the same question in different words: Hey Markham understands the meaning behind your question rather than exact keyword matches. Your own words, by voice or text, in four languages, with follow-ups like “and on weekends?”',
     },
     {
       title: 'Knows where to look',
-      description: 'Official information first: answers come from City of Markham pages and other official sources, with the pages they used. Common questions get answers people have checked; your ward, pickup day and nearby places come from your address; events, closures and road work come from the City’s own listings.',
     },
     {
       title: 'Checks before it answers',
-      description: 'New knowledge is researched and reviewed before it’s added: AI assists with research and organization, and human review keeps answer quality up. At answer time, fees, times, phone numbers and links must appear in the pages it read, or they’re left out: a wrong fee is worse than none.',
     },
     {
       title: 'Says so when it can’t',
-      description: 'If the answer isn’t there, Hey Markham says so and tells you who can help: the City’s Contact Centre at 905-477-5530, or the agency that handles it.',
     },
   ],
   exampleLabel: 'A real example',
@@ -215,7 +219,6 @@ const en = {
   fenceAnswer:
     'Front-yard fences can be up to 1.2 m (4 ft) high, and fences along rear and interior side property lines up to 1.8 m (6 ft). On corner lots, the side facing the street is limited to 1.2 m. Pools deeper than 0.6 m need a 1.2 m fence and a pool enclosure permit before filling.',
   askResult: 'One question, answered with the page it came from',
-  hardChecked: 'The menu path and the search results above were checked on markham.ca on November 15, 2026.',
   payoffTitle: 'Don’t search for it. Ask for it.',
   payoffText:
     'Hey Markham reads the page, gives you the answer, and links the page it came from. Four clicks and a long scroll become one question.',
@@ -226,12 +229,12 @@ const en = {
   improveEyebrow: 'Always improving',
   improveTitle: 'Answers that keep getting better',
   improvementSteps: [
-    { title: 'Collect new questions', description: 'Every question we can’t answer well is collected, and the gaps in what we know are identified.' },
-    { title: 'Organize and group', description: 'Similar questions are grouped together, so one round of research covers them all.' },
-    { title: 'Research official sources', description: 'Relevant official municipal sources are found and read for the real requirements.' },
-    { title: 'Prepare answers with AI', description: 'AI assists with research and organization, drafting the answer from those sources.' },
-    { title: 'Review and verify', description: 'New information is reviewed and verified before it’s approved.' },
-    { title: 'Add to the knowledge base', description: 'Approved answers join a growing, structured collection of municipal questions, verified answers and the different ways residents ask them.' },
+    { title: 'Collect new questions' },
+    { title: 'Organize and group' },
+    { title: 'Research official sources' },
+    { title: 'Prepare answers with AI' },
+    { title: 'Review and verify' },
+    { title: 'Add to the knowledge base' },
   ],
 
   // Roadmap stages, from what works today to what's planned; Now must match what the app and site really do
@@ -241,7 +244,6 @@ const en = {
     {
       label: 'Live now',
       theme: 'Find out, route & report',
-      description: 'Answers from official City information, the right contact when it isn’t the City, and the everyday jobs done in the app.',
       items: [
         { title: 'Garbage & recycling', description: 'Your pickup day, reminders, what goes where from a photo' },
         { title: 'Report a problem', description: 'Potholes, graffiti, missed pickups, with a photo' },
@@ -253,7 +255,6 @@ const en = {
     {
       label: 'Next',
       theme: 'Step by step, then book & apply',
-      description: 'Every City service mapped to the department that runs it, the steps and what you need, then connected to City systems so you can act without leaving the conversation.',
       items: [
         { title: 'Service guides', description: 'Who runs it, the steps, what to bring' },
         { title: 'Library system', description: 'Check books, renew items' },
@@ -264,7 +265,6 @@ const en = {
     {
       label: 'Later',
       theme: 'Pay',
-      description: 'Bills and payments in the same place you ask your questions.',
       items: [
         { title: 'Property tax', description: 'View, pay, payment plans' },
         { title: 'Water bills', description: 'View and pay water bills' },
@@ -273,8 +273,7 @@ const en = {
     },
   ],
   roadmapNote: 'Next and Later are plans, and may change.',
-  infoLabel: 'More information',
-  checkedFoot: 'Examples checked on markham.ca, November 15, 2026',
+  checkedFoot: 'Examples checked on markham.ca, November 15, 2026.',
 
   // Closing pitch for residents, before the municipal contact form
   closingEyebrow: 'For every resident',
@@ -293,14 +292,13 @@ const en = {
   contactEyebrow: 'For the City of Markham and other municipalities',
   contactTitle: 'Bring Hey Markham to your residents',
   contactSubtitle: 'Start with a pilot. See the results. Then decide.',
-  contactResidents: 'Residents: have feedback or a question about Hey Markham? Use the same form.',
   whyTitle: 'Why choose Hey Markham?',
   why: [
-    { title: 'Quick implementation', description: 'Starts from the information already on your public website. No system replacement needed.' },
-    { title: 'Fewer calls in the wrong place', description: 'Sends residents to the department or agency that handles their request, including the ones that aren’t the City.' },
-    { title: 'Answers you can audit', description: 'Every answer traces back to the pages it came from, and staff review the answers to the most common questions.' },
-    { title: 'Ease the load on staff', description: 'Answers routine questions around the clock, so staff can focus on the complex ones.' },
-    { title: 'Privacy and accessibility first', description: 'Designed around Canadian privacy law and accessibility standards. We’ll walk your team through our approach during the pilot.' },
+    { title: 'Quick implementation' },
+    { title: 'Fewer calls in the wrong place' },
+    { title: 'Answers you can audit' },
+    { title: 'Ease the load on staff' },
+    { title: 'Privacy and accessibility first' },
   ],
   getInTouchTitle: 'Get in touch',
 };
@@ -347,36 +345,48 @@ const zh: HomeCopy = {
 
 
   featuresEyebrow: '功能介绍',
-  featuresTitle: '为您每周都要办的事而打造',
+  featuresTitle: '您每周都要查看的事',
   scenarios: [
     {
-      title: '垃圾与回收',
-      ask: '“这个能放进蓝色回收箱吗？下次什么时候收？”',
+      title: '收垃圾日',
+      ask: '“下次什么时候收垃圾？”',
+      shotAlt: 'Hey Markham 应用的“路边收集”卡片：今天收垃圾、绿色厨余桶等',
       does: [
+        '下一次路边收集是主屏幕上的主卡片：收什么、什么时候收',
         '根据您的地址查到准确的收集日，并显示未来几个月的日历',
         '在前一晚或当天早上提醒您，节假日收集日变动时也会提前告知',
-        '拍张照片就能认出物品，并按照市政府的分类指南告诉您该放哪里',
-        '蓝色回收箱漏收？告诉您现在由 Miller Waste 负责，以及如何联系他们',
+        'Android 主屏幕小组件上也能看到下一次收集',
       ],
     },
     {
-      title: '报告与维修',
-      ask: '“我家街上有个坑洼。”',
+      title: '下雪与铲雪',
+      ask: '“铲雪车出动了吗？今晚可以在街边停车吗？”',
+      shotAlt: '应用中的“我的冬季万锦”：铲雪状态、清雪期间禁止街边停车和夜间停车规定',
       does: [
-        '拍张照片：Hey Markham 会判断问题类型并帮您起草详细说明',
-        '“使用我的位置”会加上准确地点和街道地址；详细说明可以直接说，不用打字',
-        '您确认后，用自己的电子邮件发送给市政府；照片中的位置信息会先被删除',
-        '“我的报告”会保存您发送的内容，方便您跟进、查看进度或一键致电',
+        '铲雪状态和市政府的铲雪地图，以及最新的下雪公告和发布日期',
+        '下雪前提醒您：市政府清雪期间不能在街边停车',
+        '加拿大环境部的天气警报、人行道清雪和道路状况',
+        '用您的语言，把停车和垃圾桶规定以及铲雪地图分享给邻居',
       ],
     },
     {
-      title: '许可证与执照',
-      ask: '“建露台需要许可证吗？”',
+      title: '校车与 GO 列车',
+      ask: '“我的校车晚点了吗？GO 列车有没有延误？”',
       does: [
-        '建筑许可证：露台、地下室第二居住单元，以及申请许可证所需的文件',
-        '营业执照及续期、家庭经营业务，以及彩票和抽奖执照',
-        '宠物执照和夜间路边停车豁免',
-        '然后直达市政府的申请页面',
+        '开启 GO 列车通知后，接收 Stouffville 线的延误、取消和服务提醒',
+        '校车延误和取消信息、您的校车站和电子邮件提醒，来自约克区学生交通服务处（Student Transportation Services of York Region）',
+        '离家最近车站的下一班 YRT 公交车，以及最近的 GO 列车站',
+      ],
+    },
+    {
+      title: '市政新闻',
+      ask: '“市政府这周有什么新消息？”',
+      shotAlt: '应用收件箱中的一条市政新闻：万锦市书记官认证 2026 年市政选举结果',
+      does: [
+        '万锦市新闻和约克区有关万锦的新闻，每条都注明来源',
+        '设施关闭、道路施工和服务动态都在您的收件箱里',
+        '可以就某条消息提问，例如道路封闭时怎么绕行，或把消息里的日期加到日历',
+        '您可以选择接收哪些通知',
       ],
     },
   ],
@@ -384,11 +394,11 @@ const zh: HomeCopy = {
   moreLife: [
     { title: '地税', description: '市政府公布的缴税截止日期，并在到期前一周或一天提醒您。' },
     { title: '停车与交通', description: '停车规定、许可证、罚单和道路限制。' },
-    { title: '冬季', description: '冬季停车规定、铲雪车追踪和长者车道口积雪清理，下雪前还会提醒您。' },
+    { title: '报告问题', description: '拍下坑洼、涂鸦或漏收垃圾，Hey Markham 帮您起草报告，您用自己的电子邮件发送给市政府。' },
     { title: '公园与场所', description: '最近的公园、戏水池和步道，以及前往图书馆和社区中心的路线。也可以按社区提问：“Cornell 的公园”。' },
     { title: '活动', description: '本周市政府举办的活动，附日期、时间和地点。' },
     { title: '您的选区', description: '您的选区、市议员、市长和区域议员。' },
-    { title: '校车', description: '校车延误和取消信息、您的校车站，以及负责运营的团队。' },
+    { title: '许可证与执照', description: '建筑许可证、营业和宠物执照、夜间停车豁免，然后直达市政府的申请页面。' },
     { title: '商业服务', description: '营业执照、分区和经营要求。' },
   ],
   appOnlyStart: '提醒、拍照、“我的万锦”和报告功能在应用中提供。任何人都可以',
@@ -402,34 +412,30 @@ const zh: HomeCopy = {
   spotlights: {
     answer: {
       title: '可以核对的答案',
-      description: '用语音或文字提问，得到简短的答案，并附上它参考的每一个 markham.ca 官方网页。点击“朗读”即可收听。',
       alt: 'Hey Markham 回答“庭院垃圾什么时候收？”，附五个 markham.ca 官方来源和朗读按钮',
     },
     report: {
       title: '拍照报告问题',
-      description: '拍下路面坑洼、涂鸦或漏收的垃圾。Hey Markham 会判断问题类型并起草详细说明；您确认后，用自己的电子邮件把报告发送给市政府。',
       alt: 'Hey Markham 的报告问题页面，包含拍照、问题类型、详细说明和使用我的位置',
     },
     events: {
       title: '城中活动一览',
-      description: '来自 markham.ca 的市政府近期活动，附日期、时间和地点。',
       alt: 'Hey Markham 的活动页面，列出市政府近期活动的日期、时间和地点',
     },
     inbox: {
       title: '服务动态直达收件箱',
-      description: '设施关闭、道路施工和市政新闻，接收哪些通知由您决定。',
       alt: 'Hey Markham 收件箱，显示设施关闭、道路施工等服务动态和市政新闻',
     },
   },
   appExtras: [
-    { title: '今日要闻，就在首页', description: '今天值得知道的几件事：天气警报、下次收垃圾、地税到期、家附近的道路施工。' },
-    { title: '我的万锦', description: '添加一次家庭住址，“最近的公园”或“我的市议员是谁”就会按您家的位置回答。地址保存在您的手机上，不在您的账户里。' },
-    { title: '开口提问，听取回答', description: '说出您的问题，用您选择的自然语音朗读答案。' },
-    { title: '四种语言', description: '菜单、答案和朗读均支持英语、法语、普通话或粤语。市政府的消息也会翻译。' },
-    { title: '附近场所导航', description: '公园、图书馆、社区中心和回收站，可在 Apple 地图或 Google 地图中打开。' },
-    { title: '记住什么由您决定', description: '可以开启或关闭对过往对话的记忆，也可以使用不保存、不被记住的临时对话。' },
-    { title: '小组件与快捷方式', description: '在 Android 主屏幕小组件上查看下次收垃圾时间，还有应用图标快捷方式。' },
-    { title: '以访客身份使用', description: '无需账户即可提问，也可以用 Apple、Google 或电子邮件登录，保存您的对话和设置。' },
+    { title: '今日要闻，就在首页' },
+    { title: '我的万锦' },
+    { title: '开口提问，听取回答' },
+    { title: '四种语言' },
+    { title: '附近场所导航' },
+    { title: '记住什么由您决定' },
+    { title: '小组件与快捷方式' },
+    { title: '以访客身份使用' },
   ],
 
   downloadTitle: '下载 Hey Markham 应用',
@@ -444,19 +450,15 @@ const zh: HomeCopy = {
   answerSteps: [
     {
       title: '理解您的意思',
-      description: '同一个问题换种说法也没关系：Hey Markham 理解的是问题背后的意思，而不是逐字匹配关键词。用您自己的话，语音或文字，四种语言都可以，还能接着追问，比如“那周末呢？”',
     },
     {
       title: '知道去哪里找',
-      description: '官方信息优先：答案来自万锦市网页和其他官方来源，并附上用到的网页。常见问题的答案经过人工核对；您的选区、收垃圾日和附近场所根据您的地址查找；活动、设施关闭和道路施工来自市政府自己发布的信息。',
     },
     {
       title: '回答前先核实',
-      description: '新知识在加入之前都会经过研究和审核：AI 协助研究和整理，人工审核保证答案质量。回答时，费用、时间、电话号码和链接必须出现在它读过的网页中，否则一律不写：错误的费用比没有更糟。',
     },
     {
       title: '答不了就直说',
-      description: '如果找不到答案，Hey Markham 会直说，并告诉您谁能帮忙：万锦市客服中心 905-477-5530，或负责此事的机构。',
     },
   ],
   exampleLabel: '真实示例',
@@ -490,7 +492,6 @@ const zh: HomeCopy = {
   fenceAnswer:
     '前院围栏最高 1.2 米（4 英尺），后院及内侧边界的围栏最高 1.8 米（6 英尺）。转角地块临街一侧限高 1.2 米。深度超过 0.6 米的泳池需要 1.2 米高的围栏，并须在注水前取得泳池围栏许可证。',
   askResult: '一个问题，答案附上出处网页',
-  hardChecked: '以上菜单路径和搜索结果于 2026 年 11 月 15 日在 markham.ca 上核实。',
   payoffTitle: '不用搜，直接问。',
   payoffText: 'Hey Markham 替您读网页、给出答案，并附上出处网页。四次点击加一长段滚动，变成一个问题。',
   tryLive: '在线体验',
@@ -499,12 +500,12 @@ const zh: HomeCopy = {
   improveEyebrow: '持续改进',
   improveTitle: '越来越好的答案',
   improvementSteps: [
-    { title: '收集新问题', description: '收集每一个我们还答不好的问题，找出知识上的空白。' },
-    { title: '整理归类', description: '把相似的问题归为一组，一轮研究就能全部覆盖。' },
-    { title: '研究官方来源', description: '找到相关的市政官方来源，读清楚实际要求。' },
-    { title: '借助 AI 准备答案', description: 'AI 协助研究和整理，根据这些来源起草答案。' },
-    { title: '审核与核实', description: '新信息在批准前都要经过审核和核实。' },
-    { title: '加入知识库', description: '获批的答案会加入一个不断扩充、结构化的知识库，收录市政问题、经过核实的答案，以及居民提问的各种说法。' },
+    { title: '收集新问题' },
+    { title: '整理归类' },
+    { title: '研究官方来源' },
+    { title: '借助 AI 准备答案' },
+    { title: '审核与核实' },
+    { title: '加入知识库' },
   ],
 
   roadmapEyebrow: '发展路线图',
@@ -513,7 +514,6 @@ const zh: HomeCopy = {
     {
       label: '现已上线',
       theme: '查询、转介与报告',
-      description: '来自市政府官方信息的答案，不归市政府管时告诉您该找谁，以及在应用中办好日常事务。',
       items: [
         { title: '垃圾与回收', description: '您的收垃圾日、提醒，拍照识别物品该放哪里' },
         { title: '报告问题', description: '路面坑洼、涂鸦、漏收垃圾，附照片' },
@@ -525,7 +525,6 @@ const zh: HomeCopy = {
     {
       label: '下一步',
       theme: '分步指引，然后预订与申请',
-      description: '把每项市政服务对应到负责的部门，列出步骤和所需材料，再接入市政府系统，让您不用离开对话就能办理。',
       items: [
         { title: '服务指南', description: '谁负责、有哪些步骤、要带什么' },
         { title: '图书馆系统', description: '查询图书、续借' },
@@ -536,7 +535,6 @@ const zh: HomeCopy = {
     {
       label: '以后',
       theme: '缴费',
-      description: '在提问的同一个地方查看账单、完成缴费。',
       items: [
         { title: '地税', description: '查看、缴纳、分期付款计划' },
         { title: '水费', description: '查看并缴纳水费账单' },
@@ -545,8 +543,7 @@ const zh: HomeCopy = {
     },
   ],
   roadmapNote: '“下一步”和“以后”是计划，可能会有调整。',
-  infoLabel: '更多信息',
-  checkedFoot: '示例于 2026 年 11 月 15 日在 markham.ca 上核实',
+  checkedFoot: '示例于 2026 年 11 月 15 日在 markham.ca 上核实。',
 
   closingEyebrow: '为每一位居民',
   closingTitle: '更方便获取市政信息，更少时间在搜索上。',
@@ -563,14 +560,13 @@ const zh: HomeCopy = {
   contactEyebrow: '面向万锦市及其他市政机构',
   contactTitle: '为您的居民引入 Hey Markham',
   contactSubtitle: '从试点开始。看到成效，再做决定。',
-  contactResidents: '居民朋友：对 Hey Markham 有意见或疑问？也请使用同一个表单。',
   whyTitle: '为什么选择 Hey Markham？',
   why: [
-    { title: '快速部署', description: '直接利用您公共网站上已有的信息，无需更换任何系统。' },
-    { title: '减少打错电话', description: '把居民引导到负责其事务的部门或机构，包括不属于市政府的机构。' },
-    { title: '答案可以审计', description: '每个答案都能追溯到出处网页，最常见问题的答案由工作人员审核。' },
-    { title: '减轻员工负担', description: '全天候回答常规问题，让员工专注处理复杂的事务。' },
-    { title: '隐私与无障碍优先', description: '依照加拿大隐私法律和无障碍标准设计。试点期间，我们会向您的团队详细介绍我们的做法。' },
+    { title: '快速部署' },
+    { title: '减少打错电话' },
+    { title: '答案可以审计' },
+    { title: '减轻员工负担' },
+    { title: '隐私与无障碍优先' },
   ],
   getInTouchTitle: '联系方式',
 };
@@ -616,36 +612,48 @@ const fr: HomeCopy = {
 
 
   featuresEyebrow: 'Ce qu’il fait',
-  featuresTitle: 'Conçu pour ce que vous faites chaque semaine',
+  featuresTitle: 'Ce que vous vérifiez chaque semaine',
   scenarios: [
     {
-      title: 'Ordures et recyclage',
-      ask: '« Est-ce que ça va dans le bac bleu? Et quand a lieu ma prochaine collecte? »',
+      title: 'Jour de collecte',
+      ask: '« Quand a lieu ma prochaine collecte? »',
+      shotAlt: 'La carte Collecte en bordure de rue de l’application Hey Markham : aujourd’hui, ordures, bac vert et trois autres',
       does: [
-        'Trouve votre jour de collecte exact d’après votre adresse, avec un calendrier des prochains mois',
-        'Vous le rappelle la veille au soir ou le matin même, et vous prévient quand un jour férié déplace votre collecte',
-        'Reconnaît un article sur une photo et vous dit où il va, d’après le guide de tri de la Ville',
-        'Bac bleu oublié? Vous dit que c’est maintenant Miller Waste qui s’en occupe, et comment les joindre',
+        'Votre prochaine collecte en vedette sur l’écran d’accueil : ce qui sort, et quand',
+        'Votre jour de collecte exact d’après votre adresse, avec un calendrier des prochains mois',
+        'Un rappel la veille au soir ou le matin même, et un avertissement quand un jour férié déplace votre collecte',
+        'Votre prochaine collecte dans un widget Android sur l’écran d’accueil',
       ],
     },
     {
-      title: 'Signalements et réparations',
-      ask: '« Il y a un nid-de-poule dans ma rue. »',
+      title: 'Neige et chasse-neige',
+      ask: '« Les chasse-neige sont-ils passés? Puis-je me garer dans la rue ce soir? »',
+      shotAlt: 'Mon Markham hivernal dans l’application : état du déneigement, stationnement interdit pendant le déneigement et stationnement de nuit',
       does: [
-        'Prenez une photo : Hey Markham propose le type de problème et rédige les détails',
-        'Utiliser ma position ajoute l’endroit exact et l’adresse; dictez les détails au lieu de les taper',
-        'Vous vérifiez et l’envoyez à la Ville depuis votre propre courriel; les données de localisation de la photo sont d’abord retirées',
-        'Mes signalements garde ce que vous avez envoyé, pour faire un suivi ou appeler d’un simple toucher',
+        'L’état du déneigement et la carte des chasse-neige de la Ville, avec sa dernière annonce et sa date',
+        'Un avertissement quand la neige arrive : pas de stationnement dans la rue pendant que la Ville déneige',
+        'Les alertes météo d’Environnement Canada, le déneigement des trottoirs et l’état des routes',
+        'Partagez les règles de stationnement et de collecte et la carte des chasse-neige avec vos voisins, dans votre langue',
       ],
     },
     {
-      title: 'Permis et licences',
-      ask: '« Me faut-il un permis pour construire une terrasse? »',
+      title: 'Autobus scolaires et trains GO',
+      ask: '« Mon autobus scolaire est-il en retard? Des retards sur le train GO? »',
       does: [
-        'Permis de construire : terrasses, logements accessoires au sous-sol et documents à fournir',
-        'Permis d’entreprise et renouvellements, entreprises à domicile, et licences de loterie et de tirage',
-        'Licences pour animaux de compagnie et exemptions de stationnement de nuit dans la rue',
-        'Puis directement la page de la Ville pour faire la demande',
+        'Retards, annulations et avis de service de la ligne Stouffville, si vous activez les notifications du train GO',
+        'Retards et annulations des autobus scolaires, votre arrêt et les alertes par courriel, de Student Transportation Services of York Region',
+        'Le prochain autobus YRT à l’arrêt le plus proche de chez vous, et le train GO le plus proche',
+      ],
+    },
+    {
+      title: 'Nouvelles de la Ville',
+      ask: '« Quoi de neuf à la Ville cette semaine? »',
+      shotAlt: 'Une nouvelle de la Ville dans la boîte de réception de l’application : la greffière de Markham certifie les résultats des élections municipales de 2026',
+      does: [
+        'Les nouvelles de la Ville et celles de la Région de York sur Markham, chacune avec sa source',
+        'Fermetures, travaux routiers et avis de service dans votre boîte de réception',
+        'Posez une question sur un message, comme un détour autour d’une fermeture de route, ou ajoutez sa date à votre calendrier',
+        'Vous choisissez les notifications que vous recevez',
       ],
     },
   ],
@@ -653,11 +661,11 @@ const fr: HomeCopy = {
   moreLife: [
     { title: 'Impôt foncier', description: 'Les échéances publiées par la Ville, avec un rappel une semaine ou un jour avant.' },
     { title: 'Stationnement et circulation', description: 'Règles de stationnement, permis, contraventions et restrictions routières.' },
-    { title: 'Hiver', description: 'Règles de stationnement en hiver, suivi des chasse-neige et déneigement des entrées pour les aînés, avec un avertissement quand la neige arrive.' },
+    { title: 'Signaler un problème', description: 'Photographiez un nid-de-poule, un graffiti ou une collecte oubliée : Hey Markham rédige le signalement, et vous l’envoyez à la Ville depuis votre propre courriel.' },
     { title: 'Parcs et lieux', description: 'Le parc le plus proche, les jeux d’eau et les sentiers, et l’itinéraire vers les bibliothèques et centres communautaires. Ou demandez par quartier : « parcs à Cornell ».' },
     { title: 'Événements', description: 'Ce qui se passe à la Ville cette semaine, avec les dates, heures et lieux.' },
     { title: 'Votre quartier', description: 'Votre quartier, votre conseiller municipal, le maire et vos conseillers régionaux.' },
-    { title: 'Autobus scolaires', description: 'Retards et annulations, et votre arrêt d’autobus, avec l’équipe qui les gère.' },
+    { title: 'Permis et licences', description: 'Permis de construire, licences d’entreprise et d’animaux, exemptions de stationnement de nuit, puis directement la page de la Ville pour faire la demande.' },
     { title: 'Services aux entreprises', description: 'Permis d’entreprise, zonage et exigences d’exploitation.' },
   ],
   appOnlyStart: 'Les rappels, les photos, Mon Markham et les signalements sont dans l’application. Tout le monde peut poser des questions ',
@@ -671,34 +679,30 @@ const fr: HomeCopy = {
   spotlights: {
     answer: {
       title: 'Des réponses vérifiables',
-      description: 'Posez votre question à voix haute ou par écrit et obtenez une réponse courte, avec chaque page officielle de markham.ca utilisée. Touchez Écouter pour l’entendre lue à voix haute.',
       alt: 'Hey Markham répondant à « When is yard waste picked up? », avec cinq sources officielles de markham.ca et un bouton Écouter',
     },
     report: {
       title: 'Signaler un problème avec une photo',
-      description: 'Photographiez un nid-de-poule, un graffiti ou une collecte oubliée. Hey Markham propose le type de problème et rédige les détails; vous les vérifiez et envoyez le signalement à la Ville depuis votre propre courriel.',
       alt: 'Écran Signaler un problème de Hey Markham, avec Prendre une photo, un type de problème, des détails et Utiliser ma position',
     },
     events: {
       title: 'Ce qui se passe en ville',
-      description: 'Les prochains événements de la Ville, tirés de markham.ca, avec les dates, heures et lieux.',
       alt: 'Écran Événements de Hey Markham listant les prochains événements de la Ville avec dates, heures et lieux',
     },
     inbox: {
       title: 'Les avis de service dans votre boîte de réception',
-      description: 'Fermetures, travaux routiers et nouvelles de la Ville, et vous choisissez les notifications que vous recevez.',
       alt: 'Boîte de réception de Hey Markham avec des avis de service, comme une fermeture d’installation et des travaux routiers, et des nouvelles de la Ville',
     },
   },
   appExtras: [
-    { title: 'Aujourd’hui, sur votre écran d’accueil', description: 'Les quelques choses à savoir aujourd’hui : un avertissement météo, votre prochaine collecte, l’impôt à payer, des travaux près de chez vous.' },
-    { title: 'Mon Markham', description: 'Ajoutez votre adresse une fois, et « le parc le plus proche » ou « qui est mon conseiller » obtient une réponse pour chez vous. Elle est enregistrée sur votre téléphone, pas dans votre compte.' },
-    { title: 'Demandez à voix haute, écoutez la réponse', description: 'Dites votre question et écoutez la réponse lue dans une voix naturelle de votre choix.' },
-    { title: 'Quatre langues', description: 'Anglais, français, mandarin ou cantonais, pour les menus, les réponses et la lecture à voix haute. Les messages de la Ville sont traduits aussi.' },
-    { title: 'Itinéraires vers les lieux proches', description: 'Parcs, bibliothèques, centres communautaires et dépôts de recyclage, dans Apple Plans ou Google Maps.' },
-    { title: 'Vous choisissez ce qu’il retient', description: 'Activez ou désactivez la mémoire des conversations précédentes, ou utilisez une conversation temporaire, qui n’est ni enregistrée ni retenue.' },
-    { title: 'Widgets et raccourcis', description: 'Votre prochaine collecte dans un widget d’écran d’accueil Android, et des raccourcis sur l’icône de l’application.' },
-    { title: 'Utilisez-la en tant qu’invité', description: 'Posez vos questions sans compte, ou connectez-vous avec Apple, Google ou un courriel pour garder vos conversations et vos paramètres.' },
+    { title: 'Aujourd’hui, sur votre écran d’accueil' },
+    { title: 'Mon Markham' },
+    { title: 'Demandez à voix haute, écoutez la réponse' },
+    { title: 'Quatre langues' },
+    { title: 'Itinéraires vers les lieux proches' },
+    { title: 'Vous choisissez ce qu’il retient' },
+    { title: 'Widgets et raccourcis' },
+    { title: 'Utilisez-la en tant qu’invité' },
   ],
 
   downloadTitle: 'Téléchargez l’application Hey Markham',
@@ -713,19 +717,15 @@ const fr: HomeCopy = {
   answerSteps: [
     {
       title: 'Il comprend ce que vous voulez dire',
-      description: 'Posez la même question autrement : Hey Markham comprend le sens de votre question plutôt que de chercher des mots-clés exacts. Dans vos propres mots, à voix haute ou par écrit, en quatre langues, avec des questions de suivi comme « et la fin de semaine? »',
     },
     {
       title: 'Il sait où chercher',
-      description: 'L’information officielle d’abord : les réponses proviennent des pages de la Ville de Markham et d’autres sources officielles, avec les pages utilisées. Les questions courantes ont des réponses vérifiées par des personnes; votre quartier, votre jour de collecte et les lieux proches viennent de votre adresse; les événements, fermetures et travaux viennent des propres listes de la Ville.',
     },
     {
       title: 'Il vérifie avant de répondre',
-      description: 'Les nouvelles connaissances sont recherchées et révisées avant d’être ajoutées : l’IA aide à la recherche et à l’organisation, et une révision humaine maintient la qualité des réponses. Au moment de répondre, les frais, heures, numéros de téléphone et liens doivent figurer dans les pages consultées, sinon ils sont omis : un mauvais tarif est pire que pas de tarif du tout.',
     },
     {
       title: 'Il le dit quand il ne peut pas',
-      description: 'Si la réponse n’y est pas, Hey Markham le dit et vous indique qui peut vous aider : le Centre de contact de la Ville au 905-477-5530, ou l’organisme qui s’en occupe.',
     },
   ],
   exampleLabel: 'Un exemple réel',
@@ -760,7 +760,6 @@ const fr: HomeCopy = {
   fenceAnswer:
     'Les clôtures de cour avant peuvent mesurer jusqu’à 1,2 m (4 pi), et celles le long des limites arrière et latérales intérieures, jusqu’à 1,8 m (6 pi). Sur un terrain d’angle, le côté donnant sur la rue est limité à 1,2 m. Une piscine de plus de 0,6 m de profondeur exige une clôture de 1,2 m et un permis d’enceinte de piscine avant le remplissage.',
   askResult: 'Une question, une réponse avec la page d’où elle vient',
-  hardChecked: 'Le parcours des menus et les résultats de recherche ci-dessus ont été vérifiés sur markham.ca le 15 novembre 2026.',
   payoffTitle: 'Ne cherchez pas. Demandez.',
   payoffText:
     'Hey Markham lit la page, vous donne la réponse et met en lien la page d’où elle vient. Quatre clics et un long défilement deviennent une seule question.',
@@ -770,12 +769,12 @@ const fr: HomeCopy = {
   improveEyebrow: 'Toujours en amélioration',
   improveTitle: 'Des réponses qui s’améliorent sans cesse',
   improvementSteps: [
-    { title: 'Recueillir les nouvelles questions', description: 'Chaque question à laquelle nous répondons mal est recueillie, et les lacunes dans nos connaissances sont repérées.' },
-    { title: 'Organiser et regrouper', description: 'Les questions semblables sont regroupées, pour qu’une seule recherche les couvre toutes.' },
-    { title: 'Consulter les sources officielles', description: 'Les sources municipales officielles pertinentes sont trouvées et lues pour connaître les vraies exigences.' },
-    { title: 'Préparer les réponses avec l’IA', description: 'L’IA aide à la recherche et à l’organisation, et rédige la réponse à partir de ces sources.' },
-    { title: 'Réviser et vérifier', description: 'La nouvelle information est révisée et vérifiée avant d’être approuvée.' },
-    { title: 'Ajouter à la base de connaissances', description: 'Les réponses approuvées rejoignent une collection structurée et grandissante de questions municipales, de réponses vérifiées et des différentes façons dont les résidents les formulent.' },
+    { title: 'Recueillir les nouvelles questions' },
+    { title: 'Organiser et regrouper' },
+    { title: 'Consulter les sources officielles' },
+    { title: 'Préparer les réponses avec l’IA' },
+    { title: 'Réviser et vérifier' },
+    { title: 'Ajouter à la base de connaissances' },
   ],
 
   roadmapEyebrow: 'Feuille de route',
@@ -784,7 +783,6 @@ const fr: HomeCopy = {
     {
       label: 'Offert maintenant',
       theme: 'S’informer, s’orienter et signaler',
-      description: 'Des réponses tirées de l’information officielle de la Ville, la bonne personne-ressource quand ce n’est pas la Ville, et les tâches de tous les jours faites dans l’application.',
       items: [
         { title: 'Ordures et recyclage', description: 'Votre jour de collecte, des rappels, où va un article d’après une photo' },
         { title: 'Signaler un problème', description: 'Nids-de-poule, graffitis, collectes oubliées, avec une photo' },
@@ -796,7 +794,6 @@ const fr: HomeCopy = {
     {
       label: 'Ensuite',
       theme: 'Étape par étape, puis réserver et faire une demande',
-      description: 'Chaque service de la Ville associé au service municipal qui le gère, avec les étapes et ce qu’il vous faut, puis relié aux systèmes de la Ville pour agir sans quitter la conversation.',
       items: [
         { title: 'Guides des services', description: 'Qui s’en occupe, les étapes, quoi apporter' },
         { title: 'Bibliothèque', description: 'Chercher des livres, renouveler des prêts' },
@@ -807,7 +804,6 @@ const fr: HomeCopy = {
     {
       label: 'Plus tard',
       theme: 'Payer',
-      description: 'Les factures et les paiements au même endroit que vos questions.',
       items: [
         { title: 'Impôt foncier', description: 'Consulter, payer, plans de paiement' },
         { title: 'Factures d’eau', description: 'Consulter et payer les factures d’eau' },
@@ -816,8 +812,7 @@ const fr: HomeCopy = {
     },
   ],
   roadmapNote: 'Les étapes Ensuite et Plus tard sont des projets et peuvent changer.',
-  infoLabel: 'Plus d’information',
-  checkedFoot: 'Exemples vérifiés sur markham.ca le 15 novembre 2026',
+  checkedFoot: 'Exemples vérifiés sur markham.ca le 15 novembre 2026.',
 
   closingEyebrow: 'Pour chaque résident',
   closingTitle: 'Un meilleur accès à l’information municipale. Moins de temps à chercher.',
@@ -834,14 +829,13 @@ const fr: HomeCopy = {
   contactEyebrow: 'Pour la Ville de Markham et les autres municipalités',
   contactTitle: 'Offrez Hey Markham à vos résidents',
   contactSubtitle: 'Commencez par un projet pilote. Constatez les résultats. Puis décidez.',
-  contactResidents: 'Résidents : vous avez un commentaire ou une question sur Hey Markham? Utilisez le même formulaire.',
   whyTitle: 'Pourquoi choisir Hey Markham?',
   why: [
-    { title: 'Mise en place rapide', description: 'Part de l’information déjà publiée sur votre site Web. Aucun système à remplacer.' },
-    { title: 'Moins d’appels au mauvais endroit', description: 'Dirige les résidents vers le service ou l’organisme qui traite leur demande, y compris ceux qui ne relèvent pas de la Ville.' },
-    { title: 'Des réponses vérifiables', description: 'Chaque réponse renvoie aux pages d’où elle vient, et le personnel révise les réponses aux questions les plus courantes.' },
-    { title: 'Moins de pression sur le personnel', description: 'Répond aux questions courantes jour et nuit, pour que le personnel puisse se concentrer sur les cas complexes.' },
-    { title: 'Confidentialité et accessibilité d’abord', description: 'Conçu en fonction des lois canadiennes sur la protection de la vie privée et des normes d’accessibilité. Nous présenterons notre approche à votre équipe pendant le projet pilote.' },
+    { title: 'Mise en place rapide' },
+    { title: 'Moins d’appels au mauvais endroit' },
+    { title: 'Des réponses vérifiables' },
+    { title: 'Moins de pression sur le personnel' },
+    { title: 'Confidentialité et accessibilité d’abord' },
   ],
   getInTouchTitle: 'Nous joindre',
 };
@@ -850,7 +844,10 @@ const copy: Record<Locale, HomeCopy> = { en, zh, fr };
 
 // Icons line up by position with the lists in `copy`
 const pillarIcons = [<Search key="s" className="w-5 h-5" />, <Signpost key="p" className="w-5 h-5" />, <ClipboardCheck key="c" className="w-5 h-5" />];
-const scenarioKeys = ['waste', 'report', 'permits'];
+const scenarioKeys = ['pickup', 'winter', 'transit', 'news'];
+// The app, cropped to the part each feature shows (no GO train screenshot yet); alts are in `scenarios`
+const scenarioShots: (string | null)[] = ['/screenshots/app-pickup.png', '/screenshots/app-winter.png', null, '/screenshots/app-news.png'];
+const scenarioShotSize = [[1008, 220], [1040, 800], null, [1040, 528]] as const;
 const appExtraIcons = [Sun, MapPin, Mic, Languages, Navigation, Lock, LayoutGrid, Users];
 const trustPointIcons = [Link2, AlertCircle, ListChecks];
 const whyIcons = [Zap, Signpost, Link2, Users, ShieldCheck];
@@ -911,6 +908,83 @@ export function HomePage({ locale }: { locale: Locale }) {
       <div className="flex-grow">
         <HeroTryLive locale={locale} />
 
+        {/* The four things residents check every week, first after the hero: the title holds the left
+            column while the features and the rest of city life read down the right, as ruled rows */}
+        <section id="features" className="py-16 md:py-24 px-6 bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 scroll-mt-16">
+          <div className="max-w-7xl mx-auto grid lg:grid-cols-12 gap-x-12 gap-y-10">
+            <div className="lg:col-span-4">
+              <div data-reveal className="lg:sticky lg:top-28">
+                <p className="text-sm font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-400 mb-3">
+                  {t.featuresEyebrow}
+                </p>
+                <h2 className="text-3xl md:text-4xl font-serif font-bold text-slate-900 dark:text-white text-balance">
+                  {t.featuresTitle}
+                </h2>
+              </div>
+            </div>
+
+            <div className="lg:col-span-8">
+              <ol className="border-t border-slate-900 dark:border-slate-200">
+                {t.scenarios.map((scenario, i) => (
+                  <li
+                    data-reveal
+                    key={scenarioKeys[i]}
+                    className="grid md:grid-cols-5 gap-x-10 gap-y-5 py-8 md:py-10 border-b border-slate-200 dark:border-slate-800"
+                  >
+                    <div className="md:col-span-2">
+                      <p className="text-sm font-semibold tabular-nums text-primary-600 dark:text-primary-400 mb-2" aria-hidden="true">
+                        {String(i + 1).padStart(2, '0')}
+                      </p>
+                      <h3 className="text-xl md:text-2xl font-serif font-bold text-slate-900 dark:text-white text-balance">
+                        {scenario.title}
+                      </h3>
+                      <p className="mt-3 text-lg leading-snug text-primary-700 dark:text-primary-300 text-pretty">
+                        {scenario.ask}
+                      </p>
+                      {scenarioShots[i] && scenario.shotAlt && (
+                        <Image
+                          src={scenarioShots[i]!}
+                          alt={scenario.shotAlt}
+                          width={scenarioShotSize[i]![0]}
+                          height={scenarioShotSize[i]![1]}
+                          sizes="(min-width: 768px) 320px, 90vw"
+                          className="mt-6 w-full max-w-xs rounded-2xl border border-slate-200 dark:border-slate-700 shadow-lg"
+                        />
+                      )}
+                    </div>
+                    <ul className="md:col-span-3 space-y-3 md:pt-7">
+                      {scenario.does.map(item => (
+                        <li key={item} className="flex gap-3 text-base text-slate-700 dark:text-slate-300 leading-relaxed max-w-prose">
+                          <CheckCircle2 className="w-4 h-4 mt-1 flex-shrink-0 text-primary-600 dark:text-primary-400" aria-hidden="true" />
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </li>
+                ))}
+              </ol>
+
+              {/* The rest of city life: a two-column index, title and one line each */}
+              <h3 data-reveal className="mt-14 mb-2 text-sm font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
+                {t.moreLifeTitle}
+              </h3>
+              <dl data-reveal className="grid sm:grid-cols-2 gap-x-10">
+                {t.moreLife.map(item => (
+                  <div key={item.title} className="py-4 border-t border-slate-200 dark:border-slate-800">
+                    <dt className="font-semibold text-slate-900 dark:text-white">{item.title}</dt>
+                    <dd className="mt-1 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">{item.description}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="mt-6 pt-6 border-t border-slate-200 dark:border-slate-800 text-sm text-slate-600 dark:text-slate-400">
+                {t.appOnlyStart}
+                <a href={LIVE_URL} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:no-underline text-slate-800 dark:text-slate-200">{t.appOnlyLink}<NewTabHint /></a>
+                {t.appOnlyEnd}
+              </p>
+            </div>
+          </div>
+        </section>
+
         {/* Positioning: the three jobs side by side in one ruled panel (rows aligned by subgrid), the verbs
             set large so they carry the section, rather than three identical icon cards */}
         <section className="py-16 md:py-24 px-6 bg-primary-50 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800">
@@ -959,73 +1033,6 @@ export function HomePage({ locale }: { locale: Locale }) {
         </section>
 
 
-        {/* The everyday jobs: the title holds the left column while three scenarios and the rest of
-            city life read down the right, as ruled rows rather than a grid of identical cards */}
-        <section id="features" className="py-16 md:py-24 px-6 bg-white dark:bg-slate-950 scroll-mt-16">
-          <div className="max-w-7xl mx-auto grid lg:grid-cols-12 gap-x-12 gap-y-10">
-            <div className="lg:col-span-4">
-              <div data-reveal className="lg:sticky lg:top-28">
-                <p className="text-sm font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-400 mb-3">
-                  {t.featuresEyebrow}
-                </p>
-                <h2 className="text-3xl md:text-4xl font-serif font-bold text-slate-900 dark:text-white text-balance">
-                  {t.featuresTitle}
-                </h2>
-              </div>
-            </div>
-
-            <div className="lg:col-span-8">
-              <ol className="border-t border-slate-900 dark:border-slate-200">
-                {t.scenarios.map((scenario, i) => (
-                  <li
-                    data-reveal
-                    key={scenarioKeys[i]}
-                    className="grid md:grid-cols-5 gap-x-10 gap-y-5 py-8 md:py-10 border-b border-slate-200 dark:border-slate-800"
-                  >
-                    <div className="md:col-span-2">
-                      <p className="text-sm font-semibold tabular-nums text-primary-600 dark:text-primary-400 mb-2" aria-hidden="true">
-                        {String(i + 1).padStart(2, '0')}
-                      </p>
-                      <h3 className="text-xl md:text-2xl font-serif font-bold text-slate-900 dark:text-white text-balance">
-                        {scenario.title}
-                      </h3>
-                      <p className="mt-3 text-lg leading-snug text-primary-700 dark:text-primary-300 text-pretty">
-                        {scenario.ask}
-                      </p>
-                    </div>
-                    <ul className="md:col-span-3 space-y-3 md:pt-7">
-                      {scenario.does.map(item => (
-                        <li key={item} className="flex gap-3 text-base text-slate-700 dark:text-slate-300 leading-relaxed max-w-prose">
-                          <CheckCircle2 className="w-4 h-4 mt-1 flex-shrink-0 text-primary-600 dark:text-primary-400" aria-hidden="true" />
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-                  </li>
-                ))}
-              </ol>
-
-              {/* The rest of city life: a two-column index, title and one line each */}
-              <h3 data-reveal className="mt-14 mb-2 text-sm font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
-                {t.moreLifeTitle}
-              </h3>
-              <dl data-reveal className="grid sm:grid-cols-2 gap-x-10">
-                {t.moreLife.map(item => (
-                  <div key={item.title} className="py-4 border-t border-slate-200 dark:border-slate-800">
-                    <dt className="font-semibold text-slate-900 dark:text-white">{item.title}</dt>
-                    <dd className="mt-1 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">{item.description}</dd>
-                  </div>
-                ))}
-              </dl>
-              <p className="mt-6 pt-6 border-t border-slate-200 dark:border-slate-800 text-sm text-slate-600 dark:text-slate-400">
-                {t.appOnlyStart}
-                <a href={LIVE_URL} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:no-underline text-slate-800 dark:text-slate-200">{t.appOnlyLink}<NewTabHint /></a>
-                {t.appOnlyEnd}
-              </p>
-            </div>
-          </div>
-        </section>
-
         {/* Trust bar: four facts on one ruled line, no repeated icon */}
         <section className="py-5 bg-primary-50 dark:bg-primary-950 border-y border-primary-100 dark:border-primary-700">
           <ul className="max-w-7xl mx-auto px-6 grid grid-cols-2 gap-y-2 sm:flex sm:flex-wrap sm:justify-center sm:gap-y-2 sm:divide-x sm:divide-primary-200 dark:sm:divide-primary-700 text-center text-sm font-medium text-primary-800 dark:text-primary-100">
@@ -1064,11 +1071,11 @@ export function HomePage({ locale }: { locale: Locale }) {
 
             <ol data-reveal className="grid grid-cols-2 lg:grid-cols-4 gap-x-4 sm:gap-x-6 lg:gap-x-8 gap-y-10">
               {spotlights.map((feature, i) => (
-                <AppScreen key={feature.src} feature={feature} n={i + 1} infoLabel={t.infoLabel} />
+                <AppScreen key={feature.src} feature={feature} n={i + 1} />
               ))}
             </ol>
 
-            {/* The rest of the app: a ruled list, each explanation behind its ⓘ */}
+            {/* The rest of the app: a ruled list of titles */}
             <ul data-reveal className="mt-14 md:mt-16 grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 border-t border-slate-200 dark:border-slate-700">
               {t.appExtras.map((extra, i) => {
                 const Icon = appExtraIcons[i];
@@ -1076,9 +1083,6 @@ export function HomePage({ locale }: { locale: Locale }) {
                   <li key={extra.title} className="flex items-center gap-3 py-4 border-b border-slate-200 dark:border-slate-700">
                     <Icon className="w-5 h-5 flex-shrink-0 text-primary-600 dark:text-primary-300" aria-hidden="true" />
                     <span className="font-medium text-slate-900 dark:text-white">{extra.title}</span>
-                    <span className="ml-auto">
-                      <InfoTip label={t.infoLabel} text={extra.description} />
-                    </span>
                   </li>
                 );
               })}
@@ -1111,7 +1115,6 @@ export function HomePage({ locale }: { locale: Locale }) {
                     <StepNumber n={i + 1} label={t.step} size="lg" />
                     <h3 className="flex items-center gap-1 pt-2 text-lg font-semibold text-slate-900 dark:text-white text-balance">
                       {step.title}
-                      <InfoTip label={t.infoLabel} text={step.description} />
                     </h3>
                   </li>
                 ))}
@@ -1332,8 +1335,7 @@ export function HomePage({ locale }: { locale: Locale }) {
                     {String(i + 1).padStart(2, '0')}
                   </p>
                   <h3 className="font-semibold text-slate-900 dark:text-white text-balance">
-                    {step.title}{' '}
-                    <InfoTip label={t.infoLabel} text={step.description} />
+                    {step.title}
                   </h3>
                 </li>
               ))}
@@ -1352,7 +1354,6 @@ export function HomePage({ locale }: { locale: Locale }) {
                 <h2 className="text-2xl md:text-3xl font-serif font-bold text-slate-900 dark:text-white text-balance">
                   {t.roadmapTitle}
                 </h2>
-                <InfoTip label={t.infoLabel} text={t.roadmapNote} />
               </div>
             </div>
 
@@ -1379,8 +1380,7 @@ export function HomePage({ locale }: { locale: Locale }) {
                       <div className={`rounded-2xl bg-white dark:bg-slate-800 p-6 ${tone.card}`}>
                         <div className="flex items-center justify-between gap-3 mb-5">
                           <h3 className="text-xl font-semibold text-slate-900 dark:text-white text-balance">
-                            {stage.theme}{' '}
-                            <InfoTip label={t.infoLabel} text={stage.description} />
+                            {stage.theme}
                           </h3>
                           <span className={`text-xs font-semibold uppercase tracking-wide px-2.5 py-1 rounded-full flex-shrink-0 ${tone.badge}`}>
                             {stage.label}
@@ -1487,7 +1487,6 @@ export function HomePage({ locale }: { locale: Locale }) {
               </h2>
               <p data-reveal className="flex items-center justify-center gap-1 text-slate-700 dark:text-primary-100" style={{ transitionDelay: '0.1s' }}>
                 {t.contactSubtitle}
-                <InfoTip label={t.infoLabel} text={t.contactResidents} />
               </p>
             </div>
 
@@ -1505,7 +1504,6 @@ export function HomePage({ locale }: { locale: Locale }) {
                             <Icon className="w-5 h-5 text-primary-700 dark:text-primary-200" aria-hidden="true" />
                           </span>
                           <span className="text-slate-900 dark:text-white font-medium">{reason.title}</span>
-                          <InfoTip label={t.infoLabel} text={reason.description} />
                         </li>
                       );
                     })}
@@ -1535,8 +1533,7 @@ export function HomePage({ locale }: { locale: Locale }) {
         {/* The page's one line about when its examples were checked (CLAUDE.md: once, at the foot) */}
         <div className="px-6 py-4 bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800">
           <p className="max-w-7xl mx-auto text-sm text-slate-600 dark:text-slate-400">
-            {t.checkedFoot}{' '}
-            <InfoTip label={t.infoLabel} text={t.hardChecked} />
+            {[t.checkedFoot, t.roadmapNote].join(locale === 'zh' ? '' : ' ')}
           </p>
         </div>
       </div>
@@ -1546,7 +1543,6 @@ export function HomePage({ locale }: { locale: Locale }) {
 
 interface SpotlightFeature {
   title: string
-  description: string
   src: string
   alt: string
 }
@@ -1556,8 +1552,8 @@ interface SpotlightFeature {
 const SCREEN_DROP = ['pt-0', 'pt-10 lg:pt-16', 'pt-0 lg:pt-6', 'pt-10 lg:pt-20'];
 
 // One app screen in a phone frame, cropped by the counter rule beneath it, with a tabular number and
-// its title under the rule; the explanation is behind the ⓘ
-function AppScreen({ feature, n, infoLabel }: { feature: SpotlightFeature; n: number; infoLabel: string }) {
+// its title under the rule
+function AppScreen({ feature, n }: { feature: SpotlightFeature; n: number }) {
   return (
     <li className="flex flex-col">
       <div className={`aspect-[4/5] overflow-hidden border-b border-slate-300 dark:border-slate-600 ${SCREEN_DROP[n - 1]}`}>
@@ -1577,8 +1573,7 @@ function AppScreen({ feature, n, infoLabel }: { feature: SpotlightFeature; n: nu
           {String(n).padStart(2, '0')}
         </span>
         <h3 className="text-base sm:text-lg font-serif font-bold leading-snug text-slate-900 dark:text-white text-balance">
-          {feature.title}{' '}
-          <InfoTip label={infoLabel} text={feature.description} />
+          {feature.title}
         </h3>
       </div>
     </li>

@@ -4,8 +4,9 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { Check, ChevronDown, Globe } from 'lucide-react';
 import { availableLocales, htmlLang, localeName, localisePath, type Locale } from '../lib/i18n';
 
-// Short labels for the phone header, where a full "Français" doesn't fit beside the menu button
-const shortName: Record<Locale, string> = { en: 'EN', zh: '中文', fr: 'FR' };
+// Short labels on the button at every size, so it stays small beside the header's actions; the list
+// it opens and the button's screen-reader name still give each language in full
+const shortName: Record<Locale, string> = { en: 'EN', zh: 'CN', fr: 'FR' };
 
 // What the button is called for screen readers, in every language, so it's findable whatever the page is in
 const buttonLabel: Record<Locale, string> = {
@@ -73,7 +74,7 @@ export function LanguageSwitcher({ pathname, locale, compact = false }: {
         }`}
       >
         <Globe size={16} aria-hidden="true" />
-        <span>{compact ? shortName[locale] : localeName[locale]}</span>
+        <span>{shortName[locale]}</span>
         <ChevronDown size={14} aria-hidden="true" className={`transition-transform motion-reduce:transition-none ${open ? 'rotate-180' : ''}`} />
       </button>
 
