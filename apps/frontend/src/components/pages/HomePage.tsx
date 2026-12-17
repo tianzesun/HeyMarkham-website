@@ -31,8 +31,6 @@ const en = {
   // Positioning: not a search box but an assistant, shown as the three jobs it does
   pillarsEyebrow: 'Not a search box. An assistant.',
   pillarsTitle: 'You say what you’re trying to do. Hey Markham does the rest.',
-  pillarsSubtitle:
-    'Finding municipal information shouldn’t be difficult. City websites contain thousands of pages, documents, policies and service details, and finding the exact information you need can take time. Hey Markham makes it easier: simply ask a question in your own words, with no need to know which department to contact or which webpage to visit first.',
   pillars: [
     {
       verb: 'Finds out',
@@ -168,8 +166,6 @@ const en = {
   // How an answer is made, in residents' words
   trustEyebrow: 'Why you can trust it',
   trustTitle: 'It Knows Where to Look, and Says When It Doesn’t Know',
-  trustSubtitle:
-    'A useful answer must be more than a confident-sounding response. Hey Markham prioritizes official and traceable information, in clear everyday language, and would rather tell you it can’t confirm something than guess.',
   answerSteps: [
     {
       title: 'Understands what you mean',
@@ -234,8 +230,6 @@ const en = {
   // How a new question becomes a verified answer, in the order the team does it
   improveEyebrow: 'Always improving',
   improveTitle: 'Answers That Keep Getting Better',
-  improveSubtitle:
-    'Every question helps us understand what Markham residents need, and how they ask it. When a question our knowledge base doesn’t adequately cover comes in, it becomes an opportunity to improve the system.',
   improvementSteps: [
     { title: 'Collect new questions', description: 'Every question we can’t answer well is collected, and the gaps in what we know are identified.' },
     { title: 'Organize and group', description: 'Similar questions are grouped together, so one round of research covers them all.' },
@@ -292,8 +286,6 @@ const en = {
   // Closing pitch for residents, before the municipal contact form
   closingEyebrow: 'For every resident',
   closingTitle: 'Better Access to City Information. Less Time Searching.',
-  closingText:
-    'Whether you are a homeowner, tenant, business owner or simply exploring community services, Hey Markham is here to help you navigate municipal information more easily.',
   closingTagline: 'Ask Hey Markham. Get to know your city.',
   closingAsk: 'Ask Hey Markham',
   closingContact: 'Get in touch',
@@ -327,8 +319,6 @@ type HomeCopy = typeof en;
 const zh: HomeCopy = {
   pillarsEyebrow: '不是搜索框，而是助手。',
   pillarsTitle: '您说想办什么事，剩下的交给 Hey Markham。',
-  pillarsSubtitle:
-    '查找市政信息不该这么难。市政府网站有成千上万的网页、文件、政策和服务说明，要找到您需要的那一条往往很费时间。Hey Markham 让这件事变得简单：用您自己的话提问就行，不必先弄清该联系哪个部门、该打开哪个网页。',
   pillars: [
     {
       verb: '查清楚',
@@ -460,8 +450,6 @@ const zh: HomeCopy = {
 
   trustEyebrow: '为何可信',
   trustTitle: '知道去哪里找，不知道时会直说',
-  trustSubtitle:
-    '有用的答案，不能只是听起来很有把握。Hey Markham 优先采用官方、可追溯的信息，用清楚的日常语言表达；无法确认的事，它宁可告诉您，也不会去猜。',
   answerSteps: [
     {
       title: '理解您的意思',
@@ -519,8 +507,6 @@ const zh: HomeCopy = {
 
   improveEyebrow: '持续改进',
   improveTitle: '越来越好的答案',
-  improveSubtitle:
-    '每一个问题都帮助我们了解万锦市居民需要什么、会怎么问。当知识库还不能很好回答的问题出现时，它就成了改进系统的机会。',
   improvementSteps: [
     { title: '收集新问题', description: '收集每一个我们还答不好的问题，找出知识上的空白。' },
     { title: '整理归类', description: '把相似的问题归为一组，一轮研究就能全部覆盖。' },
@@ -575,7 +561,6 @@ const zh: HomeCopy = {
 
   closingEyebrow: '为每一位居民',
   closingTitle: '更方便获取市政信息，更少时间在搜索上。',
-  closingText: '无论您是屋主、租客、企业主，还是只是想了解社区服务，Hey Markham 都能帮您更轻松地找到市政信息。',
   closingTagline: '问问 Hey Markham，更了解您的城市。',
   closingAsk: '问 Hey Markham',
   closingContact: '联系我们',
@@ -607,8 +592,6 @@ const zh: HomeCopy = {
 const fr: HomeCopy = {
   pillarsEyebrow: 'Pas un moteur de recherche. Un assistant.',
   pillarsTitle: 'Dites ce que vous voulez faire. Hey Markham s’occupe du reste.',
-  pillarsSubtitle:
-    'Trouver de l’information municipale ne devrait pas être compliqué. Les sites des villes comptent des milliers de pages, de documents, de politiques et de descriptions de services, et trouver exactement ce qu’il vous faut peut prendre du temps. Hey Markham vous simplifie la tâche : posez simplement votre question dans vos propres mots, sans avoir à savoir d’abord quel service joindre ni quelle page consulter.',
   pillars: [
     {
       verb: 'Il trouve',
@@ -741,8 +724,6 @@ const fr: HomeCopy = {
 
   trustEyebrow: 'Pourquoi vous pouvez vous y fier',
   trustTitle: 'Il sait où chercher, et dit quand il ne sait pas',
-  trustSubtitle:
-    'Une réponse utile doit être plus qu’une réponse qui a l’air sûre d’elle. Hey Markham privilégie l’information officielle et traçable, dans un langage clair de tous les jours, et préfère vous dire qu’il ne peut pas confirmer quelque chose plutôt que de deviner.',
   answerSteps: [
     {
       title: 'Il comprend ce que vous voulez dire',
@@ -802,8 +783,6 @@ const fr: HomeCopy = {
 
   improveEyebrow: 'Toujours en amélioration',
   improveTitle: 'Des réponses qui s’améliorent sans cesse',
-  improveSubtitle:
-    'Chaque question nous aide à comprendre ce dont les résidents de Markham ont besoin, et comment ils le demandent. Quand arrive une question que notre base de connaissances ne couvre pas bien, c’est une occasion d’améliorer le système.',
   improvementSteps: [
     { title: 'Recueillir les nouvelles questions', description: 'Chaque question à laquelle nous répondons mal est recueillie, et les lacunes dans nos connaissances sont repérées.' },
     { title: 'Organiser et regrouper', description: 'Les questions semblables sont regroupées, pour qu’une seule recherche les couvre toutes.' },
@@ -858,8 +837,6 @@ const fr: HomeCopy = {
 
   closingEyebrow: 'Pour chaque résident',
   closingTitle: 'Un meilleur accès à l’information municipale. Moins de temps à chercher.',
-  closingText:
-    'Que vous soyez propriétaire, locataire, propriétaire d’entreprise ou simplement curieux des services offerts dans votre collectivité, Hey Markham est là pour vous aider à vous y retrouver dans l’information municipale.',
   closingTagline: 'Demandez à Hey Markham. Apprenez à connaître votre ville.',
   closingAsk: 'Demander à Hey Markham',
   closingContact: 'Nous joindre',
@@ -967,9 +944,6 @@ export function HomePage({ locale }: { locale: Locale }) {
               <h2 data-reveal className="text-2xl md:text-4xl font-serif font-bold text-slate-900 dark:text-white mb-4 text-balance">
                 {t.pillarsTitle}
               </h2>
-              <p data-reveal className="text-lg text-slate-600 dark:text-slate-300 text-pretty" style={{ transitionDelay: '0.1s' }}>
-                {t.pillarsSubtitle}
-              </p>
             </div>
 
             <ol className="grid lg:grid-cols-3 gap-6">
@@ -1175,9 +1149,6 @@ export function HomePage({ locale }: { locale: Locale }) {
               <h2 data-reveal className="text-2xl md:text-3xl font-serif font-bold text-slate-900 dark:text-white mb-4 text-balance">
                 {t.trustTitle}
               </h2>
-              <p data-reveal className="text-lg text-slate-600 dark:text-slate-400 text-pretty" style={{ transitionDelay: '0.1s' }}>
-                {t.trustSubtitle}
-              </p>
             </div>
 
             <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
@@ -1402,9 +1373,6 @@ export function HomePage({ locale }: { locale: Locale }) {
               <h2 data-reveal className="text-2xl md:text-3xl font-serif font-bold text-slate-900 dark:text-white mb-4 text-balance">
                 {t.improveTitle}
               </h2>
-              <p data-reveal className="text-lg text-slate-600 dark:text-slate-400 text-pretty" style={{ transitionDelay: '0.1s' }}>
-                {t.improveSubtitle}
-              </p>
             </div>
 
             <ol className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -1503,13 +1471,10 @@ export function HomePage({ locale }: { locale: Locale }) {
             <h2 data-reveal className="text-2xl md:text-4xl font-serif font-bold text-slate-900 dark:text-white mb-4 text-balance">
               {t.closingTitle}
             </h2>
-            <p data-reveal className="text-lg text-slate-600 dark:text-slate-300 text-pretty" style={{ transitionDelay: '0.1s' }}>
-              {t.closingText}
-            </p>
-            <p data-reveal className="mt-4 text-lg font-medium text-primary-600 dark:text-primary-300" style={{ transitionDelay: '0.2s' }}>
+            <p data-reveal className="text-lg font-medium text-primary-600 dark:text-primary-300" style={{ transitionDelay: '0.1s' }}>
               {t.closingTagline}
             </p>
-            <div data-reveal className="mt-7 flex flex-wrap justify-center gap-3" style={{ transitionDelay: '0.3s' }}>
+            <div data-reveal className="mt-7 flex flex-wrap justify-center gap-3" style={{ transitionDelay: '0.2s' }}>
               <a
                 href={LIVE_URL}
                 target="_blank" rel="noopener noreferrer"
