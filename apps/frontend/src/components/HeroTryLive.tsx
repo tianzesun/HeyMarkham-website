@@ -1,8 +1,9 @@
-import { ArrowUpRight, Smartphone, Sparkles } from 'lucide-react'
+import { ArrowUpRight, Smartphone } from 'lucide-react'
 
 import { APP_STORE_URL, GOOGLE_PLAY_URL, LIVE_URL } from '../lib/links'
 
 import { quote, type Locale } from '../lib/i18n'
+import { InfoTip } from './InfoTip'
 import { NewTabHint } from './NewTabHint'
 
 const copy: Record<Locale, {
@@ -14,6 +15,7 @@ const copy: Record<Locale, {
   examples: string[]
   tryLive: string
   tryLiveNote: string
+  infoLabel: string
   getApp: string
   googlePlayLead: string
   appStoreLead: string
@@ -37,6 +39,7 @@ const copy: Record<Locale, {
     ],
     tryLive: 'Try Hey Markham live',
     tryLiveNote: 'Opens the assistant in a new tab. No account needed.',
+    infoLabel: 'More information',
     getApp: 'Get the app: ask by voice, in English, French, Mandarin or Cantonese',
     googlePlayLead: 'Get it on',
     appStoreLead: 'Download on',
@@ -59,6 +62,7 @@ const copy: Record<Locale, {
     ],
     tryLive: '在线体验 Hey Markham',
     tryLiveNote: '在新标签页中打开助手，无需注册账户。',
+    infoLabel: '更多信息',
     getApp: '下载应用：支持语音提问，可使用英语、法语、普通话或粤语',
     googlePlayLead: '立即下载',
     appStoreLead: '前往下载',
@@ -81,6 +85,7 @@ const copy: Record<Locale, {
     ],
     tryLive: 'Essayer Hey Markham en ligne',
     tryLiveNote: 'Ouvre l’assistant dans un nouvel onglet. Aucun compte requis.',
+    infoLabel: 'Plus d’information',
     getApp: 'Téléchargez l’application\u00a0: posez vos questions à voix haute, en anglais, en français, en mandarin ou en cantonais',
     googlePlayLead: 'Disponible sur',
     appStoreLead: 'Télécharger dans',
@@ -89,75 +94,99 @@ const copy: Record<Locale, {
   },
 }
 
+/*
+ * The home hero. An asymmetric two-column composition from `lg`: the promise on the left, set large
+ * and left-aligned, and the "try it" card on the right, which lists real questions and ends in the
+ * one filled button that opens the live assistant. On phones it stacks: promise, card, app.
+ *
+ * Its one authored motion is the headline's second line writing on from the left (`.hero-write-on`
+ * in globals.css); under reduced motion it is simply there.
+ */
 export function HeroTryLive({ locale = 'en' }: { locale?: Locale }) {
   const t = copy[locale]
+  // Chinese breaks between characters: keep punctuation off the start of a line
+  const cjk = locale === 'zh' ? '[line-break:strict]' : ''
   return (
     <section
       id="try"
-      className="relative pt-12 pb-16 md:pt-20 md:pb-24 px-4 bg-gradient-to-br from-primary-50 via-white to-primary-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900 overflow-hidden"
+      aria-labelledby="hero-title"
+      className="relative overflow-hidden pt-10 pb-14 md:pt-16 md:pb-20 lg:pt-20 lg:pb-24 bg-gradient-to-br from-primary-50 via-white to-primary-50 dark:from-slate-900 dark:via-slate-900 dark:to-slate-950"
     >
       {/* Old links to /#demo land here too */}
       <span id="demo" className="absolute -top-16" aria-hidden="true" />
-      {/* Radial gradient instead of a blur filter: same soft glow, far cheaper to paint */}
-      <div className="absolute left-1/2 top-1/2 w-[700px] h-[700px] -translate-x-1/2 -translate-y-1/2 rounded-full pointer-events-none bg-[radial-gradient(circle,rgba(98,125,152,0.18)_0%,transparent_65%)]" />
-      {/* Dot grid: slate dots on light, white dots on dark */}
-      <div className="absolute inset-0 opacity-[0.07] text-slate-900 dark:opacity-5 dark:text-white">
+      {/* Radial gradient instead of a blur filter: same soft glow, far cheaper to paint. It sits behind the card. */}
+      <div aria-hidden="true" className="pointer-events-none absolute right-[-10%] top-1/2 h-[720px] w-[720px] -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(98,125,152,0.16)_0%,transparent_65%)]" />
+      {/* Dot grid: slate dots on light, white dots on dark; fades out towards the headline */}
+      <div aria-hidden="true" className="absolute inset-0 text-slate-900 opacity-[0.07] dark:text-white dark:opacity-5 [mask-image:linear-gradient(to_left,black,transparent_75%)]">
         <div
           className="absolute inset-0"
           style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, currentColor 1px, transparent 0)', backgroundSize: '40px 40px' }}
         />
       </div>
 
-      <div className="max-w-4xl mx-auto relative z-10 text-center">
-        <div className="animate-fade-up">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-white text-primary-700 border-primary-200 dark:bg-primary-600/20 rounded-full dark:text-primary-300 text-sm font-medium mb-6 border dark:border-primary-500/30">
-            <Sparkles className="w-4 h-4" aria-hidden="true" />
+      <div className="relative z-10 mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:px-8 lg:grid-cols-12 lg:gap-x-12 lg:gap-y-10 xl:gap-x-16">
+        {/* The promise */}
+        <div className="lg:col-span-7 lg:row-start-1 lg:self-end">
+          <p className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-primary-200 bg-white px-3.5 py-1 text-sm font-medium text-primary-700 dark:border-primary-500/30 dark:bg-primary-600/20 dark:text-primary-200">
+            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-primary-500 dark:bg-primary-300" />
             {t.badge}
+          </p>
+
+          <h1
+            id="hero-title"
+            // Tight Latin tracking and leading; Chinese glyphs need their full em and a little more air
+            className={`text-[2.5rem] font-bold text-slate-900 sm:text-[3rem] lg:text-[3.75rem] xl:text-[4.25rem] dark:text-white ${locale === 'zh' ? 'leading-[1.2] [line-break:strict]' : 'leading-[1.08] tracking-[-0.02em]'}`}
+          >
+            <span className="block text-balance">{t.titleLead}</span>
+            <span className="hero-write-on mt-1 block text-balance text-primary-600 dark:text-primary-300">{t.titleRest}</span>
+          </h1>
+
+          <p className={`mt-6 max-w-[60ch] text-lg leading-relaxed text-slate-600 text-pretty md:mt-8 md:text-xl dark:text-slate-300 ${cjk}`}>
+            {t.intro}
+          </p>
+        </div>
+
+        {/* The "try it" card: real questions, then the one way to ask them */}
+        <div className="lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1 lg:self-center">
+          <div className="rounded-2xl border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900">
+            <p id="hero-examples" className="px-5 pt-5 text-xs font-semibold uppercase tracking-wider text-primary-600 sm:px-6 sm:pt-6 dark:text-primary-300">
+              {t.examplesLabel}
+            </p>
+            <ul aria-labelledby="hero-examples" className="mt-3 divide-y divide-slate-200 border-y border-slate-200 dark:divide-slate-800 dark:border-slate-800">
+              {t.examples.map((example, i) => (
+                <li key={example} className="flex items-baseline gap-4 px-5 py-3.5 sm:px-6">
+                  <span aria-hidden="true" className="w-5 flex-shrink-0 text-sm tabular-nums text-slate-500 dark:text-slate-400">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <span className={`text-base text-slate-800 md:text-lg dark:text-slate-100 ${cjk}`}>{quote(example, locale)}</span>
+                </li>
+              ))}
+            </ul>
+            <div className="flex items-center gap-2 p-4 sm:p-6">
+              <a
+                href={LIVE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-primary-600 px-5 py-4 text-center text-base font-semibold leading-tight text-balance sm:px-8 sm:text-lg text-white shadow-lg shadow-primary-600/25 transition hover:-translate-y-0.5 hover:bg-primary-700 focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-300 motion-reduce:hover:translate-y-0 sm:flex-none dark:shadow-primary-900/40"
+              >
+                {t.tryLive}
+                <ArrowUpRight className="h-5 w-5 flex-shrink-0" aria-hidden="true" />
+                <NewTabHint />
+              </a>
+              <InfoTip label={t.infoLabel} text={t.tryLiveNote} />
+            </div>
           </div>
         </div>
 
-        <h1 className="animate-rise text-4xl md:text-6xl font-bold text-slate-900 dark:text-white mb-6 leading-tight text-balance">
-          {t.titleLead}{' '}
-          <span className="block text-balance text-primary-600 dark:text-primary-300">
-            {t.titleRest}
-          </span>
-        </h1>
-
-        <p className="animate-rise text-xl md:text-2xl text-slate-600 dark:text-slate-300 mb-6 max-w-2xl mx-auto [animation-delay:100ms]">
-          {t.intro}
-        </p>
-
-        {/* The kinds of things residents ask, so the range shows before the first scroll */}
-        <ul className="animate-rise [animation-delay:150ms] flex flex-wrap justify-center gap-2 mb-10 max-w-2xl mx-auto" aria-label={t.examplesLabel}>
-          {t.examples.map(example => (
-            <li key={example} className="px-3 py-1.5 rounded-full bg-white border border-slate-200 text-slate-700 dark:bg-white/5 dark:border-white/10 text-sm dark:text-slate-300">
-              {quote(example, locale)}
-            </li>
-          ))}
-        </ul>
-
-        <div className="animate-fade-up [animation-delay:200ms] flex flex-col items-center gap-6">
-          <a
-            href={LIVE_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-primary-600 hover:bg-primary-700 text-white text-lg font-semibold shadow-lg shadow-primary-600/25 dark:shadow-primary-900/40 transition-colors focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-300"
-          >
-            {t.tryLive}
-            <ArrowUpRight className="w-5 h-5" aria-hidden="true" />
-            <NewTabHint />
-          </a>
-          <p className="text-sm text-slate-600 dark:text-slate-400 -mt-3">{t.tryLiveNote}</p>
-
-          <div className="flex flex-col items-center gap-3">
-            <p className="flex items-center gap-2 text-sm font-medium text-slate-700 dark:text-slate-300">
-              <Smartphone className="w-4 h-4" aria-hidden="true" />
-              {t.getApp}
-            </p>
-            <div className="flex flex-wrap justify-center gap-3">
-              <StoreButton href={GOOGLE_PLAY_URL} store="Google Play" lead={t.googlePlayLead} soon={t.comingSoon} />
-              <StoreButton href={APP_STORE_URL} store={t.appStore} lead={t.appStoreLead} soon={t.comingSoon} />
-            </div>
+        {/* The app, set apart by a rule */}
+        <div className="border-t border-slate-200 pt-6 lg:col-span-7 lg:row-start-2 dark:border-slate-700/80">
+          <p className={`flex items-start gap-2 text-sm font-medium text-slate-700 dark:text-slate-300 ${cjk}`}>
+            <Smartphone className="mt-0.5 h-4 w-4 flex-shrink-0" aria-hidden="true" />
+            {t.getApp}
+          </p>
+          <div className="mt-4 flex flex-wrap gap-3">
+            <StoreButton href={GOOGLE_PLAY_URL} store="Google Play" lead={t.googlePlayLead} soon={t.comingSoon} />
+            <StoreButton href={APP_STORE_URL} store={t.appStore} lead={t.appStoreLead} soon={t.comingSoon} />
           </div>
         </div>
       </div>

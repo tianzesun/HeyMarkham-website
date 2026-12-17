@@ -56,7 +56,8 @@ export function InfoTip({ text, label }: { text: string; label: string }) {
         onClick={() => setOpen(true)}
         onFocus={() => setOpen(true)}
         onBlur={() => setOpen(false)}
-        className="inline-flex h-6 w-6 items-center justify-center rounded-full text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-300"
+        // 24px to look at, 44px to tap: the ::before pads the hit area without moving the layout
+        className="relative inline-flex h-6 w-6 before:absolute before:-inset-2.5 before:content-[''] items-center justify-center rounded-full text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-300"
       >
         <Info className="h-4 w-4" aria-hidden="true" />
       </button>
