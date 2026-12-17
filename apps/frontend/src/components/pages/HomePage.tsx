@@ -71,6 +71,7 @@ const en = {
     {
       title: 'Pickup days',
       ask: '“When is my next pickup?”',
+      shotAlt: 'The Hey Markham app’s Curbside pickup card: today, garbage, green bin and three more',
       does: [
         'Your next pickup is the main card on the home screen: what goes out, and when',
         'Your exact pickup day from your address, with a calendar of the coming months',
@@ -81,6 +82,7 @@ const en = {
     {
       title: 'Snow & plows',
       ask: '“Are the plows out? Can I park on the street tonight?”',
+      shotAlt: 'My winter Markham in the app: snow plow status, no street parking during snow clearing, and overnight parking',
       does: [
         'Snow plow status and the City’s plow map, with its latest snow announcement and its date',
         'A heads-up when snow is on the way: no street parking while the City clears snow',
@@ -100,6 +102,7 @@ const en = {
     {
       title: 'City news',
       ask: '“What’s new from the City this week?”',
+      shotAlt: 'A City news message in the app’s Inbox: Markham City Clerk certifies 2026 municipal election results',
       does: [
         'City news and York Region’s news about Markham, each saying where it’s from',
         'Closures, road work and service updates in your Inbox',
@@ -362,6 +365,7 @@ const zh: HomeCopy = {
     {
       title: '收垃圾日',
       ask: '“下次什么时候收垃圾？”',
+      shotAlt: 'Hey Markham 应用的“路边收集”卡片：今天收垃圾、绿色厨余桶等',
       does: [
         '下一次路边收集是主屏幕上的主卡片：收什么、什么时候收',
         '根据您的地址查到准确的收集日，并显示未来几个月的日历',
@@ -372,6 +376,7 @@ const zh: HomeCopy = {
     {
       title: '下雪与铲雪',
       ask: '“铲雪车出动了吗？今晚可以在街边停车吗？”',
+      shotAlt: '应用中的“我的冬季万锦”：铲雪状态、清雪期间禁止街边停车和夜间停车规定',
       does: [
         '铲雪状态和市政府的铲雪地图，以及最新的下雪公告和发布日期',
         '下雪前提醒您：市政府清雪期间不能在街边停车',
@@ -391,6 +396,7 @@ const zh: HomeCopy = {
     {
       title: '市政新闻',
       ask: '“市政府这周有什么新消息？”',
+      shotAlt: '应用收件箱中的一条市政新闻：万锦市书记官认证 2026 年市政选举结果',
       does: [
         '万锦市新闻和约克区有关万锦的新闻，每条都注明来源',
         '设施关闭、道路施工和服务动态都在您的收件箱里',
@@ -640,6 +646,7 @@ const fr: HomeCopy = {
     {
       title: 'Jour de collecte',
       ask: '« Quand a lieu ma prochaine collecte? »',
+      shotAlt: 'La carte Collecte en bordure de rue de l’application Hey Markham : aujourd’hui, ordures, bac vert et trois autres',
       does: [
         'Votre prochaine collecte en vedette sur l’écran d’accueil : ce qui sort, et quand',
         'Votre jour de collecte exact d’après votre adresse, avec un calendrier des prochains mois',
@@ -650,6 +657,7 @@ const fr: HomeCopy = {
     {
       title: 'Neige et chasse-neige',
       ask: '« Les chasse-neige sont-ils passés? Puis-je me garer dans la rue ce soir? »',
+      shotAlt: 'Mon Markham hivernal dans l’application : état du déneigement, stationnement interdit pendant le déneigement et stationnement de nuit',
       does: [
         'L’état du déneigement et la carte des chasse-neige de la Ville, avec sa dernière annonce et sa date',
         'Un avertissement quand la neige arrive : pas de stationnement dans la rue pendant que la Ville déneige',
@@ -669,6 +677,7 @@ const fr: HomeCopy = {
     {
       title: 'Nouvelles de la Ville',
       ask: '« Quoi de neuf à la Ville cette semaine? »',
+      shotAlt: 'Une nouvelle de la Ville dans la boîte de réception de l’application : la greffière de Markham certifie les résultats des élections municipales de 2026',
       does: [
         'Les nouvelles de la Ville et celles de la Région de York sur Markham, chacune avec sa source',
         'Fermetures, travaux routiers et avis de service dans votre boîte de réception',
@@ -879,6 +888,9 @@ const copy: Record<Locale, HomeCopy> = { en, zh, fr };
 // Icons line up by position with the lists in `copy`
 const pillarIcons = [<Search key="s" className="w-5 h-5" />, <Signpost key="p" className="w-5 h-5" />, <ClipboardCheck key="c" className="w-5 h-5" />];
 const scenarioKeys = ['pickup', 'winter', 'transit', 'news'];
+// The app, cropped to the part each feature shows (no GO train screenshot yet); alts are in `scenarios`
+const scenarioShots: (string | null)[] = ['/screenshots/app-pickup.png', '/screenshots/app-winter.png', null, '/screenshots/app-news.png'];
+const scenarioShotSize = [[1008, 220], [1040, 800], null, [1040, 528]] as const;
 const appExtraIcons = [Sun, MapPin, Mic, Languages, Navigation, Lock, LayoutGrid, Users];
 const trustPointIcons = [Link2, AlertCircle, ListChecks];
 const whyIcons = [Zap, Signpost, Link2, Users, ShieldCheck];
@@ -972,6 +984,16 @@ export function HomePage({ locale }: { locale: Locale }) {
                       <p className="mt-3 text-lg leading-snug text-primary-700 dark:text-primary-300 text-pretty">
                         {scenario.ask}
                       </p>
+                      {scenarioShots[i] && scenario.shotAlt && (
+                        <Image
+                          src={scenarioShots[i]!}
+                          alt={scenario.shotAlt}
+                          width={scenarioShotSize[i]![0]}
+                          height={scenarioShotSize[i]![1]}
+                          sizes="(min-width: 768px) 320px, 90vw"
+                          className="mt-6 w-full max-w-xs rounded-2xl border border-slate-200 dark:border-slate-700 shadow-lg"
+                        />
+                      )}
                     </div>
                     <ul className="md:col-span-3 space-y-3 md:pt-7">
                       {scenario.does.map(item => (
