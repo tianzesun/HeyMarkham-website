@@ -4,7 +4,6 @@ import Image from 'next/image'
 import { APP_STORE_URL, GOOGLE_PLAY_URL, LIVE_URL } from '../lib/links'
 
 import { quote, type Locale } from '../lib/i18n'
-import { InfoTip } from './InfoTip'
 import { NewTabHint } from './NewTabHint'
 
 const copy: Record<Locale, {
@@ -15,8 +14,6 @@ const copy: Record<Locale, {
   examplesLabel: string
   examples: string[]
   tryLive: string
-  tryLiveNote: string
-  infoLabel: string
   getApp: string
   googlePlayLead: string
   appStoreLead: string
@@ -40,8 +37,6 @@ const copy: Record<Locale, {
       'Who is my councillor?',
     ],
     tryLive: 'Try Hey Markham live',
-    tryLiveNote: 'Opens the assistant in a new tab. No account needed.',
-    infoLabel: 'More information',
     getApp: 'Get the app: ask by voice, in English, French, Mandarin or Cantonese',
     googlePlayLead: 'Get it on',
     appStoreLead: 'Download on',
@@ -64,8 +59,6 @@ const copy: Record<Locale, {
       '我的市议员是谁？',
     ],
     tryLive: '在线体验 Hey Markham',
-    tryLiveNote: '在新标签页中打开助手，无需注册账户。',
-    infoLabel: '更多信息',
     getApp: '下载应用：支持语音提问，可使用英语、法语、普通话或粤语',
     googlePlayLead: '立即下载',
     appStoreLead: '前往下载',
@@ -88,8 +81,6 @@ const copy: Record<Locale, {
       'Qui est mon conseiller municipal?',
     ],
     tryLive: 'Essayer Hey Markham en ligne',
-    tryLiveNote: 'Ouvre l’assistant dans un nouvel onglet. Aucun compte requis.',
-    infoLabel: 'Plus d’information',
     getApp: 'Téléchargez l’application\u00a0: posez vos questions à voix haute, en anglais, en français, en mandarin ou en cantonais',
     googlePlayLead: 'Disponible sur',
     appStoreLead: 'Télécharger dans',
@@ -162,7 +153,6 @@ export function HeroTryLive({ locale = 'en' }: { locale?: Locale }) {
               <ArrowUpRight className="h-5 w-5 flex-shrink-0" aria-hidden="true" />
               <NewTabHint />
             </a>
-            <InfoTip label={t.infoLabel} text={t.tryLiveNote} />
           </div>
         </div>
 
@@ -208,7 +198,6 @@ export function HeroTryLive({ locale = 'en' }: { locale?: Locale }) {
                 <ArrowUpRight className="h-5 w-5 flex-shrink-0" aria-hidden="true" />
                 <NewTabHint />
               </a>
-              <InfoTip label={t.infoLabel} text={t.tryLiveNote} />
             </div>
           </div>
         </div>
