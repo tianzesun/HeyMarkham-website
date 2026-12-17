@@ -20,7 +20,6 @@ const copy: Record<Locale, {
   getApp: string;
   whatsNew: string;
   forMunicipalities: string;
-  careers: string;
   answers: string;
   about: string;
   resources: string;
@@ -39,7 +38,6 @@ const copy: Record<Locale, {
     getApp: 'Get the app',
     whatsNew: 'What’s new in the app',
     forMunicipalities: 'For Municipalities',
-    careers: 'Careers',
     answers: 'Common questions',
     about: 'About Aydenait Solutions',
     resources: 'Resources',
@@ -58,7 +56,6 @@ const copy: Record<Locale, {
     getApp: '下载应用',
     whatsNew: '应用更新日志',
     forMunicipalities: '面向市政机构',
-    careers: '加入我们',
     answers: '常见问题',
     about: '关于 Aydenait Solutions',
     resources: '相关资源',
@@ -77,7 +74,6 @@ const copy: Record<Locale, {
     getApp: 'Télécharger l’application',
     whatsNew: 'Nouveautés de l’application (en anglais)',
     forMunicipalities: 'Pour les municipalités',
-    careers: 'Carrières',
     answers: 'Questions fréquentes (en anglais)',
     about: 'À propos d’Aydenait Solutions',
     resources: 'Ressources',
@@ -124,7 +120,6 @@ export const Footer: React.FC = () => {
               <li><Link href={internal('/app/releases')} className={link}>{t.whatsNew}</Link></li>
               <li><Link href={internal('/#contact')} className={link}>{t.forMunicipalities}</Link></li>
               <li><Link href={internal('/about')} className={link}>{t.about}</Link></li>
-              <li><Link href={internal('/careers')} className={link}>{t.careers}</Link></li>
             </ul>
           </nav>
 
