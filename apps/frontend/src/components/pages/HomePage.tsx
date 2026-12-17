@@ -118,8 +118,6 @@ const en = {
   // App section: each spotlight pairs a screenshot with the feature it shows; keep in step with lib/releases.ts
   appEyebrow: 'The Hey Markham app',
   appTitle: 'Your Markham, in Your Pocket',
-  appSubtitle:
-    'For iPhone and Android. Set your address once, and Hey Markham knows your pickup day, your ward and what’s happening near home.',
   spotlights: {
     answer: {
       title: 'Answers you can check',
@@ -154,7 +152,6 @@ const en = {
   ],
 
   downloadTitle: 'Get the Hey Markham app',
-  downloadText: 'Use it as a guest, or sign in with Apple, Google or email to keep your questions and settings.',
   whatsNew: 'What’s new in version {version}',
   googlePlayLead: 'Get it on',
   appStoreLead: 'Download on',
@@ -404,7 +401,6 @@ const zh: HomeCopy = {
 
   appEyebrow: 'Hey Markham 应用',
   appTitle: '把万锦市装进口袋',
-  appSubtitle: '支持 iPhone 和 Android。设置一次地址，Hey Markham 就知道您的收垃圾日、所在选区和家附近的动态。',
   spotlights: {
     answer: {
       title: '可以核对的答案',
@@ -439,7 +435,6 @@ const zh: HomeCopy = {
   ],
 
   downloadTitle: '下载 Hey Markham 应用',
-  downloadText: '以访客身份使用，或用 Apple、Google 或电子邮件登录，保存您的提问和设置。',
   whatsNew: '{version} 版更新内容',
   googlePlayLead: '立即下载',
   appStoreLead: '前往下载',
@@ -677,8 +672,6 @@ const fr: HomeCopy = {
 
   appEyebrow: 'L’application Hey Markham',
   appTitle: 'Votre Markham, dans votre poche',
-  appSubtitle:
-    'Pour iPhone et Android. Entrez votre adresse une fois, et Hey Markham connaît votre jour de collecte, votre quartier et ce qui se passe près de chez vous.',
   spotlights: {
     answer: {
       title: 'Des réponses vérifiables',
@@ -713,7 +706,6 @@ const fr: HomeCopy = {
   ],
 
   downloadTitle: 'Téléchargez l’application Hey Markham',
-  downloadText: 'Utilisez-la en tant qu’invité, ou connectez-vous avec Apple, Google ou un courriel pour garder vos questions et vos paramètres.',
   whatsNew: 'Nouveautés de la version {version} (en anglais)',
   googlePlayLead: 'Disponible sur',
   appStoreLead: 'Télécharger dans',
@@ -1049,20 +1041,19 @@ export function HomePage({ locale }: { locale: Locale }) {
               <p data-reveal className="text-sm font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-400 mb-3">
                 {t.appEyebrow}
               </p>
-              <h2 data-reveal className="text-2xl md:text-3xl font-serif font-bold text-slate-900 dark:text-white mb-4 text-balance">
+              <h2 data-reveal className="text-3xl md:text-4xl font-serif font-bold text-slate-900 dark:text-white text-balance">
                 {t.appTitle}
               </h2>
-              <p data-reveal className="text-lg text-slate-600 dark:text-slate-400 text-pretty" style={{ transitionDelay: '0.1s' }}>
-                {t.appSubtitle}
-              </p>
             </div>
 
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
               {/* Answers: the tall tile */}
               <SpotlightTile
                 feature={spotlights.answer}
-                tone="bg-primary-100/70 dark:bg-primary-900/40 border-primary-200 dark:border-primary-800"
-                chip="bg-white text-primary-700 dark:bg-primary-800 dark:text-primary-200"
+                infoLabel={t.infoLabel}
+                tone="bg-primary-600 border-primary-700 dark:bg-primary-800 dark:border-primary-700"
+                chip="bg-white/15 text-white"
+                filled
                 className="sm:col-span-2 lg:row-span-2"
                 peek="min-h-[22rem] lg:min-h-0 flex-1"
                 phone="w-56 sm:w-64"
@@ -1070,6 +1061,7 @@ export function HomePage({ locale }: { locale: Locale }) {
               {/* Report: wide tile, phone beside the text on larger screens */}
               <SpotlightTile
                 feature={spotlights.report}
+                infoLabel={t.infoLabel}
                 tone="bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800"
                 chip="bg-white text-primary-700 dark:bg-slate-800 dark:text-primary-200"
                 className="sm:col-span-2 sm:flex-row"
@@ -1079,6 +1071,7 @@ export function HomePage({ locale }: { locale: Locale }) {
               />
               <SpotlightTile
                 feature={spotlights.events}
+                infoLabel={t.infoLabel}
                 tone="bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800"
                 chip="bg-white text-primary-700 dark:bg-slate-800 dark:text-primary-200"
                 peek="h-52"
@@ -1086,35 +1079,35 @@ export function HomePage({ locale }: { locale: Locale }) {
               />
               <SpotlightTile
                 feature={spotlights.inbox}
+                infoLabel={t.infoLabel}
                 tone="bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800"
                 chip="bg-white text-primary-700 dark:bg-slate-800 dark:text-primary-200"
                 peek="h-52"
                 phone="w-44"
               />
 
+            </div>
+
+            {/* The rest of the app: a ruled list, each explanation behind its ⓘ */}
+            <ul data-reveal className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 border-t border-slate-200 dark:border-slate-700">
               {t.appExtras.map((extra, i) => {
                 const Icon = appExtraIcons[i];
                 return (
-                  <div data-reveal key={extra.title} className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800" style={{ transitionDelay: `${i * 0.08}s` }}>
-                    <div className="flex items-center gap-3 mb-2">
-                      <span className="w-9 h-9 rounded-lg bg-primary-50 dark:bg-primary-900/50 flex items-center justify-center text-primary-600 dark:text-primary-400 flex-shrink-0">
-                        <Icon className="w-5 h-5" />
-                      </span>
-                      <h3 className="font-semibold text-slate-900 dark:text-white">{extra.title}</h3>
-                    </div>
-                    <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">{extra.description}</p>
-                  </div>
+                  <li key={extra.title} className="flex items-center gap-3 py-4 border-b border-slate-200 dark:border-slate-700">
+                    <Icon className="w-5 h-5 flex-shrink-0 text-primary-600 dark:text-primary-300" aria-hidden="true" />
+                    <span className="font-medium text-slate-900 dark:text-white">{extra.title}</span>
+                    <span className="ml-auto">
+                      <InfoTip label={t.infoLabel} text={extra.description} />
+                    </span>
+                  </li>
                 );
               })}
-            </div>
+            </ul>
 
             {/* Download band: white on the section's light tint, dark in dark mode */}
-            <div data-reveal className="mt-8 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-6 py-8 md:px-10 flex flex-col lg:flex-row items-center justify-between gap-6 text-center lg:text-left">
+            <div data-reveal className="mt-10 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-6 py-8 md:px-10 flex flex-col lg:flex-row items-center justify-between gap-6 text-center lg:text-left">
               <div>
-                <h3 className="text-xl font-semibold text-slate-900 dark:text-white mb-1">{t.downloadTitle}</h3>
-                <p className="text-sm text-slate-600 dark:text-slate-400">
-                  {t.downloadText}
-                </p>
+                <h3 className="text-2xl font-serif font-bold text-slate-900 dark:text-white">{t.downloadTitle}</h3>
                 {/* The release notes are English-only, so every language links to the same page */}
                 <Link href="/app/releases" className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-primary-600 dark:text-primary-300 hover:underline">
                   {t.whatsNew.replace('{version}', latestRelease.version)}
@@ -1597,35 +1590,44 @@ interface SpotlightFeature {
   alt: string
 }
 
-// An app feature with its screenshot rising from the bottom edge of the tile
-function SpotlightTile({ feature, tone, chip, className = '', body = '', peek, phone }: {
+// An app feature with its screenshot rising from the bottom edge of the tile; the explanation is
+// behind an ⓘ beside the title. `filled` is the one Counter Slate tile, with white text
+function SpotlightTile({ feature, infoLabel, tone, chip, filled = false, className = '', body = '', peek, phone }: {
   feature: SpotlightFeature
+  infoLabel: string
   tone: string
   chip: string
+  filled?: boolean
   className?: string
   body?: string
   peek: string
   phone: string
 }) {
   return (
-    <div data-reveal className={`flex flex-col overflow-hidden rounded-2xl border ${tone} ${className}`}>
+    <div data-reveal className={`group flex flex-col overflow-hidden rounded-2xl border ${tone} ${className}`}>
       <div className={`p-6 md:p-8 ${body}`}>
         <span className={`inline-flex w-10 h-10 rounded-xl items-center justify-center shadow-sm mb-4 ${chip}`}>
           {feature.icon}
         </span>
-        <h3 className="text-xl font-semibold text-slate-900 dark:text-white mb-2">{feature.title}</h3>
-        <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{feature.description}</p>
+        <h3 className={`flex items-center gap-1 text-xl md:text-2xl font-serif font-bold text-balance ${
+          filled ? 'text-white [&_button]:text-primary-100 [&_button:hover]:text-white' : 'text-slate-900 dark:text-white'
+        }`}>
+          {feature.title}
+          <InfoTip label={infoLabel} text={feature.description} />
+        </h3>
       </div>
       <div className={`relative ${peek}`}>
-        <div className={`absolute left-1/2 top-0 -translate-x-1/2 ${phone} bg-slate-900 rounded-t-[2rem] p-2 pb-0 border-4 border-b-0 border-slate-700 shadow-2xl`}>
-          <Image
-            src={feature.src}
-            alt={feature.alt}
-            width={1080}
-            height={2424}
-            sizes="256px"
-            className="w-full h-auto rounded-t-[1.5rem]"
-          />
+        <div className={`absolute left-1/2 top-0 -translate-x-1/2 ${phone} transition-transform duration-500 ease-out group-hover:-translate-y-2 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0`}>
+          <div className="bg-slate-900 rounded-t-[2rem] p-2 pb-0 border-4 border-b-0 border-slate-700 shadow-2xl">
+            <Image
+              src={feature.src}
+              alt={feature.alt}
+              width={1080}
+              height={2424}
+              sizes="256px"
+              className="w-full h-auto rounded-t-[1.5rem]"
+            />
+          </div>
         </div>
       </div>
     </div>
