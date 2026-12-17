@@ -36,11 +36,6 @@ const nextConfig: NextConfig = {
     // Each language has its own root layout (app/(en), app/zh, app/fr), so unknown URLs need
     // app/global-not-found.tsx: there's no single root layout to wrap a 404 in.
     globalNotFound: true,
-    // Job applications carry a résumé and a cover letter (2 MB each, see lib/careers.ts); the default
-    // 1 MB limit would refuse them. 4.5 MB is also the most Vercel accepts in one request.
-    serverActions: {
-      bodySizeLimit: '4.5mb',
-    },
   },
   images: {
     // Only the site's own files (public/screenshots) are optimised. No remotePatterns: allowing any
@@ -57,6 +52,12 @@ const nextConfig: NextConfig = {
       destination: 'https://heymarkham.aydenait.com/:path*',
       permanent: true,
     },
+    // Hiring moved to the company site; old links to the careers page (any language) go there
+    ...['/careers', '/zh/careers', '/fr/careers'].map(source => ({
+      source,
+      destination: 'https://aydenait.com/careers',
+      permanent: true,
+    })),
   ],
   headers: async () => [
     {

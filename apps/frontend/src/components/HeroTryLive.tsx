@@ -22,7 +22,7 @@ const copy: Record<Locale, {
   answerAlt: string
 }> = {
   en: {
-    badge: 'Now live for Markham residents',
+    badge: 'Live on the web for Markham residents',
     titleLead: 'Say what you need.',
     titleRest: 'Hey Markham handles the city part.',
     intro:
@@ -45,7 +45,7 @@ const copy: Record<Locale, {
     answerAlt: 'The Hey Markham app answering “When is yard waste picked up?”, with five official markham.ca sources',
   },
   zh: {
-    badge: '现已面向万锦市居民开放',
+    badge: '网页版现已面向万锦市居民开放',
     titleLead: '说出您的需要。',
     titleRest: '市政的事，交给 Hey Markham。',
     intro:
@@ -67,7 +67,7 @@ const copy: Record<Locale, {
     answerAlt: 'Hey Markham 应用回答“庭院垃圾什么时候收？”，并附上五个 markham.ca 官方来源',
   },
   fr: {
-    badge: 'Maintenant offert aux résidents de Markham',
+    badge: 'Maintenant offert sur le Web aux résidents de Markham',
     titleLead: 'Dites ce dont vous avez besoin.',
     titleRest: 'Hey Markham s’occupe du côté municipal.',
     intro:
