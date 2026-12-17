@@ -286,7 +286,10 @@ Friendly and direct. Each label is the action it performs ("Get snow alerts", "C
 The one place for explanations (rule 6 in CLAUDE.md). A 24px round button with a 16px Lucide info icon in Ink Faint; on hover, focus or tap it opens a 256px Ink tooltip (Body Small, white, 8px corners, `shadow-lg`) above the icon, nudged in from the screen edge. It always sits outside a `<label>`. Component: `apps/frontend/src/components/InfoTip.tsx`.
 
 ### Chat Example (signature)
-A 16px-corner Paper Tint panel with `shadow-xl` holding a real exchange: the resident's message in a Counter Slate Deep bubble on the right, and the answer in a bordered white bubble on the left with its official source underneath. It shows how the product works rather than describing it.
+A 16px-corner Paper Tint `<figure>` with `shadow-xl` holding a real exchange, beside the numbered answer steps (it stays in view while they scroll past from `lg`). Its caption ("A real example") sits in a ruled head row. The resident's message is a Counter Slate Deep bubble on the right; the answer is a bordered white bubble on the left with its official source in a ruled foot row inside the bubble; the next step follows as a pill. Small filled step numbers (28px, tabular) mark the parts of the exchange that show a numbered step, and match the 40px numbers on the steps' rail; screen readers hear "Step n". The trust points close the panel in a ruled row. It shows how the product works rather than describing it.
+
+### Pillars Panel
+The three jobs (find out, point the right way, get it done) sit in one bordered panel split by 1px rules (stacked on phones), not three separate cards. Each column opens with its icon tile, a hairline and a tabular number, then the verb as a Merriweather heading, the title in Counter Slate semibold, the description and a ruled list of examples. On wide screens the columns share rows through CSS subgrid, so titles and example lists line up whatever the language.
 
 ### Section Eyebrow
 Uppercase Label in Counter Slate above a Merriweather section title. It names the section in two or three words and never repeats the title.

@@ -1,10 +1,10 @@
 import {
   Mic, Search, ShieldCheck, Mail, Phone, CheckCircle2, Clock, AlertCircle,
-  MessageSquare, Users, Link2, Home, Zap, CreditCard, BookOpen,
+  Users, Link2, Home, Zap, CreditCard, BookOpen,
   Car, Droplets, Leaf, Waves, Trees, CalendarDays, Camera, Navigation,
   Languages, LayoutGrid, Bell, ArrowRight, ArrowUpRight, Signpost, ClipboardCheck, Recycle,
   Wrench, FileText, Receipt, Snowflake, Landmark, Bus, Sun, MapPin,
-  Lock, Compass, ListChecks, Briefcase
+  Lock, ListChecks, Briefcase
 } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -865,7 +865,7 @@ const fr: HomeCopy = {
 const copy: Record<Locale, HomeCopy> = { en, zh, fr };
 
 // Icons line up by position with the lists in `copy`
-const pillarIcons = [<Search key="s" className="w-6 h-6" />, <Signpost key="p" className="w-6 h-6" />, <ClipboardCheck key="c" className="w-6 h-6" />];
+const pillarIcons = [<Search key="s" className="w-5 h-5" />, <Signpost key="p" className="w-5 h-5" />, <ClipboardCheck key="c" className="w-5 h-5" />];
 const scenarioStyles = [
   { key: 'waste', Icon: Recycle, tone: 'bg-primary-50 text-primary-600 dark:bg-primary-900/50 dark:text-primary-300' },
   { key: 'report', Icon: Wrench, tone: 'bg-primary-50 text-primary-600 dark:bg-primary-900/50 dark:text-primary-300' },
@@ -874,7 +874,6 @@ const scenarioStyles = [
 // Lines up with `moreLife`: the topics the scenarios above don't cover in depth
 const moreLifeIcons = [Receipt, Car, Snowflake, Trees, CalendarDays, Landmark, Bus, Briefcase];
 const appExtraIcons = [Sun, MapPin, Mic, Languages, Navigation, Lock, LayoutGrid, Users];
-const answerStepIcons = [MessageSquare, Compass, ShieldCheck, AlertCircle];
 const trustPointIcons = [Link2, AlertCircle, ListChecks];
 const whyIcons = [Zap, Signpost, Link2, Users, ShieldCheck];
 const roadmapStyles = [
@@ -934,34 +933,42 @@ export function HomePage({ locale }: { locale: Locale }) {
       <div className="flex-grow">
         <HeroTryLive locale={locale} />
 
-        {/* Positioning: not a search box but an assistant, shown as the three jobs it does */}
-        <section className="py-16 md:py-20 px-6 bg-primary-50 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800">
+        {/* Positioning: the three jobs side by side in one ruled panel (rows aligned by subgrid), the verbs
+            set large so they carry the section, rather than three identical icon cards */}
+        <section className="py-16 md:py-24 px-6 bg-primary-50 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800">
           <div className="max-w-7xl mx-auto">
-            <div className="text-center max-w-3xl mx-auto mb-12">
-              <p data-reveal className="text-sm font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-300 mb-3">
+            <div data-reveal className="max-w-4xl mb-10 md:mb-14">
+              <p className="text-sm font-semibold uppercase tracking-wider text-primary-700 dark:text-primary-300 mb-4">
                 {t.pillarsEyebrow}
               </p>
-              <h2 data-reveal className="text-2xl md:text-4xl font-serif font-bold text-slate-900 dark:text-white mb-4 text-balance">
+              <h2 className="text-3xl md:text-5xl font-serif font-bold leading-tight text-slate-900 dark:text-white text-balance">
                 {t.pillarsTitle}
               </h2>
             </div>
 
-            <ol className="grid lg:grid-cols-3 gap-6">
+            <ol
+              data-reveal
+              className="grid lg:grid-cols-3 lg:grid-rows-[repeat(5,auto)] rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 divide-y lg:divide-y-0 lg:divide-x divide-slate-200 dark:divide-slate-800"
+            >
               {t.pillars.map((pillar, i) => (
-                <li data-reveal key={pillar.verb} className="flex flex-col p-6 md:p-8 rounded-2xl bg-white dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700" style={{ transitionDelay: `${i * 0.1}s` }}>
-                  <div className="flex items-center gap-3 mb-5">
-                    <span className="w-12 h-12 rounded-xl bg-primary-100 dark:bg-primary-600/30 text-primary-700 dark:text-primary-200 flex items-center justify-center flex-shrink-0">
+                <li key={pillar.verb} className="flex flex-col lg:grid lg:[grid-template-rows:subgrid] lg:row-span-5 p-6 md:p-8">
+                  <div className="flex items-center gap-3 mb-6 text-primary-600 dark:text-primary-300">
+                    <span className="w-10 h-10 rounded-lg bg-primary-50 dark:bg-primary-900/50 flex items-center justify-center flex-shrink-0">
                       {pillarIcons[i]}
                     </span>
-                    <div>
-                      <p className="text-xs font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-300">{i + 1}. {pillar.verb}</p>
-                      <h3 className="text-lg font-semibold text-slate-900 dark:text-white">{pillar.title}</h3>
-                    </div>
+                    <span className="h-px flex-1 bg-slate-200 dark:bg-slate-700" aria-hidden="true" />
+                    <span className="text-sm font-semibold tabular-nums" aria-hidden="true">
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
                   </div>
-                  <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5">{pillar.description}</p>
-                  <ul className="mt-auto space-y-2">
+                  <h3 className="text-2xl xl:text-[1.75rem] font-serif font-bold leading-snug text-slate-900 dark:text-white text-balance">
+                    {pillar.verb}
+                  </h3>
+                  <p className="mt-2 text-lg font-semibold text-primary-700 dark:text-primary-300 text-pretty">{pillar.title}</p>
+                  <p className="mt-3 mb-6 text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-prose text-pretty">{pillar.description}</p>
+                  <ul className="pt-5 border-t border-slate-200 dark:border-slate-800 space-y-2.5">
                     {pillar.examples.map(example => (
-                      <li key={example} className="flex gap-2 text-sm text-slate-700 dark:text-slate-200">
+                      <li key={example} className="flex gap-2.5 text-sm text-slate-700 dark:text-slate-200">
                         <CheckCircle2 className="w-4 h-4 mt-0.5 flex-shrink-0 text-primary-600 dark:text-primary-400" aria-hidden="true" />
                         {example}
                       </li>
@@ -1137,71 +1144,73 @@ export function HomePage({ locale }: { locale: Locale }) {
           </div>
         </section>
 
-        {/* How it answers: the steps beside a real worked example */}
-        <section id="trust" className="relative py-16 md:py-20 px-6 bg-white dark:bg-slate-950 scroll-mt-16">
+        {/* How it answers: the numbered steps on a rail, beside the worked example, which stays in view
+            on wide screens while the steps scroll past. The example's markers point back to the steps it shows */}
+        <section id="trust" className="relative py-16 md:py-24 px-6 bg-white dark:bg-slate-950 scroll-mt-16">
           {/* Old links to /#solution land here too */}
           <span id="solution" className="absolute top-0 scroll-mt-16" aria-hidden="true" />
-          <div className="max-w-7xl mx-auto">
-            <div className="text-center max-w-3xl mx-auto mb-12">
-              <p data-reveal className="text-sm font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-400 mb-3">
-                {t.trustEyebrow}
-              </p>
-              <h2 data-reveal className="text-2xl md:text-3xl font-serif font-bold text-slate-900 dark:text-white mb-4 text-balance">
-                {t.trustTitle}
-              </h2>
+          <div className="max-w-7xl mx-auto grid lg:grid-cols-12 gap-x-12 xl:gap-x-16 gap-y-12">
+            <div className="lg:col-span-5">
+              <div data-reveal className="mb-10 md:mb-12">
+                <p className="text-sm font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-400 mb-4">
+                  {t.trustEyebrow}
+                </p>
+                <h2 className="text-3xl md:text-4xl font-serif font-bold leading-tight text-slate-900 dark:text-white text-balance">
+                  {t.trustTitle}
+                </h2>
+              </div>
+
+              {/* The steps, numbered and joined by a line */}
+              <ol data-reveal className="space-y-8">
+                {t.answerSteps.map((step, i) => (
+                  <li key={step.title} className="relative flex gap-5">
+                    {i < t.answerSteps.length - 1 && (
+                      <span className="absolute left-5 top-10 -bottom-8 w-px -translate-x-1/2 bg-primary-200 dark:bg-primary-800" aria-hidden="true" />
+                    )}
+                    <StepNumber n={i + 1} label={t.step} size="lg" />
+                    <div className="pt-1.5">
+                      <h3 className="text-lg font-semibold text-slate-900 dark:text-white mb-1.5 text-balance">{step.title}</h3>
+                      <p className="text-sm md:text-base text-slate-600 dark:text-slate-400 leading-relaxed max-w-prose text-pretty">{step.description}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
             </div>
 
-            <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-              {/* The steps, joined by a line */}
-              <ol className="lg:col-span-6 relative space-y-8">
-                {t.answerSteps.map((step, i) => {
-                  const Icon = answerStepIcons[i];
-                  return (
-                    <li data-reveal key={step.title} className="relative flex gap-5" style={{ transitionDelay: `${i * 0.1}s` }}>
-                      {i < t.answerSteps.length - 1 && (
-                        <span className="absolute left-6 top-12 -bottom-8 w-0.5 -translate-x-1/2 bg-primary-200 dark:bg-primary-800" aria-hidden="true" />
-                      )}
-                      <span className="relative z-10 w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0 ring-8 ring-white dark:ring-slate-950 bg-primary-600 text-white">
-                        <Icon className="w-6 h-6" />
-                      </span>
-                      <div className="pt-1">
-                        <h3 className="text-lg font-semibold text-slate-900 dark:text-white mb-1">{step.title}</h3>
-                        <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">{step.description}</p>
-                      </div>
-                    </li>
-                  );
-                })}
-              </ol>
+            {/* Ask, answer with its source, then the next step, on a real question */}
+            <div className="lg:col-span-7">
+              <figure
+                data-reveal
+                className="lg:sticky lg:top-24 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden"
+              >
+                <figcaption className="px-5 sm:px-8 py-4 border-b border-slate-200 dark:border-slate-800 text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
+                  {t.exampleLabel}
+                </figcaption>
 
-              {/* Ask, answer with its source, then the next step, on a real question */}
-              <div data-reveal className="lg:col-span-6 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl p-5 sm:p-8" style={{ transitionDelay: '0.15s' }}>
-                <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-5">{t.exampleLabel}</p>
-
-                <div className="flex justify-end items-start gap-3 mb-5">
-                  <p className="max-w-[85%] rounded-2xl rounded-tr-sm bg-primary-700 text-white px-4 py-3 text-sm sm:text-base">
-                    {t.workedExample.question}
-                  </p>
-                  <StepBadge n={1} label={t.step} />
-                </div>
-
-                <div className="flex items-start gap-3 mb-5">
-                  <StepBadge n={2} label={t.step} />
-                  <div className="flex-1 rounded-2xl rounded-tl-sm bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-4 py-3">
-                    <p className="text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Hey Markham</p>
-                    <p className="text-sm sm:text-base text-slate-800 dark:text-slate-200 leading-relaxed">{t.workedExample.answer}</p>
-                    <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">
-                      {answerSource(PET_LICENCE_URL)}
+                <div className="px-5 sm:px-8 py-6 sm:py-8 space-y-5">
+                  <div className="flex justify-end items-start gap-3">
+                    <StepNumber n={1} label={t.step} />
+                    <p className="max-w-[85%] rounded-2xl rounded-tr-sm bg-primary-700 text-white px-4 sm:px-5 py-3 sm:py-4 text-base sm:text-lg leading-snug text-pretty">
+                      {t.workedExample.question}
                     </p>
                   </div>
-                </div>
 
-                <div className="flex items-center gap-3">
-                  <StepBadge n={3} label={t.step} done />
+                  <div className="sm:mr-10 rounded-2xl rounded-tl-sm bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                    <div className="px-4 sm:px-5 pt-3 sm:pt-4 pb-4 sm:pb-5">
+                      <p className="text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1.5">Hey Markham</p>
+                      <p className="text-base sm:text-lg text-slate-900 dark:text-slate-100 leading-relaxed text-pretty">{t.workedExample.answer}</p>
+                    </div>
+                    <div className="flex items-center gap-3 px-4 sm:px-5 py-3 border-t border-slate-200 dark:border-slate-700 text-sm text-slate-600 dark:text-slate-400">
+                      <StepNumber n={2} label={t.step} />
+                      <p>{answerSource(PET_LICENCE_URL)}</p>
+                    </div>
+                  </div>
+
                   <a
                     href={PET_LICENCE_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full bg-primary-600 hover:bg-primary-700 text-white text-sm font-semibold px-5 py-2.5 transition-colors focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-300"
+                    className="inline-flex items-center gap-2 min-h-11 rounded-full bg-primary-600 hover:bg-primary-700 text-white text-sm sm:text-base font-semibold px-5 py-2.5 transition-colors focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-300"
                   >
                     {t.workedExample.action}
                     <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
@@ -1209,18 +1218,18 @@ export function HomePage({ locale }: { locale: Locale }) {
                   </a>
                 </div>
 
-                <ul className="mt-8 pt-6 border-t border-slate-200 dark:border-slate-700 grid sm:grid-cols-2 gap-3 text-sm text-slate-600 dark:text-slate-400">
+                <ul className="px-5 sm:px-8 py-5 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950/40 grid sm:grid-cols-3 gap-x-6 gap-y-3 text-sm text-slate-600 dark:text-slate-400">
                   {t.trustPoints.map((point, i) => {
                     const Icon = trustPointIcons[i];
                     return (
-                      <li key={point} className="flex gap-2">
+                      <li key={point} className="flex gap-2 text-pretty">
                         <Icon className="w-4 h-4 mt-0.5 flex-shrink-0 text-primary-600 dark:text-primary-400" aria-hidden="true" />
                         {point}
                       </li>
                     );
                   })}
                 </ul>
-              </div>
+              </figure>
             </div>
           </div>
         </section>
@@ -1639,16 +1648,17 @@ function SpotlightTile({ feature, tone, chip, className = '', body = '', peek, p
   )
 }
 
-// Ties a part of the worked example to its numbered step; label is "Step {n}" in the page's language
-function StepBadge({ n, label, done = false }: { n: number; label: string; done?: boolean }) {
+// A step's number: large on the rail of answer steps, small where the worked example points back to
+// that step. The visible digit is hidden from screen readers, which hear "Step {n}" in the page's language
+function StepNumber({ n, label, size = 'sm' }: { n: number; label: string; size?: 'sm' | 'lg' }) {
   return (
     <span
-      className={`w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0 text-xs font-bold ${
-        done ? 'bg-green-700 text-white' : 'bg-primary-600 text-white'
+      className={`relative z-10 rounded-full flex items-center justify-center flex-shrink-0 font-bold tabular-nums bg-primary-600 text-white ${
+        size === 'lg' ? 'w-10 h-10 text-base ring-8 ring-white dark:ring-slate-950' : 'w-7 h-7 text-xs'
       }`}
-      aria-label={label.replace('{n}', String(n))}
     >
-      {n}
+      <span aria-hidden="true">{n}</span>
+      <span className="sr-only">{label.replace('{n}', String(n))}</span>
     </span>
   )
 }
