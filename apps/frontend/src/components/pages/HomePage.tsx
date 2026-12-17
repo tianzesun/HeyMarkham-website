@@ -63,38 +63,51 @@ const en = {
   ],
 
 
-  // The everyday jobs residents come back for. Keep each "does" item to what a release note says
+  // The four things residents come back for, in the owner's order: pickup, snow, buses and GO, City news.
+  // Keep each "does" item to what a release note says
   featuresEyebrow: 'What it does',
-  featuresTitle: 'Built for the things you do every week',
+  featuresTitle: 'The things you check every week',
   scenarios: [
     {
-      title: 'Garbage & recycling',
-      ask: '“Does this go in the blue box? And when is my next pickup?”',
+      title: 'Pickup days',
+      ask: '“When is my next pickup?”',
+      shotAlt: 'The Hey Markham app’s Curbside pickup card: today, garbage, green bin and three more',
       does: [
-        'Finds your exact pickup day from your address, with a calendar of the coming months',
-        'Reminds you the night before or the morning of, and warns you when a holiday moves your pickup',
-        'Names an item from a photo and shows where it goes, from the City’s sorting guide',
-        'Missed blue box pickup? Tells you it’s Miller Waste now, and how to reach them',
+        'Your next pickup is the main card on the home screen: what goes out, and when',
+        'Your exact pickup day from your address, with a calendar of the coming months',
+        'A reminder the night before or the morning of, and a warning when a holiday moves your pickup',
+        'Your next pickup on an Android home-screen widget',
       ],
     },
     {
-      title: 'Report & repair',
-      ask: '“There’s a pothole on my street.”',
+      title: 'Snow & plows',
+      ask: '“Are the plows out? Can I park on the street tonight?”',
+      shotAlt: 'My winter Markham in the app: snow plow status, no street parking during snow clearing, and overnight parking',
       does: [
-        'Take a photo: Hey Markham suggests the type of problem and drafts the details',
-        'Use where I am adds the exact spot and street address; say the details instead of typing',
-        'You check it and send it to the City from your own email; photo location data is removed first',
-        'My reports keeps what you sent, so you can follow up, track it or call in one tap',
+        'Snow plow status and the City’s plow map, with its latest snow announcement and its date',
+        'A heads-up when snow is on the way: no street parking while the City clears snow',
+        'Weather alerts from Environment Canada, sidewalk clearing and road conditions',
+        'Share the parking and bin rules and the plow map with your neighbours, in your language',
       ],
     },
     {
-      title: 'Permits & licences',
-      ask: '“Do I need a permit to build a deck?”',
+      title: 'School buses & GO trains',
+      ask: '“Is my school bus late? Any delays on the GO train?”',
       does: [
-        'Building permits: decks, basement second suites and the documents a permit needs',
-        'Business licences and renewals, home businesses, and lottery and raffle licences',
-        'Pet licences and overnight street parking exemptions',
-        'Then straight to the City page to apply',
+        'Stouffville line delays, cancellations and service alerts, when you turn on GO train notifications',
+        'School bus delays and cancellations, your bus stop and email alerts, from Student Transportation Services of York Region',
+        'The next YRT bus from the stop closest to home, and the nearest GO train',
+      ],
+    },
+    {
+      title: 'City news',
+      ask: '“What’s new from the City this week?”',
+      shotAlt: 'A City news message in the app’s Inbox: Markham City Clerk certifies 2026 municipal election results',
+      does: [
+        'City news and York Region’s news about Markham, each saying where it’s from',
+        'Closures, road work and service updates in your Inbox',
+        'Ask about a message, like a detour around a road closure, or add its date to your calendar',
+        'You choose which notifications you get',
       ],
     },
   ],
@@ -102,11 +115,11 @@ const en = {
   moreLife: [
     { title: 'Property tax', description: 'The due dates the City has published, with a reminder a week or a day before.' },
     { title: 'Parking & traffic', description: 'Parking regulations, permits, tickets and road restrictions.' },
-    { title: 'Winter', description: 'Winter parking rules, the plow tracker and windrow clearing for seniors, with a heads-up when snow is coming.' },
+    { title: 'Report a problem', description: 'Snap a pothole, graffiti or a missed pickup: Hey Markham drafts the report, and you send it to the City from your own email.' },
     { title: 'Parks & places', description: 'The nearest park, splash pads and trails, and directions to libraries and community centres. Or ask by neighbourhood: “parks in Cornell”.' },
     { title: 'Events', description: 'What’s on at the City this week, with dates, times and places.' },
     { title: 'Your ward', description: 'Your ward, your councillor, the mayor and your regional councillors.' },
-    { title: 'School buses', description: 'Bus delays and cancellations, and your bus stop, with the team that runs them.' },
+    { title: 'Permits & licences', description: 'Building permits, business and pet licences and overnight parking exemptions, then straight to the City page to apply.' },
     { title: 'Business services', description: 'Business licensing, zoning and operating requirements.' },
   ],
   appOnlyStart: 'Reminders, photos, My Markham and reports are in the app. Anyone can ask questions ',
@@ -347,36 +360,48 @@ const zh: HomeCopy = {
 
 
   featuresEyebrow: '功能介绍',
-  featuresTitle: '为您每周都要办的事而打造',
+  featuresTitle: '您每周都要查看的事',
   scenarios: [
     {
-      title: '垃圾与回收',
-      ask: '“这个能放进蓝色回收箱吗？下次什么时候收？”',
+      title: '收垃圾日',
+      ask: '“下次什么时候收垃圾？”',
+      shotAlt: 'Hey Markham 应用的“路边收集”卡片：今天收垃圾、绿色厨余桶等',
       does: [
+        '下一次路边收集是主屏幕上的主卡片：收什么、什么时候收',
         '根据您的地址查到准确的收集日，并显示未来几个月的日历',
         '在前一晚或当天早上提醒您，节假日收集日变动时也会提前告知',
-        '拍张照片就能认出物品，并按照市政府的分类指南告诉您该放哪里',
-        '蓝色回收箱漏收？告诉您现在由 Miller Waste 负责，以及如何联系他们',
+        'Android 主屏幕小组件上也能看到下一次收集',
       ],
     },
     {
-      title: '报告与维修',
-      ask: '“我家街上有个坑洼。”',
+      title: '下雪与铲雪',
+      ask: '“铲雪车出动了吗？今晚可以在街边停车吗？”',
+      shotAlt: '应用中的“我的冬季万锦”：铲雪状态、清雪期间禁止街边停车和夜间停车规定',
       does: [
-        '拍张照片：Hey Markham 会判断问题类型并帮您起草详细说明',
-        '“使用我的位置”会加上准确地点和街道地址；详细说明可以直接说，不用打字',
-        '您确认后，用自己的电子邮件发送给市政府；照片中的位置信息会先被删除',
-        '“我的报告”会保存您发送的内容，方便您跟进、查看进度或一键致电',
+        '铲雪状态和市政府的铲雪地图，以及最新的下雪公告和发布日期',
+        '下雪前提醒您：市政府清雪期间不能在街边停车',
+        '加拿大环境部的天气警报、人行道清雪和道路状况',
+        '用您的语言，把停车和垃圾桶规定以及铲雪地图分享给邻居',
       ],
     },
     {
-      title: '许可证与执照',
-      ask: '“建露台需要许可证吗？”',
+      title: '校车与 GO 列车',
+      ask: '“我的校车晚点了吗？GO 列车有没有延误？”',
       does: [
-        '建筑许可证：露台、地下室第二居住单元，以及申请许可证所需的文件',
-        '营业执照及续期、家庭经营业务，以及彩票和抽奖执照',
-        '宠物执照和夜间路边停车豁免',
-        '然后直达市政府的申请页面',
+        '开启 GO 列车通知后，接收 Stouffville 线的延误、取消和服务提醒',
+        '校车延误和取消信息、您的校车站和电子邮件提醒，来自约克区学生交通服务处（Student Transportation Services of York Region）',
+        '离家最近车站的下一班 YRT 公交车，以及最近的 GO 列车站',
+      ],
+    },
+    {
+      title: '市政新闻',
+      ask: '“市政府这周有什么新消息？”',
+      shotAlt: '应用收件箱中的一条市政新闻：万锦市书记官认证 2026 年市政选举结果',
+      does: [
+        '万锦市新闻和约克区有关万锦的新闻，每条都注明来源',
+        '设施关闭、道路施工和服务动态都在您的收件箱里',
+        '可以就某条消息提问，例如道路封闭时怎么绕行，或把消息里的日期加到日历',
+        '您可以选择接收哪些通知',
       ],
     },
   ],
@@ -384,11 +409,11 @@ const zh: HomeCopy = {
   moreLife: [
     { title: '地税', description: '市政府公布的缴税截止日期，并在到期前一周或一天提醒您。' },
     { title: '停车与交通', description: '停车规定、许可证、罚单和道路限制。' },
-    { title: '冬季', description: '冬季停车规定、铲雪车追踪和长者车道口积雪清理，下雪前还会提醒您。' },
+    { title: '报告问题', description: '拍下坑洼、涂鸦或漏收垃圾，Hey Markham 帮您起草报告，您用自己的电子邮件发送给市政府。' },
     { title: '公园与场所', description: '最近的公园、戏水池和步道，以及前往图书馆和社区中心的路线。也可以按社区提问：“Cornell 的公园”。' },
     { title: '活动', description: '本周市政府举办的活动，附日期、时间和地点。' },
     { title: '您的选区', description: '您的选区、市议员、市长和区域议员。' },
-    { title: '校车', description: '校车延误和取消信息、您的校车站，以及负责运营的团队。' },
+    { title: '许可证与执照', description: '建筑许可证、营业和宠物执照、夜间停车豁免，然后直达市政府的申请页面。' },
     { title: '商业服务', description: '营业执照、分区和经营要求。' },
   ],
   appOnlyStart: '提醒、拍照、“我的万锦”和报告功能在应用中提供。任何人都可以',
@@ -616,36 +641,48 @@ const fr: HomeCopy = {
 
 
   featuresEyebrow: 'Ce qu’il fait',
-  featuresTitle: 'Conçu pour ce que vous faites chaque semaine',
+  featuresTitle: 'Ce que vous vérifiez chaque semaine',
   scenarios: [
     {
-      title: 'Ordures et recyclage',
-      ask: '« Est-ce que ça va dans le bac bleu? Et quand a lieu ma prochaine collecte? »',
+      title: 'Jour de collecte',
+      ask: '« Quand a lieu ma prochaine collecte? »',
+      shotAlt: 'La carte Collecte en bordure de rue de l’application Hey Markham : aujourd’hui, ordures, bac vert et trois autres',
       does: [
-        'Trouve votre jour de collecte exact d’après votre adresse, avec un calendrier des prochains mois',
-        'Vous le rappelle la veille au soir ou le matin même, et vous prévient quand un jour férié déplace votre collecte',
-        'Reconnaît un article sur une photo et vous dit où il va, d’après le guide de tri de la Ville',
-        'Bac bleu oublié? Vous dit que c’est maintenant Miller Waste qui s’en occupe, et comment les joindre',
+        'Votre prochaine collecte en vedette sur l’écran d’accueil : ce qui sort, et quand',
+        'Votre jour de collecte exact d’après votre adresse, avec un calendrier des prochains mois',
+        'Un rappel la veille au soir ou le matin même, et un avertissement quand un jour férié déplace votre collecte',
+        'Votre prochaine collecte dans un widget Android sur l’écran d’accueil',
       ],
     },
     {
-      title: 'Signalements et réparations',
-      ask: '« Il y a un nid-de-poule dans ma rue. »',
+      title: 'Neige et chasse-neige',
+      ask: '« Les chasse-neige sont-ils passés? Puis-je me garer dans la rue ce soir? »',
+      shotAlt: 'Mon Markham hivernal dans l’application : état du déneigement, stationnement interdit pendant le déneigement et stationnement de nuit',
       does: [
-        'Prenez une photo : Hey Markham propose le type de problème et rédige les détails',
-        'Utiliser ma position ajoute l’endroit exact et l’adresse; dictez les détails au lieu de les taper',
-        'Vous vérifiez et l’envoyez à la Ville depuis votre propre courriel; les données de localisation de la photo sont d’abord retirées',
-        'Mes signalements garde ce que vous avez envoyé, pour faire un suivi ou appeler d’un simple toucher',
+        'L’état du déneigement et la carte des chasse-neige de la Ville, avec sa dernière annonce et sa date',
+        'Un avertissement quand la neige arrive : pas de stationnement dans la rue pendant que la Ville déneige',
+        'Les alertes météo d’Environnement Canada, le déneigement des trottoirs et l’état des routes',
+        'Partagez les règles de stationnement et de collecte et la carte des chasse-neige avec vos voisins, dans votre langue',
       ],
     },
     {
-      title: 'Permis et licences',
-      ask: '« Me faut-il un permis pour construire une terrasse? »',
+      title: 'Autobus scolaires et trains GO',
+      ask: '« Mon autobus scolaire est-il en retard? Des retards sur le train GO? »',
       does: [
-        'Permis de construire : terrasses, logements accessoires au sous-sol et documents à fournir',
-        'Permis d’entreprise et renouvellements, entreprises à domicile, et licences de loterie et de tirage',
-        'Licences pour animaux de compagnie et exemptions de stationnement de nuit dans la rue',
-        'Puis directement la page de la Ville pour faire la demande',
+        'Retards, annulations et avis de service de la ligne Stouffville, si vous activez les notifications du train GO',
+        'Retards et annulations des autobus scolaires, votre arrêt et les alertes par courriel, de Student Transportation Services of York Region',
+        'Le prochain autobus YRT à l’arrêt le plus proche de chez vous, et le train GO le plus proche',
+      ],
+    },
+    {
+      title: 'Nouvelles de la Ville',
+      ask: '« Quoi de neuf à la Ville cette semaine? »',
+      shotAlt: 'Une nouvelle de la Ville dans la boîte de réception de l’application : la greffière de Markham certifie les résultats des élections municipales de 2026',
+      does: [
+        'Les nouvelles de la Ville et celles de la Région de York sur Markham, chacune avec sa source',
+        'Fermetures, travaux routiers et avis de service dans votre boîte de réception',
+        'Posez une question sur un message, comme un détour autour d’une fermeture de route, ou ajoutez sa date à votre calendrier',
+        'Vous choisissez les notifications que vous recevez',
       ],
     },
   ],
@@ -653,11 +690,11 @@ const fr: HomeCopy = {
   moreLife: [
     { title: 'Impôt foncier', description: 'Les échéances publiées par la Ville, avec un rappel une semaine ou un jour avant.' },
     { title: 'Stationnement et circulation', description: 'Règles de stationnement, permis, contraventions et restrictions routières.' },
-    { title: 'Hiver', description: 'Règles de stationnement en hiver, suivi des chasse-neige et déneigement des entrées pour les aînés, avec un avertissement quand la neige arrive.' },
+    { title: 'Signaler un problème', description: 'Photographiez un nid-de-poule, un graffiti ou une collecte oubliée : Hey Markham rédige le signalement, et vous l’envoyez à la Ville depuis votre propre courriel.' },
     { title: 'Parcs et lieux', description: 'Le parc le plus proche, les jeux d’eau et les sentiers, et l’itinéraire vers les bibliothèques et centres communautaires. Ou demandez par quartier : « parcs à Cornell ».' },
     { title: 'Événements', description: 'Ce qui se passe à la Ville cette semaine, avec les dates, heures et lieux.' },
     { title: 'Votre quartier', description: 'Votre quartier, votre conseiller municipal, le maire et vos conseillers régionaux.' },
-    { title: 'Autobus scolaires', description: 'Retards et annulations, et votre arrêt d’autobus, avec l’équipe qui les gère.' },
+    { title: 'Permis et licences', description: 'Permis de construire, licences d’entreprise et d’animaux, exemptions de stationnement de nuit, puis directement la page de la Ville pour faire la demande.' },
     { title: 'Services aux entreprises', description: 'Permis d’entreprise, zonage et exigences d’exploitation.' },
   ],
   appOnlyStart: 'Les rappels, les photos, Mon Markham et les signalements sont dans l’application. Tout le monde peut poser des questions ',
@@ -850,7 +887,10 @@ const copy: Record<Locale, HomeCopy> = { en, zh, fr };
 
 // Icons line up by position with the lists in `copy`
 const pillarIcons = [<Search key="s" className="w-5 h-5" />, <Signpost key="p" className="w-5 h-5" />, <ClipboardCheck key="c" className="w-5 h-5" />];
-const scenarioKeys = ['waste', 'report', 'permits'];
+const scenarioKeys = ['pickup', 'winter', 'transit', 'news'];
+// The app, cropped to the part each feature shows (no GO train screenshot yet); alts are in `scenarios`
+const scenarioShots: (string | null)[] = ['/screenshots/app-pickup.png', '/screenshots/app-winter.png', null, '/screenshots/app-news.png'];
+const scenarioShotSize = [[1008, 220], [1040, 800], null, [1040, 528]] as const;
 const appExtraIcons = [Sun, MapPin, Mic, Languages, Navigation, Lock, LayoutGrid, Users];
 const trustPointIcons = [Link2, AlertCircle, ListChecks];
 const whyIcons = [Zap, Signpost, Link2, Users, ShieldCheck];
@@ -911,6 +951,83 @@ export function HomePage({ locale }: { locale: Locale }) {
       <div className="flex-grow">
         <HeroTryLive locale={locale} />
 
+        {/* The four things residents check every week, first after the hero: the title holds the left
+            column while the features and the rest of city life read down the right, as ruled rows */}
+        <section id="features" className="py-16 md:py-24 px-6 bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 scroll-mt-16">
+          <div className="max-w-7xl mx-auto grid lg:grid-cols-12 gap-x-12 gap-y-10">
+            <div className="lg:col-span-4">
+              <div data-reveal className="lg:sticky lg:top-28">
+                <p className="text-sm font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-400 mb-3">
+                  {t.featuresEyebrow}
+                </p>
+                <h2 className="text-3xl md:text-4xl font-serif font-bold text-slate-900 dark:text-white text-balance">
+                  {t.featuresTitle}
+                </h2>
+              </div>
+            </div>
+
+            <div className="lg:col-span-8">
+              <ol className="border-t border-slate-900 dark:border-slate-200">
+                {t.scenarios.map((scenario, i) => (
+                  <li
+                    data-reveal
+                    key={scenarioKeys[i]}
+                    className="grid md:grid-cols-5 gap-x-10 gap-y-5 py-8 md:py-10 border-b border-slate-200 dark:border-slate-800"
+                  >
+                    <div className="md:col-span-2">
+                      <p className="text-sm font-semibold tabular-nums text-primary-600 dark:text-primary-400 mb-2" aria-hidden="true">
+                        {String(i + 1).padStart(2, '0')}
+                      </p>
+                      <h3 className="text-xl md:text-2xl font-serif font-bold text-slate-900 dark:text-white text-balance">
+                        {scenario.title}
+                      </h3>
+                      <p className="mt-3 text-lg leading-snug text-primary-700 dark:text-primary-300 text-pretty">
+                        {scenario.ask}
+                      </p>
+                      {scenarioShots[i] && scenario.shotAlt && (
+                        <Image
+                          src={scenarioShots[i]!}
+                          alt={scenario.shotAlt}
+                          width={scenarioShotSize[i]![0]}
+                          height={scenarioShotSize[i]![1]}
+                          sizes="(min-width: 768px) 320px, 90vw"
+                          className="mt-6 w-full max-w-xs rounded-2xl border border-slate-200 dark:border-slate-700 shadow-lg"
+                        />
+                      )}
+                    </div>
+                    <ul className="md:col-span-3 space-y-3 md:pt-7">
+                      {scenario.does.map(item => (
+                        <li key={item} className="flex gap-3 text-base text-slate-700 dark:text-slate-300 leading-relaxed max-w-prose">
+                          <CheckCircle2 className="w-4 h-4 mt-1 flex-shrink-0 text-primary-600 dark:text-primary-400" aria-hidden="true" />
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </li>
+                ))}
+              </ol>
+
+              {/* The rest of city life: a two-column index, title and one line each */}
+              <h3 data-reveal className="mt-14 mb-2 text-sm font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
+                {t.moreLifeTitle}
+              </h3>
+              <dl data-reveal className="grid sm:grid-cols-2 gap-x-10">
+                {t.moreLife.map(item => (
+                  <div key={item.title} className="py-4 border-t border-slate-200 dark:border-slate-800">
+                    <dt className="font-semibold text-slate-900 dark:text-white">{item.title}</dt>
+                    <dd className="mt-1 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">{item.description}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="mt-6 pt-6 border-t border-slate-200 dark:border-slate-800 text-sm text-slate-600 dark:text-slate-400">
+                {t.appOnlyStart}
+                <a href={LIVE_URL} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:no-underline text-slate-800 dark:text-slate-200">{t.appOnlyLink}<NewTabHint /></a>
+                {t.appOnlyEnd}
+              </p>
+            </div>
+          </div>
+        </section>
+
         {/* Positioning: the three jobs side by side in one ruled panel (rows aligned by subgrid), the verbs
             set large so they carry the section, rather than three identical icon cards */}
         <section className="py-16 md:py-24 px-6 bg-primary-50 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800">
@@ -958,73 +1075,6 @@ export function HomePage({ locale }: { locale: Locale }) {
           </div>
         </section>
 
-
-        {/* The everyday jobs: the title holds the left column while three scenarios and the rest of
-            city life read down the right, as ruled rows rather than a grid of identical cards */}
-        <section id="features" className="py-16 md:py-24 px-6 bg-white dark:bg-slate-950 scroll-mt-16">
-          <div className="max-w-7xl mx-auto grid lg:grid-cols-12 gap-x-12 gap-y-10">
-            <div className="lg:col-span-4">
-              <div data-reveal className="lg:sticky lg:top-28">
-                <p className="text-sm font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-400 mb-3">
-                  {t.featuresEyebrow}
-                </p>
-                <h2 className="text-3xl md:text-4xl font-serif font-bold text-slate-900 dark:text-white text-balance">
-                  {t.featuresTitle}
-                </h2>
-              </div>
-            </div>
-
-            <div className="lg:col-span-8">
-              <ol className="border-t border-slate-900 dark:border-slate-200">
-                {t.scenarios.map((scenario, i) => (
-                  <li
-                    data-reveal
-                    key={scenarioKeys[i]}
-                    className="grid md:grid-cols-5 gap-x-10 gap-y-5 py-8 md:py-10 border-b border-slate-200 dark:border-slate-800"
-                  >
-                    <div className="md:col-span-2">
-                      <p className="text-sm font-semibold tabular-nums text-primary-600 dark:text-primary-400 mb-2" aria-hidden="true">
-                        {String(i + 1).padStart(2, '0')}
-                      </p>
-                      <h3 className="text-xl md:text-2xl font-serif font-bold text-slate-900 dark:text-white text-balance">
-                        {scenario.title}
-                      </h3>
-                      <p className="mt-3 text-lg leading-snug text-primary-700 dark:text-primary-300 text-pretty">
-                        {scenario.ask}
-                      </p>
-                    </div>
-                    <ul className="md:col-span-3 space-y-3 md:pt-7">
-                      {scenario.does.map(item => (
-                        <li key={item} className="flex gap-3 text-base text-slate-700 dark:text-slate-300 leading-relaxed max-w-prose">
-                          <CheckCircle2 className="w-4 h-4 mt-1 flex-shrink-0 text-primary-600 dark:text-primary-400" aria-hidden="true" />
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-                  </li>
-                ))}
-              </ol>
-
-              {/* The rest of city life: a two-column index, title and one line each */}
-              <h3 data-reveal className="mt-14 mb-2 text-sm font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
-                {t.moreLifeTitle}
-              </h3>
-              <dl data-reveal className="grid sm:grid-cols-2 gap-x-10">
-                {t.moreLife.map(item => (
-                  <div key={item.title} className="py-4 border-t border-slate-200 dark:border-slate-800">
-                    <dt className="font-semibold text-slate-900 dark:text-white">{item.title}</dt>
-                    <dd className="mt-1 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">{item.description}</dd>
-                  </div>
-                ))}
-              </dl>
-              <p className="mt-6 pt-6 border-t border-slate-200 dark:border-slate-800 text-sm text-slate-600 dark:text-slate-400">
-                {t.appOnlyStart}
-                <a href={LIVE_URL} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:no-underline text-slate-800 dark:text-slate-200">{t.appOnlyLink}<NewTabHint /></a>
-                {t.appOnlyEnd}
-              </p>
-            </div>
-          </div>
-        </section>
 
         {/* Trust bar: four facts on one ruled line, no repeated icon */}
         <section className="py-5 bg-primary-50 dark:bg-primary-950 border-y border-primary-100 dark:border-primary-700">
