@@ -1318,7 +1318,7 @@ function RoleList({ title, items, muted = false, level = 'h4', icon: Icon = Chec
         {items.map(item => (
           <li key={item} className="flex gap-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
             <Icon
-              className={`w-4 h-4 mt-0.5 flex-shrink-0 ${muted ? 'text-slate-400 dark:text-slate-500' : 'text-green-600 dark:text-green-400'}`}
+              className={`w-4 h-4 mt-0.5 flex-shrink-0 ${muted ? 'text-slate-400 dark:text-slate-500' : 'text-primary-600 dark:text-primary-400'}`}
               aria-hidden="true"
             />
             {item}
