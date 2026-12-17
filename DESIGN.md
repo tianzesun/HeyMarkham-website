@@ -28,9 +28,10 @@ colors:
 typography:
   display:
     fontFamily: "Source Sans 3, system-ui, sans-serif"
-    fontSize: "3.75rem"
+    fontSize: "4.25rem"
     fontWeight: 700
-    lineHeight: 1.25
+    lineHeight: 1.08
+    letterSpacing: "-0.02em"
   headline:
     fontFamily: "Merriweather, Georgia, serif"
     fontSize: "2.25rem"
@@ -96,11 +97,11 @@ components:
     padding: "12px 24px"
   button-secondary-hover:
     backgroundColor: "{colors.paper-tint}"
-  chip-example:
+  try-card:
     backgroundColor: "{colors.paper}"
-    textColor: "{colors.ink-body}"
-    rounded: "{rounded.full}"
-    padding: "6px 12px"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.lg}"
+    padding: "24px"
   badge:
     backgroundColor: "{colors.counter-slate-mist}"
     textColor: "{colors.counter-slate-deep}"
@@ -156,7 +157,7 @@ components:
 
 Hey Markham looks like a good service counter: calm, well lit, one clear next step, and someone who will tell you which counter to go to when it isn't this one. A resident walks up with a question about their pickup day or a parking ticket. The answer comes first, its sources sit beside it, and the next step is a single filled button. Nothing competes for attention, because the people at this counter include Chinese-speaking seniors, busy parents and municipal staff judging whether it can be trusted.
 
-The palette is one quiet blue-grey (Counter Slate) on white and slate, with no second brand colour. Headings are set in Merriweather and everything else in Source Sans 3: the serif gives the page the steadiness of a printed notice, and the sans keeps it easy to read in English, French and Chinese. The shapes are friendly rather than official. Pill-shaped example chips, a pill on the hero's main button, chat bubbles with one tight corner and softly rounded cards make it feel approachable, while thin borders keep it orderly. Surfaces stay flat. Structure comes from borders and tinted bands, and a shadow means something sits above the page.
+The palette is one quiet blue-grey (Counter Slate) on white and slate, with no second brand colour. Headings are set in Merriweather and everything else in Source Sans 3: the serif gives the page the steadiness of a printed notice, and the sans keeps it easy to read in English, French and Chinese. The shapes are friendly rather than official. Pill badges, a pill on the hero's main button, chat bubbles with one tight corner and softly rounded cards make it feel approachable, while thin borders keep it orderly. Surfaces stay flat. Structure comes from borders and tinted bands, and a shadow means something sits above the page.
 
 Dark mode is a full theme, not an afterthought. Every surface has a dark pairing, set with Tailwind's `dark:` class, and the saved or system theme is applied before first paint.
 
@@ -165,10 +166,10 @@ This is not a glossy AI startup. No purple-blue gradients, glowing orbs, sparkle
 **Key Characteristics:**
 - One brand colour, Counter Slate, used for actions, links and small labels; everything else is white and slate.
 - Merriweather bold headings over Source Sans 3 text.
-- Friendly shapes: pills for chips and the hero action, chat bubbles, 16px card corners.
+- Friendly shapes: pills for badges and the hero action, chat bubbles, 16px card corners.
 - Flat surfaces with 1px slate borders; shadows only for raised or featured things.
 - Light and dark themes are equal, with matching pairs on every surface.
-- Calm motion: content rises 12–20px into place, with reduced-motion fallbacks that fade instead.
+- Calm motion: content rises 12–20px into place, with reduced-motion fallbacks that fade instead. The home hero has one authored moment of its own (see Motion).
 
 ## Colors
 
@@ -184,7 +185,7 @@ A single muted blue-grey on white and cool slate, with green, red and amber used
 ### Neutral
 - **Paper** (`paper`) and **Paper Tint** (`paper-tint`): page background and the alternate band and tinted card fill.
 - **Rule** (`rule`) and **Rule Strong** (`rule-strong`): 1px borders on cards, the header, the footer and section joins; the stronger rule edges form fields and secondary buttons.
-- **Ink** (`ink`): headings and primary text. **Ink Body** (`ink-body`) for nav links and chips, **Ink Muted** (`ink-muted`) for leads and supporting text, **Ink Faint** (`ink-faint`) for footer links, metadata and the ⓘ icon.
+- **Ink** (`ink`): headings and primary text. **Ink Body** (`ink-body`) for nav links and secondary buttons, **Ink Muted** (`ink-muted`) for leads and supporting text, **Ink Faint** (`ink-faint`) for footer links, metadata and the ⓘ icon.
 - **Night** (`night`), **Night Panel** (`night-panel`), **Night Raised** (`night-raised`): the dark theme's page, panel and raised-card surfaces, with slate-700/800 borders.
 
 ### Status
@@ -206,7 +207,7 @@ A single muted blue-grey on white and cool slate, with green, red and amber used
 **Character:** Merriweather's sturdy serif gives headings the weight of a printed public notice; Source Sans 3 is plain, open and legible at small sizes and across languages. Only Merriweather 700 is loaded, so every serif on the site is a bold heading.
 
 ### Hierarchy
-- **Display** (Source Sans 3 700, 2.25rem → 3.75rem from `md`, line-height 1.25): the home hero headline only, with its second line in Counter Slate.
+- **Display** (Source Sans 3 700, 2.5rem → 3rem from `sm` → 3.75rem from `lg` → 4.25rem from `xl`, line-height 1.08, tracking −0.02em; Chinese keeps normal tracking at line-height 1.2): the home hero headline only, left-aligned, its two lines set as separate balanced blocks, the second in Counter Slate.
 - **Headline** (Merriweather 700, 1.875rem → 2.25rem, up to 3rem on About): page titles (`h1`) on About, Careers, answers and the winter page.
 - **Title** (Merriweather 700, 1.5rem → 1.875rem, 2.25rem on the bands that open the home page, the everyday-jobs and improvement sections; up to 3rem for the closing band's left-set headline): section headings, with `text-balance`. Section numerals (01, 02…) are Source Sans 3 with `tabular-nums`, never Merriweather.
 - **Lead** (Source Sans 3 400, 1.125rem → 1.25rem): the line under a page title or section heading, when it carries content.
@@ -221,7 +222,7 @@ A single muted blue-grey on white and cool slate, with green, red and amber used
 
 ## Layout
 
-The site shell is a fixed 64px header over a centred `max-w-7xl` (80rem) container with 16 / 24 / 32px gutters at phone / `sm` / `lg`. Home page sections are full-width bands with 64px vertical padding (80px from `md`) and 24px side padding, alternating Paper, Paper Tint and Counter Slate Mist (slate-950, slate-900 and the deep blue in dark mode) and joined by a 1px rule. A section's eyebrow, title and lead sit centred in `max-w-3xl`; its content below goes to `max-w-5xl`–`max-w-7xl` in 2–4 column grids that fall to one column on phones. Not every band is centred: the everyday-jobs section holds its title in a sticky left column (4 of 12) beside ruled scenario rows and a two-column topic index; the improvement steps sit left-aligned under a 2px ink rule with large tabular numerals (01–06); the closing band sets its headline large and left, with the tagline and actions beside it; the careers band lists roles as a plain ruled list. Prefer ruled rows and lists to grids of identical icon cards when the items are text. Reading pages (answers, winter, legal, support) are a single `max-w-3xl` column.
+The site shell is a fixed 64px header over a centred `max-w-7xl` (80rem) container with 16 / 24 / 32px gutters at phone / `sm` / `lg`. Home page sections are full-width bands with 64px vertical padding (80px from `md`) and 24px side padding, alternating Paper, Paper Tint and Counter Slate Mist (slate-950, slate-900 and the deep blue in dark mode) and joined by a 1px rule. The home hero is the exception: an asymmetric 7 + 5 column grid from `lg`, the headline, lead and app badges left-aligned on the left and the Try Card on the right; on phones it stacks headline, card, app. A section's eyebrow, title and lead sit centred in `max-w-3xl`; its content below goes to `max-w-5xl`–`max-w-7xl` in 2–4 column grids that fall to one column on phones. Not every band is centred: the everyday-jobs section holds its title in a sticky left column (4 of 12) beside ruled scenario rows and a two-column topic index; the improvement steps sit left-aligned under a 2px ink rule with large tabular numerals (01–06); the closing band sets its headline large and left, with the tagline and actions beside it; the careers band lists roles as a plain ruled list. Prefer ruled rows and lists to grids of identical icon cards when the items are text. Reading pages (answers, winter, legal, support) are a single `max-w-3xl` column.
 
 Breakpoints are Tailwind's defaults (640 / 768 / 1024 / 1280px). Desktop navigation appears at 1024px, or at 1280px for French, whose longer labels need the room. Below that the header shows a menu button that opens a full-width panel.
 
@@ -245,10 +246,10 @@ Flat by default. Cards and panels sit on the page with a 1px Rule border and a f
 
 ## Shapes
 
-Friendly, rounded and consistent. Four corners cover everything: 8px for buttons, fields, icon tiles, the tooltip and logo; 12px for menus and the buttons on reading and till pages; 16px for cards, panels and chat bubbles; and full pills for example chips, badges, step numbers, the hero action and some store and share buttons. Chat bubbles tighten one corner to 2px on the speaker's side (top right for the resident, top left for the answer). Borders are 1px slate; a featured card uses a 2px Counter Slate border. Icons are Lucide line icons at 16–20px, set in 36–40px icon tiles inside cards.
+Friendly, rounded and consistent. Four corners cover everything: 8px for buttons, fields, icon tiles, the tooltip and logo; 12px for menus and the buttons on reading and till pages; 16px for cards, panels and chat bubbles; and full pills for badges, step numbers, the hero action and some store and share buttons. Chat bubbles tighten one corner to 2px on the speaker's side (top right for the resident, top left for the answer). Borders are 1px slate; a featured card uses a 2px Counter Slate border. Icons are Lucide line icons at 16–20px, set in 36–40px icon tiles inside cards.
 
 ### Named Rules
-**The Pill Means Invitation Rule.** Pills are for things a resident can try or recognise at a glance (example questions, badges, the hero's "try it" action). Working buttons in forms and panels keep the 8–12px corner.
+**The Pill Means Invitation Rule.** Pills are for things a resident can try or recognise at a glance (badges, the hero's "try it" action). Working buttons in forms and panels keep the 8–12px corner.
 
 ## Components
 
@@ -261,8 +262,10 @@ Friendly and direct. Each label is the action it performs ("Get snow alerts", "C
 - **Secondary:** white with a Rule Strong border and Ink Body text; hover fills Paper Tint. Used for "Cancel" and "Scan again" on the till page and the language switcher.
 - **Store buttons:** live badges are black with a white store name; a store not yet listed shows a dashed-border "Coming soon" badge that isn't a link.
 
-### Chips
-- **Example chips:** white pills with a 1px Rule border and Ink Body text, listing real questions under the hero. They are a list, not buttons.
+### Try Card (signature)
+The home hero's "try it" moment. A flat 16px-corner Paper card (Night Panel in dark) with a 1px Rule border and no resting shadow. A Counter Slate eyebrow names the list ("Things you can ask"), then real questions run as ruled rows, each led by a two-digit tabular index in Ink Faint and set in Ink at 1rem → 1.125rem. The card ends in the hero's one pill button, which opens the live assistant, with an ⓘ beside it for what happens next. The rows are a list, not buttons.
+
+### Badges
 - **Badges:** small Counter Slate Mist pills with Counter Slate Deep text for short status, such as "Latest" on the release notes.
 
 ### Cards / Containers
@@ -283,10 +286,15 @@ Friendly and direct. Each label is the action it performs ("Get snow alerts", "C
 - **Footer:** a four-column link grid (two on phones) on Paper with a top rule, Body Small links in Ink Faint that turn Counter Slate on hover, and the independence notice once at the foot.
 
 ### ⓘ Info Tip (signature)
-The one place for explanations (rule 6 in CLAUDE.md). A 24px round button with a 16px Lucide info icon in Ink Faint; on hover, focus or tap it opens a 256px Ink tooltip (Body Small, white, 8px corners, `shadow-lg`) above the icon, nudged in from the screen edge. It always sits outside a `<label>`. Component: `apps/frontend/src/components/InfoTip.tsx`.
+The one place for explanations (rule 6 in CLAUDE.md). A 24px round button with a 16px Lucide info icon in Ink Faint, its tap area padded to 44px by an invisible `::before`; on hover, focus or tap it opens a 256px Ink tooltip (Body Small, white, 8px corners, `shadow-lg`) above the icon, nudged in from the screen edge. It always sits outside a `<label>`. Component: `apps/frontend/src/components/InfoTip.tsx`.
 
 ### Chat Example (signature)
 A 16px-corner Paper Tint panel with `shadow-xl` holding a real exchange: the resident's message in a Counter Slate Deep bubble on the right, and the answer in a bordered white bubble on the left with its official source underneath. It shows how the product works rather than describing it.
+
+### Motion
+Movement is calm and rare. Content rises 12–20px into place with `cubic-bezier(0.22, 1, 0.36, 1)`; under reduced motion it fades instead.
+
+**The home hero's write-on** is the one authored moment on the home page: the headline's second line is revealed left to right by a clip-path over 1.1s with an exponential ease-out (`cubic-bezier(0.16, 1, 0.3, 1)`), after a 0.2s pause. It clips only, never fades or moves, so the headline is in place for first paint. Under reduced motion it doesn't run. Nothing else in the hero animates. Class: `.hero-write-on` in `globals.css`.
 
 ### Section Eyebrow
 Uppercase Label in Counter Slate above a Merriweather section title. It names the section in two or three words and never repeats the title.
