@@ -66,17 +66,6 @@ const en = {
     },
   ],
 
-  // The topics residents ask about, as a short index; the scenarios below go deep on three of them
-  topicsEyebrow: 'The topics',
-  topicsTitle: 'What Can You Ask?',
-  askTopics: [
-    { title: 'Garbage & recycling', description: 'Collection schedules, missed pickups, recycling and waste disposal.' },
-    { title: 'Parking & traffic', description: 'Parking regulations, permits, tickets and road restrictions.' },
-    { title: 'Building permits', description: 'Renovations, decks, basement finishing and zoning requirements.' },
-    { title: 'Property & taxes', description: 'Property taxes, property-related services and municipal responsibilities.' },
-    { title: 'Parks & recreation', description: 'Facilities, programs, registrations and community activities.' },
-    { title: 'Business services', description: 'Business licensing, zoning and operating requirements.' },
-  ],
 
   // The everyday jobs residents come back for. Keep each "does" item to what a release note says
   featuresEyebrow: 'What it does',
@@ -116,11 +105,13 @@ const en = {
   moreLifeTitle: 'And the rest of life in Markham',
   moreLife: [
     { title: 'Property tax', description: 'The due dates the City has published, with a reminder a week or a day before.' },
+    { title: 'Parking & traffic', description: 'Parking regulations, permits, tickets and road restrictions.' },
     { title: 'Winter', description: 'Winter parking rules, the plow tracker and windrow clearing for seniors, with a heads-up when snow is coming.' },
     { title: 'Parks & places', description: 'The nearest park, splash pads and trails, and directions to libraries and community centres. Or ask by neighbourhood: “parks in Cornell”.' },
     { title: 'Events', description: 'What’s on at the City this week, with dates, times and places.' },
     { title: 'Your ward', description: 'Your ward, your councillor, the mayor and your regional councillors.' },
     { title: 'School buses', description: 'Bus delays and cancellations, and your bus stop, with the team that runs them.' },
+    { title: 'Business services', description: 'Business licensing, zoning and operating requirements.' },
   ],
   appOnlyStart: 'Reminders, photos, My Markham and reports are in the app. Anyone can ask questions ',
   appOnlyLink: 'in a web browser',
@@ -371,16 +362,6 @@ const zh: HomeCopy = {
     },
   ],
 
-  topicsEyebrow: '常见话题',
-  topicsTitle: '可以问些什么？',
-  askTopics: [
-    { title: '垃圾与回收', description: '收集时间表、漏收、回收和废物处理。' },
-    { title: '停车与交通', description: '停车规定、许可证、罚单和道路限制。' },
-    { title: '建筑许可证', description: '装修、露台、地下室装修和分区要求。' },
-    { title: '物业与税务', description: '地税、物业相关服务和市政职责。' },
-    { title: '公园与康乐', description: '设施、课程、报名和社区活动。' },
-    { title: '商业服务', description: '营业执照、分区和经营要求。' },
-  ],
 
   featuresEyebrow: '功能介绍',
   featuresTitle: '为您每周都要办的事而打造',
@@ -419,11 +400,13 @@ const zh: HomeCopy = {
   moreLifeTitle: '以及万锦市生活的方方面面',
   moreLife: [
     { title: '地税', description: '市政府公布的缴税截止日期，并在到期前一周或一天提醒您。' },
+    { title: '停车与交通', description: '停车规定、许可证、罚单和道路限制。' },
     { title: '冬季', description: '冬季停车规定、铲雪车追踪和长者车道口积雪清理，下雪前还会提醒您。' },
     { title: '公园与场所', description: '最近的公园、戏水池和步道，以及前往图书馆和社区中心的路线。也可以按社区提问：“Cornell 的公园”。' },
     { title: '活动', description: '本周市政府举办的活动，附日期、时间和地点。' },
     { title: '您的选区', description: '您的选区、市议员、市长和区域议员。' },
     { title: '校车', description: '校车延误和取消信息、您的校车站，以及负责运营的团队。' },
+    { title: '商业服务', description: '营业执照、分区和经营要求。' },
   ],
   appOnlyStart: '提醒、拍照、“我的万锦”和报告功能在应用中提供。任何人都可以',
   appOnlyLink: '在网页浏览器中',
@@ -659,16 +642,6 @@ const fr: HomeCopy = {
     },
   ],
 
-  topicsEyebrow: 'Les sujets',
-  topicsTitle: 'Que pouvez-vous demander?',
-  askTopics: [
-    { title: 'Ordures et recyclage', description: 'Calendriers de collecte, collectes oubliées, recyclage et élimination des déchets.' },
-    { title: 'Stationnement et circulation', description: 'Règles de stationnement, permis, contraventions et restrictions routières.' },
-    { title: 'Permis de construire', description: 'Rénovations, terrasses, finition de sous-sol et exigences de zonage.' },
-    { title: 'Propriété et impôts', description: 'Impôt foncier, services liés à la propriété et responsabilités municipales.' },
-    { title: 'Parcs et loisirs', description: 'Installations, programmes, inscriptions et activités communautaires.' },
-    { title: 'Services aux entreprises', description: 'Permis d’entreprise, zonage et exigences d’exploitation.' },
-  ],
 
   featuresEyebrow: 'Ce qu’il fait',
   featuresTitle: 'Conçu pour ce que vous faites chaque semaine',
@@ -707,11 +680,13 @@ const fr: HomeCopy = {
   moreLifeTitle: 'Et le reste de la vie à Markham',
   moreLife: [
     { title: 'Impôt foncier', description: 'Les échéances publiées par la Ville, avec un rappel une semaine ou un jour avant.' },
+    { title: 'Stationnement et circulation', description: 'Règles de stationnement, permis, contraventions et restrictions routières.' },
     { title: 'Hiver', description: 'Règles de stationnement en hiver, suivi des chasse-neige et déneigement des entrées pour les aînés, avec un avertissement quand la neige arrive.' },
     { title: 'Parcs et lieux', description: 'Le parc le plus proche, les jeux d’eau et les sentiers, et l’itinéraire vers les bibliothèques et centres communautaires. Ou demandez par quartier : « parcs à Cornell ».' },
     { title: 'Événements', description: 'Ce qui se passe à la Ville cette semaine, avec les dates, heures et lieux.' },
     { title: 'Votre quartier', description: 'Votre quartier, votre conseiller municipal, le maire et vos conseillers régionaux.' },
     { title: 'Autobus scolaires', description: 'Retards et annulations, et votre arrêt d’autobus, avec l’équipe qui les gère.' },
+    { title: 'Services aux entreprises', description: 'Permis d’entreprise, zonage et exigences d’exploitation.' },
   ],
   appOnlyStart: 'Les rappels, les photos, Mon Markham et les signalements sont dans l’application. Tout le monde peut poser des questions ',
   appOnlyLink: 'dans un navigateur Web',
@@ -914,13 +889,13 @@ const copy: Record<Locale, HomeCopy> = { en, zh, fr };
 
 // Icons line up by position with the lists in `copy`
 const pillarIcons = [<Search key="s" className="w-6 h-6" />, <Signpost key="p" className="w-6 h-6" />, <ClipboardCheck key="c" className="w-6 h-6" />];
-const topicIcons = [Recycle, Car, FileText, Receipt, Trees, Briefcase];
 const scenarioStyles = [
   { key: 'waste', Icon: Recycle, tone: 'bg-primary-50 text-primary-600 dark:bg-primary-900/50 dark:text-primary-300' },
   { key: 'report', Icon: Wrench, tone: 'bg-primary-50 text-primary-600 dark:bg-primary-900/50 dark:text-primary-300' },
   { key: 'permits', Icon: FileText, tone: 'bg-primary-50 text-primary-600 dark:bg-primary-900/50 dark:text-primary-300' },
 ];
-const moreLifeIcons = [Receipt, Snowflake, Trees, CalendarDays, Landmark, Bus];
+// Lines up with `moreLife`: the topics the scenarios above don't cover in depth
+const moreLifeIcons = [Receipt, Car, Snowflake, Trees, CalendarDays, Landmark, Bus, Briefcase];
 const appExtraIcons = [Sun, MapPin, Mic, Languages, Navigation, Lock, LayoutGrid, Users];
 const answerStepIcons = [MessageSquare, Compass, ShieldCheck, AlertCircle];
 const trustPointIcons = [Link2, AlertCircle, ListChecks];
@@ -1024,36 +999,6 @@ export function HomePage({ locale }: { locale: Locale }) {
           </div>
         </section>
 
-        {/* The topics residents ask about, an index before the three deep scenarios below */}
-        <section className="py-16 md:py-20 px-6 bg-slate-50 dark:bg-slate-900">
-          <div className="max-w-7xl mx-auto">
-            <div className="text-center max-w-3xl mx-auto mb-12">
-              <p data-reveal className="text-sm font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-400 mb-3">
-                {t.topicsEyebrow}
-              </p>
-              <h2 data-reveal className="text-2xl md:text-3xl font-serif font-bold text-slate-900 dark:text-white mb-4 text-balance">
-                {t.topicsTitle}
-              </h2>
-            </div>
-
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {t.askTopics.map((topic, i) => {
-                const Icon = topicIcons[i];
-                return (
-                  <div data-reveal key={topic.title} className="flex gap-4 p-5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700" style={{ transitionDelay: `${i * 0.06}s` }}>
-                    <span className="w-10 h-10 rounded-lg bg-primary-50 dark:bg-primary-900/50 flex items-center justify-center text-primary-600 dark:text-primary-400 flex-shrink-0">
-                      <Icon className="w-5 h-5" />
-                    </span>
-                    <div>
-                      <p className="font-semibold text-slate-900 dark:text-white">{topic.title}</p>
-                      <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">{topic.description}</p>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </section>
 
         {/* The everyday jobs: three scenarios in depth, then the rest of city life in short */}
         <section id="features" className="py-16 md:py-20 px-6 bg-white dark:bg-slate-950 scroll-mt-16">
@@ -1093,7 +1038,7 @@ export function HomePage({ locale }: { locale: Locale }) {
             <h3 data-reveal className="mt-14 mb-6 text-center text-lg font-semibold text-slate-900 dark:text-white">
               {t.moreLifeTitle}
             </h3>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-4">
               {t.moreLife.map((item, i) => {
                 const Icon = moreLifeIcons[i];
                 return (
