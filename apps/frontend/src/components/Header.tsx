@@ -13,7 +13,6 @@ import { NewTabHint } from './NewTabHint';
 
 const copy: Record<Locale, {
   nav: { name: string; href: string }[];
-  careers: string;
   about: string;
   tryItLive: string;
   openMenu: string;
@@ -27,7 +26,6 @@ const copy: Record<Locale, {
       { name: 'Why trust it', href: '#trust' },
       { name: 'For municipalities', href: '#contact' },
     ],
-    careers: 'Careers',
     about: 'About',
     tryItLive: 'Try it',
     openMenu: 'Open menu',
@@ -41,7 +39,6 @@ const copy: Record<Locale, {
       { name: '为何可信', href: '#trust' },
       { name: '面向市政机构', href: '#contact' },
     ],
-    careers: '加入我们',
     about: '关于我们',
     tryItLive: '试一试',
     openMenu: '打开菜单',
@@ -55,7 +52,6 @@ const copy: Record<Locale, {
       { name: 'Pourquoi s’y fier', href: '#trust' },
       { name: 'Pour les municipalités', href: '#contact' },
     ],
-    careers: 'Carrières',
     about: 'À propos',
     tryItLive: 'Essayer',
     openMenu: 'Ouvrir le menu',
@@ -73,14 +69,13 @@ export const Header: React.FC = () => {
   const locale = localeOf(pathname);
   const t = copy[locale];
   const home = localeHome(locale);
-  // Home page sections, then the Careers and About pages (their own routes, marked as current when you're on them)
+  // Home page sections, then the About page (its own route, marked as current when you're on them)
   const page = (name: string, path: string) => {
     const href = localisePath(path, locale);
     return { name, href, current: pathname === href };
   };
   const navigation = [
     ...t.nav.map((item) => ({ name: item.name, href: `${home}${item.href}`, current: false })),
-    page(t.careers, '/careers'),
     page(t.about, '/about'),
   ];
 

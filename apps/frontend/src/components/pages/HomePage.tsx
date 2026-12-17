@@ -11,7 +11,7 @@ import { RevealOnScroll } from '../RevealOnScroll';
 import { AnswerSource } from '../AnswerSource';
 import { APP_STORE_URL, GOOGLE_PLAY_URL, LIVE_URL } from '../../lib/links';
 import { latestRelease } from '../../lib/releases';
-import { localeHome, localisePath, type Locale } from '../../lib/i18n';
+import { localeHome, type Locale } from '../../lib/i18n';
 import { NewTabHint } from '../NewTabHint';
 
 // /, /zh and /fr. One structure, every language: every string lives in `en` / `zh` below, and icons,
@@ -200,30 +200,30 @@ const en = {
       label: 'Live now',
       theme: 'Find out, route & report',
       items: [
-        { title: 'Garbage & recycling', description: 'Your pickup day, reminders, what goes where from a photo' },
-        { title: 'Report a problem', description: 'Potholes, graffiti, missed pickups, with a photo' },
-        { title: 'Permits & licences', description: 'What you need, what it costs, where to apply' },
-        { title: 'My Markham', description: 'Your ward, councillor, pickup day and closest places' },
-        { title: 'Who handles it', description: 'The right agency when it isn’t the City' },
+        { title: 'Garbage & recycling' },
+        { title: 'Report a problem' },
+        { title: 'Permits & licences' },
+        { title: 'My Markham' },
+        { title: 'Who handles it' },
       ],
     },
     {
       label: 'Next',
       theme: 'Step by step, then book & apply',
       items: [
-        { title: 'Service guides', description: 'Who runs it, the steps, what to bring' },
-        { title: 'Library system', description: 'Check books, renew items' },
-        { title: 'Recreation booking', description: 'Book pools, courts' },
-        { title: 'Permit applications', description: 'Parking, building permits' },
+        { title: 'Service guides' },
+        { title: 'Library system' },
+        { title: 'Recreation booking' },
+        { title: 'Permit applications' },
       ],
     },
     {
       label: 'Later',
       theme: 'Pay',
       items: [
-        { title: 'Property tax', description: 'View, pay, payment plans' },
-        { title: 'Water bills', description: 'View and pay water bills' },
-        { title: 'Fines & fees', description: 'Parking tickets' },
+        { title: 'Property tax' },
+        { title: 'Water bills' },
+        { title: 'Fines & fees' },
       ],
     },
   ],
@@ -237,12 +237,6 @@ const en = {
   closingAsk: 'Try it',
   closingContact: 'Get in touch',
 
-  // Careers band: the open roles in short; the details are on /careers
-  hiringEyebrow: 'We’re hiring',
-  hiringTitle: 'Help build Hey Markham',
-  hiringText: 'We’re a small team in Markham, hiring for six roles. Hybrid in Markham and the GTA.',
-  hiringRoles: ['Business development, municipal partnerships', 'Data quality intern', 'Community and growth', 'AI/RAG engineer', 'Full-stack engineer, mobile and web', 'Privacy, security and accessibility (contract)'],
-  hiringLink: 'See open roles',
 
   contactEyebrow: 'For the City of Markham and other municipalities',
   contactTitle: 'Bring Hey Markham to your residents',
@@ -427,30 +421,30 @@ const zh: HomeCopy = {
       label: '现已上线',
       theme: '查询、转介与报告',
       items: [
-        { title: '垃圾与回收', description: '您的收垃圾日、提醒，拍照识别物品该放哪里' },
-        { title: '报告问题', description: '路面坑洼、涂鸦、漏收垃圾，附照片' },
-        { title: '许可证与执照', description: '需要什么、费用多少、去哪里申请' },
-        { title: '我的万锦', description: '您的选区、市议员、收垃圾日和最近的场所' },
-        { title: '归谁负责', description: '不归市政府管时，指向正确的机构' },
+        { title: '垃圾与回收' },
+        { title: '报告问题' },
+        { title: '许可证与执照' },
+        { title: '我的万锦' },
+        { title: '归谁负责' },
       ],
     },
     {
       label: '下一步',
       theme: '分步指引，然后预订与申请',
       items: [
-        { title: '服务指南', description: '谁负责、有哪些步骤、要带什么' },
-        { title: '图书馆系统', description: '查询图书、续借' },
-        { title: '康乐设施预订', description: '预订泳池、球场' },
-        { title: '许可证申请', description: '停车许可、建筑许可证' },
+        { title: '服务指南' },
+        { title: '图书馆系统' },
+        { title: '康乐设施预订' },
+        { title: '许可证申请' },
       ],
     },
     {
       label: '以后',
       theme: '缴费',
       items: [
-        { title: '地税', description: '查看、缴纳、分期付款计划' },
-        { title: '水费', description: '查看并缴纳水费账单' },
-        { title: '罚款与费用', description: '停车罚单' },
+        { title: '地税' },
+        { title: '水费' },
+        { title: '罚款与费用' },
       ],
     },
   ],
@@ -463,11 +457,6 @@ const zh: HomeCopy = {
   closingAsk: '试一试',
   closingContact: '联系我们',
 
-  hiringEyebrow: '正在招聘',
-  hiringTitle: '一起打造 Hey Markham',
-  hiringText: '我们是万锦市的一支小团队，正在招聘六个职位。万锦市及大多伦多地区混合办公。',
-  hiringRoles: ['业务拓展（市政合作）', '数据质量实习生', '社区与增长', 'AI／RAG 工程师', '全栈工程师（移动端与网页）', '隐私、安全与无障碍顾问（合同制）'],
-  hiringLink: '查看招聘职位',
 
   contactEyebrow: '面向万锦市及其他市政机构',
   contactTitle: '为您的居民引入 Hey Markham',
@@ -653,30 +642,30 @@ const fr: HomeCopy = {
       label: 'Offert maintenant',
       theme: 'S’informer, s’orienter et signaler',
       items: [
-        { title: 'Ordures et recyclage', description: 'Votre jour de collecte, des rappels, où va un article d’après une photo' },
-        { title: 'Signaler un problème', description: 'Nids-de-poule, graffitis, collectes oubliées, avec une photo' },
-        { title: 'Permis et licences', description: 'Ce qu’il vous faut, ce que ça coûte, où faire la demande' },
-        { title: 'Mon Markham', description: 'Votre quartier, votre conseiller, votre jour de collecte et les lieux les plus proches' },
-        { title: 'Qui s’en occupe', description: 'Le bon organisme quand ce n’est pas la Ville' },
+        { title: 'Ordures et recyclage' },
+        { title: 'Signaler un problème' },
+        { title: 'Permis et licences' },
+        { title: 'Mon Markham' },
+        { title: 'Qui s’en occupe' },
       ],
     },
     {
       label: 'Ensuite',
       theme: 'Étape par étape, puis réserver et faire une demande',
       items: [
-        { title: 'Guides des services', description: 'Qui s’en occupe, les étapes, quoi apporter' },
-        { title: 'Bibliothèque', description: 'Chercher des livres, renouveler des prêts' },
-        { title: 'Réservations de loisirs', description: 'Réserver piscines et terrains' },
-        { title: 'Demandes de permis', description: 'Stationnement, permis de construire' },
+        { title: 'Guides des services' },
+        { title: 'Bibliothèque' },
+        { title: 'Réservations de loisirs' },
+        { title: 'Demandes de permis' },
       ],
     },
     {
       label: 'Plus tard',
       theme: 'Payer',
       items: [
-        { title: 'Impôt foncier', description: 'Consulter, payer, plans de paiement' },
-        { title: 'Factures d’eau', description: 'Consulter et payer les factures d’eau' },
-        { title: 'Amendes et frais', description: 'Contraventions de stationnement' },
+        { title: 'Impôt foncier' },
+        { title: 'Factures d’eau' },
+        { title: 'Amendes et frais' },
       ],
     },
   ],
@@ -689,11 +678,6 @@ const fr: HomeCopy = {
   closingAsk: 'Essayer',
   closingContact: 'Nous joindre',
 
-  hiringEyebrow: 'Nous recrutons',
-  hiringTitle: 'Aidez-nous à bâtir Hey Markham',
-  hiringText: 'Nous sommes une petite équipe à Markham et recrutons pour six postes. Mode hybride à Markham et dans la RGT.',
-  hiringRoles: ['Développement des affaires, partenariats municipaux', 'Stage en qualité des données', 'Communauté et croissance', 'Ingénierie IA/RAG', 'Développement full stack, mobile et Web', 'Confidentialité, sécurité et accessibilité (contrat)'],
-  hiringLink: 'Voir les postes ouverts',
 
   contactEyebrow: 'Pour la Ville de Markham et les autres municipalités',
   contactTitle: 'Offrez Hey Markham à vos résidents',
@@ -1182,7 +1166,6 @@ export function HomePage({ locale }: { locale: Locale }) {
                       {stage.items.map(item => (
                         <li key={item.title} className="py-3.5 border-b border-slate-300 dark:border-slate-700">
                           <p className={`text-base font-semibold ${style.itemTitle}`}>{item.title}</p>
-                          <p className="mt-0.5 text-sm text-slate-600 dark:text-slate-400 text-pretty">{item.description}</p>
                         </li>
                       ))}
                     </ul>
@@ -1230,35 +1213,8 @@ export function HomePage({ locale }: { locale: Locale }) {
           </div>
         </section>
 
-        {/* Careers: the open roles as a plain ruled list, linking to /careers */}
-        <section className="py-14 md:py-16 px-6 bg-slate-50 dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800">
-          <div data-reveal className="max-w-7xl mx-auto grid lg:grid-cols-12 gap-x-12 gap-y-8">
-            <div className="lg:col-span-4">
-              <p className="text-sm font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-400 mb-2">{t.hiringEyebrow}</p>
-              <h2 className="text-2xl md:text-3xl font-serif font-bold text-slate-900 dark:text-white mb-3 text-balance">{t.hiringTitle}</h2>
-              <p className="text-slate-600 dark:text-slate-400 text-pretty">{t.hiringText}</p>
-            </div>
-            <div className="lg:col-span-8">
-              <ul className="grid sm:grid-cols-2 gap-x-10 border-t border-slate-200 dark:border-slate-700">
-                {t.hiringRoles.map(role => (
-                  <li key={role} className="py-3 border-b border-slate-200 dark:border-slate-700 text-base font-medium text-slate-800 dark:text-slate-200">
-                    {role}
-                  </li>
-                ))}
-              </ul>
-              <Link
-                href={localisePath('/careers', locale)}
-                className="mt-6 inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-primary-600 hover:bg-primary-700 text-white text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-300"
-              >
-                {t.hiringLink}
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </Link>
-            </div>
-          </div>
-        </section>
-
         {/* Contact Section */}
-        <section id="contact" className="surface-blue py-16 md:py-20 px-6 bg-primary-50 dark:bg-primary-900">
+        <section id="contact" className="surface-blue py-16 md:py-20 px-6 bg-primary-50 dark:bg-primary-900 border-t border-primary-100 dark:border-primary-700">
           <div className="max-w-5xl mx-auto">
             <div className="text-center mb-12">
               <p className="text-sm font-semibold uppercase tracking-wider text-primary-700 dark:text-primary-200 mb-3">
