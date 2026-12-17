@@ -1,10 +1,8 @@
 import {
-  Mic, Search, ShieldCheck, Mail, Phone, CheckCircle2, Clock, AlertCircle,
-  Users, Link2, Home, Zap, CreditCard, BookOpen,
-  Car, Droplets, Leaf, Waves, Trees, CalendarDays, Camera, Navigation,
-  Languages, LayoutGrid, Bell, ArrowRight, ArrowUpRight, Signpost, ClipboardCheck, Recycle,
-  Wrench, FileText, Receipt, Snowflake, Landmark, Bus, Sun, MapPin,
-  Lock, ListChecks, Briefcase
+  Mic, Search, ShieldCheck, Mail, Phone, CheckCircle2, Clock, AlertCircle, Users, Link2, Home, Zap,
+  CreditCard, BookOpen, Car, Droplets, Leaf, Waves, CalendarDays, Camera, Navigation, Languages,
+  LayoutGrid, Bell, ArrowRight, ArrowUpRight, Signpost, ClipboardCheck, FileText, Sun, MapPin,
+  Lock, ListChecks
 } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -866,13 +864,7 @@ const copy: Record<Locale, HomeCopy> = { en, zh, fr };
 
 // Icons line up by position with the lists in `copy`
 const pillarIcons = [<Search key="s" className="w-5 h-5" />, <Signpost key="p" className="w-5 h-5" />, <ClipboardCheck key="c" className="w-5 h-5" />];
-const scenarioStyles = [
-  { key: 'waste', Icon: Recycle, tone: 'bg-primary-50 text-primary-600 dark:bg-primary-900/50 dark:text-primary-300' },
-  { key: 'report', Icon: Wrench, tone: 'bg-primary-50 text-primary-600 dark:bg-primary-900/50 dark:text-primary-300' },
-  { key: 'permits', Icon: FileText, tone: 'bg-primary-50 text-primary-600 dark:bg-primary-900/50 dark:text-primary-300' },
-];
-// Lines up with `moreLife`: the topics the scenarios above don't cover in depth
-const moreLifeIcons = [Receipt, Car, Snowflake, Trees, CalendarDays, Landmark, Bus, Briefcase];
+const scenarioKeys = ['waste', 'report', 'permits'];
 const appExtraIcons = [Sun, MapPin, Mic, Languages, Navigation, Lock, LayoutGrid, Users];
 const trustPointIcons = [Link2, AlertCircle, ListChecks];
 const whyIcons = [Zap, Signpost, Link2, Users, ShieldCheck];
@@ -981,80 +973,80 @@ export function HomePage({ locale }: { locale: Locale }) {
         </section>
 
 
-        {/* The everyday jobs: three scenarios in depth, then the rest of city life in short */}
-        <section id="features" className="py-16 md:py-20 px-6 bg-white dark:bg-slate-950 scroll-mt-16">
-          <div className="max-w-7xl mx-auto">
-            <div className="text-center max-w-3xl mx-auto mb-12">
-              <p data-reveal className="text-sm font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-400 mb-3">
-                {t.featuresEyebrow}
-              </p>
-              <h2 data-reveal className="text-2xl md:text-3xl font-serif font-bold text-slate-900 dark:text-white mb-4 text-balance">
-                {t.featuresTitle}
-              </h2>
+        {/* The everyday jobs: the title holds the left column while three scenarios and the rest of
+            city life read down the right, as ruled rows rather than a grid of identical cards */}
+        <section id="features" className="py-16 md:py-24 px-6 bg-white dark:bg-slate-950 scroll-mt-16">
+          <div className="max-w-7xl mx-auto grid lg:grid-cols-12 gap-x-12 gap-y-10">
+            <div className="lg:col-span-4">
+              <div data-reveal className="lg:sticky lg:top-28">
+                <p className="text-sm font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-400 mb-3">
+                  {t.featuresEyebrow}
+                </p>
+                <h2 className="text-3xl md:text-4xl font-serif font-bold text-slate-900 dark:text-white text-balance">
+                  {t.featuresTitle}
+                </h2>
+              </div>
             </div>
 
-            <div className="grid lg:grid-cols-3 gap-6">
-              {t.scenarios.map((scenario, i) => {
-                const { key, Icon, tone } = scenarioStyles[i];
-                return (
-                  <article data-reveal key={key} className="flex flex-col rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 md:p-8" style={{ transitionDelay: `${i * 0.1}s` }}>
-                    <span className={`w-12 h-12 rounded-xl flex items-center justify-center mb-4 ${tone}`}>
-                      <Icon className="w-6 h-6" />
-                    </span>
-                    <h3 className="text-xl font-semibold text-slate-900 dark:text-white mb-2">{scenario.title}</h3>
-                    <p className="text-primary-700 dark:text-primary-300 text-sm italic mb-5">{scenario.ask}</p>
-                    <ul className="space-y-3">
+            <div className="lg:col-span-8">
+              <ol className="border-t border-slate-900 dark:border-slate-200">
+                {t.scenarios.map((scenario, i) => (
+                  <li
+                    data-reveal
+                    key={scenarioKeys[i]}
+                    className="grid md:grid-cols-5 gap-x-10 gap-y-5 py-8 md:py-10 border-b border-slate-200 dark:border-slate-800"
+                  >
+                    <div className="md:col-span-2">
+                      <p className="text-sm font-semibold tabular-nums text-primary-600 dark:text-primary-400 mb-2" aria-hidden="true">
+                        {String(i + 1).padStart(2, '0')}
+                      </p>
+                      <h3 className="text-xl md:text-2xl font-serif font-bold text-slate-900 dark:text-white text-balance">
+                        {scenario.title}
+                      </h3>
+                      <p className="mt-3 text-lg leading-snug text-primary-700 dark:text-primary-300 text-pretty">
+                        {scenario.ask}
+                      </p>
+                    </div>
+                    <ul className="md:col-span-3 space-y-3 md:pt-7">
                       {scenario.does.map(item => (
-                        <li key={item} className="flex gap-2 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-                          <CheckCircle2 className="w-4 h-4 mt-0.5 flex-shrink-0 text-primary-600 dark:text-primary-400" aria-hidden="true" />
+                        <li key={item} className="flex gap-3 text-base text-slate-700 dark:text-slate-300 leading-relaxed max-w-prose">
+                          <CheckCircle2 className="w-4 h-4 mt-1 flex-shrink-0 text-primary-600 dark:text-primary-400" aria-hidden="true" />
                           {item}
                         </li>
                       ))}
                     </ul>
-                  </article>
-                );
-              })}
-            </div>
+                  </li>
+                ))}
+              </ol>
 
-            <h3 data-reveal className="mt-14 mb-6 text-center text-lg font-semibold text-slate-900 dark:text-white">
-              {t.moreLifeTitle}
-            </h3>
-            <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-4">
-              {t.moreLife.map((item, i) => {
-                const Icon = moreLifeIcons[i];
-                return (
-                  <div data-reveal key={item.title} className="flex gap-4 p-5 rounded-xl border border-slate-200 dark:border-slate-800" style={{ transitionDelay: `${i * 0.06}s` }}>
-                    <span className="w-10 h-10 rounded-lg bg-primary-50 dark:bg-primary-900/50 flex items-center justify-center text-primary-600 dark:text-primary-400 flex-shrink-0">
-                      <Icon className="w-5 h-5" />
-                    </span>
-                    <div>
-                      <p className="font-semibold text-slate-900 dark:text-white">{item.title}</p>
-                      <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">{item.description}</p>
-                    </div>
+              {/* The rest of city life: a two-column index, title and one line each */}
+              <h3 data-reveal className="mt-14 mb-2 text-sm font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
+                {t.moreLifeTitle}
+              </h3>
+              <dl data-reveal className="grid sm:grid-cols-2 gap-x-10">
+                {t.moreLife.map(item => (
+                  <div key={item.title} className="py-4 border-t border-slate-200 dark:border-slate-800">
+                    <dt className="font-semibold text-slate-900 dark:text-white">{item.title}</dt>
+                    <dd className="mt-1 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">{item.description}</dd>
                   </div>
-                );
-              })}
+                ))}
+              </dl>
+              <p className="mt-6 pt-6 border-t border-slate-200 dark:border-slate-800 text-sm text-slate-600 dark:text-slate-400">
+                {t.appOnlyStart}
+                <a href={LIVE_URL} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:no-underline text-slate-800 dark:text-slate-200">{t.appOnlyLink}<NewTabHint /></a>
+                {t.appOnlyEnd}
+              </p>
             </div>
-            <p className="mt-6 text-center text-sm text-slate-500 dark:text-slate-400">
-              {t.appOnlyStart}
-              <a href={LIVE_URL} target="_blank" rel="noopener noreferrer" className="underline hover:no-underline">{t.appOnlyLink}<NewTabHint /></a>
-              {t.appOnlyEnd}
-            </p>
           </div>
         </section>
 
-        {/* Trust Bar */}
-        <section className="py-6 bg-primary-50 dark:bg-primary-950 border-b border-primary-100 dark:border-primary-700">
-          <div className="max-w-7xl mx-auto px-6">
-            <div className="grid grid-cols-2 gap-x-6 gap-y-3 sm:flex sm:flex-wrap sm:justify-center sm:gap-8 text-primary-700 dark:text-primary-200 text-sm">
-              {t.trustBar.map(item => (
-                <div key={item} className="flex items-center gap-2">
-                  <ShieldCheck size={18} className="flex-shrink-0 text-primary-600 dark:text-primary-300" aria-hidden="true" />
-                  <span>{item}</span>
-                </div>
-              ))}
-            </div>
-          </div>
+        {/* Trust bar: four facts on one ruled line, no repeated icon */}
+        <section className="py-5 bg-primary-50 dark:bg-primary-950 border-y border-primary-100 dark:border-primary-700">
+          <ul className="max-w-7xl mx-auto px-6 grid grid-cols-2 gap-y-2 sm:flex sm:flex-wrap sm:justify-center sm:gap-y-2 sm:divide-x sm:divide-primary-200 dark:sm:divide-primary-700 text-center text-sm font-medium text-primary-800 dark:text-primary-100">
+            {t.trustBar.map(item => (
+              <li key={item} className="px-3 sm:px-6">{item}</li>
+            ))}
+          </ul>
         </section>
 
         {/* In the App: a bento grid, each screenshot in the tile for its feature */}
@@ -1372,28 +1364,26 @@ export function HomePage({ locale }: { locale: Locale }) {
           </div>
         </section>
 
-        {/* How the answer collection grows: every new question becomes verified knowledge */}
-        <section className="py-16 md:py-20 px-6 bg-white dark:bg-slate-950">
+        {/* How the answer collection grows: a numbered sequence on a rule, not six cards */}
+        <section className="py-16 md:py-24 px-6 bg-white dark:bg-slate-950">
           <div className="max-w-7xl mx-auto">
-            <div className="text-center max-w-3xl mx-auto mb-12">
-              <p data-reveal className="text-sm font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-400 mb-3">
+            <div data-reveal className="max-w-2xl mb-12">
+              <p className="text-sm font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-400 mb-3">
                 {t.improveEyebrow}
               </p>
-              <h2 data-reveal className="text-2xl md:text-3xl font-serif font-bold text-slate-900 dark:text-white mb-4 text-balance">
+              <h2 className="text-3xl md:text-4xl font-serif font-bold text-slate-900 dark:text-white text-balance">
                 {t.improveTitle}
               </h2>
             </div>
 
-            <ol className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <ol data-reveal className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-10">
               {t.improvementSteps.map((step, i) => (
-                <li data-reveal key={step.title} className="flex gap-4 p-6 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800" style={{ transitionDelay: `${i * 0.06}s` }}>
-                  <span className="w-8 h-8 rounded-full bg-primary-600 text-white text-sm font-semibold flex items-center justify-center flex-shrink-0">
-                    {i + 1}
-                  </span>
-                  <div>
-                    <h3 className="font-semibold text-slate-900 dark:text-white mb-1">{step.title}</h3>
-                    <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">{step.description}</p>
-                  </div>
+                <li key={step.title} className="pt-5 border-t-2 border-slate-900 dark:border-slate-200">
+                  <p className="text-4xl font-bold tabular-nums leading-none text-primary-600 dark:text-primary-400 mb-4" aria-hidden="true">
+                    {String(i + 1).padStart(2, '0')}
+                  </p>
+                  <h3 className="font-semibold text-lg text-slate-900 dark:text-white mb-1">{step.title}</h3>
+                  <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed max-w-prose">{step.description}</p>
                 </li>
               ))}
             </ol>
@@ -1471,59 +1461,62 @@ export function HomePage({ locale }: { locale: Locale }) {
           </div>
         </section>
 
-        {/* Closing pitch for residents, before the municipal contact form */}
-        <section className="py-16 px-6 bg-primary-50 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800">
-          <div className="max-w-3xl mx-auto text-center">
-            <p data-reveal className="text-sm font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-300 mb-3">
-              {t.closingEyebrow}
-            </p>
-            <h2 data-reveal className="text-2xl md:text-4xl font-serif font-bold text-slate-900 dark:text-white mb-4 text-balance">
-              {t.closingTitle}
-            </h2>
-            <p data-reveal className="text-lg font-medium text-primary-600 dark:text-primary-300" style={{ transitionDelay: '0.1s' }}>
-              {t.closingTagline}
-            </p>
-            <div data-reveal className="mt-7 flex flex-wrap justify-center gap-3" style={{ transitionDelay: '0.2s' }}>
-              <a
-                href={LIVE_URL}
-                target="_blank" rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3 bg-primary-600 hover:bg-primary-700 text-white rounded-lg font-medium text-sm transition-all shadow-sm hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-300"
-              >
-                {t.closingAsk}
-                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-                <NewTabHint />
-              </a>
-              <Link
-                href={`${home}#contact`}
-                className="inline-flex items-center gap-2 px-6 py-3 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 rounded-lg font-medium text-sm transition-colors focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-300"
-              >
-                {t.closingContact}
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </Link>
+        {/* Closing pitch for residents: one large left-set headline, with the actions beside it */}
+        <section className="py-16 md:py-24 px-6 bg-primary-50 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800">
+          <div data-reveal className="max-w-7xl mx-auto grid lg:grid-cols-12 gap-x-12 gap-y-8 lg:items-end">
+            <div className="lg:col-span-8">
+              <p className="text-sm font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-300 mb-4">
+                {t.closingEyebrow}
+              </p>
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif font-bold leading-tight text-slate-900 dark:text-white text-balance">
+                {t.closingTitle}
+              </h2>
+            </div>
+            <div className="lg:col-span-4 lg:pb-2">
+              <p className="text-lg font-medium text-primary-700 dark:text-primary-300 text-pretty">
+                {t.closingTagline}
+              </p>
+              <div className="mt-5 flex flex-wrap gap-3">
+                <a
+                  href={LIVE_URL}
+                  target="_blank" rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-6 py-3 bg-primary-600 hover:bg-primary-700 text-white rounded-lg font-medium text-sm transition-all shadow-sm hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-300"
+                >
+                  {t.closingAsk}
+                  <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                  <NewTabHint />
+                </a>
+                <Link
+                  href={`${home}#contact`}
+                  className="inline-flex items-center gap-2 px-6 py-3 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 rounded-lg font-medium text-sm transition-colors focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-300"
+                >
+                  {t.closingContact}
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </Link>
+              </div>
             </div>
           </div>
         </section>
 
-        {/* Careers: the open roles in short, linking to /careers */}
-        <section className="py-14 px-6 bg-slate-50 dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800">
-          <div data-reveal className="max-w-5xl mx-auto flex flex-col lg:flex-row lg:items-center gap-8">
-            <div className="lg:w-2/5">
+        {/* Careers: the open roles as a plain ruled list, linking to /careers */}
+        <section className="py-14 md:py-16 px-6 bg-slate-50 dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800">
+          <div data-reveal className="max-w-7xl mx-auto grid lg:grid-cols-12 gap-x-12 gap-y-8">
+            <div className="lg:col-span-4">
               <p className="text-sm font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-400 mb-2">{t.hiringEyebrow}</p>
               <h2 className="text-2xl md:text-3xl font-serif font-bold text-slate-900 dark:text-white mb-3 text-balance">{t.hiringTitle}</h2>
               <p className="text-slate-600 dark:text-slate-400 text-pretty">{t.hiringText}</p>
             </div>
-            <div className="lg:w-3/5">
-              <ul className="grid sm:grid-cols-2 gap-3">
+            <div className="lg:col-span-8">
+              <ul className="grid sm:grid-cols-2 gap-x-10 border-t border-slate-200 dark:border-slate-700">
                 {t.hiringRoles.map(role => (
-                  <li key={role} className="flex items-center gap-2 px-4 py-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-medium text-slate-800 dark:text-slate-200">
-                    <Briefcase className="w-4 h-4 flex-shrink-0 text-primary-600 dark:text-primary-400" aria-hidden="true" />
+                  <li key={role} className="py-3 border-b border-slate-200 dark:border-slate-700 text-base font-medium text-slate-800 dark:text-slate-200">
                     {role}
                   </li>
                 ))}
               </ul>
               <Link
                 href={localisePath('/careers', locale)}
-                className="mt-5 inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary-600 hover:bg-primary-700 text-white text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-300"
+                className="mt-6 inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-primary-600 hover:bg-primary-700 text-white text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-300"
               >
                 {t.hiringLink}
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
