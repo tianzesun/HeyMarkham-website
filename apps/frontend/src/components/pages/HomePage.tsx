@@ -1,7 +1,6 @@
 import {
-  Mic, MessageSquare, ShieldCheck, Mail, Phone, CheckCircle2, Clock, AlertCircle, Users, Link2, Home, Zap,
-  CreditCard, BookOpen, Car, Droplets, Leaf, Waves, Camera, Navigation, Languages,
-  LayoutGrid, ArrowRight, ArrowUpRight, Signpost, FileText, MapPin,
+  Mic, MessageSquare, ShieldCheck, Mail, Phone, CheckCircle2, Check, AlertCircle, Users, Link2, Zap,
+  Navigation, Languages, LayoutGrid, ArrowRight, ArrowUpRight, Signpost, MapPin,
   Lock, ListChecks
 } from 'lucide-react';
 import Image from 'next/image';
@@ -704,34 +703,35 @@ const scenarioShotSize = [[1008, 220], [1040, 800], [1000, 512], [1040, 528]] as
 const appExtraIcons = [MessageSquare, MapPin, Mic, Languages, Navigation, Lock, LayoutGrid, Users];
 const trustPointIcons = [Link2, AlertCircle, ListChecks];
 const whyIcons = [Zap, Signpost, Link2, Users, ShieldCheck];
-const roadmapStyles = [
-  { key: 'now', Icon: CheckCircle2, itemIcons: [Leaf, Camera, FileText, MapPin, Signpost] },
-  { key: 'next', Icon: Clock, itemIcons: [ListChecks, BookOpen, Waves, Car] },
-  { key: 'later', Icon: CreditCard, itemIcons: [Home, Droplets, CreditCard] },
+// Roadmap stages by position: the track segment leading out of each stage, its marker, and a type
+// size and column width that step down as the stage gets further away. Only the live stage's dot is
+// green, because it reports a real state; Next and Later stay Counter Slate and slate
+const roadmapStages = [
+  {
+    key: 'now', span: 'lg:col-span-5',
+    track: 'border-primary-600 dark:border-primary-400',
+    marker: 'bg-primary-600 text-white dark:bg-primary-400 dark:text-slate-900',
+    label: 'text-primary-700 dark:text-primary-300',
+    heading: 'text-2xl md:text-3xl',
+    itemTitle: 'text-slate-900 dark:text-white',
+  },
+  {
+    key: 'next', span: 'lg:col-span-4',
+    track: 'border-dashed border-primary-400 dark:border-primary-500',
+    marker: 'bg-slate-100 border-2 border-primary-600 dark:bg-slate-900 dark:border-primary-400',
+    label: 'text-primary-700 dark:text-primary-300',
+    heading: 'text-xl md:text-2xl',
+    itemTitle: 'text-slate-900 dark:text-white',
+  },
+  {
+    key: 'later', span: 'lg:col-span-3',
+    track: 'border-transparent',
+    marker: 'bg-slate-100 border-2 border-dashed border-slate-400 dark:bg-slate-900 dark:border-slate-500',
+    label: 'text-slate-600 dark:text-slate-400',
+    heading: 'text-xl md:text-2xl',
+    itemTitle: 'text-slate-700 dark:text-slate-200',
+  },
 ];
-
-// Per-stage colours: the node and badge report the stage (live green, next amber, planned slate);
-// everything else stays Counter Slate, with the live stage as the featured card
-const roadmapTones: Record<string, { node: string; badge: string; card: string; icon: string }> = {
-  now: {
-    node: 'bg-green-600 text-white ring-green-100 dark:ring-green-900/60',
-    badge: 'bg-green-100 text-green-800 dark:bg-green-900/50 dark:text-green-300',
-    card: 'border-2 border-primary-600 dark:border-primary-500 shadow-lg',
-    icon: 'bg-primary-50 text-primary-600 dark:bg-primary-900/50 dark:text-primary-300',
-  },
-  next: {
-    node: 'bg-amber-600 text-white ring-amber-100 dark:ring-amber-900/60',
-    badge: 'bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300',
-    card: 'border border-slate-200 dark:border-slate-700',
-    icon: 'bg-primary-50 text-primary-600 dark:bg-primary-900/50 dark:text-primary-300',
-  },
-  later: {
-    node: 'bg-white text-slate-500 ring-slate-200 border-2 border-slate-300 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-600 dark:ring-slate-800',
-    badge: 'bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-300',
-    card: 'border border-dashed border-slate-200 dark:border-slate-700',
-    icon: 'bg-slate-100 text-slate-600 dark:bg-slate-700/60 dark:text-slate-300',
-  },
-};
 
 // Examples in the app section were checked on markham.ca on November 15, 2026; recheck before changing them
 const FENCE_URL = 'https://www.markham.ca/about-city-markham/city-hall/bylaw/fences-swimming-pools';
@@ -1124,68 +1124,55 @@ export function HomePage({ locale }: { locale: Locale }) {
         </section>
 
 
-        {/* Roadmap: a journey from Now to Later; a rail across the top on desktop, down the left on phones */}
-        <section className="py-16 md:py-20 px-6 bg-slate-100 dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800">
+        {/* Roadmap: one track from Now to Later, solid where it's live and dashed where it's planned;
+            the columns narrow as the stages get further away. Across the top from lg, down the left on phones.
+            From lg each stage is a subgrid, so the three lists start on one line whatever their headings wrap to */}
+        <section className="py-16 md:py-24 px-6 bg-slate-100 dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800">
           <div className="max-w-7xl mx-auto">
-            <div className="text-center max-w-3xl mx-auto mb-12 md:mb-16">
-              <p data-reveal className="text-sm font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-400 mb-3">
+            <div data-reveal className="max-w-3xl mb-12 md:mb-16">
+              <p className="text-sm font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-400 mb-4">
                 {t.roadmapEyebrow}
               </p>
-              <div data-reveal className="flex items-center justify-center gap-1">
-                <h2 className="text-2xl md:text-3xl font-serif font-bold text-slate-900 dark:text-white text-balance">
-                  {t.roadmapTitle}
-                </h2>
-              </div>
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif font-bold leading-tight text-slate-900 dark:text-white text-balance">
+                {t.roadmapTitle}
+              </h2>
             </div>
 
-            <div className="relative">
-              {/* Desktop rail through the stage nodes: live, then in progress, then planned */}
-              <div className="hidden lg:block absolute top-6 left-[16.66%] right-[16.66%] h-1 rounded-full bg-slate-300 dark:bg-slate-700" aria-hidden="true" />
+            <ol data-reveal className="grid lg:grid-cols-12 lg:grid-rows-[auto_auto_1fr]">
+              {t.roadmapStages.map((stage, i) => {
+                const style = roadmapStages[i];
+                const last = i === t.roadmapStages.length - 1;
+                return (
+                  <li
+                    key={style.key}
+                    className={`relative lg:grid lg:grid-rows-subgrid lg:row-span-3 pl-8 lg:pl-0 lg:pt-10 border-l-2 lg:border-l-0 lg:border-t-2 ${style.track} ${style.span} ${last ? '' : 'pb-12 lg:pb-0 lg:pr-10'}`}
+                  >
+                    <span
+                      className={`absolute -left-[11px] top-0 lg:left-0 lg:-top-[11px] w-5 h-5 rounded-full ring-4 ring-slate-100 dark:ring-slate-900 flex items-center justify-center ${style.marker}`}
+                      aria-hidden="true"
+                    >
+                      {style.key === 'now' && <Check className="w-3 h-3" strokeWidth={3} />}
+                    </span>
 
-              <ol className="relative grid lg:grid-cols-3 lg:items-start gap-8 lg:gap-6">
-                {t.roadmapStages.map((stage, i) => {
-                  const { key, Icon, itemIcons } = roadmapStyles[i];
-                  const tone = roadmapTones[key];
-                  const last = i === t.roadmapStages.length - 1;
-                  return (
-                    <li data-reveal key={key} className="relative pl-16 lg:pl-0" style={{ transitionDelay: `${i * 0.12}s` }}>
-                      {/* Phone rail down to the next stage */}
-                      {!last && <div className="lg:hidden absolute left-6 top-12 -bottom-8 w-1 -translate-x-1/2 rounded-full bg-slate-300 dark:bg-slate-700" aria-hidden="true" />}
+                    <p className={`flex items-center gap-2 text-sm font-semibold uppercase tracking-wider leading-5 ${style.label}`}>
+                      {style.key === 'now' && <span className="w-2 h-2 rounded-full bg-green-600 dark:bg-green-500" aria-hidden="true" />}
+                      {stage.label}
+                    </p>
+                    <h3 className={`mt-3 font-serif font-bold leading-snug text-slate-900 dark:text-white text-balance ${style.heading}`}>
+                      {stage.theme}
+                    </h3>
 
-                      <div className="absolute left-0 top-0 lg:static lg:flex lg:justify-center lg:mb-6">
-                        <span className={`relative z-10 w-12 h-12 rounded-full ring-8 flex items-center justify-center ${tone.node}`}>
-                          <Icon className="w-5 h-5" />
-                        </span>
-                      </div>
-
-                      <div className={`rounded-2xl bg-white dark:bg-slate-800 p-6 ${tone.card}`}>
-                        <div className="flex items-center justify-between gap-3 mb-5">
-                          <h3 className="text-xl font-semibold text-slate-900 dark:text-white text-balance">
-                            {stage.theme}
-                          </h3>
-                          <span className={`text-xs font-semibold uppercase tracking-wide px-2.5 py-1 rounded-full flex-shrink-0 ${tone.badge}`}>
-                            {stage.label}
-                          </span>
-                        </div>
-                        <ul className="space-y-3">
-                          {stage.items.map((item, j) => {
-                            const ItemIcon = itemIcons[j];
-                            return (
-                              <li key={item.title} className="flex gap-3">
-                                <span className={`w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 ${tone.icon}`}>
-                                  <ItemIcon className="w-4 h-4" />
-                                </span>
-                                <p className="self-center text-sm font-medium text-slate-900 dark:text-white">{item.title}</p>
-                              </li>
-                            );
-                          })}
-                        </ul>
-                      </div>
-                    </li>
-                  );
-                })}
-              </ol>
-            </div>
+                    <ul className="mt-6 self-start border-t border-slate-300 dark:border-slate-700">
+                      {stage.items.map(item => (
+                        <li key={item.title} className="py-3.5 border-b border-slate-300 dark:border-slate-700">
+                          <p className={`text-base font-semibold ${style.itemTitle}`}>{item.title}</p>
+                        </li>
+                      ))}
+                    </ul>
+                  </li>
+                );
+              })}
+            </ol>
           </div>
         </section>
 
