@@ -1,7 +1,7 @@
 import {
   Mic, Search, ShieldCheck, Mail, Phone, CheckCircle2, Clock, AlertCircle, Users, Link2, Home, Zap,
-  CreditCard, BookOpen, Car, Droplets, Leaf, Waves, CalendarDays, Camera, Navigation, Languages,
-  LayoutGrid, Bell, ArrowRight, ArrowUpRight, Signpost, ClipboardCheck, FileText, Sun, MapPin,
+  CreditCard, BookOpen, Car, Droplets, Leaf, Waves, Camera, Navigation, Languages,
+  LayoutGrid, ArrowRight, ArrowUpRight, Signpost, ClipboardCheck, FileText, Sun, MapPin,
   Lock, ListChecks
 } from 'lucide-react';
 import Image from 'next/image';
@@ -895,12 +895,12 @@ export function HomePage({ locale }: { locale: Locale }) {
     <AnswerSource source={source} locale={locale} linkClassName="hover:text-primary-600 dark:hover:text-primary-300" />
   );
 
-  const spotlights = {
-    answer: { ...t.spotlights.answer, icon: <CheckCircle2 className="w-5 h-5" />, src: '/screenshots/app-answer.png' },
-    report: { ...t.spotlights.report, icon: <Camera className="w-5 h-5" />, src: '/screenshots/app-report.png' },
-    events: { ...t.spotlights.events, icon: <CalendarDays className="w-5 h-5" />, src: '/screenshots/app-events.png' },
-    inbox: { ...t.spotlights.inbox, icon: <Bell className="w-5 h-5" />, src: '/screenshots/app-inbox.png' },
-  };
+  const spotlights: SpotlightFeature[] = [
+    { ...t.spotlights.answer, src: '/screenshots/app-answer.png' },
+    { ...t.spotlights.report, src: '/screenshots/app-report.png' },
+    { ...t.spotlights.events, src: '/screenshots/app-events.png' },
+    { ...t.spotlights.inbox, src: '/screenshots/app-inbox.png' },
+  ];
 
   return (
     <div className="min-h-screen w-full flex flex-col bg-white dark:bg-slate-950">
@@ -1042,58 +1042,41 @@ export function HomePage({ locale }: { locale: Locale }) {
           </ul>
         </section>
 
-        {/* In the App: a bento grid, each screenshot in the tile for its feature */}
-        <section id="app" className="py-16 md:py-20 px-6 bg-gradient-to-b from-white to-primary-50 dark:from-slate-950 dark:to-slate-900 scroll-mt-16">
+        {/* In the App: the title and the store buttons share one asymmetric head, then the four screens
+            stand on one counter rule, staggered like a skyline, each captioned under the rule */}
+        <section id="app" className="py-16 md:py-24 px-6 bg-slate-50 dark:bg-slate-900 scroll-mt-16">
           <div className="max-w-7xl mx-auto">
-            <div className="text-center max-w-3xl mx-auto mb-12">
-              <p data-reveal className="text-sm font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-400 mb-3">
-                {t.appEyebrow}
-              </p>
-              <h2 data-reveal className="text-3xl md:text-4xl font-serif font-bold text-slate-900 dark:text-white text-balance">
-                {t.appTitle}
-              </h2>
+            <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 lg:items-end mb-12 md:mb-16">
+              <div className="lg:col-span-7">
+                <p data-reveal className="text-sm font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-300 mb-3">
+                  {t.appEyebrow}
+                </p>
+                <h2 data-reveal className="text-3xl md:text-4xl lg:text-5xl font-serif font-bold leading-tight text-slate-900 dark:text-white text-balance">
+                  {t.appTitle}
+                </h2>
+              </div>
+              <div data-reveal className="lg:col-span-5 lg:justify-self-end lg:pl-10 lg:border-l lg:border-slate-200 dark:lg:border-slate-700">
+                <h3 className="text-lg font-serif font-bold text-slate-900 dark:text-white text-balance">{t.downloadTitle}</h3>
+                <div className="mt-4 flex flex-wrap gap-3">
+                  <StoreButton href={GOOGLE_PLAY_URL} store="Google Play" lead={t.googlePlayLead} soon={t.comingSoon} />
+                  <StoreButton href={APP_STORE_URL} store={t.appStore} lead={t.appStoreLead} soon={t.comingSoon} />
+                </div>
+                {/* The release notes are English-only, so every language links to the same page */}
+                <Link href="/app/releases" className="mt-3 inline-flex min-h-11 items-center gap-1 text-sm font-medium text-primary-700 dark:text-primary-300 underline-offset-4 hover:underline">
+                  <span className="tabular-nums">{t.whatsNew.replace('{version}', latestRelease.version)}</span>
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </Link>
+              </div>
             </div>
 
-            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-              {/* Answers: the tall tile */}
-              <SpotlightTile
-                feature={spotlights.answer}
-                tone="bg-primary-600 border-primary-700 dark:bg-primary-800 dark:border-primary-700"
-                chip="bg-white/15 text-white"
-                filled
-                className="sm:col-span-2 lg:row-span-2"
-                peek="min-h-[22rem] lg:min-h-0 flex-1"
-                phone="w-56 sm:w-64"
-              />
-              {/* Report: wide tile, phone beside the text on larger screens */}
-              <SpotlightTile
-                feature={spotlights.report}
-                tone="bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800"
-                chip="bg-white text-primary-700 dark:bg-slate-800 dark:text-primary-200"
-                className="sm:col-span-2 sm:flex-row"
-                body="sm:w-1/2 sm:pr-0"
-                peek="h-64 sm:h-auto sm:w-1/2"
-                phone="w-44 sm:top-8"
-              />
-              <SpotlightTile
-                feature={spotlights.events}
-                tone="bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800"
-                chip="bg-white text-primary-700 dark:bg-slate-800 dark:text-primary-200"
-                peek="h-52"
-                phone="w-44"
-              />
-              <SpotlightTile
-                feature={spotlights.inbox}
-                tone="bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800"
-                chip="bg-white text-primary-700 dark:bg-slate-800 dark:text-primary-200"
-                peek="h-52"
-                phone="w-44"
-              />
-
-            </div>
+            <ol data-reveal className="grid grid-cols-2 lg:grid-cols-4 gap-x-4 sm:gap-x-6 lg:gap-x-8 gap-y-10">
+              {spotlights.map((feature, i) => (
+                <AppScreen key={feature.src} feature={feature} n={i + 1} />
+              ))}
+            </ol>
 
             {/* The rest of the app: a ruled list of titles */}
-            <ul data-reveal className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 border-t border-slate-200 dark:border-slate-700">
+            <ul data-reveal className="mt-14 md:mt-16 grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 border-t border-slate-200 dark:border-slate-700">
               {t.appExtras.map((extra, i) => {
                 const Icon = appExtraIcons[i];
                 return (
@@ -1104,25 +1087,8 @@ export function HomePage({ locale }: { locale: Locale }) {
                 );
               })}
             </ul>
-
-            {/* Download band: white on the section's light tint, dark in dark mode */}
-            <div data-reveal className="mt-10 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-6 py-8 md:px-10 flex flex-col lg:flex-row items-center justify-between gap-6 text-center lg:text-left">
-              <div>
-                <h3 className="text-2xl font-serif font-bold text-slate-900 dark:text-white">{t.downloadTitle}</h3>
-                {/* The release notes are English-only, so every language links to the same page */}
-                <Link href="/app/releases" className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-primary-600 dark:text-primary-300 hover:underline">
-                  {t.whatsNew.replace('{version}', latestRelease.version)}
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </Link>
-              </div>
-              <div className="flex flex-wrap justify-center gap-3 flex-shrink-0">
-                <StoreButton href={GOOGLE_PLAY_URL} store="Google Play" lead={t.googlePlayLead} soon={t.comingSoon} />
-                <StoreButton href={APP_STORE_URL} store={t.appStore} lead={t.appStoreLead} soon={t.comingSoon} />
-              </div>
-            </div>
           </div>
         </section>
-
         {/* How it answers: the numbered steps on a rail, beside the worked example, which stays in view
             on wide screens while the steps scroll past. The example's markers point back to the steps it shows */}
         <section id="trust" className="relative py-16 md:py-24 px-6 bg-white dark:bg-slate-950 scroll-mt-16">
@@ -1576,54 +1542,43 @@ export function HomePage({ locale }: { locale: Locale }) {
 }
 
 interface SpotlightFeature {
-  icon: React.ReactNode
   title: string
   src: string
   alt: string
 }
 
-// An app feature with its screenshot rising from the bottom edge of the tile. `filled` is the one
-// Counter Slate tile, with white text
-function SpotlightTile({ feature, tone, chip, filled = false, className = '', body = '', peek, phone }: {
-  feature: SpotlightFeature
-  tone: string
-  chip: string
-  filled?: boolean
-  className?: string
-  body?: string
-  peek: string
-  phone: string
-}) {
+// How far each screen sits below the top of its window, so the four tops step like a skyline while
+// their feet share the counter rule. Two columns on phones, four from lg
+const SCREEN_DROP = ['pt-0', 'pt-10 lg:pt-16', 'pt-0 lg:pt-6', 'pt-10 lg:pt-20'];
+
+// One app screen in a phone frame, cropped by the counter rule beneath it, with a tabular number and
+// its title under the rule
+function AppScreen({ feature, n }: { feature: SpotlightFeature; n: number }) {
   return (
-    <div data-reveal className={`group flex flex-col overflow-hidden rounded-2xl border ${tone} ${className}`}>
-      <div className={`p-6 md:p-8 ${body}`}>
-        <span className={`inline-flex w-10 h-10 rounded-xl items-center justify-center shadow-sm mb-4 ${chip}`}>
-          {feature.icon}
+    <li className="flex flex-col">
+      <div className={`aspect-[4/5] overflow-hidden border-b border-slate-300 dark:border-slate-600 ${SCREEN_DROP[n - 1]}`}>
+        <div className="mx-auto w-[88%] bg-slate-900 rounded-t-[1.75rem] p-1.5 sm:p-2 pb-0 sm:pb-0 border-4 border-b-0 border-slate-700 dark:border-slate-600">
+          <Image
+            src={feature.src}
+            alt={feature.alt}
+            width={1080}
+            height={2424}
+            sizes="(min-width: 1024px) 270px, 45vw"
+            className="w-full h-auto rounded-t-[1.35rem]"
+          />
+        </div>
+      </div>
+      <div className="pt-4 sm:flex sm:items-start sm:gap-3">
+        <span className="block mb-1 sm:mb-0 sm:pt-0.5 text-sm font-semibold tabular-nums text-primary-700 dark:text-primary-300" aria-hidden="true">
+          {String(n).padStart(2, '0')}
         </span>
-        <h3 className={`flex items-center gap-1 text-xl md:text-2xl font-serif font-bold text-balance ${
-          filled ? 'text-white [&_button]:text-primary-100 [&_button:hover]:text-white' : 'text-slate-900 dark:text-white'
-        }`}>
+        <h3 className="text-base sm:text-lg font-serif font-bold leading-snug text-slate-900 dark:text-white text-balance">
           {feature.title}
         </h3>
       </div>
-      <div className={`relative ${peek}`}>
-        <div className={`absolute left-1/2 top-0 -translate-x-1/2 ${phone} transition-transform duration-500 ease-out group-hover:-translate-y-2 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0`}>
-          <div className="bg-slate-900 rounded-t-[2rem] p-2 pb-0 border-4 border-b-0 border-slate-700 shadow-2xl">
-            <Image
-              src={feature.src}
-              alt={feature.alt}
-              width={1080}
-              height={2424}
-              sizes="256px"
-              className="w-full h-auto rounded-t-[1.5rem]"
-            />
-          </div>
-        </div>
-      </div>
-    </div>
+    </li>
   )
 }
-
 // A step's number: large on the rail of answer steps, small where the worked example points back to
 // that step. The visible digit is hidden from screen readers, which hear "Step {n}" in the page's language
 function StepNumber({ n, label, size = 'sm' }: { n: number; label: string; size?: 'sm' | 'lg' }) {
