@@ -1,7 +1,7 @@
 import {
-  Mic, ShieldCheck, Mail, Phone, CheckCircle2, Clock, AlertCircle, Users, Link2, Home, Zap,
+  Mic, MessageSquare, ShieldCheck, Mail, Phone, CheckCircle2, Clock, AlertCircle, Users, Link2, Home, Zap,
   CreditCard, BookOpen, Car, Droplets, Leaf, Waves, Camera, Navigation, Languages,
-  LayoutGrid, ArrowRight, ArrowUpRight, Signpost, FileText, Sun, MapPin,
+  LayoutGrid, ArrowRight, ArrowUpRight, Signpost, FileText, MapPin,
   Lock, ListChecks
 } from 'lucide-react';
 import Image from 'next/image';
@@ -58,6 +58,7 @@ const en = {
     {
       title: 'School buses & GO trains',
       ask: '“Is my school bus late? Any delays on the GO train?”',
+      shotAlt: 'Alerts in the app: snow on the way, a GO train 5 minutes late at Mount Joy GO on the Stouffville line, and road work on Highway 7',
       does: [
         'Stouffville line delays, cancellations and service alerts, when you turn on GO train notifications',
         'School bus delays and cancellations, your bus stop and email alerts, from Student Transportation Services of York Region',
@@ -97,9 +98,9 @@ const en = {
   appEyebrow: 'The Hey Markham app',
   appTitle: 'Your Markham, in your pocket',
   spotlights: {
-    ask: {
-      title: 'Ask by voice or text',
-      alt: 'Hey Markham home screen asking "What would you like to know?", with a microphone button and an "Ask about City services" box',
+    today: {
+      title: 'Today, on your home screen',
+      alt: 'The Hey Markham home screen: the weather, tomorrow’s green bin and blue box pickup, a snow warning, a GO train delay and road work, with a box to ask by voice or text',
     },
     report: {
       title: 'Report a problem with a photo',
@@ -115,7 +116,7 @@ const en = {
     },
   },
   appExtras: [
-    { title: 'Today, on your home screen' },
+    { title: 'Ask by voice or text' },
     { title: 'My Markham' },
     { title: 'Ask out loud, hear it back' },
     { title: 'Four languages' },
@@ -293,6 +294,7 @@ const zh: HomeCopy = {
     {
       title: '校车与 GO 列车',
       ask: '“我的校车晚点了吗？GO 列车有没有延误？”',
+      shotAlt: '应用中的提醒：即将降雪、Stouffville 线 Mount Joy GO 站 GO 列车晚点 5 分钟、7 号公路道路施工',
       does: [
         '开启 GO 列车通知后，接收 Stouffville 线的延误、取消和服务提醒',
         '校车延误和取消信息、您的校车站和电子邮件提醒，来自约克区学生交通服务处（Student Transportation Services of York Region）',
@@ -331,9 +333,9 @@ const zh: HomeCopy = {
   appEyebrow: 'Hey Markham 应用',
   appTitle: '把万锦市装进口袋',
   spotlights: {
-    ask: {
-      title: '用语音或文字提问',
-      alt: 'Hey Markham 主屏幕显示“What would you like to know?”，下方有麦克风按钮和提问输入框',
+    today: {
+      title: '今日要闻，就在首页',
+      alt: 'Hey Markham 首页：天气、明天收绿色厨余桶和蓝色回收箱、降雪提醒、GO 列车晚点和道路施工，下方可用语音或文字提问',
     },
     report: {
       title: '拍照报告问题',
@@ -349,7 +351,7 @@ const zh: HomeCopy = {
     },
   },
   appExtras: [
-    { title: '今日要闻，就在首页' },
+    { title: '用语音或文字提问' },
     { title: '我的万锦' },
     { title: '开口提问，听取回答' },
     { title: '四种语言' },
@@ -516,6 +518,7 @@ const fr: HomeCopy = {
     {
       title: 'Autobus scolaires et trains GO',
       ask: '« Mon autobus scolaire est-il en retard? Des retards sur le train GO? »',
+      shotAlt: 'Alertes dans l’application : neige en route, un train GO en retard de 5 minutes à Mount Joy GO sur la ligne Stouffville, et des travaux sur l’autoroute 7',
       does: [
         'Retards, annulations et avis de service de la ligne Stouffville, si vous activez les notifications du train GO',
         'Retards et annulations des autobus scolaires, votre arrêt et les alertes par courriel, de Student Transportation Services of York Region',
@@ -554,9 +557,9 @@ const fr: HomeCopy = {
   appEyebrow: 'L’application Hey Markham',
   appTitle: 'Votre Markham, dans votre poche',
   spotlights: {
-    ask: {
-      title: 'Demandez à voix haute ou par écrit',
-      alt: 'Écran d’accueil de Hey Markham affichant « What would you like to know? », avec un bouton micro et une zone de saisie',
+    today: {
+      title: 'Aujourd’hui, sur votre écran d’accueil',
+      alt: 'L’écran d’accueil de Hey Markham : la météo, la collecte du bac vert et de la boîte bleue demain, un avis de neige, un train GO en retard et des travaux, avec une zone pour poser une question à voix haute ou par écrit',
     },
     report: {
       title: 'Signaler un problème avec une photo',
@@ -572,7 +575,7 @@ const fr: HomeCopy = {
     },
   },
   appExtras: [
-    { title: 'Aujourd’hui, sur votre écran d’accueil' },
+    { title: 'Demandez à voix haute ou par écrit' },
     { title: 'Mon Markham' },
     { title: 'Demandez à voix haute, écoutez la réponse' },
     { title: 'Quatre langues' },
@@ -712,9 +715,9 @@ const copy: Record<Locale, HomeCopy> = { en, zh, fr };
 // Icons line up by position with the lists in `copy`
 const scenarioKeys = ['pickup', 'winter', 'transit', 'news'];
 // The app, cropped to the part each feature shows (no GO train screenshot yet); alts are in `scenarios`
-const scenarioShots: (string | null)[] = ['/screenshots/app-pickup.png', '/screenshots/app-winter.png', null, '/screenshots/app-news.png'];
-const scenarioShotSize = [[1008, 220], [1040, 800], null, [1040, 528]] as const;
-const appExtraIcons = [Sun, MapPin, Mic, Languages, Navigation, Lock, LayoutGrid, Users];
+const scenarioShots: (string | null)[] = ['/screenshots/app-pickup.png', '/screenshots/app-winter.png', '/screenshots/app-transit.png', '/screenshots/app-news.png'];
+const scenarioShotSize = [[1008, 220], [1040, 800], [1000, 512], [1040, 528]] as const;
+const appExtraIcons = [MessageSquare, MapPin, Mic, Languages, Navigation, Lock, LayoutGrid, Users];
 const trustPointIcons = [Link2, AlertCircle, ListChecks];
 const whyIcons = [Zap, Signpost, Link2, Users, ShieldCheck];
 const roadmapStyles = [
@@ -762,7 +765,7 @@ export function HomePage({ locale }: { locale: Locale }) {
   );
 
   const spotlights: SpotlightFeature[] = [
-    { ...t.spotlights.ask, src: '/screenshots/app-home.png' },
+    { ...t.spotlights.today, src: '/screenshots/app-today.png' },
     { ...t.spotlights.report, src: '/screenshots/app-report.png' },
     { ...t.spotlights.events, src: '/screenshots/app-events.png' },
     { ...t.spotlights.inbox, src: '/screenshots/app-inbox.png' },
