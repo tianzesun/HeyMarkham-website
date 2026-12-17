@@ -36,7 +36,7 @@ const copy: Record<Locale, {
       'Who do I call about a missed blue box?',
       'Who is my councillor?',
     ],
-    tryLive: 'Try Hey Markham live',
+    tryLive: 'Try it',
     getApp: 'Get the app: ask by voice, in English, French, Mandarin or Cantonese',
     googlePlayLead: 'Get it on',
     appStoreLead: 'Download on',
@@ -58,7 +58,7 @@ const copy: Record<Locale, {
       '蓝色回收箱漏收了，该打给谁？',
       '我的市议员是谁？',
     ],
-    tryLive: '在线体验 Hey Markham',
+    tryLive: '试一试',
     getApp: '下载应用：支持语音提问，可使用英语、法语、普通话或粤语',
     googlePlayLead: '立即下载',
     appStoreLead: '前往下载',
@@ -80,7 +80,7 @@ const copy: Record<Locale, {
       'Qui appeler pour un bac bleu oublié?',
       'Qui est mon conseiller municipal?',
     ],
-    tryLive: 'Essayer Hey Markham en ligne',
+    tryLive: 'Essayer',
     getApp: 'Téléchargez l’application\u00a0: posez vos questions à voix haute, en anglais, en français, en mandarin ou en cantonais',
     googlePlayLead: 'Disponible sur',
     appStoreLead: 'Télécharger dans',
@@ -141,8 +141,8 @@ export function HeroTryLive({ locale = 'en' }: { locale?: Locale }) {
             {t.intro}
           </p>
 
-          {/* On phones the card's button would sit below the first screen, so it comes first here */}
-          <div className="mt-7 flex items-center gap-2 lg:hidden">
+          {/* On phones and narrow laptops the card's button would sit below the first screen, so it comes first here */}
+          <div className="mt-7 flex items-center gap-2 xl:hidden">
             <a
               href={LIVE_URL}
               target="_blank"
@@ -187,7 +187,7 @@ export function HeroTryLive({ locale = 'en' }: { locale?: Locale }) {
                 </li>
               ))}
             </ul>
-            <div className="hidden lg:flex items-center gap-2 p-6">
+            <div className="hidden xl:flex items-center gap-2 p-6">
               <a
                 href={LIVE_URL}
                 target="_blank"
