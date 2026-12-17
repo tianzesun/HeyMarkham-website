@@ -1,4 +1,5 @@
 import { ArrowUpRight, Smartphone } from 'lucide-react'
+import Image from 'next/image'
 
 import { APP_STORE_URL, GOOGLE_PLAY_URL, LIVE_URL } from '../lib/links'
 
@@ -21,6 +22,7 @@ const copy: Record<Locale, {
   appStoreLead: string
   appStore: string
   comingSoon: string
+  answerAlt: string
 }> = {
   en: {
     badge: 'Now live for Markham residents',
@@ -45,6 +47,7 @@ const copy: Record<Locale, {
     appStoreLead: 'Download on',
     appStore: 'the App Store',
     comingSoon: 'Coming soon to',
+    answerAlt: 'The Hey Markham app answering “When is yard waste picked up?”, with five official markham.ca sources',
   },
   zh: {
     badge: '现已面向万锦市居民开放',
@@ -68,6 +71,7 @@ const copy: Record<Locale, {
     appStoreLead: '前往下载',
     appStore: 'App Store',
     comingSoon: '即将登陆',
+    answerAlt: 'Hey Markham 应用回答“庭院垃圾什么时候收？”，并附上五个 markham.ca 官方来源',
   },
   fr: {
     badge: 'Maintenant offert aux résidents de Markham',
@@ -91,6 +95,7 @@ const copy: Record<Locale, {
     appStoreLead: 'Télécharger dans',
     appStore: 'l’App Store',
     comingSoon: 'Bientôt sur',
+    answerAlt: 'L’application Hey Markham répond à «\u00a0Quand les résidus de jardin sont-ils ramassés?\u00a0», avec cinq sources officielles de markham.ca',
   },
 }
 
@@ -144,11 +149,41 @@ export function HeroTryLive({ locale = 'en' }: { locale?: Locale }) {
           <p className={`mt-6 max-w-[60ch] text-lg leading-relaxed text-slate-600 text-pretty md:mt-8 md:text-xl dark:text-slate-300 ${cjk}`}>
             {t.intro}
           </p>
+
+          {/* On phones the card's button would sit below the first screen, so it comes first here */}
+          <div className="mt-7 flex items-center gap-2 lg:hidden">
+            <a
+              href={LIVE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-primary-600 px-5 py-4 text-center text-base font-semibold leading-tight text-balance sm:px-8 sm:text-lg text-white shadow-lg shadow-primary-600/25 transition hover:-translate-y-0.5 hover:bg-primary-700 focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-300 motion-reduce:hover:translate-y-0 sm:flex-none dark:shadow-primary-900/40"
+            >
+              {t.tryLive}
+              <ArrowUpRight className="h-5 w-5 flex-shrink-0" aria-hidden="true" />
+              <NewTabHint />
+            </a>
+            <InfoTip label={t.infoLabel} text={t.tryLiveNote} />
+          </div>
         </div>
 
         {/* The "try it" card: real questions, then the one way to ask them */}
-        <div className="lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1 lg:self-center">
-          <div className="rounded-2xl border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900">
+        <div className="relative lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1 lg:self-center">
+          {/* The app itself, tilted behind the card, its question and answer showing above it (wide screens;
+              phones meet the screenshots in the app section) */}
+          <div className="pointer-events-none absolute -top-4 right-6 hidden w-60 rotate-[5deg] lg:block 2xl:right-0 2xl:w-72">
+            <div className="rounded-[2.25rem] border-4 border-slate-700 bg-slate-900 p-2 shadow-2xl dark:border-slate-600">
+              <Image
+                src="/screenshots/app-answer.png"
+                alt={t.answerAlt}
+                width={1080}
+                height={2424}
+                sizes="288px"
+                loading="eager"
+                className="h-auto w-full rounded-[1.75rem]"
+              />
+            </div>
+          </div>
+          <div className="relative rounded-2xl border border-slate-200 bg-white lg:mt-52 lg:mr-20 lg:shadow-xl dark:border-slate-700 dark:bg-slate-900">
             <p id="hero-examples" className="px-5 pt-5 text-xs font-semibold uppercase tracking-wider text-primary-600 sm:px-6 sm:pt-6 dark:text-primary-300">
               {t.examplesLabel}
             </p>
@@ -162,7 +197,7 @@ export function HeroTryLive({ locale = 'en' }: { locale?: Locale }) {
                 </li>
               ))}
             </ul>
-            <div className="flex items-center gap-2 p-4 sm:p-6">
+            <div className="hidden lg:flex items-center gap-2 p-6">
               <a
                 href={LIVE_URL}
                 target="_blank"
@@ -198,7 +233,7 @@ export function HeroTryLive({ locale = 'en' }: { locale?: Locale }) {
 export function StoreButton({ href, store, lead, soon = 'Coming soon to' }: { href: string; store: string; lead: string; soon?: string }) {
   const body = (
     <>
-      <span className={`block text-[11px] uppercase tracking-wide ${href ? 'text-slate-400' : 'text-slate-500 dark:text-slate-400'}`}>{href ? lead : soon}</span>
+      <span className={`block text-xs ${href ? 'text-slate-400' : 'text-slate-500 dark:text-slate-400'}`}>{href ? lead : soon}</span>
       <span className={`block text-base font-semibold ${href ? 'text-white' : 'text-slate-700 dark:text-white'}`}>{store}</span>
     </>
   )

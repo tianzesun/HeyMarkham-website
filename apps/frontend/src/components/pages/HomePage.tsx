@@ -65,7 +65,7 @@ const en = {
 
   // The everyday jobs residents come back for. Keep each "does" item to what a release note says
   featuresEyebrow: 'What it does',
-  featuresTitle: 'Built for the Things You Do Every Week',
+  featuresTitle: 'Built for the things you do every week',
   scenarios: [
     {
       title: 'Garbage & recycling',
@@ -117,7 +117,7 @@ const en = {
 
   // App section: each spotlight pairs a screenshot with the feature it shows; keep in step with lib/releases.ts
   appEyebrow: 'The Hey Markham app',
-  appTitle: 'Your Markham, in Your Pocket',
+  appTitle: 'Your Markham, in your pocket',
   spotlights: {
     answer: {
       title: 'Answers you can check',
@@ -160,7 +160,7 @@ const en = {
 
   // How an answer is made, in residents' words
   trustEyebrow: 'Why you can trust it',
-  trustTitle: 'It Knows Where to Look, and Says When It Doesn’t Know',
+  trustTitle: 'It knows where to look, and says when it doesn’t know',
   answerSteps: [
     {
       title: 'Understands what you mean',
@@ -197,7 +197,7 @@ const en = {
   // The menu path and the search results were checked on markham.ca on November 15, 2026; the
   // answer and its source come from lib/faq-data.ts, which cites the City's page for it
   hardEyebrow: 'The hard part',
-  hardTitle: 'Why Not Just Search markham.ca?',
+  hardTitle: 'Why not just search markham.ca?',
   hardSubtitle:
     'The answers are on markham.ca. Reaching them is the hard part: long menus, separate systems, and a search box that matches words rather than what you mean.',
   realQuestionLabel: 'A real question',
@@ -224,7 +224,7 @@ const en = {
 
   // How a new question becomes a verified answer, in the order the team does it
   improveEyebrow: 'Always improving',
-  improveTitle: 'Answers That Keep Getting Better',
+  improveTitle: 'Answers that keep getting better',
   improvementSteps: [
     { title: 'Collect new questions', description: 'Every question we can’t answer well is collected, and the gaps in what we know are identified.' },
     { title: 'Organize and group', description: 'Similar questions are grouped together, so one round of research covers them all.' },
@@ -236,9 +236,7 @@ const en = {
 
   // Roadmap stages, from what works today to what's planned; Now must match what the app and site really do
   roadmapEyebrow: 'Roadmap',
-  roadmapTitle: 'A City Assistant for Every Resident',
-  roadmapSubtitle:
-    'Our goal: every Markham resident has an assistant they can ask any time, that understands what they need and helps them get it done. We get there by doing the everyday jobs well first, then adding more.',
+  roadmapTitle: 'A city assistant for every resident',
   roadmapStages: [
     {
       label: 'Live now',
@@ -280,20 +278,20 @@ const en = {
 
   // Closing pitch for residents, before the municipal contact form
   closingEyebrow: 'For every resident',
-  closingTitle: 'Better Access to City Information. Less Time Searching.',
+  closingTitle: 'Better access to City information. Less time searching.',
   closingTagline: 'Ask Hey Markham. Get to know your city.',
   closingAsk: 'Ask Hey Markham',
   closingContact: 'Get in touch',
 
   // Careers band: the open roles in short; the details are on /careers
   hiringEyebrow: 'We’re hiring',
-  hiringTitle: 'Help Build Hey Markham',
+  hiringTitle: 'Help build Hey Markham',
   hiringText: 'We’re a small team in Markham, hiring for six roles. Hybrid in Markham and the GTA.',
   hiringRoles: ['Business development, municipal partnerships', 'Data quality intern', 'Community and growth', 'AI/RAG engineer', 'Full-stack engineer, mobile and web', 'Privacy, security and accessibility (contract)'],
   hiringLink: 'See open roles',
 
   contactEyebrow: 'For the City of Markham and other municipalities',
-  contactTitle: 'Bring Hey Markham to Your Residents',
+  contactTitle: 'Bring Hey Markham to your residents',
   contactSubtitle: 'Start with a pilot. See the results. Then decide.',
   contactResidents: 'Residents: have feedback or a question about Hey Markham? Use the same form.',
   whyTitle: 'Why choose Hey Markham?',
@@ -511,8 +509,6 @@ const zh: HomeCopy = {
 
   roadmapEyebrow: '发展路线图',
   roadmapTitle: '人人都有的城市助手',
-  roadmapSubtitle:
-    '我们的目标：每一位万锦市居民都有一个随时可以提问的助手，它理解您的需要，并帮您把事情办好。我们会先把日常事务做好，再逐步增加更多功能。',
   roadmapStages: [
     {
       label: '现已上线',
@@ -784,8 +780,6 @@ const fr: HomeCopy = {
 
   roadmapEyebrow: 'Feuille de route',
   roadmapTitle: 'Un assistant municipal pour chaque résident',
-  roadmapSubtitle:
-    'Notre objectif : que chaque résident de Markham ait un assistant à qui poser ses questions en tout temps, qui comprend ce dont il a besoin et l’aide à passer à l’action. Nous y arriverons en faisant d’abord bien les tâches de tous les jours, puis en ajoutant davantage.',
   roadmapStages: [
     {
       label: 'Offert maintenant',
@@ -1146,17 +1140,17 @@ export function HomePage({ locale }: { locale: Locale }) {
               </div>
 
               {/* The steps, numbered and joined by a line */}
-              <ol data-reveal className="space-y-8">
+              <ol data-reveal className="space-y-7">
                 {t.answerSteps.map((step, i) => (
                   <li key={step.title} className="relative flex gap-5">
                     {i < t.answerSteps.length - 1 && (
-                      <span className="absolute left-5 top-10 -bottom-8 w-px -translate-x-1/2 bg-primary-200 dark:bg-primary-800" aria-hidden="true" />
+                      <span className="absolute left-5 top-10 -bottom-7 w-px -translate-x-1/2 bg-primary-200 dark:bg-primary-800" aria-hidden="true" />
                     )}
                     <StepNumber n={i + 1} label={t.step} size="lg" />
-                    <div className="pt-1.5">
-                      <h3 className="text-lg font-semibold text-slate-900 dark:text-white mb-1.5 text-balance">{step.title}</h3>
-                      <p className="text-sm md:text-base text-slate-600 dark:text-slate-400 leading-relaxed max-w-prose text-pretty">{step.description}</p>
-                    </div>
+                    <h3 className="flex items-center gap-1 pt-2 text-lg font-semibold text-slate-900 dark:text-white text-balance">
+                      {step.title}
+                      <InfoTip label={t.infoLabel} text={step.description} />
+                    </h3>
                   </li>
                 ))}
               </ol>
@@ -1369,14 +1363,16 @@ export function HomePage({ locale }: { locale: Locale }) {
               </h2>
             </div>
 
-            <ol data-reveal className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-10">
+            <ol data-reveal className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-x-8 gap-y-8">
               {t.improvementSteps.map((step, i) => (
-                <li key={step.title} className="pt-5 border-t-2 border-slate-900 dark:border-slate-200">
-                  <p className="text-4xl font-bold tabular-nums leading-none text-primary-600 dark:text-primary-400 mb-4" aria-hidden="true">
+                <li key={step.title} className="pt-4 border-t-2 border-slate-900 dark:border-slate-200">
+                  <p className="text-3xl font-bold tabular-nums leading-none text-primary-600 dark:text-primary-400 mb-3" aria-hidden="true">
                     {String(i + 1).padStart(2, '0')}
                   </p>
-                  <h3 className="font-semibold text-lg text-slate-900 dark:text-white mb-1">{step.title}</h3>
-                  <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed max-w-prose">{step.description}</p>
+                  <h3 className="font-semibold text-slate-900 dark:text-white text-balance">
+                    {step.title}{' '}
+                    <InfoTip label={t.infoLabel} text={step.description} />
+                  </h3>
                 </li>
               ))}
             </ol>
@@ -1390,15 +1386,12 @@ export function HomePage({ locale }: { locale: Locale }) {
               <p data-reveal className="text-sm font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-400 mb-3">
                 {t.roadmapEyebrow}
               </p>
-              <div data-reveal className="flex items-center justify-center gap-1 mb-4">
+              <div data-reveal className="flex items-center justify-center gap-1">
                 <h2 className="text-2xl md:text-3xl font-serif font-bold text-slate-900 dark:text-white text-balance">
                   {t.roadmapTitle}
                 </h2>
                 <InfoTip label={t.infoLabel} text={t.roadmapNote} />
               </div>
-              <p data-reveal className="text-lg text-slate-600 dark:text-slate-400 text-pretty" style={{ transitionDelay: '0.1s' }}>
-                {t.roadmapSubtitle}
-              </p>
             </div>
 
             <div className="relative">
@@ -1422,13 +1415,15 @@ export function HomePage({ locale }: { locale: Locale }) {
                       </div>
 
                       <div className={`rounded-2xl bg-white dark:bg-slate-800 p-6 ${tone.card}`}>
-                        <div className="flex items-center justify-between gap-3 mb-1">
-                          <h3 className="text-xl font-semibold text-slate-900 dark:text-white">{stage.theme}</h3>
+                        <div className="flex items-center justify-between gap-3 mb-5">
+                          <h3 className="text-xl font-semibold text-slate-900 dark:text-white text-balance">
+                            {stage.theme}{' '}
+                            <InfoTip label={t.infoLabel} text={stage.description} />
+                          </h3>
                           <span className={`text-xs font-semibold uppercase tracking-wide px-2.5 py-1 rounded-full flex-shrink-0 ${tone.badge}`}>
                             {stage.label}
                           </span>
                         </div>
-                        <p className="text-sm text-slate-600 dark:text-slate-400 mb-5">{stage.description}</p>
                         <ul className="space-y-3">
                           {stage.items.map((item, j) => {
                             const ItemIcon = itemIcons[j];
@@ -1528,11 +1523,9 @@ export function HomePage({ locale }: { locale: Locale }) {
               <h2 data-reveal className="text-2xl md:text-3xl font-serif font-bold text-slate-900 dark:text-white mb-4 text-balance">
                 {t.contactTitle}
               </h2>
-              <p data-reveal className="text-slate-700 dark:text-primary-100" style={{ transitionDelay: '0.1s' }}>
+              <p data-reveal className="flex items-center justify-center gap-1 text-slate-700 dark:text-primary-100" style={{ transitionDelay: '0.1s' }}>
                 {t.contactSubtitle}
-              </p>
-              <p className="mt-3 text-sm text-primary-700 dark:text-primary-200">
-                {t.contactResidents}
+                <InfoTip label={t.infoLabel} text={t.contactResidents} />
               </p>
             </div>
 
@@ -1541,22 +1534,20 @@ export function HomePage({ locale }: { locale: Locale }) {
               <div data-reveal className="space-y-8">
                 <div className="text-left">
                   <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-4">{t.whyTitle}</h3>
-                  <div className="space-y-4">
+                  <ul className="space-y-3">
                     {t.why.map((reason, i) => {
                       const Icon = whyIcons[i];
                       return (
-                        <div key={reason.title} className="flex gap-4">
-                          <div className="w-10 h-10 bg-white dark:bg-white/10 rounded-lg flex items-center justify-center flex-shrink-0">
-                            <Icon className="w-5 h-5 text-primary-700 dark:text-primary-200" />
-                          </div>
-                          <div>
-                            <h4 className="text-slate-900 dark:text-white font-medium">{reason.title}</h4>
-                            <p className="text-primary-700 dark:text-primary-200 text-sm">{reason.description}</p>
-                          </div>
-                        </div>
+                        <li key={reason.title} className="flex items-center gap-4">
+                          <span className="w-10 h-10 bg-white dark:bg-white/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <Icon className="w-5 h-5 text-primary-700 dark:text-primary-200" aria-hidden="true" />
+                          </span>
+                          <span className="text-slate-900 dark:text-white font-medium">{reason.title}</span>
+                          <InfoTip label={t.infoLabel} text={reason.description} />
+                        </li>
                       );
                     })}
-                  </div>
+                  </ul>
                 </div>
 
                 <div className="pt-6">
