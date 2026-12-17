@@ -70,7 +70,6 @@ const en = {
   ctaText: 'Book a free 30-minute consultation, or email us about what you’d like AI to do for your organization.',
   ctaBook: 'Book a free consultation',
   ctaEmail: 'Or email',
-  careers: 'Want to build with us? See open roles',
 };
 
 type AboutCopy = typeof en;
@@ -118,7 +117,6 @@ const zh: AboutCopy = {
   ctaText: '预约 30 分钟免费咨询，或发邮件告诉我们您希望 AI 为您的机构做些什么。',
   ctaBook: '预约免费咨询',
   ctaEmail: '或发邮件至',
-  careers: '想和我们一起打造产品？查看招聘职位',
 };
 
 const fr: AboutCopy = {
@@ -165,7 +163,6 @@ const fr: AboutCopy = {
   ctaText: 'Réservez une consultation gratuite de 30 minutes, ou écrivez-nous pour nous dire ce que vous aimeriez que l’IA fasse pour votre organisme.',
   ctaBook: 'Réserver une consultation gratuite',
   ctaEmail: 'Ou écrivez à',
-  careers: 'Envie de bâtir avec nous? Voir les postes ouverts',
 };
 
 const copy: Record<Locale, AboutCopy> = { en, zh, fr };
@@ -291,12 +288,6 @@ export function AboutPage({ locale }: { locale: Locale }) {
           <p className="mt-4 text-sm text-slate-600 dark:text-slate-400">
             {t.ctaEmail}{' '}
             <a href={`mailto:${EMAIL}`} className="text-primary-700 dark:text-primary-200 hover:text-slate-900 dark:hover:text-white underline">{EMAIL}</a>
-          </p>
-          <p className="mt-6 text-sm">
-            <Link href={localisePath('/careers', locale)} className="inline-flex items-center gap-1 text-primary-600 dark:text-primary-300 hover:underline">
-              {t.careers}
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </Link>
           </p>
         </div>
       </section>

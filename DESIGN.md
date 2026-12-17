@@ -208,7 +208,7 @@ A single muted blue-grey on white and cool slate, with green, red and amber used
 
 ### Hierarchy
 - **Display** (Source Sans 3 700, 2.5rem → 3rem from `sm` → 3.75rem from `lg` → 4.25rem from `xl`, line-height 1.08, tracking −0.02em; Chinese keeps normal tracking at line-height 1.2): the home hero headline only, left-aligned, its two lines set as separate balanced blocks, the second in Counter Slate.
-- **Headline** (Merriweather 700, 1.875rem → 2.25rem, up to 3rem on About): page titles (`h1`) on About, Careers, answers and the winter page.
+- **Headline** (Merriweather 700, 1.875rem → 2.25rem, up to 3rem on About): page titles (`h1`) on About, answers and the winter page.
 - **Title** (Merriweather 700, 1.5rem → 1.875rem, 2.25rem on the bands that open the home page, the everyday-jobs and improvement sections; up to 3rem for the closing band's left-set headline): section headings, with `text-balance`. Section numerals (01, 02…) are Source Sans 3 with `tabular-nums`, never Merriweather.
 - **Lead** (Source Sans 3 400, 1.125rem → 1.25rem): the line under a page title or section heading, when it carries content.
 - **Body** (Source Sans 3 400, 1rem, line-height 1.625): running text; answer bodies run at 1.125rem. Reading columns are capped at `max-w-3xl` (48rem).
