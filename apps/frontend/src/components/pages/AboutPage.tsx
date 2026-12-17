@@ -71,7 +71,6 @@ const en = {
   ctaBook: 'Book a free consultation',
   ctaEmail: 'Or email',
   careers: 'Want to build with us? See open roles',
-  disclaimer: 'Hey Markham is an independent service and is not affiliated with or endorsed by the City of Markham.',
 };
 
 type AboutCopy = typeof en;
@@ -120,7 +119,6 @@ const zh: AboutCopy = {
   ctaBook: '预约免费咨询',
   ctaEmail: '或发邮件至',
   careers: '想和我们一起打造产品？查看招聘职位',
-  disclaimer: 'Hey Markham 是独立服务，与万锦市没有隶属关系，也未获得万锦市的背书。',
 };
 
 const fr: AboutCopy = {
@@ -168,7 +166,6 @@ const fr: AboutCopy = {
   ctaBook: 'Réserver une consultation gratuite',
   ctaEmail: 'Ou écrivez à',
   careers: 'Envie de bâtir avec nous? Voir les postes ouverts',
-  disclaimer: 'Hey Markham est un service indépendant, qui n’est ni affilié à la Ville de Markham ni approuvé par celle-ci.',
 };
 
 const copy: Record<Locale, AboutCopy> = { en, zh, fr };
@@ -264,7 +261,7 @@ export function AboutPage({ locale }: { locale: Locale }) {
           <ul className="space-y-3">
             {t.proof.map(item => (
               <li key={item} className="flex gap-3 text-slate-700 dark:text-slate-300 leading-relaxed">
-                <CheckCircle2 className="w-5 h-5 mt-0.5 flex-shrink-0 text-green-600 dark:text-green-400" aria-hidden="true" />
+                <CheckCircle2 className="w-5 h-5 mt-0.5 flex-shrink-0 text-primary-600 dark:text-primary-400" aria-hidden="true" />
                 {item}
               </li>
             ))}
@@ -302,7 +299,6 @@ export function AboutPage({ locale }: { locale: Locale }) {
             </Link>
           </p>
         </div>
-        <p className="max-w-3xl mx-auto mt-6 text-xs text-slate-500 dark:text-slate-400 text-center">{t.disclaimer}</p>
       </section>
     </div>
   );

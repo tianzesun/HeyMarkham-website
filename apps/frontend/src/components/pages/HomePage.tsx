@@ -16,6 +16,7 @@ import { APP_STORE_URL, GOOGLE_PLAY_URL, LIVE_URL } from '../../lib/links';
 import { latestRelease } from '../../lib/releases';
 import { localeHome, localisePath, type Locale } from '../../lib/i18n';
 import { NewTabHint } from '../NewTabHint';
+import { InfoTip } from '../InfoTip';
 
 // /, /zh and /fr. One structure, every language: every string lives in `en` / `zh` below, and icons,
 // links and layout stay in the JSX. List items line up by position with the icon lists in the
@@ -68,8 +69,6 @@ const en = {
   // The topics residents ask about, as a short index; the scenarios below go deep on three of them
   topicsEyebrow: 'The topics',
   topicsTitle: 'What Can You Ask?',
-  topicsSubtitle:
-    'The everyday things residents need from the City. Ask in your own words, by voice or text, and get the answer with the page it came from.',
   askTopics: [
     { title: 'Garbage & recycling', description: 'Collection schedules, missed pickups, recycling and waste disposal.' },
     { title: 'Parking & traffic', description: 'Parking regulations, permits, tickets and road restrictions.' },
@@ -82,8 +81,6 @@ const en = {
   // The everyday jobs residents come back for. Keep each "does" item to what a release note says
   featuresEyebrow: 'What it does',
   featuresTitle: 'Built for the Things You Do Every Week',
-  featuresSubtitle:
-    'Bins, repairs and permits are where residents need the City most. So that’s where Hey Markham goes furthest.',
   scenarios: [
     {
       title: 'Garbage & recycling',
@@ -256,7 +253,6 @@ const en = {
     { title: 'Review and verify', description: 'New information is reviewed and verified before it’s approved.' },
     { title: 'Add to the knowledge base', description: 'Approved answers join a growing, structured collection of municipal questions, verified answers and the different ways residents ask them.' },
   ],
-  improveClosing: 'The result is a knowledge system that evolves with the needs of the community.',
 
   // Roadmap stages, from what works today to what's planned; Now must match what the app and site really do
   roadmapEyebrow: 'Roadmap',
@@ -269,11 +265,11 @@ const en = {
       theme: 'Find out, route & report',
       description: 'Answers from official City information, the right contact when it isn’t the City, and the everyday jobs done in the app.',
       items: [
-        { title: 'Garbage & Recycling', description: 'Your pickup day, reminders, what goes where from a photo' },
-        { title: 'Report a Problem', description: 'Potholes, graffiti, missed pickups, with a photo' },
-        { title: 'Permits & Licences', description: 'What you need, what it costs, where to apply' },
+        { title: 'Garbage & recycling', description: 'Your pickup day, reminders, what goes where from a photo' },
+        { title: 'Report a problem', description: 'Potholes, graffiti, missed pickups, with a photo' },
+        { title: 'Permits & licences', description: 'What you need, what it costs, where to apply' },
         { title: 'My Markham', description: 'Your ward, councillor, pickup day and closest places' },
-        { title: 'Who Handles It', description: 'The right agency when it isn’t the City' },
+        { title: 'Who handles it', description: 'The right agency when it isn’t the City' },
       ],
     },
     {
@@ -281,10 +277,10 @@ const en = {
       theme: 'Step by step, then book & apply',
       description: 'Every City service mapped to the department that runs it, the steps and what you need, then connected to City systems so you can act without leaving the conversation.',
       items: [
-        { title: 'Service Guides', description: 'Who runs it, the steps, what to bring' },
-        { title: 'Library System', description: 'Check books, renew items' },
-        { title: 'Recreation Booking', description: 'Book pools, courts' },
-        { title: 'Permit Applications', description: 'Parking, building permits' },
+        { title: 'Service guides', description: 'Who runs it, the steps, what to bring' },
+        { title: 'Library system', description: 'Check books, renew items' },
+        { title: 'Recreation booking', description: 'Book pools, courts' },
+        { title: 'Permit applications', description: 'Parking, building permits' },
       ],
     },
     {
@@ -292,13 +288,15 @@ const en = {
       theme: 'Pay',
       description: 'Bills and payments in the same place you ask your questions.',
       items: [
-        { title: 'Property Tax', description: 'View, pay, payment plans' },
-        { title: 'Water Bills', description: 'View and pay water bills' },
-        { title: 'Fines & Fees', description: 'Parking tickets' },
+        { title: 'Property tax', description: 'View, pay, payment plans' },
+        { title: 'Water bills', description: 'View and pay water bills' },
+        { title: 'Fines & fees', description: 'Parking tickets' },
       ],
     },
   ],
   roadmapNote: 'Next and Later are plans, and may change.',
+  infoLabel: 'More information',
+  checkedFoot: 'Examples checked on markham.ca, November 15, 2026',
 
   // Closing pitch for residents, before the municipal contact form
   closingEyebrow: 'For every resident',
@@ -320,15 +318,15 @@ const en = {
   contactTitle: 'Bring Hey Markham to Your Residents',
   contactSubtitle: 'Start with a pilot. See the results. Then decide.',
   contactResidents: 'Residents: have feedback or a question about Hey Markham? Use the same form.',
-  whyTitle: 'Why Choose Hey Markham?',
+  whyTitle: 'Why choose Hey Markham?',
   why: [
-    { title: 'Quick Implementation', description: 'Starts from the information already on your public website. No system replacement needed.' },
-    { title: 'Fewer Calls in the Wrong Place', description: 'Sends residents to the department or agency that handles their request, including the ones that aren’t the City.' },
-    { title: 'Answers You Can Audit', description: 'Every answer traces back to the pages it came from, and staff review the answers to the most common questions.' },
-    { title: 'Ease the Load on Staff', description: 'Answers routine questions around the clock, so staff can focus on the complex ones.' },
-    { title: 'Privacy and Accessibility First', description: 'Designed around Canadian privacy law and accessibility standards. We’ll walk your team through our approach during the pilot.' },
+    { title: 'Quick implementation', description: 'Starts from the information already on your public website. No system replacement needed.' },
+    { title: 'Fewer calls in the wrong place', description: 'Sends residents to the department or agency that handles their request, including the ones that aren’t the City.' },
+    { title: 'Answers you can audit', description: 'Every answer traces back to the pages it came from, and staff review the answers to the most common questions.' },
+    { title: 'Ease the load on staff', description: 'Answers routine questions around the clock, so staff can focus on the complex ones.' },
+    { title: 'Privacy and accessibility first', description: 'Designed around Canadian privacy law and accessibility standards. We’ll walk your team through our approach during the pilot.' },
   ],
-  getInTouchTitle: 'Get in Touch',
+  getInTouchTitle: 'Get in touch',
 };
 
 type HomeCopy = typeof en;
@@ -375,7 +373,6 @@ const zh: HomeCopy = {
 
   topicsEyebrow: '常见话题',
   topicsTitle: '可以问些什么？',
-  topicsSubtitle: '居民日常需要市政府帮忙的各种事情。用您自己的话提问，语音或文字都可以，答案会附上出处网页。',
   askTopics: [
     { title: '垃圾与回收', description: '收集时间表、漏收、回收和废物处理。' },
     { title: '停车与交通', description: '停车规定、许可证、罚单和道路限制。' },
@@ -387,7 +384,6 @@ const zh: HomeCopy = {
 
   featuresEyebrow: '功能介绍',
   featuresTitle: '为您每周都要办的事而打造',
-  featuresSubtitle: '垃圾桶、维修和许可证，是居民最需要市政府的地方。所以 Hey Markham 在这些方面做得最深入。',
   scenarios: [
     {
       title: '垃圾与回收',
@@ -550,7 +546,6 @@ const zh: HomeCopy = {
     { title: '审核与核实', description: '新信息在批准前都要经过审核和核实。' },
     { title: '加入知识库', description: '获批的答案会加入一个不断扩充、结构化的知识库，收录市政问题、经过核实的答案，以及居民提问的各种说法。' },
   ],
-  improveClosing: '最终形成一个随社区需求不断进化的知识系统。',
 
   roadmapEyebrow: '发展路线图',
   roadmapTitle: '人人都有的城市助手',
@@ -592,6 +587,8 @@ const zh: HomeCopy = {
     },
   ],
   roadmapNote: '“下一步”和“以后”是计划，可能会有调整。',
+  infoLabel: '更多信息',
+  checkedFoot: '示例于 2026 年 11 月 15 日在 markham.ca 上核实',
 
   closingEyebrow: '为每一位居民',
   closingTitle: '更方便获取市政信息，更少时间在搜索上。',
@@ -664,8 +661,6 @@ const fr: HomeCopy = {
 
   topicsEyebrow: 'Les sujets',
   topicsTitle: 'Que pouvez-vous demander?',
-  topicsSubtitle:
-    'Les choses de tous les jours dont les résidents ont besoin de la Ville. Posez votre question dans vos propres mots, à voix haute ou par écrit, et obtenez la réponse avec la page d’où elle vient.',
   askTopics: [
     { title: 'Ordures et recyclage', description: 'Calendriers de collecte, collectes oubliées, recyclage et élimination des déchets.' },
     { title: 'Stationnement et circulation', description: 'Règles de stationnement, permis, contraventions et restrictions routières.' },
@@ -677,8 +672,6 @@ const fr: HomeCopy = {
 
   featuresEyebrow: 'Ce qu’il fait',
   featuresTitle: 'Conçu pour ce que vous faites chaque semaine',
-  featuresSubtitle:
-    'Les bacs, les réparations et les permis, c’est là que les résidents ont le plus besoin de la Ville. C’est donc là que Hey Markham va le plus loin.',
   scenarios: [
     {
       title: 'Ordures et recyclage',
@@ -844,7 +837,6 @@ const fr: HomeCopy = {
     { title: 'Réviser et vérifier', description: 'La nouvelle information est révisée et vérifiée avant d’être approuvée.' },
     { title: 'Ajouter à la base de connaissances', description: 'Les réponses approuvées rejoignent une collection structurée et grandissante de questions municipales, de réponses vérifiées et des différentes façons dont les résidents les formulent.' },
   ],
-  improveClosing: 'Le résultat : un système de connaissances qui évolue avec les besoins de la collectivité.',
 
   roadmapEyebrow: 'Feuille de route',
   roadmapTitle: 'Un assistant municipal pour chaque résident',
@@ -886,6 +878,8 @@ const fr: HomeCopy = {
     },
   ],
   roadmapNote: 'Les étapes Ensuite et Plus tard sont des projets et peuvent changer.',
+  infoLabel: 'Plus d’information',
+  checkedFoot: 'Exemples vérifiés sur markham.ca le 15 novembre 2026',
 
   closingEyebrow: 'Pour chaque résident',
   closingTitle: 'Un meilleur accès à l’information municipale. Moins de temps à chercher.',
@@ -922,9 +916,9 @@ const copy: Record<Locale, HomeCopy> = { en, zh, fr };
 const pillarIcons = [<Search key="s" className="w-6 h-6" />, <Signpost key="p" className="w-6 h-6" />, <ClipboardCheck key="c" className="w-6 h-6" />];
 const topicIcons = [Recycle, Car, FileText, Receipt, Trees, Briefcase];
 const scenarioStyles = [
-  { key: 'waste', Icon: Recycle, tone: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300' },
-  { key: 'report', Icon: Wrench, tone: 'bg-sky-50 text-sky-700 dark:bg-sky-900/40 dark:text-sky-300' },
-  { key: 'permits', Icon: FileText, tone: 'bg-amber-50 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300' },
+  { key: 'waste', Icon: Recycle, tone: 'bg-primary-50 text-primary-600 dark:bg-primary-900/50 dark:text-primary-300' },
+  { key: 'report', Icon: Wrench, tone: 'bg-primary-50 text-primary-600 dark:bg-primary-900/50 dark:text-primary-300' },
+  { key: 'permits', Icon: FileText, tone: 'bg-primary-50 text-primary-600 dark:bg-primary-900/50 dark:text-primary-300' },
 ];
 const moreLifeIcons = [Receipt, Snowflake, Trees, CalendarDays, Landmark, Bus];
 const appExtraIcons = [Sun, MapPin, Mic, Languages, Navigation, Lock, LayoutGrid, Users];
@@ -937,24 +931,25 @@ const roadmapStyles = [
   { key: 'later', Icon: CreditCard, itemIcons: [Home, Droplets, CreditCard] },
 ];
 
-// Per-stage colours: Now is live (green), Next is in progress (amber), Later is planned (slate)
+// Per-stage colours: the node and badge report the stage (live green, next amber, planned slate);
+// everything else stays Counter Slate, with the live stage as the featured card
 const roadmapTones: Record<string, { node: string; badge: string; card: string; icon: string }> = {
   now: {
     node: 'bg-green-600 text-white ring-green-100 dark:ring-green-900/60',
     badge: 'bg-green-100 text-green-800 dark:bg-green-900/50 dark:text-green-300',
-    card: 'border-green-300 dark:border-green-700 shadow-lg shadow-green-900/5',
-    icon: 'bg-green-50 text-green-700 dark:bg-green-900/40 dark:text-green-300',
+    card: 'border-2 border-primary-600 dark:border-primary-500 shadow-lg',
+    icon: 'bg-primary-50 text-primary-600 dark:bg-primary-900/50 dark:text-primary-300',
   },
   next: {
     node: 'bg-amber-600 text-white ring-amber-100 dark:ring-amber-900/60',
     badge: 'bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300',
-    card: 'border-slate-200 dark:border-slate-700',
-    icon: 'bg-amber-50 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300',
+    card: 'border border-slate-200 dark:border-slate-700',
+    icon: 'bg-primary-50 text-primary-600 dark:bg-primary-900/50 dark:text-primary-300',
   },
   later: {
     node: 'bg-white text-slate-500 ring-slate-200 border-2 border-slate-300 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-600 dark:ring-slate-800',
     badge: 'bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-300',
-    card: 'border-slate-200 dark:border-slate-700 border-dashed',
+    card: 'border border-dashed border-slate-200 dark:border-slate-700',
     icon: 'bg-slate-100 text-slate-600 dark:bg-slate-700/60 dark:text-slate-300',
   },
 };
@@ -1018,7 +1013,7 @@ export function HomePage({ locale }: { locale: Locale }) {
                   <ul className="mt-auto space-y-2">
                     {pillar.examples.map(example => (
                       <li key={example} className="flex gap-2 text-sm text-slate-700 dark:text-slate-200">
-                        <CheckCircle2 className="w-4 h-4 mt-0.5 flex-shrink-0 text-green-600 dark:text-green-400" aria-hidden="true" />
+                        <CheckCircle2 className="w-4 h-4 mt-0.5 flex-shrink-0 text-primary-600 dark:text-primary-400" aria-hidden="true" />
                         {example}
                       </li>
                     ))}
@@ -1039,9 +1034,6 @@ export function HomePage({ locale }: { locale: Locale }) {
               <h2 data-reveal className="text-2xl md:text-3xl font-serif font-bold text-slate-900 dark:text-white mb-4 text-balance">
                 {t.topicsTitle}
               </h2>
-              <p data-reveal className="text-lg text-slate-600 dark:text-slate-400 text-pretty" style={{ transitionDelay: '0.1s' }}>
-                {t.topicsSubtitle}
-              </p>
             </div>
 
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -1073,9 +1065,6 @@ export function HomePage({ locale }: { locale: Locale }) {
               <h2 data-reveal className="text-2xl md:text-3xl font-serif font-bold text-slate-900 dark:text-white mb-4 text-balance">
                 {t.featuresTitle}
               </h2>
-              <p data-reveal className="text-lg text-slate-600 dark:text-slate-400 text-pretty" style={{ transitionDelay: '0.1s' }}>
-                {t.featuresSubtitle}
-              </p>
             </div>
 
             <div className="grid lg:grid-cols-3 gap-6">
@@ -1091,7 +1080,7 @@ export function HomePage({ locale }: { locale: Locale }) {
                     <ul className="space-y-3">
                       {scenario.does.map(item => (
                         <li key={item} className="flex gap-2 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-                          <CheckCircle2 className="w-4 h-4 mt-0.5 flex-shrink-0 text-green-600 dark:text-green-400" aria-hidden="true" />
+                          <CheckCircle2 className="w-4 h-4 mt-0.5 flex-shrink-0 text-primary-600 dark:text-primary-400" aria-hidden="true" />
                           {item}
                         </li>
                       ))}
@@ -1131,10 +1120,10 @@ export function HomePage({ locale }: { locale: Locale }) {
         {/* Trust Bar */}
         <section className="py-6 bg-primary-50 dark:bg-primary-950 border-b border-primary-100 dark:border-primary-700">
           <div className="max-w-7xl mx-auto px-6">
-            <div className="flex flex-wrap justify-center gap-8 text-primary-700 dark:text-primary-200 text-sm">
+            <div className="grid grid-cols-2 gap-x-6 gap-y-3 sm:flex sm:flex-wrap sm:justify-center sm:gap-8 text-primary-700 dark:text-primary-200 text-sm">
               {t.trustBar.map(item => (
                 <div key={item} className="flex items-center gap-2">
-                  <ShieldCheck size={18} className="text-green-600 dark:text-green-400" />
+                  <ShieldCheck size={18} className="flex-shrink-0 text-primary-600 dark:text-primary-300" aria-hidden="true" />
                   <span>{item}</span>
                 </div>
               ))}
@@ -1170,8 +1159,8 @@ export function HomePage({ locale }: { locale: Locale }) {
               {/* Report: wide tile, phone beside the text on larger screens */}
               <SpotlightTile
                 feature={spotlights.report}
-                tone="bg-sky-50 dark:bg-sky-950/40 border-sky-100 dark:border-sky-900"
-                chip="bg-white text-sky-700 dark:bg-sky-900 dark:text-sky-200"
+                tone="bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800"
+                chip="bg-white text-primary-700 dark:bg-slate-800 dark:text-primary-200"
                 className="sm:col-span-2 sm:flex-row"
                 body="sm:w-1/2 sm:pr-0"
                 peek="h-64 sm:h-auto sm:w-1/2"
@@ -1179,15 +1168,15 @@ export function HomePage({ locale }: { locale: Locale }) {
               />
               <SpotlightTile
                 feature={spotlights.events}
-                tone="bg-rose-50 dark:bg-rose-950/40 border-rose-100 dark:border-rose-900"
-                chip="bg-white text-rose-700 dark:bg-rose-900 dark:text-rose-200"
+                tone="bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800"
+                chip="bg-white text-primary-700 dark:bg-slate-800 dark:text-primary-200"
                 peek="h-52"
                 phone="w-44"
               />
               <SpotlightTile
                 feature={spotlights.inbox}
-                tone="bg-emerald-50 dark:bg-emerald-950/40 border-emerald-100 dark:border-emerald-900"
-                chip="bg-white text-emerald-700 dark:bg-emerald-900 dark:text-emerald-200"
+                tone="bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800"
+                chip="bg-white text-primary-700 dark:bg-slate-800 dark:text-primary-200"
                 peek="h-52"
                 phone="w-44"
               />
@@ -1296,7 +1285,7 @@ export function HomePage({ locale }: { locale: Locale }) {
                     href={PET_LICENCE_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full bg-green-700 hover:bg-green-800 text-white text-sm font-semibold px-5 py-2.5 transition-colors focus:outline-none focus-visible:ring-4 focus-visible:ring-green-300"
+                    className="inline-flex items-center gap-2 rounded-full bg-primary-600 hover:bg-primary-700 text-white text-sm font-semibold px-5 py-2.5 transition-colors focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-300"
                   >
                     {t.workedExample.action}
                     <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
@@ -1428,12 +1417,8 @@ export function HomePage({ locale }: { locale: Locale }) {
               </li>
             </ol>
 
-            <p className="mt-6 text-center text-xs text-slate-500 dark:text-slate-400">
-              {t.hardChecked}
-            </p>
-
             {/* The payoff: the section's own question, answered */}
-            <div data-reveal className="mt-8 rounded-2xl bg-primary-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-6 py-8 md:px-10 text-center">
+            <div data-reveal className="mt-10 rounded-2xl bg-primary-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-6 py-8 md:px-10 text-center">
               <h3 className="text-xl md:text-2xl font-serif font-bold text-slate-900 dark:text-white mb-2 text-balance">
                 {t.payoffTitle}
               </h3>
@@ -1452,7 +1437,7 @@ export function HomePage({ locale }: { locale: Locale }) {
                 </a>
                 <Link
                   href={`${home}#trust`}
-                  className="inline-flex items-center gap-2 px-6 py-3 border border-slate-200 dark:border-slate-700 hover:border-slate-400 dark:hover:border-slate-500 text-slate-700 dark:text-slate-200 rounded-lg font-medium text-sm transition-colors"
+                  className="inline-flex items-center gap-2 px-6 py-3 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 rounded-lg font-medium text-sm transition-colors focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-300"
                 >
                   {t.seeHowItChecks}
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -1490,10 +1475,6 @@ export function HomePage({ locale }: { locale: Locale }) {
                 </li>
               ))}
             </ol>
-
-            <p data-reveal className="mt-8 text-center text-lg text-slate-600 dark:text-slate-300 text-balance">
-              {t.improveClosing}
-            </p>
           </div>
         </section>
 
@@ -1504,9 +1485,12 @@ export function HomePage({ locale }: { locale: Locale }) {
               <p data-reveal className="text-sm font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-400 mb-3">
                 {t.roadmapEyebrow}
               </p>
-              <h2 data-reveal className="text-2xl md:text-3xl font-serif font-bold text-slate-900 dark:text-white mb-4 text-balance">
-                {t.roadmapTitle}
-              </h2>
+              <div data-reveal className="flex items-center justify-center gap-1 mb-4">
+                <h2 className="text-2xl md:text-3xl font-serif font-bold text-slate-900 dark:text-white text-balance">
+                  {t.roadmapTitle}
+                </h2>
+                <InfoTip label={t.infoLabel} text={t.roadmapNote} />
+              </div>
               <p data-reveal className="text-lg text-slate-600 dark:text-slate-400 text-pretty" style={{ transitionDelay: '0.1s' }}>
                 {t.roadmapSubtitle}
               </p>
@@ -1514,7 +1498,7 @@ export function HomePage({ locale }: { locale: Locale }) {
 
             <div className="relative">
               {/* Desktop rail through the stage nodes: live, then in progress, then planned */}
-              <div className="hidden lg:block absolute top-6 left-[16.66%] right-[16.66%] h-1 rounded-full bg-gradient-to-r from-green-500 via-amber-400 to-slate-300 dark:to-slate-600" aria-hidden="true" />
+              <div className="hidden lg:block absolute top-6 left-[16.66%] right-[16.66%] h-1 rounded-full bg-slate-300 dark:bg-slate-700" aria-hidden="true" />
 
               <ol className="relative grid lg:grid-cols-3 lg:items-start gap-8 lg:gap-6">
                 {t.roadmapStages.map((stage, i) => {
@@ -1532,7 +1516,7 @@ export function HomePage({ locale }: { locale: Locale }) {
                         </span>
                       </div>
 
-                      <div className={`rounded-2xl bg-white dark:bg-slate-800 border p-6 ${tone.card}`}>
+                      <div className={`rounded-2xl bg-white dark:bg-slate-800 p-6 ${tone.card}`}>
                         <div className="flex items-center justify-between gap-3 mb-1">
                           <h3 className="text-xl font-semibold text-slate-900 dark:text-white">{stage.theme}</h3>
                           <span className={`text-xs font-semibold uppercase tracking-wide px-2.5 py-1 rounded-full flex-shrink-0 ${tone.badge}`}>
@@ -1562,10 +1546,6 @@ export function HomePage({ locale }: { locale: Locale }) {
                 })}
               </ol>
             </div>
-
-            <p className="mt-10 text-center text-sm text-slate-600 dark:text-slate-400">
-              {t.roadmapNote}
-            </p>
           </div>
         </section>
 
@@ -1596,7 +1576,7 @@ export function HomePage({ locale }: { locale: Locale }) {
               </a>
               <Link
                 href={`${home}#contact`}
-                className="inline-flex items-center gap-2 px-6 py-3 border border-slate-200 dark:border-slate-700 hover:border-slate-400 dark:hover:border-slate-500 text-slate-700 dark:text-slate-200 rounded-lg font-medium text-sm transition-colors"
+                className="inline-flex items-center gap-2 px-6 py-3 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 rounded-lg font-medium text-sm transition-colors focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-300"
               >
                 {t.closingContact}
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -1693,6 +1673,14 @@ export function HomePage({ locale }: { locale: Locale }) {
             </div>
           </div>
         </section>
+
+        {/* The page's one line about when its examples were checked (CLAUDE.md: once, at the foot) */}
+        <div className="px-6 py-4 bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800">
+          <p className="max-w-7xl mx-auto text-sm text-slate-600 dark:text-slate-400">
+            {t.checkedFoot}{' '}
+            <InfoTip label={t.infoLabel} text={t.hardChecked} />
+          </p>
+        </div>
       </div>
     </div>
   );

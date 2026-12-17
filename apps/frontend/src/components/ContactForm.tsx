@@ -31,7 +31,7 @@ const copy: Record<Locale, {
     messagePlaceholder: 'Tell us more about your needs...',
     spamLabel: 'Leave this field empty',
     sending: 'Sending...',
-    send: 'Send Message',
+    send: 'Send message',
     idle: 'We’ll reply by email as soon as we can',
     success: 'Message sent! We’ll get back to you shortly.',
     failed: 'Failed to send',
