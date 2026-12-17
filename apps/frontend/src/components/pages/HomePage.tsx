@@ -1,7 +1,7 @@
 import {
-  Mic, Search, ShieldCheck, Mail, Phone, CheckCircle2, Clock, AlertCircle, Users, Link2, Home, Zap,
+  Mic, ShieldCheck, Mail, Phone, CheckCircle2, Clock, AlertCircle, Users, Link2, Home, Zap,
   CreditCard, BookOpen, Car, Droplets, Leaf, Waves, Camera, Navigation, Languages,
-  LayoutGrid, ArrowRight, ArrowUpRight, Signpost, ClipboardCheck, FileText, Sun, MapPin,
+  LayoutGrid, ArrowRight, ArrowUpRight, Signpost, FileText, Sun, MapPin,
   Lock, ListChecks
 } from 'lucide-react';
 import Image from 'next/image';
@@ -26,40 +26,6 @@ import { NewTabHint } from '../NewTabHint';
 
 const en = {
   // Positioning: not a search box but an assistant, shown as the three jobs it does
-  pillarsEyebrow: 'Not a search box. An assistant.',
-  pillarsTitle: 'You say what you’re trying to do. Hey Markham does the rest.',
-  pillars: [
-    {
-      verb: 'Finds out',
-      title: 'The answer, and where it came from',
-      description: 'Answers come from official City of Markham information, with every page they used. It knows your Markham too.',
-      examples: [
-        'Your pickup day, from your address',
-        'Your ward, councillor and mayor',
-        'The closest library, park, community centre or depot',
-      ],
-    },
-    {
-      verb: 'Points you the right way',
-      title: 'Who actually handles it',
-      description: 'Not everything in Markham is run by the City. Hey Markham tells you who handles it, with their page and a number to tap and call.',
-      examples: [
-        'Missed blue box? Miller Waste',
-        'Property assessment? MPAC',
-        'Regional roads and buses? York Region and YRT',
-      ],
-    },
-    {
-      verb: 'Helps you get it done',
-      title: 'From question to done',
-      description: 'Not just a link to read. The next step, ready to take.',
-      examples: [
-        'Report a pothole with a photo',
-        'Reminders for pickup and property tax',
-        'Directions, or straight to the page to apply',
-      ],
-    },
-  ],
 
 
   // The four things residents come back for, in the owner's order: pickup, snow, buses and GO, City news.
@@ -131,9 +97,9 @@ const en = {
   appEyebrow: 'The Hey Markham app',
   appTitle: 'Your Markham, in your pocket',
   spotlights: {
-    answer: {
-      title: 'Answers you can check',
-      alt: 'Hey Markham answering "When is yard waste picked up?", with five official markham.ca sources and a Listen button',
+    ask: {
+      title: 'Ask by voice or text',
+      alt: 'Hey Markham home screen asking "What would you like to know?", with a microphone button and an "Ask about City services" box',
     },
     report: {
       title: 'Report a problem with a photo',
@@ -222,20 +188,9 @@ const en = {
   payoffTitle: 'Don’t search for it. Ask for it.',
   payoffText:
     'Hey Markham reads the page, gives you the answer, and links the page it came from. Four clicks and a long scroll become one question.',
-  tryLive: 'Try it live',
+  tryLive: 'Try it',
   seeHowItChecks: 'See how it checks its answers',
 
-  // How a new question becomes a verified answer, in the order the team does it
-  improveEyebrow: 'Always improving',
-  improveTitle: 'Answers that keep getting better',
-  improvementSteps: [
-    { title: 'Collect new questions' },
-    { title: 'Organize and group' },
-    { title: 'Research official sources' },
-    { title: 'Prepare answers with AI' },
-    { title: 'Review and verify' },
-    { title: 'Add to the knowledge base' },
-  ],
 
   // Roadmap stages, from what works today to what's planned; Now must match what the app and site really do
   roadmapEyebrow: 'Roadmap',
@@ -279,7 +234,7 @@ const en = {
   closingEyebrow: 'For every resident',
   closingTitle: 'Better access to City information. Less time searching.',
   closingTagline: 'Ask Hey Markham. Get to know your city.',
-  closingAsk: 'Ask Hey Markham',
+  closingAsk: 'Try it',
   closingContact: 'Get in touch',
 
   // Careers band: the open roles in short; the details are on /careers
@@ -308,40 +263,6 @@ type HomeCopy = typeof en;
 // Chinese: see the translation notes in lib/i18n.ts. Menu names and search text on markham.ca stay
 // in English, because that's what residents will see there.
 const zh: HomeCopy = {
-  pillarsEyebrow: '不是搜索框，而是助手。',
-  pillarsTitle: '您说想办什么事，剩下的交给 Hey Markham。',
-  pillars: [
-    {
-      verb: '查清楚',
-      title: '答案，以及答案的出处',
-      description: '答案来自万锦市官方信息，并附上用到的每一个网页。它也了解您所在的万锦市。',
-      examples: [
-        '根据您的地址查到收垃圾的日子',
-        '您的选区、市议员和市长',
-        '离您最近的图书馆、公园、社区中心或回收站',
-      ],
-    },
-    {
-      verb: '指对方向',
-      title: '这件事到底归谁管',
-      description: '万锦市的事务并非都由市政府负责。Hey Markham 会告诉您该找谁，附上对方的网页和一键拨打的电话。',
-      examples: [
-        '蓝色回收箱漏收？找 Miller Waste',
-        '物业评估？找 MPAC',
-        '区域道路和公交？找约克区和 YRT',
-      ],
-    },
-    {
-      verb: '帮您办成',
-      title: '从提问到办妥',
-      description: '不只是给您一个链接去读，而是把下一步准备好，等您去做。',
-      examples: [
-        '拍照报告路面坑洼',
-        '收垃圾和缴地税的提醒',
-        '路线导航，或直达申请页面',
-      ],
-    },
-  ],
 
 
   featuresEyebrow: '功能介绍',
@@ -410,9 +331,9 @@ const zh: HomeCopy = {
   appEyebrow: 'Hey Markham 应用',
   appTitle: '把万锦市装进口袋',
   spotlights: {
-    answer: {
-      title: '可以核对的答案',
-      alt: 'Hey Markham 回答“庭院垃圾什么时候收？”，附五个 markham.ca 官方来源和朗读按钮',
+    ask: {
+      title: '用语音或文字提问',
+      alt: 'Hey Markham 主屏幕显示“What would you like to know?”，下方有麦克风按钮和提问输入框',
     },
     report: {
       title: '拍照报告问题',
@@ -494,19 +415,9 @@ const zh: HomeCopy = {
   askResult: '一个问题，答案附上出处网页',
   payoffTitle: '不用搜，直接问。',
   payoffText: 'Hey Markham 替您读网页、给出答案，并附上出处网页。四次点击加一长段滚动，变成一个问题。',
-  tryLive: '在线体验',
+  tryLive: '试一试',
   seeHowItChecks: '看看它如何核实答案',
 
-  improveEyebrow: '持续改进',
-  improveTitle: '越来越好的答案',
-  improvementSteps: [
-    { title: '收集新问题' },
-    { title: '整理归类' },
-    { title: '研究官方来源' },
-    { title: '借助 AI 准备答案' },
-    { title: '审核与核实' },
-    { title: '加入知识库' },
-  ],
 
   roadmapEyebrow: '发展路线图',
   roadmapTitle: '人人都有的城市助手',
@@ -548,7 +459,7 @@ const zh: HomeCopy = {
   closingEyebrow: '为每一位居民',
   closingTitle: '更方便获取市政信息，更少时间在搜索上。',
   closingTagline: '问问 Hey Markham，更了解您的城市。',
-  closingAsk: '问 Hey Markham',
+  closingAsk: '试一试',
   closingContact: '联系我们',
 
   hiringEyebrow: '正在招聘',
@@ -575,40 +486,6 @@ const zh: HomeCopy = {
 // labels (HeyMarkham-mobile src/i18n): Mon Markham, Signaler un problème, Utiliser ma position, Écouter.
 // Menu names and search text on markham.ca stay in English, because that's what residents see there.
 const fr: HomeCopy = {
-  pillarsEyebrow: 'Pas un moteur de recherche. Un assistant.',
-  pillarsTitle: 'Dites ce que vous voulez faire. Hey Markham s’occupe du reste.',
-  pillars: [
-    {
-      verb: 'Il trouve',
-      title: 'La réponse, et d’où elle vient',
-      description: 'Les réponses proviennent de l’information officielle de la Ville de Markham, avec chaque page utilisée. Il connaît aussi votre coin de Markham.',
-      examples: [
-        'Votre jour de collecte, d’après votre adresse',
-        'Votre quartier, votre conseiller municipal et le maire',
-        'La bibliothèque, le parc, le centre communautaire ou le dépôt le plus proche',
-      ],
-    },
-    {
-      verb: 'Il vous oriente',
-      title: 'Qui s’en occupe vraiment',
-      description: 'Tout ne relève pas de la Ville à Markham. Hey Markham vous dit qui s’en charge, avec sa page et un numéro à composer d’un simple toucher.',
-      examples: [
-        'Bac bleu oublié? Miller Waste',
-        'Évaluation foncière? La SEFM (MPAC)',
-        'Routes et autobus régionaux? La Région de York et YRT',
-      ],
-    },
-    {
-      verb: 'Il vous aide à passer à l’action',
-      title: 'De la question à la solution',
-      description: 'Pas seulement un lien à lire. La prochaine étape, prête à franchir.',
-      examples: [
-        'Signaler un nid-de-poule avec une photo',
-        'Des rappels pour la collecte et l’impôt foncier',
-        'L’itinéraire, ou directement la page pour faire une demande',
-      ],
-    },
-  ],
 
 
   featuresEyebrow: 'Ce qu’il fait',
@@ -677,9 +554,9 @@ const fr: HomeCopy = {
   appEyebrow: 'L’application Hey Markham',
   appTitle: 'Votre Markham, dans votre poche',
   spotlights: {
-    answer: {
-      title: 'Des réponses vérifiables',
-      alt: 'Hey Markham répondant à « When is yard waste picked up? », avec cinq sources officielles de markham.ca et un bouton Écouter',
+    ask: {
+      title: 'Demandez à voix haute ou par écrit',
+      alt: 'Écran d’accueil de Hey Markham affichant « What would you like to know? », avec un bouton micro et une zone de saisie',
     },
     report: {
       title: 'Signaler un problème avec une photo',
@@ -763,19 +640,9 @@ const fr: HomeCopy = {
   payoffTitle: 'Ne cherchez pas. Demandez.',
   payoffText:
     'Hey Markham lit la page, vous donne la réponse et met en lien la page d’où elle vient. Quatre clics et un long défilement deviennent une seule question.',
-  tryLive: 'Essayer en ligne',
+  tryLive: 'Essayer',
   seeHowItChecks: 'Voir comment il vérifie ses réponses',
 
-  improveEyebrow: 'Toujours en amélioration',
-  improveTitle: 'Des réponses qui s’améliorent sans cesse',
-  improvementSteps: [
-    { title: 'Recueillir les nouvelles questions' },
-    { title: 'Organiser et regrouper' },
-    { title: 'Consulter les sources officielles' },
-    { title: 'Préparer les réponses avec l’IA' },
-    { title: 'Réviser et vérifier' },
-    { title: 'Ajouter à la base de connaissances' },
-  ],
 
   roadmapEyebrow: 'Feuille de route',
   roadmapTitle: 'Un assistant municipal pour chaque résident',
@@ -817,7 +684,7 @@ const fr: HomeCopy = {
   closingEyebrow: 'Pour chaque résident',
   closingTitle: 'Un meilleur accès à l’information municipale. Moins de temps à chercher.',
   closingTagline: 'Demandez à Hey Markham. Apprenez à connaître votre ville.',
-  closingAsk: 'Demander à Hey Markham',
+  closingAsk: 'Essayer',
   closingContact: 'Nous joindre',
 
   hiringEyebrow: 'Nous recrutons',
@@ -843,7 +710,6 @@ const fr: HomeCopy = {
 const copy: Record<Locale, HomeCopy> = { en, zh, fr };
 
 // Icons line up by position with the lists in `copy`
-const pillarIcons = [<Search key="s" className="w-5 h-5" />, <Signpost key="p" className="w-5 h-5" />, <ClipboardCheck key="c" className="w-5 h-5" />];
 const scenarioKeys = ['pickup', 'winter', 'transit', 'news'];
 // The app, cropped to the part each feature shows (no GO train screenshot yet); alts are in `scenarios`
 const scenarioShots: (string | null)[] = ['/screenshots/app-pickup.png', '/screenshots/app-winter.png', null, '/screenshots/app-news.png'];
@@ -896,7 +762,7 @@ export function HomePage({ locale }: { locale: Locale }) {
   );
 
   const spotlights: SpotlightFeature[] = [
-    { ...t.spotlights.answer, src: '/screenshots/app-answer.png' },
+    { ...t.spotlights.ask, src: '/screenshots/app-home.png' },
     { ...t.spotlights.report, src: '/screenshots/app-report.png' },
     { ...t.spotlights.events, src: '/screenshots/app-events.png' },
     { ...t.spotlights.inbox, src: '/screenshots/app-inbox.png' },
@@ -985,52 +851,6 @@ export function HomePage({ locale }: { locale: Locale }) {
           </div>
         </section>
 
-        {/* Positioning: the three jobs side by side in one ruled panel (rows aligned by subgrid), the verbs
-            set large so they carry the section, rather than three identical icon cards */}
-        <section className="py-16 md:py-24 px-6 bg-primary-50 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800">
-          <div className="max-w-7xl mx-auto">
-            <div data-reveal className="max-w-4xl mb-10 md:mb-14">
-              <p className="text-sm font-semibold uppercase tracking-wider text-primary-700 dark:text-primary-300 mb-4">
-                {t.pillarsEyebrow}
-              </p>
-              <h2 className="text-3xl md:text-5xl font-serif font-bold leading-tight text-slate-900 dark:text-white text-balance">
-                {t.pillarsTitle}
-              </h2>
-            </div>
-
-            <ol
-              data-reveal
-              className="grid lg:grid-cols-3 lg:grid-rows-[repeat(5,auto)] rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 divide-y lg:divide-y-0 lg:divide-x divide-slate-200 dark:divide-slate-800"
-            >
-              {t.pillars.map((pillar, i) => (
-                <li key={pillar.verb} className="flex flex-col lg:grid lg:[grid-template-rows:subgrid] lg:row-span-5 p-6 md:p-8">
-                  <div className="flex items-center gap-3 mb-6 text-primary-600 dark:text-primary-300">
-                    <span className="w-10 h-10 rounded-lg bg-primary-50 dark:bg-primary-900/50 flex items-center justify-center flex-shrink-0">
-                      {pillarIcons[i]}
-                    </span>
-                    <span className="h-px flex-1 bg-slate-200 dark:bg-slate-700" aria-hidden="true" />
-                    <span className="text-sm font-semibold tabular-nums" aria-hidden="true">
-                      {String(i + 1).padStart(2, '0')}
-                    </span>
-                  </div>
-                  <h3 className="text-2xl xl:text-[1.75rem] font-serif font-bold leading-snug text-slate-900 dark:text-white text-balance">
-                    {pillar.verb}
-                  </h3>
-                  <p className="mt-2 text-lg font-semibold text-primary-700 dark:text-primary-300 text-pretty">{pillar.title}</p>
-                  <p className="mt-3 mb-6 text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-prose text-pretty">{pillar.description}</p>
-                  <ul className="pt-5 border-t border-slate-200 dark:border-slate-800 space-y-2.5">
-                    {pillar.examples.map(example => (
-                      <li key={example} className="flex gap-2.5 text-sm text-slate-700 dark:text-slate-200">
-                        <CheckCircle2 className="w-4 h-4 mt-0.5 flex-shrink-0 text-primary-600 dark:text-primary-400" aria-hidden="true" />
-                        {example}
-                      </li>
-                    ))}
-                  </ul>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
 
 
         {/* Trust bar: four facts on one ruled line, no repeated icon */}
@@ -1316,35 +1136,9 @@ export function HomePage({ locale }: { locale: Locale }) {
           </div>
         </section>
 
-        {/* How the answer collection grows: a numbered sequence on a rule, not six cards */}
-        <section className="py-16 md:py-24 px-6 bg-white dark:bg-slate-950">
-          <div className="max-w-7xl mx-auto">
-            <div data-reveal className="max-w-2xl mb-12">
-              <p className="text-sm font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-400 mb-3">
-                {t.improveEyebrow}
-              </p>
-              <h2 className="text-3xl md:text-4xl font-serif font-bold text-slate-900 dark:text-white text-balance">
-                {t.improveTitle}
-              </h2>
-            </div>
-
-            <ol data-reveal className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-x-8 gap-y-8">
-              {t.improvementSteps.map((step, i) => (
-                <li key={step.title} className="pt-4 border-t-2 border-slate-900 dark:border-slate-200">
-                  <p className="text-3xl font-bold tabular-nums leading-none text-primary-600 dark:text-primary-400 mb-3" aria-hidden="true">
-                    {String(i + 1).padStart(2, '0')}
-                  </p>
-                  <h3 className="font-semibold text-slate-900 dark:text-white text-balance">
-                    {step.title}
-                  </h3>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
 
         {/* Roadmap: a journey from Now to Later; a rail across the top on desktop, down the left on phones */}
-        <section className="py-16 md:py-20 px-6 bg-slate-100 dark:bg-slate-900">
+        <section className="py-16 md:py-20 px-6 bg-slate-100 dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800">
           <div className="max-w-7xl mx-auto">
             <div className="text-center max-w-3xl mx-auto mb-12 md:mb-16">
               <p data-reveal className="text-sm font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-400 mb-3">

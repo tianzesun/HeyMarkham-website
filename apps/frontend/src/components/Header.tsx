@@ -22,10 +22,10 @@ const copy: Record<Locale, {
 }> = {
   en: {
     nav: [
-      { name: 'What It Does', href: '#features' },
-      { name: 'The App', href: '#app' },
-      { name: 'Why Trust It', href: '#trust' },
-      { name: 'For Municipalities', href: '#contact' },
+      { name: 'What it does', href: '#features' },
+      { name: 'The app', href: '#app' },
+      { name: 'Why trust it', href: '#trust' },
+      { name: 'For municipalities', href: '#contact' },
     ],
     careers: 'Careers',
     about: 'About',

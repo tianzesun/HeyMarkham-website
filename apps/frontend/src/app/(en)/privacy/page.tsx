@@ -46,7 +46,7 @@ export default function PrivacyPage() {
 
           <h3 className="font-semibold text-slate-900 dark:text-white mb-2">The live assistant and the app</h3>
           <p className="mb-4">
-            &ldquo;Try it live&rdquo; opens the Hey Markham assistant in a new tab, and the store buttons open
+            &ldquo;Try it&rdquo; opens the Hey Markham assistant in a new tab, and the store buttons open
             the app listings. This website doesn&rsquo;t ask for your microphone and doesn&rsquo;t receive
             the questions you ask there: they go to the Hey Markham service to be answered, as described
             in the <Link href="/app/privacy" className="text-primary-600 dark:text-primary-400 underline">app privacy policy</Link>.
