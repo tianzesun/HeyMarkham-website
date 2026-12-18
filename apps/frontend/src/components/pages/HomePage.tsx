@@ -1,7 +1,7 @@
 import {
   Mic, MessageSquare, ShieldCheck, Mail, Phone, CheckCircle2, Check, AlertCircle, Users, Link2, Zap,
   Navigation, Languages, LayoutGrid, ArrowRight, ArrowUpRight, Signpost, MapPin,
-  Lock, ListChecks
+  Lock, ListChecks, Search, CornerDownRight
 } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -13,6 +13,7 @@ import { APP_STORE_URL, GOOGLE_PLAY_URL, LIVE_URL } from '../../lib/links';
 import { latestRelease } from '../../lib/releases';
 import { localeHome, type Locale } from '../../lib/i18n';
 import { NewTabHint } from '../NewTabHint';
+import { InfoTip } from '../InfoTip';
 
 // /, /zh and /fr. One structure, every language: every string lives in `en` / `zh` below, and icons,
 // links and layout stay in the JSX. List items line up by position with the icon lists in the
@@ -175,12 +176,14 @@ const en = {
   menusTitle: 'Click through the menus',
   menusNote: 'Fence rules sit under “About the City”, and the link is about 100 links down the By-Laws page, after a long list of by-law PDFs.',
   menusResult: '4 clicks, then a long scroll',
+  menusInfo: 'More about the menu path',
   searchTitle: 'Search the site',
   searchYouSearch: 'You search for',
   searchReturns: 'markham.ca returns',
   searchNoResults: 'No results found.',
   searchNote: 'Search one word instead and you get everything it can mean: “park” alone returns 1,976 results, from Parks to Parking.',
   searchResult: 'Nothing for the question you actually asked',
+  searchInfo: 'More about the search results',
   askTitle: 'Ask Hey Markham',
   fenceAnswer:
     'Front-yard fences can be up to 1.2 m (4 ft) high, and fences along rear and interior side property lines up to 1.8 m (6 ft). On corner lots, the side facing the street is limited to 1.2 m. Pools deeper than 0.6 m need a 1.2 m fence and a pool enclosure permit before filling.',
@@ -394,16 +397,19 @@ const zh: HomeCopy = {
   hardTitle: '为什么不直接搜索 markham.ca？',
   hardSubtitle: '答案都在 markham.ca 上，难的是找到它们：冗长的菜单、各自独立的系统，还有只匹配字词、不理解意思的搜索框。',
   realQuestionLabel: '一个真实的问题',
-  realQuestion: '“我家后院的围栏最高可以建多高？”',
+  // | marks where the line may break, so each phrase stays whole
+  realQuestion: '“我家后院的围栏|最高可以建多高？”',
   menusTitle: '逐层点击菜单',
   menusNote: '围栏规定放在“About the City”下面，而且链接位于 By-Laws 页面往下约 100 个链接处，排在一长串附例 PDF 之后。',
   menusResult: '点击 4 次，再往下滚动很久',
+  menusInfo: '菜单路径详情',
   searchTitle: '搜索网站',
   searchYouSearch: '您在搜索框输入',
   searchReturns: 'markham.ca 返回',
   searchNoResults: 'No results found.（未找到结果）',
   searchNote: '改搜一个词，就会得到它所有可能的意思：单搜“park”就返回 1,976 条结果，从公园（Parks）到停车（Parking）都有。',
   searchResult: '您真正想问的问题，一条结果也没有',
+  searchInfo: '搜索结果详情',
   askTitle: '问 Hey Markham',
   fenceAnswer:
     '前院围栏最高 1.2 米（4 英尺），后院及内侧边界的围栏最高 1.8 米（6 英尺）。转角地块临街一侧限高 1.2 米。深度超过 0.6 米的泳池需要 1.2 米高的围栏，并须在注水前取得泳池围栏许可证。',
@@ -618,12 +624,14 @@ const fr: HomeCopy = {
   menusTitle: 'Cliquer dans les menus',
   menusNote: 'Les règles sur les clôtures se trouvent sous « About the City », et le lien est à une centaine de liens plus bas sur la page By-Laws, après une longue liste de règlements en PDF.',
   menusResult: '4 clics, puis un long défilement',
+  menusInfo: 'En savoir plus sur le chemin dans les menus',
   searchTitle: 'Chercher sur le site',
   searchYouSearch: 'Vous cherchez',
   searchReturns: 'markham.ca répond',
   searchNoResults: 'No results found. (Aucun résultat)',
   searchNote: 'Cherchez un seul mot et vous obtenez tout ce qu’il peut vouloir dire : « park » seul donne 1 976 résultats, des parcs (Parks) au stationnement (Parking).',
   searchResult: 'Rien pour la question que vous avez vraiment posée',
+  searchInfo: 'En savoir plus sur les résultats de recherche',
   askTitle: 'Demander à Hey Markham',
   fenceAnswer:
     'Les clôtures de cour avant peuvent mesurer jusqu’à 1,2 m (4 pi), et celles le long des limites arrière et latérales intérieures, jusqu’à 1,8 m (6 pi). Sur un terrain d’angle, le côté donnant sur la rue est limité à 1,2 m. Une piscine de plus de 0,6 m de profondeur exige une clôture de 1,2 m et un permis d’enceinte de piscine avant le remplissage.',
@@ -740,7 +748,7 @@ const PET_LICENCE_URL = 'https://www.markham.ca/permits-licences-taxes/animal-se
 const CLICK_PATH = ['Home', 'About the City of Markham', 'City Hall', 'By-Laws', 'Fences & Swimming Pools'];
 const SEARCHED_FOR = '“How tall can my backyard fence be?”';
 
-// Server-rendered; only ContactForm and RevealOnScroll hydrate in the browser
+// Server-rendered; only ContactForm, RevealOnScroll and InfoTip hydrate in the browser
 export function HomePage({ locale }: { locale: Locale }) {
   const t = copy[locale];
   const home = localeHome(locale);
@@ -985,123 +993,132 @@ export function HomePage({ locale }: { locale: Locale }) {
           </div>
         </section>
 
-        {/* Why not just search markham.ca? One real question, then the three ways residents try to answer it */}
-        <section className="py-16 px-6 bg-slate-50 dark:bg-slate-900">
+        {/* Why not just search markham.ca? The real question is set large beside the title, then the
+            three ways residents try to answer it run side by side in one ruled ledger, their outcomes
+            lined up on one rule at the foot so the three can be read across */}
+        <section className="py-16 md:py-24 px-6 bg-slate-50 dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800">
           <div className="max-w-7xl mx-auto">
-            <div className="text-center max-w-3xl mx-auto mb-12">
-              <p data-reveal className="text-sm font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-400 mb-3">
-                {t.hardEyebrow}
-              </p>
-              <h2 data-reveal className="text-2xl md:text-3xl font-serif font-bold text-slate-900 dark:text-white mb-4 text-balance">
-                {t.hardTitle}
-              </h2>
-              <p data-reveal className="text-lg text-slate-600 dark:text-slate-400 text-pretty" style={{ transitionDelay: '0.1s' }}>
-                {t.hardSubtitle}
-              </p>
+            <div data-reveal className="grid lg:grid-cols-12 gap-x-12 gap-y-10 lg:items-end mb-10 md:mb-14">
+              <div className="lg:col-span-5">
+                <p className="text-sm font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-400 mb-3">
+                  {t.hardEyebrow}
+                </p>
+                {/* Chinese breaks only at the space, so 搜索 never splits from itself */}
+                <h2 className={`text-2xl md:text-3xl font-serif font-bold text-slate-900 dark:text-white mb-4 text-balance ${locale === 'zh' ? 'break-keep' : ''}`}>
+                  {t.hardTitle}
+                </h2>
+                <p className="text-lg text-slate-600 dark:text-slate-400 text-pretty max-w-[65ch]">
+                  {t.hardSubtitle}
+                </p>
+              </div>
+
+              {/* The one question every path below starts from: the section's typographic moment */}
+              <div className="lg:col-span-7 lg:border-l lg:border-slate-300 lg:dark:border-slate-700 lg:pl-12">
+                <p className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-3">
+                  {t.realQuestionLabel}
+                </p>
+                {/* Chinese keeps normal tracking and a looser line, as in the hero */}
+                <p className={`text-3xl sm:text-4xl xl:text-5xl font-bold text-slate-900 dark:text-white text-balance ${locale === 'zh' ? 'leading-[1.25]' : 'leading-[1.12] tracking-tight'}`}>
+                  {t.realQuestion.includes('|')
+                    ? t.realQuestion.split('|').map((phrase) => <span key={phrase} className="inline-block">{phrase}</span>)
+                    : t.realQuestion}
+                </p>
+              </div>
             </div>
 
-            {/* The one question every path below starts from */}
-            <div data-reveal className="max-w-3xl mx-auto mb-8 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-6 py-6 md:px-8 text-center shadow-sm">
-              <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
-                {t.realQuestionLabel}
-              </p>
-              <p className="text-xl md:text-2xl font-medium text-slate-900 dark:text-white text-balance">
-                {t.realQuestion}
-              </p>
-            </div>
-
-            {/* Three ways to answer it, in the order most residents try them */}
-            <ol className="grid lg:grid-cols-3 gap-6">
-              {/* Path 1: the menus on markham.ca */}
-              <li data-reveal className="flex flex-col rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-6">
-                <div className="flex items-center gap-3 mb-4">
-                  <span className="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 text-sm font-semibold flex items-center justify-center flex-shrink-0">
-                    1
-                  </span>
-                  <h3 className="font-semibold text-slate-900 dark:text-white">{t.menusTitle}</h3>
+            {/* Three ways to answer it, in the order most residents try them. From lg the columns share
+                three subgrid rows (heading, what you see, outcome), so the outcomes sit on one rule.
+                No overflow-hidden here: it would clip the ⓘ bubbles, so the tinted column rounds itself */}
+            <ol
+              data-reveal
+              className="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 divide-y lg:divide-y-0 lg:divide-x divide-slate-200 dark:divide-slate-700 lg:grid lg:grid-cols-3 lg:grid-rows-[auto_1fr_auto]"
+            >
+              {/* Path 1: the menus on markham.ca, each click a level deeper */}
+              <li className="flex flex-col lg:row-span-3 lg:grid lg:grid-rows-subgrid">
+                <div className="flex items-baseline gap-3 px-6 pt-6 md:px-8 md:pt-8">
+                  <span className="text-sm font-semibold tabular-nums text-slate-500 dark:text-slate-400" aria-hidden="true">01</span>
+                  <h3 className="text-lg font-serif font-bold text-slate-900 dark:text-white text-balance">{t.menusTitle}</h3>
                 </div>
 
-                <ul className="space-y-1.5 text-sm mb-4" lang="en-CA">
+                <ol className="px-6 py-6 md:px-8 space-y-2 text-sm" lang="en-CA">
                   {CLICK_PATH.map((step, i) => (
-                    <li key={step} className="flex gap-2">
-                      <span className="w-4 flex-shrink-0 text-slate-400 dark:text-slate-500" aria-hidden="true">{i > 0 ? '→' : ''}</span>
-                      <span className={i === CLICK_PATH.length - 1 ? 'font-medium text-slate-900 dark:text-white' : 'text-slate-600 dark:text-slate-300'}>
+                    <li key={step} className="flex items-start gap-1.5" style={{ paddingLeft: `${i * 0.875}rem` }}>
+                      {i > 0 && <CornerDownRight className="w-4 h-4 mt-0.5 flex-shrink-0 text-slate-400 dark:text-slate-500" aria-hidden="true" />}
+                      <span className={i === CLICK_PATH.length - 1 ? 'font-semibold text-slate-900 dark:text-white' : 'text-slate-600 dark:text-slate-300'}>
                         {step}
                       </span>
                     </li>
                   ))}
-                </ul>
+                </ol>
 
-                <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                  {t.menusNote}
-                </p>
-
-                <p className="mt-auto pt-4 text-xs font-semibold text-red-600 dark:text-red-400">
-                  {t.menusResult}
+                <p className="mt-auto lg:mt-0 border-t border-slate-200 dark:border-slate-700 px-6 py-4 md:px-8 text-base font-semibold tabular-nums text-slate-900 dark:text-white text-pretty">
+                  {t.menusResult}{' '}
+                  <InfoTip label={t.menusInfo} text={t.menusNote} />
                 </p>
               </li>
 
-              {/* Path 2: the site's search box */}
-              <li data-reveal className="flex flex-col rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-6" style={{ transitionDelay: '0.1s' }}>
-                <div className="flex items-center gap-3 mb-4">
-                  <span className="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 text-sm font-semibold flex items-center justify-center flex-shrink-0">
-                    2
-                  </span>
-                  <h3 className="font-semibold text-slate-900 dark:text-white">{t.searchTitle}</h3>
+              {/* Path 2: the site's search box, and the empty page it returns */}
+              <li className="flex flex-col lg:row-span-3 lg:grid lg:grid-rows-subgrid">
+                <div className="flex items-baseline gap-3 px-6 pt-6 md:px-8 md:pt-8">
+                  <span className="text-sm font-semibold tabular-nums text-slate-500 dark:text-slate-400" aria-hidden="true">02</span>
+                  <h3 className="text-lg font-serif font-bold text-slate-900 dark:text-white text-balance">{t.searchTitle}</h3>
                 </div>
 
-                <div className="space-y-3 mb-4 text-sm">
-                  <div className="rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-700 px-3 py-2.5">
-                    <p className="text-xs text-slate-600 dark:text-slate-400 mb-1">{t.searchYouSearch}</p>
-                    <p className="text-slate-900 dark:text-white" lang="en-CA">{SEARCHED_FOR}</p>
+                <dl className="px-6 py-6 md:px-8 space-y-4 text-sm">
+                  <div>
+                    <dt className="text-xs text-slate-600 dark:text-slate-400 mb-1.5">{t.searchYouSearch}</dt>
+                    <dd className="flex items-center gap-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 px-3 py-2.5 text-slate-900 dark:text-white" lang="en-CA">
+                      <Search className="w-4 h-4 flex-shrink-0 text-slate-500 dark:text-slate-400" aria-hidden="true" />
+                      {SEARCHED_FOR}
+                    </dd>
                   </div>
-                  <div className="rounded-lg bg-red-50 dark:bg-red-900/20 border border-red-100 dark:border-red-900/40 px-3 py-2.5">
-                    <p className="text-xs text-slate-600 dark:text-slate-400 mb-1">{t.searchReturns}</p>
-                    <p className="text-red-700 dark:text-red-300 font-medium">{t.searchNoResults}</p>
+                  <div>
+                    <dt className="text-xs text-slate-600 dark:text-slate-400 mb-1.5">{t.searchReturns}</dt>
+                    <dd className="rounded-lg border border-dashed border-slate-300 dark:border-slate-600 px-3 py-6 text-center font-medium text-slate-700 dark:text-slate-300">
+                      {t.searchNoResults}
+                    </dd>
                   </div>
-                </div>
+                </dl>
 
-                <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                  {t.searchNote}
-                </p>
-
-                <p className="mt-auto pt-4 text-xs font-semibold text-red-600 dark:text-red-400">
-                  {t.searchResult}
+                <p className="mt-auto lg:mt-0 border-t border-slate-200 dark:border-slate-700 px-6 py-4 md:px-8 text-base font-semibold text-slate-900 dark:text-white text-pretty">
+                  {t.searchResult}{' '}
+                  <InfoTip label={t.searchInfo} text={t.searchNote} />
                 </p>
               </li>
 
-              {/* Path 3: the answer, with the page it came from */}
-              <li data-reveal className="flex flex-col rounded-2xl border-2 border-primary-600 dark:border-primary-500 bg-white dark:bg-slate-800 p-6 shadow-xl" style={{ transitionDelay: '0.2s' }}>
-                <div className="flex items-center gap-3 mb-4">
-                  <span className="w-8 h-8 rounded-full bg-primary-600 text-white text-sm font-semibold flex items-center justify-center flex-shrink-0">
-                    3
-                  </span>
-                  <h3 className="font-semibold text-slate-900 dark:text-white">{t.askTitle}</h3>
+              {/* Path 3: the answer, with the page it came from; the one tinted column */}
+              <li className="flex flex-col lg:row-span-3 lg:grid lg:grid-rows-subgrid bg-primary-50 dark:bg-slate-800 rounded-b-[15px] lg:rounded-bl-none lg:rounded-r-[15px]">
+                <div className="flex items-baseline gap-3 px-6 pt-6 md:px-8 md:pt-8">
+                  <span className="text-sm font-semibold tabular-nums text-primary-700 dark:text-primary-300" aria-hidden="true">03</span>
+                  <h3 className="text-lg font-serif font-bold text-slate-900 dark:text-white text-balance">{t.askTitle}</h3>
                 </div>
 
-                <div className="rounded-lg bg-primary-50 dark:bg-primary-900/30 border border-primary-100 dark:border-primary-800 px-3 py-2.5 text-sm text-slate-800 dark:text-slate-100 leading-relaxed">
-                  {t.fenceAnswer}
+                <div className="px-6 py-6 md:px-8">
+                  <p className="rounded-2xl rounded-tl-sm border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-4 py-3 text-sm text-slate-800 dark:text-slate-100 leading-relaxed text-pretty">
+                    {t.fenceAnswer}
+                  </p>
+                  <p className="mt-3 text-xs text-slate-600 dark:text-slate-400">
+                    {answerSource(FENCE_URL)}
+                  </p>
                 </div>
 
-                <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">
-                  {answerSource(FENCE_URL)}
-                </p>
-
-                <p className="mt-auto pt-4 text-xs font-semibold text-green-700 dark:text-green-400">
+                <p className="mt-auto lg:mt-0 border-t border-primary-200 dark:border-slate-700 px-6 py-4 md:px-8 text-base font-semibold text-primary-800 dark:text-primary-100 text-pretty">
                   {t.askResult}
                 </p>
               </li>
             </ol>
 
-            {/* The payoff: the section's own question, answered */}
-            <div data-reveal className="mt-10 rounded-2xl bg-primary-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-6 py-8 md:px-10 text-center">
-              <h3 className="text-xl md:text-2xl font-serif font-bold text-slate-900 dark:text-white mb-2 text-balance">
-                {t.payoffTitle}
-              </h3>
-              <p className="text-slate-600 dark:text-slate-300 max-w-2xl mx-auto text-sm md:text-base leading-relaxed">
-                {t.payoffText}
-              </p>
-              <div className="mt-6 flex flex-wrap justify-center gap-3">
+            {/* The payoff: the section's own question, answered, left-set with its two actions */}
+            <div className="mt-12 md:mt-16 grid lg:grid-cols-12 gap-x-12 gap-y-6 lg:items-end">
+              <div className="lg:col-span-7">
+                <h3 className="text-2xl md:text-3xl font-serif font-bold text-slate-900 dark:text-white mb-3 text-balance">
+                  {t.payoffTitle}
+                </h3>
+                <p className="text-slate-600 dark:text-slate-300 max-w-[65ch] leading-relaxed text-pretty">
+                  {t.payoffText}
+                </p>
+              </div>
+              <div className="lg:col-span-5 flex flex-wrap gap-3 lg:justify-end">
                 <a
                   href={LIVE_URL}
                   target="_blank" rel="noopener noreferrer"
