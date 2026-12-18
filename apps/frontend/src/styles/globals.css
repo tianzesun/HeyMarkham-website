@@ -103,6 +103,26 @@ a, button {
   transform: translateY(-0.375rem);
 }
 
+/* The answer page's one authored moment: following a citation, its source lights up in Counter
+   Slate Mist and settles back with an exponential ease-out, so the eye lands on the right row. */
+@keyframes source-found {
+  from { background-color: theme('colors.primary.100'); }
+  to { background-color: transparent; }
+}
+
+@keyframes source-found-dark {
+  from { background-color: theme('colors.slate.900'); }
+  to { background-color: transparent; }
+}
+
+.answer-source:target {
+  animation: source-found 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
+}
+
+.dark .answer-source:target {
+  animation-name: source-found-dark;
+}
+
 @keyframes fade-in {
   from { opacity: 0; }
   to { opacity: 1; }
@@ -124,6 +144,17 @@ a, button {
   .animate-rise,
   .hero-write-on {
     animation: none;
+  }
+
+  /* The found source keeps a steady tint instead of fading */
+  .answer-source:target,
+  .dark .answer-source:target {
+    animation: none;
+    background-color: theme('colors.primary.50');
+  }
+
+  .dark .answer-source:target {
+    background-color: theme('colors.slate.900');
   }
 
   /* Scroll reveal fades without sliding */
