@@ -177,10 +177,10 @@ A single muted blue-grey on white and cool slate, with green, red and amber used
 
 ### Primary
 - **Counter Slate** (`counter-slate`): the one action colour. Filled buttons, links, section eyebrows, icons inside icon tiles, the hero headline's second line. In dark mode, links and eyebrows step up to **Counter Slate Soft** (`counter-slate-soft`) or the haze shade so they stay readable on slate-950.
-- **Counter Slate Deep** (`counter-slate-deep`): hover and pressed state for filled buttons; the resident's chat bubble; eyebrows on the tinted contact band.
-- **Counter Slate Mist** (`counter-slate-mist`): the light tint behind feature bands, the contact section, icon tiles, badges and the hero gradient.
+- **Counter Slate Deep** (`counter-slate-deep`): hover and pressed state for filled buttons; the resident's chat bubble.
+- **Counter Slate Mist** (`counter-slate-mist`): the light tint behind feature bands, icon tiles, badges and the hero gradient.
 - **Counter Slate Haze** (`counter-slate-haze`) and **Ring** (`counter-slate-ring`): text selection, borders on tinted pills, and the 4px focus ring on buttons.
-- **Counter Slate Ink / Night** (`counter-slate-ink`, `counter-slate-night`): the deep blue surfaces in dark mode only (the contact band, the hero badge), marked with `.surface-blue` so focus outlines switch to the haze shade there.
+- **Counter Slate Ink / Night** (`counter-slate-ink`, `counter-slate-night`): the deep blue surfaces in dark mode only (the hero badge), marked with `.surface-blue` so focus outlines switch to the haze shade there.
 
 ### Neutral
 - **Paper** (`paper`) and **Paper Tint** (`paper-tint`): page background and the alternate band and tinted card fill.
