@@ -74,6 +74,17 @@ const en = {
         'You choose which notifications you get',
       ],
     },
+    {
+      title: 'Library programs',
+      ask: '“What’s on at the library this week?”',
+      shotAlt: 'Library programs in the app for Friday, December 18: EarlyON drop-in at Markham Village Branch, Joy in Art at Angus Glen Branch and Baby & Books at Thornhill Village Branch',
+      does: [
+        'The next two weeks of programs at every Markham Public Library branch, in one list',
+        'Filter by age group, from babies and preschool to teens',
+        'Each branch’s hours today, whether it’s open now, and coming holiday closures',
+        'Open any program on the library’s site',
+      ],
+    },
   ],
   moreLifeTitle: 'And the rest of life in Markham',
   moreLife: [
@@ -291,6 +302,17 @@ const zh: HomeCopy = {
         '您可以选择接收哪些通知',
       ],
     },
+    {
+      title: '图书馆活动',
+      ask: '“这周图书馆有什么活动？”',
+      shotAlt: '应用中 12 月 18 日（周五）的图书馆活动：Markham Village 分馆的 EarlyON drop-in、Angus Glen 分馆的 Joy in Art、Thornhill Village 分馆的 Baby & Books',
+      does: [
+        '万锦公共图书馆所有分馆未来两周的活动，集中在一个列表里',
+        '按年龄段筛选，从婴幼儿到青少年',
+        '各分馆今天的开放时间、现在是否开门，以及即将到来的节假日闭馆',
+        '点开任一活动，前往图书馆网站查看',
+      ],
+    },
   ],
   moreLifeTitle: '以及万锦市生活的方方面面',
   moreLife: [
@@ -498,6 +520,17 @@ const fr: HomeCopy = {
         'Vous choisissez les notifications que vous recevez',
       ],
     },
+    {
+      title: 'Activités des bibliothèques',
+      ask: '« Qu’est-ce qu’il y a à la bibliothèque cette semaine? »',
+      shotAlt: 'Activités des bibliothèques dans l’application pour le vendredi 18 décembre : EarlyON drop-in à la succursale Markham Village, Joy in Art à Angus Glen et Baby & Books à Thornhill Village',
+      does: [
+        'Les activités des deux prochaines semaines dans toutes les succursales de la Bibliothèque publique de Markham, en une seule liste',
+        'Un filtre par groupe d’âge, des tout-petits aux ados',
+        'Les heures de chaque succursale aujourd’hui, si elle est ouverte en ce moment et les fermetures des Fêtes à venir',
+        'Ouvrez une activité sur le site de la bibliothèque',
+      ],
+    },
   ],
   moreLifeTitle: 'Et le reste de la vie à Markham',
   moreLife: [
@@ -657,10 +690,10 @@ const fr: HomeCopy = {
 const copy: Record<Locale, HomeCopy> = { en, zh, fr };
 
 // Icons line up by position with the lists in `copy`
-const scenarioKeys = ['pickup', 'winter', 'transit', 'news'];
-// The app, cropped to the part each feature shows (no GO train screenshot yet); alts are in `scenarios`
-const scenarioShots: (string | null)[] = ['/screenshots/app-pickup.png', '/screenshots/app-winter.png', '/screenshots/app-transit.png', '/screenshots/app-news.png'];
-const scenarioShotSize = [[1008, 220], [1040, 800], [1000, 512], [1040, 528]] as const;
+const scenarioKeys = ['pickup', 'winter', 'transit', 'news', 'library'];
+// The app, cropped to the part each feature shows; alts are in `scenarios`
+const scenarioShots: (string | null)[] = ['/screenshots/app-pickup.png', '/screenshots/app-winter.png', '/screenshots/app-transit.png', '/screenshots/app-news.png', '/screenshots/app-library.png'];
+const scenarioShotSize = [[1008, 220], [1040, 800], [1000, 512], [1040, 528], [1040, 836]] as const;
 const appExtraIcons = [MessageSquare, MapPin, Mic, Languages, Navigation, Lock, LayoutGrid, Users];
 const trustPointIcons = [Link2, AlertCircle, ListChecks];
 // Roadmap stages by position: the track segment leading out of each stage, its marker, and a type
