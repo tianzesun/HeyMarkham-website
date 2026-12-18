@@ -7,6 +7,7 @@ import { WINTER_RULES, WINTER_TEXT, winterAnswers, winterAppLink, winterPath } f
 
 import { AppButton, PageFoot } from './PageParts'
 import { NewTabHint } from '../NewTabHint'
+import { Phrases } from '../Phrases'
 
 // The winter guide (lib/winter.ts), shared by /winter and /zh/winter.
 
@@ -32,11 +33,13 @@ export async function WinterPage({ lang }: { lang: AnswerLang }) {
   return (
     <div className="bg-white dark:bg-slate-950" lang={htmlLang(lang)}>
       <article className="max-w-3xl mx-auto px-6 py-16 md:py-20 text-slate-700 dark:text-slate-300 leading-relaxed">
-        <h1 className="text-3xl md:text-4xl font-serif font-bold text-slate-900 dark:text-white mb-6">{t.title}</h1>
+        <h1 className="text-3xl md:text-4xl leading-tight font-serif font-bold text-slate-900 dark:text-white mb-6">
+          <Phrases text={t.title} lang={lang} />
+        </h1>
         <AppButton href={winterAppLink(lang)} label={t.cta} />
 
         <section className="mt-10">
-          <h2 className="text-2xl font-semibold text-slate-900 dark:text-white mb-4">{t.rulesTitle}</h2>
+          <h2 className="text-2xl font-serif font-bold text-slate-900 dark:text-white mb-4">{t.rulesTitle}</h2>
           <ul className="space-y-4">
             {WINTER_RULES.map((rule) => (
               <li
@@ -45,7 +48,7 @@ export async function WinterPage({ lang }: { lang: AnswerLang }) {
                 className="rounded-2xl border border-slate-200 dark:border-slate-800 p-5"
               >
                 <h3 className="font-semibold text-lg text-slate-900 dark:text-white mb-1">{rule.title[lang]}</h3>
-                <p className="text-slate-800 dark:text-slate-200">
+                <p className="max-w-[68ch] text-slate-800 dark:text-slate-200">
                   {rule.detail[lang]}{' '}
                   <a
                     href={rule.source.url}
@@ -65,7 +68,7 @@ export async function WinterPage({ lang }: { lang: AnswerLang }) {
 
         {questions.length > 0 && (
           <section className="mt-10">
-            <h2 className="text-2xl font-semibold text-slate-900 dark:text-white mb-3">{t.questionsTitle}</h2>
+            <h2 className="text-2xl font-serif font-bold text-slate-900 dark:text-white mb-3">{t.questionsTitle}</h2>
             <ul className="divide-y divide-slate-200 dark:divide-slate-800 border-y border-slate-200 dark:border-slate-800">
               {questions.map((a) => (
                 <li key={a.key}>

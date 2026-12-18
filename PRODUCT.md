@@ -74,4 +74,4 @@ The website explains what Hey Markham does, links to the live assistant, drives 
 
 ## Accessibility & Inclusion
 
-Multilingual residents, including Chinese-speaking seniors, are a core audience. The site has a skip link, light and dark themes, and scroll-reveal styles that only apply when scripts run. The target is WCAG 2.1 AA, which also covers Ontario's AODA requirement (WCAG 2.0 AA). Residents who use voice or Listen in the app are part of who this serves.
+Multilingual residents, including Chinese-speaking seniors, are a core audience. The site has a skip link, light and dark themes, and content that is in place on first paint, with no scroll reveals; the one authored motion per page rests in its final state if scripts fail and is off under reduced motion. The target is WCAG 2.1 AA, which also covers Ontario's AODA requirement (WCAG 2.0 AA). Residents who use voice or Listen in the app are part of who this serves.

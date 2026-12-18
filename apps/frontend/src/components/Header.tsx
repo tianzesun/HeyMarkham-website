@@ -109,7 +109,7 @@ export const Header: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center gap-3 h-16">
           {/* Logo */}
-          <Link href={home} className="animate-fade-up flex items-center gap-3 rounded-lg">
+          <Link href={home} className="flex items-center gap-3 rounded-lg">
             <Image src="/logo.png" alt="" width={36} height={36} priority className="w-9 h-9 rounded-lg" />
             <span className="text-lg font-bold text-slate-900 dark:text-white whitespace-nowrap">
               Hey Markham
@@ -118,13 +118,12 @@ export const Header: React.FC = () => {
 
           {/* Desktop navigation: from lg up (xl for French, see `desktop`) */}
           <nav aria-label={t.navLabel} className={`${desktop.show} items-center gap-3 xl:gap-6`}>
-            {navigation.map((item, index) => (
+            {navigation.map((item) => (
               <Link
                 key={item.name}
                 href={item.href}
                 aria-current={item.current ? 'page' : undefined}
-                className="animate-fade-up whitespace-nowrap text-sm font-medium text-slate-700 hover:text-primary-600 dark:text-white dark:hover:text-primary-200 transition-colors"
-                style={{ animationDelay: `${index * 0.08}s` }}
+                className="whitespace-nowrap text-sm font-medium text-slate-700 hover:text-primary-600 dark:text-white dark:hover:text-primary-200 transition-colors"
               >
                 {item.name}
               </Link>
@@ -132,7 +131,7 @@ export const Header: React.FC = () => {
           </nav>
 
           {/* CTA Button */}
-          <div className={`animate-fade-up ${desktop.show} items-center gap-2 xl:gap-3 [animation-delay:300ms]`}>
+          <div className={`${desktop.show} items-center gap-2 xl:gap-3`}>
             <ThemeToggle locale={locale} />
             {/* Short language name ("EN") until xl, so the menu fits at 1024px */}
             <div className="xl:hidden"><LanguageSwitcher pathname={pathname} locale={locale} compact /></div>

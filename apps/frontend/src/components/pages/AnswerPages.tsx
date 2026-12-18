@@ -25,6 +25,7 @@ import { isWinterSeason } from '@/lib/winter'
 
 import { AppButton, PageFoot, WinterGuideLink } from './PageParts'
 import { NewTabHint } from '../NewTabHint'
+import { Phrases } from '../Phrases'
 
 // The public answer pages (lib/answers.ts), shared by /answers and /zh/answers.
 
@@ -64,7 +65,9 @@ export async function AnswersIndexPage({ lang }: { lang: AnswerLang }) {
   return (
     <div className="bg-white dark:bg-slate-950" lang={htmlLang(lang)}>
       <article className="max-w-3xl mx-auto px-6 py-16 md:py-20 text-slate-700 dark:text-slate-300 leading-relaxed">
-        <h1 className="text-3xl md:text-4xl font-serif font-bold text-slate-900 dark:text-white mb-8">{t.indexTitle}</h1>
+        <h1 className="text-3xl md:text-4xl leading-tight font-serif font-bold text-slate-900 dark:text-white mb-8">
+          <Phrases text={t.indexTitle} lang={lang} />
+        </h1>
         {isWinterSeason() && <WinterGuideLink lang={lang} />}
         {answers.length === 0 ? (
           <div className="mb-8 space-y-4">
@@ -132,16 +135,18 @@ export async function AnswerPage({ lang, slug }: { lang: AnswerLang; slug: strin
             {t.eyebrow}
           </Link>
         </p>
-        <h1 className="text-3xl md:text-4xl font-serif font-bold text-slate-900 dark:text-white mb-6">{text.question}</h1>
+        <h1 className="text-3xl md:text-4xl leading-tight font-serif font-bold text-slate-900 dark:text-white mb-6">
+          <Phrases text={text.question} lang={lang} />
+        </h1>
 
-        <div className="space-y-4 text-lg text-slate-800 dark:text-slate-200">
+        <div className="max-w-[68ch] space-y-4 text-lg text-slate-800 dark:text-slate-200">
           {answerParagraphs(text.answer, text.sources.length).map((parts, i) => (
             <p key={i}>
               {parts.map((part, j) =>
                 part.kind === 'text' ? (
                   part.text
                 ) : (
-                  <sup key={j}>
+                  <sup key={j} className="leading-none">
                     <a href={`#source-${part.n}`} className={link}>
                       [{part.n}]
                     </a>
@@ -153,8 +158,8 @@ export async function AnswerPage({ lang, slug }: { lang: AnswerLang; slug: strin
         </div>
 
         <section className="mt-8 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 text-base">
-          <h2 className="font-semibold text-slate-900 dark:text-white mb-2">{t.sources}</h2>
-          <ol className="list-decimal pl-6 space-y-1">
+          <h2 className="font-serif font-bold text-slate-900 dark:text-white mb-2">{t.sources}</h2>
+          <ol className="list-decimal pl-6 space-y-1 tabular-nums">
             {text.sources.map((source, i) => (
               <li key={source.url + i} id={`source-${i + 1}`}>
                 <a href={source.url} target="_blank" rel="noopener noreferrer" className={`${link} break-words`}>
@@ -172,7 +177,7 @@ export async function AnswerPage({ lang, slug }: { lang: AnswerLang; slug: strin
 
         {related.length > 0 && (
           <section className="mt-10">
-            <h2 className="text-xl font-semibold text-slate-900 dark:text-white mb-3">{t.all}</h2>
+            <h2 className="text-xl font-serif font-bold text-slate-900 dark:text-white mb-3">{t.all}</h2>
             <ul className="space-y-2">
               {related.map((a) => (
                 <li key={a.key}>
