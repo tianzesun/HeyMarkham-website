@@ -11,6 +11,7 @@ const copy: Record<Locale, {
   titleLead: string
   titleRest: string
   intro: string
+  honest: string
   examplesLabel: string
   examples: string[]
   tryLive: string
@@ -25,7 +26,8 @@ const copy: Record<Locale, {
     titleLead: 'Say what you need.',
     titleRest: 'Hey Markham handles the city part.',
     intro:
-      'Your city life assistant for Markham. Ask in your own words, by voice or text. It finds the answer in official City information, points you to whoever handles it, and helps you get it done. If it doesn’t know, it says so.',
+      'Your city life assistant for Markham. Ask in your own words, by voice or text. It finds the answer in official City information, points you to whoever handles it, and helps you get it done.',
+    honest: 'If it doesn’t know, it says so.',
     examplesLabel: 'Things you can ask',
     // One from each everyday job: pickup, a repair, a permit, a referral, your own ward
     examples: [
@@ -47,7 +49,8 @@ const copy: Record<Locale, {
     titleLead: '说出您的需要。',
     titleRest: '市政的事，交给 Hey Markham。',
     intro:
-      '您的万锦市城市生活助手。用您自己的话提问，语音或文字都可以。它从万锦市官方信息中找到答案，告诉您该找哪个部门或机构，并帮您把事情办好。不知道的，它会直接告诉您。',
+      '您的万锦市城市生活助手。用您自己的话提问，语音或文字都可以。它从万锦市官方信息中找到答案，告诉您该找哪个部门或机构，并帮您把事情办好。',
+    honest: '不知道的，它会直接告诉您。',
     examplesLabel: '您可以这样问',
     examples: [
       '下次收垃圾是哪天？',
@@ -68,7 +71,8 @@ const copy: Record<Locale, {
     titleLead: 'Dites ce dont vous avez besoin.',
     titleRest: 'Hey Markham s’occupe du côté municipal.',
     intro:
-      'Votre assistant de vie urbaine à Markham. Posez vos questions dans vos propres mots, à voix haute ou par écrit. Il trouve la réponse dans l’information officielle de la Ville, vous indique qui s’en occupe et vous aide à passer à l’action. S’il ne sait pas, il vous le dit.',
+      'Votre assistant de vie urbaine à Markham. Posez vos questions dans vos propres mots, à voix haute ou par écrit. Il trouve la réponse dans l’information officielle de la Ville, vous indique qui s’en occupe et vous aide à passer à l’action.',
+    honest: 'S’il ne sait pas, il vous le dit.',
     examplesLabel: 'Exemples de questions',
     examples: [
       'Quand a lieu ma prochaine collecte des ordures?',
@@ -107,34 +111,29 @@ export function HeroTryLive({ locale = 'en' }: { locale?: Locale }) {
     <section
       id="try"
       aria-labelledby="hero-title"
-      className="relative overflow-hidden pt-10 pb-14 md:pt-16 md:pb-20 lg:pt-20 lg:pb-24 bg-gradient-to-br from-primary-50 via-white to-primary-50 dark:from-slate-900 dark:via-slate-900 dark:to-slate-950"
+      // A flat tinted band, like the counter itself: no glow, no pattern; the type carries the hero
+      className="relative overflow-hidden bg-slate-50 pt-10 pb-14 md:pt-16 md:pb-20 lg:pt-20 lg:pb-24 dark:bg-slate-900"
     >
       {/* Old links to /#demo land here too */}
       <span id="demo" className="absolute -top-16" aria-hidden="true" />
-      {/* Radial gradient instead of a blur filter: same soft glow, far cheaper to paint. It sits behind the card. */}
-      <div aria-hidden="true" className="pointer-events-none absolute right-[-10%] top-1/2 h-[720px] w-[720px] -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(98,125,152,0.16)_0%,transparent_65%)]" />
-      {/* Dot grid: slate dots on light, white dots on dark; fades out towards the headline */}
-      <div aria-hidden="true" className="absolute inset-0 text-slate-900 opacity-[0.07] dark:text-white dark:opacity-5 [mask-image:linear-gradient(to_left,black,transparent_75%)]">
-        <div
-          className="absolute inset-0"
-          style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, currentColor 1px, transparent 0)', backgroundSize: '40px 40px' }}
-        />
-      </div>
 
       <div className="relative z-10 mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:px-8 lg:grid-cols-12 lg:gap-x-12 lg:gap-y-10 xl:gap-x-16">
         {/* The promise */}
         <div className="lg:col-span-7 lg:row-start-1 lg:self-end">
           <h1
             id="hero-title"
-            // Tight Latin tracking and leading; Chinese glyphs need their full em and a little more air
-            className={`text-[2.5rem] font-bold text-slate-900 sm:text-[3rem] lg:text-[3.75rem] xl:text-[4.25rem] dark:text-white ${locale === 'zh' ? 'leading-[1.2] [line-break:strict]' : 'leading-[1.08] tracking-[-0.02em]'}`}
+            // Tight Latin tracking and leading; Chinese glyphs need their full em and a little more air, and
+            // start a step smaller on phones so 交给 Hey Markham。 fits on one line at 360px
+            className={`font-bold text-slate-900 sm:text-[3rem] lg:text-[3.75rem] xl:text-[4.25rem] dark:text-white ${locale === 'zh' ? 'text-[2.125rem] leading-[1.2] [line-break:strict]' : 'text-[2.5rem] leading-[1.08] tracking-[-0.02em]'}`}
           >
             <span className="block text-balance"><Phrases text={t.titleLead} lang={locale} /></span>
             <span className="hero-write-on mt-1 block text-balance text-primary-600 dark:text-primary-300"><Phrases text={t.titleRest} lang={locale} /></span>
           </h1>
 
-          <p className={`mt-6 max-w-[60ch] text-lg leading-relaxed text-slate-600 text-pretty md:mt-8 md:text-xl dark:text-slate-300 ${cjk}`}>
-            {t.intro}
+          {/* The honest limit gets its own line in Ink: it is the promise residents test first */}
+          <p className={`mt-6 max-w-[56ch] text-lg leading-relaxed text-slate-600 text-pretty md:mt-8 md:text-xl dark:text-slate-300 ${cjk}`}>
+            {t.intro}{' '}
+            <span className="mt-3 block font-semibold text-slate-900 dark:text-white">{t.honest}</span>
           </p>
 
           {/* The one filled button, straight under the promise, so it is on the first screen at every width */}
@@ -158,7 +157,9 @@ export function HeroTryLive({ locale = 'en' }: { locale?: Locale }) {
               the card's top edge, so the first thing the eye reads on the right is a real answer
               (wide screens; phones meet the screenshots in the app section). Flat bezel, as in the
               app showcase; the card is what floats. */}
-          <div className="pointer-events-none absolute right-0 top-0 hidden w-60 lg:block xl:w-80 2xl:w-[21rem]">
+          {/* The card spans the phone's full width; the phone is cropped just above the card's foot, so
+              its lower edge never peeks out below the card at any width or in any language */}
+          <div className="pointer-events-none absolute right-0 top-0 bottom-6 hidden w-60 overflow-hidden lg:block xl:w-80 2xl:w-[21rem]">
             <div className="rounded-[2.25rem] border-4 border-slate-700 bg-slate-900 p-2 dark:border-slate-600">
               <Image
                 src="/screenshots/app-answer.png"
@@ -171,7 +172,7 @@ export function HeroTryLive({ locale = 'en' }: { locale?: Locale }) {
               />
             </div>
           </div>
-          <div className="relative rounded-2xl border border-slate-200 bg-white lg:mt-[14rem] lg:mr-12 lg:shadow-xl lg:shadow-slate-900/10 xl:mt-[20.5rem] xl:mr-28 2xl:mt-[22rem] 2xl:mr-32 dark:border-slate-700 dark:bg-slate-900 dark:lg:shadow-black/40">
+          <div className="relative rounded-2xl border border-slate-200 bg-white lg:mt-[14rem] lg:shadow-xl lg:shadow-slate-900/10 xl:mt-[20.5rem] 2xl:mt-[22rem] dark:border-slate-700 dark:bg-slate-950 dark:lg:shadow-black/40">
             <p id="hero-examples" className="px-5 pt-5 text-xs font-semibold uppercase tracking-wider text-primary-600 sm:px-6 sm:pt-6 dark:text-primary-300">
               {t.examplesLabel}
             </p>
