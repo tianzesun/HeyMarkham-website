@@ -169,7 +169,7 @@ This is not a glossy AI startup. No purple-blue gradients, glowing orbs, sparkle
 - Friendly shapes: pills for badges and the hero action, chat bubbles, 16px card corners.
 - Flat surfaces with 1px slate borders; shadows only for raised or featured things.
 - Light and dark themes are equal, with matching pairs on every surface.
-- Calm motion: content rises 12–20px into place, with reduced-motion fallbacks that fade instead. The home hero has one authored moment of its own (see Motion).
+- Rare motion: content is in place when the page loads, with no scroll reveals or entrance fades. A page gets at most one authored moment (the home hero's write-on, About's "You're here" mark), and nothing moves under reduced motion (see Motion).
 
 ## Colors
 
@@ -211,9 +211,17 @@ A single muted blue-grey on white and cool slate, with green, red and amber used
 - **Headline** (Merriweather 700, 1.875rem → 2.25rem, up to 3rem on About): page titles (`h1`) on About, answers and the winter page.
 - **Title** (Merriweather 700, 1.5rem → 1.875rem, 2.25rem on the bands that open the home page, the everyday-jobs and improvement sections; up to 3rem for the closing band's left-set headline): section headings, with `text-balance`. Section numerals (01, 02…) are Source Sans 3 with `tabular-nums`, never Merriweather.
 - **Lead** (Source Sans 3 400, 1.125rem → 1.25rem): the line under a page title or section heading, when it carries content.
-- **Body** (Source Sans 3 400, 1rem, line-height 1.625): running text; answer bodies run at 1.125rem. Reading columns are capped at `max-w-3xl` (48rem).
+- **Body** (Source Sans 3 400, 1rem, line-height 1.625): running text; answer bodies run at 1.125rem. Reading columns are capped at `max-w-3xl` (48rem), and the running text inside them at 68ch (answer bodies, winter rules) so lines stay within 65–75 characters.
 - **Body Small** (0.875rem): the default for cards, nav, footer, forms and metadata; the most used size on the site.
 - **Label / Eyebrow** (Source Sans 3 600, 0.875rem, uppercase, letter-spacing 0.05em): the small label above a section title, in Counter Slate; 0.75rem inside cards.
+
+### Typesetting
+Set once in `globals.css` (base layer), so pages don't repeat it:
+- Headings (`h1`–`h4`) balance their lines and never hyphenate; paragraphs and list items use `text-wrap: pretty` to avoid one-word last lines.
+- `<time>` and tables use tabular numerals; add `tabular-nums` wherever figures stack or sit in a column (numbered lists, versions, step numbers).
+- **Chinese:** strict line breaking (no line starts with closing punctuation), automatic spacing where Chinese meets Latin letters or digits, normal tracking on headings. Page titles and section headings that come from data or copy go through `Phrases` (`apps/frontend/src/components/Phrases.tsx`), which keeps each phrase between full-width punctuation on one line, so a title breaks at ：or 、 rather than inside a word.
+- **French:** guillemets and colons take a non-breaking space (`« Ville »`, `exemple :`), written as U+00A0 in the copy, so punctuation never starts a line. Running text hyphenates below 640px; headings don't.
+- Every reading-page heading is Merriweather 700, including small ones such as "Sources"; card titles stay Source Sans 3 600.
 
 ### Named Rules
 **The Serif Means Heading Rule.** Merriweather is for headings only, and only in bold. Body copy, buttons, labels and numbers are always Source Sans 3.
@@ -281,9 +289,9 @@ The home hero's "try it" moment. A flat 16px-corner Paper card (Night Panel in d
 - **Error:** the border turns Stop Red Edge and the field is described by its error message.
 
 ### Navigation
-- **Header:** fixed, 64px, 97% white (slate-900 in dark). Logo and wordmark on the left; Body Small 500 links in Ink Body that turn Counter Slate on hover; theme toggle, language switcher and one primary button on the right.
-- **Mobile:** a menu button opens a full-width panel of stacked links with the primary button at the bottom; the panel's height animates, and under reduced motion it only fades.
-- **Footer:** a four-column link grid (two on phones) on Paper with a top rule, Body Small links in Ink Faint that turn Counter Slate on hover, and the independence notice once at the foot.
+- **Header:** fixed, 64px, 97% white (slate-900 in dark), solid while the phone menu is open. Logo and wordmark on the left; Body Small 500 links in Ink Body that turn Counter Slate on hover, each a 44px row; the page you're on is marked in Counter Slate Deep with a 2px underline at a 6px offset. Theme toggle, language switcher and one primary button on the right, all 44px tall.
+- **Mobile:** the bar holds the logo, the language switcher and a 44px menu button; the theme toggle moves into the menu so the bar fits at 360px. The menu is a solid sheet filling the screen under the bar, and the page behind it doesn't scroll. Its links are ruled rows of Source Sans 3 600 at 1.25rem, each led by a two-digit tabular index in Ink Faint, like the Try Card's rows; the current page turns Counter Slate. The primary button (48px) and the theme toggle sit together at the foot. The sheet opens with its height on an exponential ease-out (`cubic-bezier(0.16, 1, 0.3, 1)`, 0.5s); under reduced motion it only fades. Escape closes it and returns focus to the menu button.
+- **Footer:** on Paper (slate-950 in dark) with a top rule and the header's gutters. From `lg` a 12-column grid: the wordmark and the tagline at Lead size in Ink Body (4 columns), then Explore, Resources and Contact (3, 3 and 2). Column headings are eyebrows (0.75rem, uppercase, Counter Slate); links are Body Small in Ink Faint that turn Counter Slate and underline on hover, 44px rows below `lg` and 36px from it, and links that leave the site carry a small ↗. The phone number is tabular. A ruled foot row carries the copyright on the left and the independence notice, once, on the right (stacked on phones).
 
 ### ⓘ Info Tip (signature)
 The one place for explanations (rule 6 in CLAUDE.md). A 24px round button with a 16px Lucide info icon in Ink Faint, its tap area padded to 44px by an invisible `::before`; on hover, focus or tap it opens a 256px Ink tooltip (Body Small, white, 8px corners, `shadow-lg`) above the icon, nudged in from the screen edge. It always sits outside a `<label>`. Component: `apps/frontend/src/components/InfoTip.tsx`.
@@ -304,9 +312,13 @@ The home page's Now / Next / Later band. A left-set eyebrow and a 3rem Merriweat
 The `/answers` index and each answer page, one `max-w-3xl` column. The index opens on its title alone, a 2.25rem → 3rem Merriweather headline with `text-balance`, then the questions as one ruled, numbered list (most asked first): each row is the whole link, a two-digit tabular index in Ink Faint, the question in Ink at 1.125rem → 1.25rem with `text-pretty`, and a small arrow that slides 4px on hover (not under reduced motion). An answer page leads with a back link to the index (arrow and "Markham answers"), the question as a 1.875rem → 2.75rem balanced headline, and the answer at 1.125rem, line-height 1.7, capped at 65ch. Citations are small 24px numbered chips (Counter Slate Mist, Counter Slate Deep text, tabular; slate-800 in dark), and each source repeats its chip beside its title, with its site (markham.ca) under it as data. The sources sit under a Rule Strong line and a Counter Slate label, not in a card. "More questions" reuses the index's ruled list under a Merriweather heading. Then the one foot line.
 
 ### Motion
-Movement is calm and rare. Content rises 12–20px into place with `cubic-bezier(0.22, 1, 0.36, 1)`; under reduced motion it fades instead.
+Movement is rare and authored. Content is in place on first paint: no scroll reveals, no entrance fades or rises, and the header doesn't animate in. Each page has at most one authored moment, which uses an exponential ease-out (`cubic-bezier(0.16, 1, 0.3, 1)`), plays once, rests in its final state when scripts fail, and doesn't run under reduced motion. Small state transitions stay: colour changes, the 2px hover lift on filled buttons, the header's scroll shadow, the mobile menu's height and the ⓘ tooltip.
 
-**The home hero's write-on** is the one authored moment on the home page: the headline's second line is revealed left to right by a clip-path over 1.1s with an exponential ease-out (`cubic-bezier(0.16, 1, 0.3, 1)`), after a 0.2s pause. It clips only, never fades or moves, so the headline is in place for first paint. Under reduced motion it doesn't run. Nothing else in the hero animates. Class: `.hero-write-on` in `globals.css`.
+**The home hero's write-on** is the one authored moment on the home page: the headline's second line is revealed left to right by a clip-path over 1.1s with an exponential ease-out (`cubic-bezier(0.16, 1, 0.3, 1)`), after a 0.2s pause. It clips only, never fades or moves, so the headline is in place for first paint. Under reduced motion it doesn't run. Nothing else on the home page animates. Class: `.hero-write-on` in `globals.css`.
+
+**About's "You're here" mark** is the one authored moment on About: when the product list is mostly in view, the Hey Markham card's Counter Slate Mist tint (primary-900 at 30% in dark) is laid down from the left behind its text, like a marker on a directory board, over 0.9s after a 0.15s pause. Only the tint moves; the card's text, border and pill are there from the start, and without scripts or under reduced motion the card simply rests tinted. Classes: `.here-mark` with `data-moment`, played by `PlayOnView` (`apps/frontend/src/components/PlayOnView.tsx`), which adds `.is-played` once.
+
+Other pages (answers, winter, legal) have no authored moment. Add one only where it carries meaning, and never more than one per page.
 
 **The found source** is the one authored moment on an answer page: following a citation chip scrolls its source into view below the header, and the source row lights up in Counter Slate Mist (slate-900 in dark) and settles back to the page over 1.6s with an exponential ease-out. Under reduced motion the row keeps a steady tint instead. Class: `.answer-source:target` in `globals.css`.
 
@@ -321,7 +333,7 @@ Uppercase Label in Counter Slate above a Merriweather section title. It names th
 - **Do** give every light surface its dark pairing, and check both themes.
 - **Do** use 1px slate borders and tinted bands for structure; keep cards flat at rest.
 - **Do** keep reading columns within `max-w-3xl` and check layouts in English, French and Chinese; French needs the wider breakpoint for navigation.
-- **Do** keep movement calm (12–20px rises, a 2px hover lift, `cubic-bezier(0.22, 1, 0.36, 1)`) and give it a reduced-motion version that fades instead.
+- **Do** keep movement rare: at most one authored moment per page (exponential ease-out, played once, final state at rest), small state transitions such as the 2px hover lift, and nothing moving under reduced motion.
 - **Do** put any necessary explanation in the ⓘ Info Tip.
 
 ### Don't:
@@ -330,4 +342,5 @@ Uppercase Label in Counter Slate above a Merriweather section title. It names th
 - **Don't** borrow City of Markham colours, crest-like marks or page layouts, or anything that implies endorsement.
 - **Don't** add a resting shadow to ordinary cards, or stack shadows to create hierarchy.
 - **Don't** use Merriweather for body text, buttons or labels, or load other Merriweather weights.
+- **Don't** add scroll reveals or the same fade to every element; content is in place when the page loads.
 - **Don't** add explanatory lines under headings, cards or fields, or a subtitle that restates the title (see CLAUDE.md).

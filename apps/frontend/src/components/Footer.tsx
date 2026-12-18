@@ -5,12 +5,24 @@ import { usePathname } from 'next/navigation';
 import Image from 'next/image';
 import { LIVE_URL } from '../lib/links';
 import { localeOf, localisePath, type Locale } from '../lib/i18n';
+import { ArrowUpRight } from 'lucide-react';
 import { NewTabHint } from './NewTabHint';
 
-// Footer links: slate-500 on white (4.8:1), slate-400 on slate-950 (7.9:1)
-const link = 'text-sm text-slate-500 dark:text-slate-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors';
-// Column headings are h2s (the footer starts a new section of the page), sized as before
-const heading = 'text-base font-semibold text-slate-900 dark:text-white mb-4';
+// Footer links: slate-500 on white (4.8:1), slate-400 on slate-950 (7.9:1). Each is a 44px row on phones
+// and tablets, so it's an easy tap target, and 36px from lg; the list pulls up by the row's spare height so
+// the first link lines up under the heading.
+const link = 'inline-flex min-h-11 lg:min-h-9 items-center text-sm text-slate-500 dark:text-slate-400 hover:text-primary-600 dark:hover:text-primary-300 underline-offset-4 hover:underline transition-colors';
+const list = '-mt-2.5 lg:-mt-1.5';
+// Column headings are h2s (the footer starts a new section of the page), set as eyebrows
+const heading = 'mb-3 text-xs font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-300';
+// A link leaving the site: its label, with a ↗ that stays on the last word when the label wraps
+const External = ({ children }: { children: React.ReactNode }) => (
+  <span>
+    {children}
+    <ArrowUpRight size={14} aria-hidden="true" className="ml-1 inline-block align-[-0.125em] opacity-70" />
+    <NewTabHint />
+  </span>
+);
 
 const copy: Record<Locale, {
   tagline: string;
@@ -95,26 +107,26 @@ export const Footer: React.FC = () => {
   const internal = (path: string) => localisePath(path, locale);
 
   return (
-    <footer className="pt-12 pb-24 px-6 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950">
+    <footer className="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 sm:px-6 lg:px-8 pt-14 pb-10 md:pt-16">
       <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-12">
-          {/* Company */}
-          <div>
-            <div className="flex items-center gap-2 mb-4">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-12 lg:gap-x-8">
+          {/* Who we are: the wordmark, then the tagline at lead size as the footer's one large line (break-keep: Chinese breaks only at its punctuation) */}
+          <div className="col-span-2 lg:col-span-4 lg:pr-8">
+            <Link href={internal('/')} className="-mx-1 inline-flex min-h-11 items-center gap-2.5 rounded-lg px-1">
               <Image src="/logo.png" alt="" width={32} height={32} className="w-8 h-8 rounded-lg" />
               <span className="font-bold text-slate-900 dark:text-white">Hey Markham</span>
-            </div>
-            <p className="text-sm text-slate-500 dark:text-slate-400">
+            </Link>
+            <p className="mt-4 max-w-[30ch] text-lg leading-snug text-slate-700 text-balance break-keep dark:text-slate-300 sm:text-xl">
               {t.tagline}
             </p>
           </div>
 
           {/* Explore: the app, then the company */}
-          <nav aria-labelledby="footer-explore">
+          <nav aria-labelledby="footer-explore" className="lg:col-span-3">
             <h2 id="footer-explore" className={heading}>{t.explore}</h2>
-            <ul className="space-y-2">
+            <ul className={list}>
               <li><Link href={internal('/#features')} className={link}>{t.features}</Link></li>
-              <li><a href={LIVE_URL} target="_blank" rel="noopener noreferrer" className={link}>{t.tryItLive}<NewTabHint /></a></li>
+              <li><a href={LIVE_URL} target="_blank" rel="noopener noreferrer" className={link}><External>{t.tryItLive}</External></a></li>
               <li><Link href={internal('/#app')} className={link}>{t.getApp}</Link></li>
               <li><Link href={internal('/answers')} className={link}>{t.answers}</Link></li>
               <li><Link href={internal('/app/releases')} className={link}>{t.whatsNew}</Link></li>
@@ -124,34 +136,34 @@ export const Footer: React.FC = () => {
           </nav>
 
           {/* Resources */}
-          <nav aria-labelledby="footer-resources">
+          <nav aria-labelledby="footer-resources" className="lg:col-span-3">
             <h2 id="footer-resources" className={heading}>{t.resources}</h2>
-            <ul className="space-y-2">
-              <li><a href="https://www.markham.ca" target="_blank" rel="noopener noreferrer" className={link}>{t.citySite}<NewTabHint /></a></li>
+            <ul className={list}>
+              <li><a href="https://www.markham.ca" target="_blank" rel="noopener noreferrer" className={link}><External>{t.citySite}</External></a></li>
               <li><Link href={internal('/privacy')} className={link}>{t.privacy}</Link></li>
               <li><Link href={internal('/app/support')} className={link}>{t.appHelp}</Link></li>
             </ul>
           </nav>
 
           {/* Contact */}
-          <div>
+          <div className="col-span-2 sm:col-span-1 lg:col-span-2">
             <h2 className={heading}>{t.contact}</h2>
-            <ul className="space-y-2">
-              <li><a href="mailto:contact@aydenait.com" className={link}>contact@aydenait.com</a></li>
-              <li><a href="tel:+12898599523" className={link}>289-859-9523</a></li>
+            <ul className={list}>
+              <li><a href="mailto:contact@aydenait.com" className={`${link} break-all`}>contact@aydenait.com</a></li>
+              <li><a href="tel:+12898599523" className={`${link} tabular-nums`}>289-859-9523</a></li>
             </ul>
           </div>
         </div>
 
-        <div className="pt-8 border-t border-slate-200 dark:border-slate-800 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-sm text-slate-500 dark:text-slate-400">
-            © {currentYear} <a href="https://www.aydenait.com" target="_blank" rel="noopener noreferrer" className="text-primary-600 dark:text-primary-400 underline hover:no-underline">Aydenait Solutions<NewTabHint /></a>. {t.rights}
+        {/* The foot: copyright, then the independence notice, once */}
+        <div className="mt-12 flex flex-col gap-3 border-t border-slate-200 pt-6 text-xs leading-relaxed text-slate-500 dark:border-slate-800 dark:text-slate-400 md:flex-row md:items-baseline md:justify-between md:gap-12">
+          <p className="shrink-0 tabular-nums">
+            © {currentYear} <a href="https://www.aydenait.com" target="_blank" rel="noopener noreferrer" className="text-primary-600 dark:text-primary-300 underline underline-offset-4 hover:no-underline">Aydenait Solutions<NewTabHint /></a>. {t.rights}
+          </p>
+          <p className="max-w-[75ch] md:text-right">
+            {t.disclaimer}
           </p>
         </div>
-
-        <p className="mt-6 text-xs text-slate-500 dark:text-slate-400 text-center md:text-left">
-          {t.disclaimer}
-        </p>
       </div>
     </footer>
   );

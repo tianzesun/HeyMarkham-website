@@ -26,6 +26,7 @@ import { isWinterSeason } from '@/lib/winter'
 
 import { AppButton, PageFoot, WinterGuideLink } from './PageParts'
 import { NewTabHint } from '../NewTabHint'
+import { Phrases } from '../Phrases'
 
 // The public answer pages (lib/answers.ts), shared by /answers and /zh/answers.
 
@@ -110,7 +111,7 @@ export async function AnswersIndexPage({ lang }: { lang: AnswerLang }) {
     <div className="bg-white dark:bg-slate-950" lang={htmlLang(lang)}>
       <article className="max-w-3xl mx-auto px-6 py-16 md:py-24 text-slate-700 dark:text-slate-300 leading-relaxed">
         <h1 className="text-4xl md:text-5xl font-serif font-bold leading-[1.15] text-slate-900 dark:text-white mb-6 md:mb-8 text-balance">
-          {t.indexTitle}
+          <Phrases text={t.indexTitle} lang={lang} />
         </h1>
         {isWinterSeason() && <WinterGuideLink lang={lang} />}
         {answers.length === 0 ? (
@@ -177,7 +178,7 @@ export async function AnswerPage({ lang, slug }: { lang: AnswerLang; slug: strin
           </Link>
         </p>
         <h1 className="text-3xl md:text-[2.75rem] font-serif font-bold leading-[1.2] text-slate-900 dark:text-white mb-8 md:mb-10 text-balance">
-          {text.question}
+          <Phrases text={text.question} lang={lang} />
         </h1>
 
         <div className="space-y-5 max-w-[65ch] text-lg leading-[1.7] text-slate-800 dark:text-slate-200 text-pretty">
