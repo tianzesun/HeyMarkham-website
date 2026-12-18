@@ -25,6 +25,16 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.82',
+    date: '2026-12-18',
+    delivery: 'automatic',
+    title: 'Roads',
+    new: [
+      'Roads: closures, collisions and lane work in Markham now, plus the road and water construction under way. With your home saved, the nearest come first. Open it from Roads & snow.',
+      'In winter, Roads shows the street parking rule and any snow on the way, with a link to see where the plows are.',
+    ],
+  },
+  {
     version: '1.17.81',
     date: '2026-12-18',
     delivery: 'automatic',
