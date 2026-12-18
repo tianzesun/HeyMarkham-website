@@ -7,7 +7,6 @@ import { quote, type Locale } from '../lib/i18n'
 import { NewTabHint } from './NewTabHint'
 
 const copy: Record<Locale, {
-  badge: string
   titleLead: string
   titleRest: string
   intro: string
@@ -22,7 +21,6 @@ const copy: Record<Locale, {
   answerAlt: string
 }> = {
   en: {
-    badge: 'Live on the web for Markham residents',
     titleLead: 'Say what you need.',
     titleRest: 'Hey Markham handles the city part.',
     intro:
@@ -45,7 +43,6 @@ const copy: Record<Locale, {
     answerAlt: 'The Hey Markham app answering “When is yard waste picked up?”, with five official markham.ca sources',
   },
   zh: {
-    badge: '网页版现已面向万锦市居民开放',
     titleLead: '说出您的需要。',
     titleRest: '市政的事，交给 Hey Markham。',
     intro:
@@ -67,7 +64,6 @@ const copy: Record<Locale, {
     answerAlt: 'Hey Markham 应用回答“庭院垃圾什么时候收？”，并附上五个 markham.ca 官方来源',
   },
   fr: {
-    badge: 'Maintenant offert sur le Web aux résidents de Markham',
     titleLead: 'Dites ce dont vous avez besoin.',
     titleRest: 'Hey Markham s’occupe du côté municipal.',
     intro:
@@ -123,11 +119,6 @@ export function HeroTryLive({ locale = 'en' }: { locale?: Locale }) {
       <div className="relative z-10 mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:px-8 lg:grid-cols-12 lg:gap-x-12 lg:gap-y-10 xl:gap-x-16">
         {/* The promise */}
         <div className="lg:col-span-7 lg:row-start-1 lg:self-end">
-          <p className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-primary-200 bg-white px-3.5 py-1 text-sm font-medium text-primary-700 dark:border-primary-500/30 dark:bg-primary-600/20 dark:text-primary-200">
-            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-primary-500 dark:bg-primary-300" />
-            {t.badge}
-          </p>
-
           <h1
             id="hero-title"
             // Tight Latin tracking and leading; Chinese glyphs need their full em and a little more air

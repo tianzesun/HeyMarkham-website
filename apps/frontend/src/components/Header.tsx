@@ -4,17 +4,14 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
-import { Menu, X, ArrowUpRight } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { ThemeToggle } from './ThemeToggle';
-import { LIVE_URL } from '../lib/links';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { localeHome, localeOf, localisePath, type Locale } from '../lib/i18n';
-import { NewTabHint } from './NewTabHint';
 
 const copy: Record<Locale, {
   nav: { name: string; href: string }[];
   about: string;
-  tryItLive: string;
   openMenu: string;
   closeMenu: string;
   navLabel: string;
@@ -26,7 +23,6 @@ const copy: Record<Locale, {
       { name: 'Why trust it', href: '#trust' },
     ],
     about: 'About',
-    tryItLive: 'Try it',
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
     navLabel: 'Main',
@@ -38,7 +34,6 @@ const copy: Record<Locale, {
       { name: '为何可信', href: '#trust' },
     ],
     about: '关于我们',
-    tryItLive: '试一试',
     openMenu: '打开菜单',
     closeMenu: '关闭菜单',
     navLabel: '主导航',
@@ -50,7 +45,6 @@ const copy: Record<Locale, {
       { name: 'Pourquoi s’y fier', href: '#trust' },
     ],
     about: 'À propos',
-    tryItLive: 'Essayer',
     openMenu: 'Ouvrir le menu',
     closeMenu: 'Fermer le menu',
     navLabel: 'Navigation principale',
@@ -150,21 +144,12 @@ export const Header: React.FC = () => {
             ))}
           </nav>
 
-          {/* Theme, language and the one filled button */}
+          {/* Theme and language, at the far right */}
           <div className={`${desktop.show} items-center gap-2 xl:gap-3`}>
             <ThemeToggle locale={locale} />
             {/* Short language name ("EN") until xl, so the menu fits at 1024px */}
             <div className="xl:hidden"><LanguageSwitcher pathname={pathname} locale={locale} compact /></div>
             <div className="hidden xl:block"><LanguageSwitcher pathname={pathname} locale={locale} /></div>
-            <a
-              href={LIVE_URL}
-              target="_blank" rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center justify-center gap-2 px-5 bg-primary-600 hover:bg-primary-700 text-white rounded-lg font-medium text-sm whitespace-nowrap transition-all shadow-sm hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary-300"
-            >
-              {t.tryItLive}
-              <ArrowUpRight size={16} aria-hidden="true" />
-              <NewTabHint />
-            </a>
           </div>
 
           {/* Phones and tablets: language, then the menu button. The theme toggle moves into the menu,
@@ -216,17 +201,7 @@ export const Header: React.FC = () => {
                 </ol>
               </nav>
 
-              <div className="mt-auto flex items-center gap-3 py-6">
-                <a
-                  href={LIVE_URL}
-                  target="_blank" rel="noopener noreferrer"
-                  className="flex min-h-12 flex-1 items-center justify-center gap-2 bg-primary-600 hover:bg-primary-700 text-white px-5 rounded-lg font-semibold text-base transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary-300"
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  {t.tryItLive}
-                  <ArrowUpRight size={18} aria-hidden="true" />
-                  <NewTabHint />
-                </a>
+              <div className="mt-auto flex items-center justify-end py-6">
                 <ThemeToggle locale={locale} large />
               </div>
             </div>
