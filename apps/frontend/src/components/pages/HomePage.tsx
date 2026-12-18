@@ -7,7 +7,6 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { HeroTryLive, StoreButton } from '../HeroTryLive';
 import { ContactForm } from '../ContactForm';
-import { RevealOnScroll } from '../RevealOnScroll';
 import { AnswerSource } from '../AnswerSource';
 import { APP_STORE_URL, GOOGLE_PLAY_URL, LIVE_URL } from '../../lib/links';
 import { latestRelease } from '../../lib/releases';
@@ -748,7 +747,7 @@ const PET_LICENCE_URL = 'https://www.markham.ca/permits-licences-taxes/animal-se
 const CLICK_PATH = ['Home', 'About the City of Markham', 'City Hall', 'By-Laws', 'Fences & Swimming Pools'];
 const SEARCHED_FOR = '“How tall can my backyard fence be?”';
 
-// Server-rendered; only ContactForm, RevealOnScroll and InfoTip hydrate in the browser
+// Server-rendered; only ContactForm and InfoTip hydrate in the browser
 export function HomePage({ locale }: { locale: Locale }) {
   const t = copy[locale];
   const home = localeHome(locale);
@@ -765,7 +764,6 @@ export function HomePage({ locale }: { locale: Locale }) {
 
   return (
     <div className="min-h-screen w-full flex flex-col bg-white dark:bg-slate-950">
-      <RevealOnScroll />
       <div className="flex-grow">
         <HeroTryLive locale={locale} />
 
@@ -774,7 +772,7 @@ export function HomePage({ locale }: { locale: Locale }) {
         <section id="features" className="py-16 md:py-24 px-6 bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 scroll-mt-16">
           <div className="max-w-7xl mx-auto grid lg:grid-cols-12 gap-x-12 gap-y-10">
             <div className="lg:col-span-4">
-              <div data-reveal className="lg:sticky lg:top-28">
+              <div className="lg:sticky lg:top-28">
                 <p className="text-sm font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-400 mb-3">
                   {t.featuresEyebrow}
                 </p>
@@ -788,7 +786,6 @@ export function HomePage({ locale }: { locale: Locale }) {
               <ol className="border-t border-slate-900 dark:border-slate-200">
                 {t.scenarios.map((scenario, i) => (
                   <li
-                    data-reveal
                     key={scenarioKeys[i]}
                     className="grid md:grid-cols-5 gap-x-10 gap-y-5 py-8 md:py-10 border-b border-slate-200 dark:border-slate-800"
                   >
@@ -826,10 +823,10 @@ export function HomePage({ locale }: { locale: Locale }) {
               </ol>
 
               {/* The rest of city life: a two-column index, title and one line each */}
-              <h3 data-reveal className="mt-14 mb-2 text-sm font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
+              <h3 className="mt-14 mb-2 text-sm font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
                 {t.moreLifeTitle}
               </h3>
-              <dl data-reveal className="grid sm:grid-cols-2 gap-x-10">
+              <dl className="grid sm:grid-cols-2 gap-x-10">
                 {t.moreLife.map(item => (
                   <div key={item.title} className="py-4 border-t border-slate-200 dark:border-slate-800">
                     <dt className="font-semibold text-slate-900 dark:text-white">{item.title}</dt>
@@ -863,14 +860,14 @@ export function HomePage({ locale }: { locale: Locale }) {
           <div className="max-w-7xl mx-auto">
             <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 lg:items-end mb-12 md:mb-16">
               <div className="lg:col-span-7">
-                <p data-reveal className="text-sm font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-300 mb-3">
+                <p className="text-sm font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-300 mb-3">
                   {t.appEyebrow}
                 </p>
-                <h2 data-reveal className="text-3xl md:text-4xl lg:text-5xl font-serif font-bold leading-tight text-slate-900 dark:text-white text-balance">
+                <h2 className="text-3xl md:text-4xl lg:text-5xl font-serif font-bold leading-tight text-slate-900 dark:text-white text-balance">
                   {t.appTitle}
                 </h2>
               </div>
-              <div data-reveal className="lg:col-span-5 lg:justify-self-end lg:pl-10 lg:border-l lg:border-slate-200 dark:lg:border-slate-700">
+              <div className="lg:col-span-5 lg:justify-self-end lg:pl-10 lg:border-l lg:border-slate-200 dark:lg:border-slate-700">
                 <h3 className="text-lg font-serif font-bold text-slate-900 dark:text-white text-balance">{t.downloadTitle}</h3>
                 <div className="mt-4 flex flex-wrap gap-3">
                   <StoreButton href={GOOGLE_PLAY_URL} store="Google Play" lead={t.googlePlayLead} soon={t.comingSoon} />
@@ -884,14 +881,14 @@ export function HomePage({ locale }: { locale: Locale }) {
               </div>
             </div>
 
-            <ol data-reveal className="grid grid-cols-2 lg:grid-cols-4 gap-x-4 sm:gap-x-6 lg:gap-x-8 gap-y-10">
+            <ol className="grid grid-cols-2 lg:grid-cols-4 gap-x-4 sm:gap-x-6 lg:gap-x-8 gap-y-10">
               {spotlights.map((feature, i) => (
                 <AppScreen key={feature.src} feature={feature} n={i + 1} />
               ))}
             </ol>
 
             {/* The rest of the app: a ruled list of titles */}
-            <ul data-reveal className="mt-14 md:mt-16 grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 border-t border-slate-200 dark:border-slate-700">
+            <ul className="mt-14 md:mt-16 grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 border-t border-slate-200 dark:border-slate-700">
               {t.appExtras.map((extra, i) => {
                 const Icon = appExtraIcons[i];
                 return (
@@ -911,7 +908,7 @@ export function HomePage({ locale }: { locale: Locale }) {
           <span id="solution" className="absolute top-0 scroll-mt-16" aria-hidden="true" />
           <div className="max-w-7xl mx-auto grid lg:grid-cols-12 gap-x-12 xl:gap-x-16 gap-y-12">
             <div className="lg:col-span-5">
-              <div data-reveal className="mb-10 md:mb-12">
+              <div className="mb-10 md:mb-12">
                 <p className="text-sm font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-400 mb-4">
                   {t.trustEyebrow}
                 </p>
@@ -921,7 +918,7 @@ export function HomePage({ locale }: { locale: Locale }) {
               </div>
 
               {/* The steps, numbered and joined by a line */}
-              <ol data-reveal className="space-y-7">
+              <ol className="space-y-7">
                 {t.answerSteps.map((step, i) => (
                   <li key={step.title} className="relative flex gap-5">
                     {i < t.answerSteps.length - 1 && (
@@ -939,7 +936,6 @@ export function HomePage({ locale }: { locale: Locale }) {
             {/* Ask, answer with its source, then the next step, on a real question */}
             <div className="lg:col-span-7">
               <figure
-                data-reveal
                 className="lg:sticky lg:top-24 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden"
               >
                 <figcaption className="px-5 sm:px-8 py-4 border-b border-slate-200 dark:border-slate-800 text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
@@ -998,7 +994,7 @@ export function HomePage({ locale }: { locale: Locale }) {
             lined up on one rule at the foot so the three can be read across */}
         <section className="py-16 md:py-24 px-6 bg-slate-50 dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800">
           <div className="max-w-7xl mx-auto">
-            <div data-reveal className="grid lg:grid-cols-12 gap-x-12 gap-y-10 lg:items-end mb-10 md:mb-14">
+            <div className="grid lg:grid-cols-12 gap-x-12 gap-y-10 lg:items-end mb-10 md:mb-14">
               <div className="lg:col-span-5">
                 <p className="text-sm font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-400 mb-3">
                   {t.hardEyebrow}
@@ -1030,7 +1026,6 @@ export function HomePage({ locale }: { locale: Locale }) {
                 three subgrid rows (heading, what you see, outcome), so the outcomes sit on one rule.
                 No overflow-hidden here: it would clip the ⓘ bubbles, so the tinted column rounds itself */}
             <ol
-              data-reveal
               className="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 divide-y lg:divide-y-0 lg:divide-x divide-slate-200 dark:divide-slate-700 lg:grid lg:grid-cols-3 lg:grid-rows-[auto_1fr_auto]"
             >
               {/* Path 1: the menus on markham.ca, each click a level deeper */}
@@ -1146,7 +1141,7 @@ export function HomePage({ locale }: { locale: Locale }) {
             From lg each stage is a subgrid, so the three lists start on one line whatever their headings wrap to */}
         <section className="py-16 md:py-24 px-6 bg-slate-100 dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800">
           <div className="max-w-7xl mx-auto">
-            <div data-reveal className="max-w-3xl mb-12 md:mb-16">
+            <div className="max-w-3xl mb-12 md:mb-16">
               <p className="text-sm font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-400 mb-4">
                 {t.roadmapEyebrow}
               </p>
@@ -1155,7 +1150,7 @@ export function HomePage({ locale }: { locale: Locale }) {
               </h2>
             </div>
 
-            <ol data-reveal className="grid lg:grid-cols-12 lg:grid-rows-[auto_auto_1fr]">
+            <ol className="grid lg:grid-cols-12 lg:grid-rows-[auto_auto_1fr]">
               {t.roadmapStages.map((stage, i) => {
                 const style = roadmapStages[i];
                 const last = i === t.roadmapStages.length - 1;
@@ -1195,7 +1190,7 @@ export function HomePage({ locale }: { locale: Locale }) {
 
         {/* Closing pitch for residents: one large left-set headline, with the actions beside it */}
         <section className="py-16 md:py-24 px-6 bg-primary-50 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800">
-          <div data-reveal className="max-w-7xl mx-auto grid lg:grid-cols-12 gap-x-12 gap-y-8 lg:items-end">
+          <div className="max-w-7xl mx-auto grid lg:grid-cols-12 gap-x-12 gap-y-8 lg:items-end">
             <div className="lg:col-span-8">
               <p className="text-sm font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-300 mb-4">
                 {t.closingEyebrow}
@@ -1237,17 +1232,17 @@ export function HomePage({ locale }: { locale: Locale }) {
               <p className="text-sm font-semibold uppercase tracking-wider text-primary-700 dark:text-primary-200 mb-3">
                 {t.contactEyebrow}
               </p>
-              <h2 data-reveal className="text-2xl md:text-3xl font-serif font-bold text-slate-900 dark:text-white mb-4 text-balance">
+              <h2 className="text-2xl md:text-3xl font-serif font-bold text-slate-900 dark:text-white mb-4 text-balance">
                 {t.contactTitle}
               </h2>
-              <p data-reveal className="flex items-center justify-center gap-1 text-slate-700 dark:text-primary-100" style={{ transitionDelay: '0.1s' }}>
+              <p className="flex items-center justify-center gap-1 text-slate-700 dark:text-primary-100">
                 {t.contactSubtitle}
               </p>
             </div>
 
             <div className="grid md:grid-cols-2 gap-12">
               {/* Contact Info */}
-              <div data-reveal className="space-y-8">
+              <div className="space-y-8">
                 <div className="text-left">
                   <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-4">{t.whyTitle}</h3>
                   <ul className="space-y-3">
