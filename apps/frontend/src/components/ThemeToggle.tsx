@@ -22,7 +22,8 @@ const ariaLabel: Record<Locale, (to: Theme) => string> = {
   fr: (to) => (to === 'dark' ? 'Passer au mode sombre' : 'Passer au mode clair'),
 };
 
-export const ThemeToggle = ({ locale }: { locale: Locale }) => {
+// `large` matches the 48px button beside it in the phone menu; otherwise it's a 44px square
+export const ThemeToggle = ({ locale, large = false }: { locale: Locale; large?: boolean }) => {
   const theme = useSyncExternalStore(subscribe, currentTheme, serverTheme);
 
   // Follow the system setting until the visitor picks a theme
@@ -45,14 +46,17 @@ export const ThemeToggle = ({ locale }: { locale: Locale }) => {
 
   return (
     <button
+      type="button"
       onClick={toggleTheme}
-      className="p-2 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 dark:bg-white/10 dark:text-slate-200 transition-all dark:hover:bg-white/20 dark:hover:text-white hover:scale-105 active:scale-95 motion-reduce:hover:scale-100 motion-reduce:active:scale-100"
+      className={`inline-flex shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 hover:text-slate-900 dark:bg-white/10 dark:text-slate-200 dark:hover:bg-white/20 dark:hover:text-white transition-colors ${
+        large ? 'h-12 w-12' : 'h-11 w-11'
+      }`}
       aria-label={ariaLabel[locale](theme === 'light' ? 'dark' : 'light')}
     >
       {theme === 'light' ? (
-        <Moon className="w-5 h-5" />
+        <Moon className="w-5 h-5" aria-hidden="true" />
       ) : (
-        <Sun className="w-5 h-5" />
+        <Sun className="w-5 h-5" aria-hidden="true" />
       )}
     </button>
   );
