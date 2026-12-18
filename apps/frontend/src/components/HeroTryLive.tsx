@@ -5,6 +5,7 @@ import { APP_STORE_URL, GOOGLE_PLAY_URL, LIVE_URL } from '../lib/links'
 
 import { quote, type Locale } from '../lib/i18n'
 import { NewTabHint } from './NewTabHint'
+import { Phrases } from './Phrases'
 
 const copy: Record<Locale, {
   titleLead: string
@@ -88,8 +89,10 @@ const copy: Record<Locale, {
 
 /*
  * The home hero. An asymmetric two-column composition from `lg`: the promise on the left, set large
- * and left-aligned, and the "try it" card on the right, which lists real questions and ends in the
- * one filled button that opens the live assistant. On phones it stacks: promise, card, app.
+ * and left-aligned, and on the right the "try it" moment: the app standing upright with a real
+ * question and its full answer in view, and the card of questions you can ask laid over the phone's
+ * lower half. The one filled button that opens the live assistant sits under the promise at every
+ * width, so it is always on the first screen. On phones it stacks: promise, button, card, app.
  *
  * Its one authored motion is the headline's second line writing on from the left (`.hero-write-on`
  * in globals.css); under reduced motion it is simply there.
@@ -98,6 +101,8 @@ export function HeroTryLive({ locale = 'en' }: { locale?: Locale }) {
   const t = copy[locale]
   // Chinese breaks between characters: keep punctuation off the start of a line
   const cjk = locale === 'zh' ? '[line-break:strict]' : ''
+  // The opening quote hangs into the gutter, so a question's wrapped line starts under its first word
+  const hang = locale === 'fr' ? 'pl-[0.72em] -indent-[0.72em]' : 'pl-[0.4em] -indent-[0.4em]'
   return (
     <section
       id="try"
@@ -124,16 +129,16 @@ export function HeroTryLive({ locale = 'en' }: { locale?: Locale }) {
             // Tight Latin tracking and leading; Chinese glyphs need their full em and a little more air
             className={`text-[2.5rem] font-bold text-slate-900 sm:text-[3rem] lg:text-[3.75rem] xl:text-[4.25rem] dark:text-white ${locale === 'zh' ? 'leading-[1.2] [line-break:strict]' : 'leading-[1.08] tracking-[-0.02em]'}`}
           >
-            <span className="block text-balance">{t.titleLead}</span>
-            <span className="hero-write-on mt-1 block text-balance text-primary-600 dark:text-primary-300">{t.titleRest}</span>
+            <span className="block text-balance"><Phrases text={t.titleLead} lang={locale} /></span>
+            <span className="hero-write-on mt-1 block text-balance text-primary-600 dark:text-primary-300"><Phrases text={t.titleRest} lang={locale} /></span>
           </h1>
 
           <p className={`mt-6 max-w-[60ch] text-lg leading-relaxed text-slate-600 text-pretty md:mt-8 md:text-xl dark:text-slate-300 ${cjk}`}>
             {t.intro}
           </p>
 
-          {/* On phones and narrow laptops the card's button would sit below the first screen, so it comes first here */}
-          <div className="mt-7 flex items-center gap-2 xl:hidden">
+          {/* The one filled button, straight under the promise, so it is on the first screen at every width */}
+          <div className="mt-7 flex items-center gap-2 md:mt-9">
             <a
               href={LIVE_URL}
               target="_blank"
@@ -147,49 +152,39 @@ export function HeroTryLive({ locale = 'en' }: { locale?: Locale }) {
           </div>
         </div>
 
-        {/* The "try it" card: real questions, then the one way to ask them */}
+        {/* The "try it" card: real questions, over the app answering one */}
         <div className="relative lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1 lg:self-center">
-          {/* The app itself, tilted behind the card, its question and answer showing above it (wide screens;
-              phones meet the screenshots in the app section) */}
-          <div className="pointer-events-none absolute -top-4 right-6 hidden w-60 rotate-[5deg] lg:block 2xl:right-0 2xl:w-72">
-            <div className="rounded-[2.25rem] border-4 border-slate-700 bg-slate-900 p-2 shadow-2xl dark:border-slate-600">
+          {/* The app itself, standing upright behind the card: the question and its whole answer sit above
+              the card's top edge, so the first thing the eye reads on the right is a real answer
+              (wide screens; phones meet the screenshots in the app section). Flat bezel, as in the
+              app showcase; the card is what floats. */}
+          <div className="pointer-events-none absolute right-0 top-0 hidden w-60 lg:block xl:w-80 2xl:w-[21rem]">
+            <div className="rounded-[2.25rem] border-4 border-slate-700 bg-slate-900 p-2 dark:border-slate-600">
               <Image
                 src="/screenshots/app-answer.png"
                 alt={t.answerAlt}
                 width={1080}
                 height={2424}
-                sizes="288px"
+                sizes="(min-width: 1536px) 336px, (min-width: 1280px) 320px, 256px"
                 loading="eager"
                 className="h-auto w-full rounded-[1.75rem]"
               />
             </div>
           </div>
-          <div className="relative rounded-2xl border border-slate-200 bg-white lg:mt-52 lg:mr-20 lg:shadow-xl dark:border-slate-700 dark:bg-slate-900">
+          <div className="relative rounded-2xl border border-slate-200 bg-white lg:mt-[14rem] lg:mr-12 lg:shadow-xl lg:shadow-slate-900/10 xl:mt-[20.5rem] xl:mr-28 2xl:mt-[22rem] 2xl:mr-32 dark:border-slate-700 dark:bg-slate-900 dark:lg:shadow-black/40">
             <p id="hero-examples" className="px-5 pt-5 text-xs font-semibold uppercase tracking-wider text-primary-600 sm:px-6 sm:pt-6 dark:text-primary-300">
               {t.examplesLabel}
             </p>
-            <ul aria-labelledby="hero-examples" className="mt-3 divide-y divide-slate-200 border-y border-slate-200 dark:divide-slate-800 dark:border-slate-800">
+            <ul aria-labelledby="hero-examples" className="mt-3 divide-y divide-slate-200 border-t border-slate-200 dark:divide-slate-800 dark:border-slate-800">
               {t.examples.map((example, i) => (
                 <li key={example} className="flex items-baseline gap-4 px-5 py-3.5 sm:px-6">
                   <span aria-hidden="true" className="w-5 flex-shrink-0 text-sm tabular-nums text-slate-500 dark:text-slate-400">
                     {String(i + 1).padStart(2, '0')}
                   </span>
-                  <span className={`text-base text-slate-800 md:text-lg dark:text-slate-100 ${cjk}`}>{quote(example, locale)}</span>
+                  <span className={`block text-base text-slate-800 md:text-lg dark:text-slate-100 ${hang} ${cjk}`}>{quote(example, locale)}</span>
                 </li>
               ))}
             </ul>
-            <div className="hidden xl:flex items-center gap-2 p-6">
-              <a
-                href={LIVE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-primary-600 px-5 py-4 text-center text-base font-semibold leading-tight text-balance sm:px-8 sm:text-lg text-white shadow-lg shadow-primary-600/25 transition hover:-translate-y-0.5 hover:bg-primary-700 focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-300 motion-reduce:hover:translate-y-0 sm:flex-none dark:shadow-primary-900/40"
-              >
-                {t.tryLive}
-                <ArrowUpRight className="h-5 w-5 flex-shrink-0" aria-hidden="true" />
-                <NewTabHint />
-              </a>
-            </div>
           </div>
         </div>
 
