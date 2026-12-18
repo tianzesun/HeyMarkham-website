@@ -25,6 +25,16 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.81',
+    date: '2026-12-18',
+    delivery: 'automatic',
+    title: 'What’s on this month',
+    new: [
+      'What’s on: City and Visit Markham events for the next month by day, filtered by family, arts and shows, festivals, or outdoors and sports. Open it from Events.',
+      'Ask about drop-ins, like “When is lane swim today?” or “Any public skating tonight?”, and get that day’s sessions with booking links.',
+    ],
+  },
+  {
     version: '1.17.80',
     date: '2026-12-18',
     delivery: 'automatic',
