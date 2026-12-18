@@ -109,7 +109,7 @@ export const ContactForm = ({ locale }: { locale: Locale }) => {
   };
 
   return (
-    <div data-reveal style={{ transitionDelay: '0.2s' }}>
+    <div>
       <form
         ref={formRef}
         onInput={clearIfInvalid}
