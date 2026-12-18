@@ -211,9 +211,17 @@ A single muted blue-grey on white and cool slate, with green, red and amber used
 - **Headline** (Merriweather 700, 1.875rem → 2.25rem, up to 3rem on About): page titles (`h1`) on About, answers and the winter page.
 - **Title** (Merriweather 700, 1.5rem → 1.875rem, 2.25rem on the bands that open the home page, the everyday-jobs and improvement sections; up to 3rem for the closing band's left-set headline): section headings, with `text-balance`. Section numerals (01, 02…) are Source Sans 3 with `tabular-nums`, never Merriweather.
 - **Lead** (Source Sans 3 400, 1.125rem → 1.25rem): the line under a page title or section heading, when it carries content.
-- **Body** (Source Sans 3 400, 1rem, line-height 1.625): running text; answer bodies run at 1.125rem. Reading columns are capped at `max-w-3xl` (48rem).
+- **Body** (Source Sans 3 400, 1rem, line-height 1.625): running text; answer bodies run at 1.125rem. Reading columns are capped at `max-w-3xl` (48rem), and the running text inside them at 68ch (answer bodies, winter rules) so lines stay within 65–75 characters.
 - **Body Small** (0.875rem): the default for cards, nav, footer, forms and metadata; the most used size on the site.
 - **Label / Eyebrow** (Source Sans 3 600, 0.875rem, uppercase, letter-spacing 0.05em): the small label above a section title, in Counter Slate; 0.75rem inside cards.
+
+### Typesetting
+Set once in `globals.css` (base layer), so pages don't repeat it:
+- Headings (`h1`–`h4`) balance their lines and never hyphenate; paragraphs and list items use `text-wrap: pretty` to avoid one-word last lines.
+- `<time>` and tables use tabular numerals; add `tabular-nums` wherever figures stack or sit in a column (numbered lists, versions, step numbers).
+- **Chinese:** strict line breaking (no line starts with closing punctuation), automatic spacing where Chinese meets Latin letters or digits, normal tracking on headings. Page titles and section headings that come from data or copy go through `Phrases` (`apps/frontend/src/components/Phrases.tsx`), which keeps each phrase between full-width punctuation on one line, so a title breaks at ：or 、 rather than inside a word.
+- **French:** guillemets and colons take a non-breaking space (`« Ville »`, `exemple :`), written as U+00A0 in the copy, so punctuation never starts a line. Running text hyphenates below 640px; headings don't.
+- Every reading-page heading is Merriweather 700, including small ones such as "Sources"; card titles stay Source Sans 3 600.
 
 ### Named Rules
 **The Serif Means Heading Rule.** Merriweather is for headings only, and only in bold. Body copy, buttons, labels and numbers are always Source Sans 3.
