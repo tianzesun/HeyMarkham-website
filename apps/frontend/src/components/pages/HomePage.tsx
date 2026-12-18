@@ -11,7 +11,6 @@ import { APP_STORE_URL, GOOGLE_PLAY_URL, LIVE_URL } from '../../lib/links';
 import { latestRelease } from '../../lib/releases';
 import { type Locale } from '../../lib/i18n';
 import { NewTabHint } from '../NewTabHint';
-import { InfoTip } from '../InfoTip';
 
 // /, /zh and /fr. One structure, every language: every string lives in `en` / `zh` below, and icons,
 // links and layout stay in the JSX. List items line up by position with the icon lists in the
@@ -183,16 +182,12 @@ const en = {
   realQuestionLabel: 'A real question',
   realQuestion: '“How tall can my backyard fence be?”',
   menusTitle: 'Click through the menus',
-  menusNote: 'Fence rules sit under “About the City”, and the link is about 100 links down the By-Laws page, after a long list of by-law PDFs.',
   menusResult: '4 clicks, then a long scroll',
-  menusInfo: 'More about the menu path',
   searchTitle: 'Search the site',
   searchYouSearch: 'You search for',
   searchReturns: 'markham.ca returns',
   searchNoResults: 'No results found.',
-  searchNote: 'Search one word instead and you get everything it can mean: “park” alone returns 1,976 results, from Parks to Parking.',
   searchResult: 'Nothing for the question you actually asked',
-  searchInfo: 'More about the search results',
   askTitle: 'Ask Hey Markham',
   fenceAnswer:
     'Front-yard fences can be up to 1.2 m (4 ft) high, and fences along rear and interior side property lines up to 1.8 m (6 ft). On corner lots, the side facing the street is limited to 1.2 m. Pools deeper than 0.6 m need a 1.2 m fence and a pool enclosure permit before filling.',
@@ -398,16 +393,12 @@ const zh: HomeCopy = {
   // | marks where the line may break, so each phrase stays whole
   realQuestion: '“我家后院的围栏|最高可以建多高？”',
   menusTitle: '逐层点击菜单',
-  menusNote: '围栏规定放在“About the City”下面，而且链接位于 By-Laws 页面往下约 100 个链接处，排在一长串附例 PDF 之后。',
   menusResult: '点击 4 次，再往下滚动很久',
-  menusInfo: '菜单路径详情',
   searchTitle: '搜索网站',
   searchYouSearch: '您在搜索框输入',
   searchReturns: 'markham.ca 返回',
   searchNoResults: 'No results found.（未找到结果）',
-  searchNote: '改搜一个词，就会得到它所有可能的意思：单搜“park”就返回 1,976 条结果，从公园（Parks）到停车（Parking）都有。',
   searchResult: '您真正想问的问题，一条结果也没有',
-  searchInfo: '搜索结果详情',
   askTitle: '问 Hey Markham',
   fenceAnswer:
     '前院围栏最高 1.2 米（4 英尺），后院及内侧边界的围栏最高 1.8 米（6 英尺）。转角地块临街一侧限高 1.2 米。深度超过 0.6 米的泳池需要 1.2 米高的围栏，并须在注水前取得泳池围栏许可证。',
@@ -610,16 +601,12 @@ const fr: HomeCopy = {
   realQuestionLabel: 'Une vraie question',
   realQuestion: '« Quelle hauteur peut avoir la clôture de ma cour arrière? »',
   menusTitle: 'Cliquer dans les menus',
-  menusNote: 'Les règles sur les clôtures se trouvent sous « About the City », et le lien est à une centaine de liens plus bas sur la page By-Laws, après une longue liste de règlements en PDF.',
   menusResult: '4 clics, puis un long défilement',
-  menusInfo: 'En savoir plus sur le chemin dans les menus',
   searchTitle: 'Chercher sur le site',
   searchYouSearch: 'Vous cherchez',
   searchReturns: 'markham.ca répond',
   searchNoResults: 'No results found. (Aucun résultat)',
-  searchNote: 'Cherchez un seul mot et vous obtenez tout ce qu’il peut vouloir dire : « park » seul donne 1 976 résultats, des parcs (Parks) au stationnement (Parking).',
   searchResult: 'Rien pour la question que vous avez vraiment posée',
-  searchInfo: 'En savoir plus sur les résultats de recherche',
   askTitle: 'Demander à Hey Markham',
   fenceAnswer:
     'Les clôtures de cour avant peuvent mesurer jusqu’à 1,2 m (4 pi), et celles le long des limites arrière et latérales intérieures, jusqu’à 1,8 m (6 pi). Sur un terrain d’angle, le côté donnant sur la rue est limité à 1,2 m. Une piscine de plus de 0,6 m de profondeur exige une clôture de 1,2 m et un permis d’enceinte de piscine avant le remplissage.',
@@ -713,7 +700,7 @@ const PET_LICENCE_URL = 'https://www.markham.ca/permits-licences-taxes/animal-se
 const CLICK_PATH = ['Home', 'About the City of Markham', 'City Hall', 'By-Laws', 'Fences & Swimming Pools'];
 const SEARCHED_FOR = '“How tall can my backyard fence be?”';
 
-// Server-rendered; only InfoTip hydrates in the browser
+// Server-rendered
 export function HomePage({ locale }: { locale: Locale }) {
   const t = copy[locale];
   const answerSource = (source: string) => (
@@ -1012,8 +999,7 @@ export function HomePage({ locale }: { locale: Locale }) {
                 </ol>
 
                 <p className="mt-auto lg:mt-0 border-t border-slate-200 dark:border-slate-700 px-6 py-4 md:px-8 text-base font-semibold tabular-nums text-slate-900 dark:text-white text-pretty">
-                  {t.menusResult}{' '}
-                  <InfoTip label={t.menusInfo} text={t.menusNote} />
+                  {t.menusResult}
                 </p>
               </li>
 
@@ -1041,8 +1027,7 @@ export function HomePage({ locale }: { locale: Locale }) {
                 </dl>
 
                 <p className="mt-auto lg:mt-0 border-t border-slate-200 dark:border-slate-700 px-6 py-4 md:px-8 text-base font-semibold text-slate-900 dark:text-white text-pretty">
-                  {t.searchResult}{' '}
-                  <InfoTip label={t.searchInfo} text={t.searchNote} />
+                  {t.searchResult}
                 </p>
               </li>
 

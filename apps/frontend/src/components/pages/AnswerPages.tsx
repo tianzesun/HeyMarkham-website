@@ -243,8 +243,10 @@ export async function AnswerPage({ lang, slug }: { lang: AnswerLang; slug: strin
           </section>
         )}
 
-        <PageFoot info={t.info} tip={t.check}>
+        <PageFoot>
           <time dateTime={text.verifiedAt}>{t.verified(formatDate(text.verifiedAt, lang))}</time>
+          {lang === 'zh' ? '。' : '. '}
+          {t.check}
         </PageFoot>
       </article>
     </div>
