@@ -50,9 +50,6 @@ pnpm build            # production build
 pnpm check-sources    # every FAQ source page on markham.ca still loads (also runs weekly in GitHub Actions)
 ```
 
-The contact form sends to the webhook in `CONTACT_WEBHOOK_URL`, set in Vercel's environment settings. It
-is never committed; without it the form shows an error with a reference ID.
-
 ### Answer pages
 
 `/answers` and `/zh/answers` publish the questions residents ask most, from the Hey Markham API's

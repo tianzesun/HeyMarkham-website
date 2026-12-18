@@ -1,12 +1,11 @@
 import {
-  Mic, MessageSquare, ShieldCheck, Mail, Phone, CheckCircle2, Check, AlertCircle, Users, Link2, Zap,
-  Navigation, Languages, LayoutGrid, ArrowRight, ArrowUpRight, Signpost, MapPin,
+  Mic, MessageSquare, CheckCircle2, Check, AlertCircle, Users, Link2,
+  Navigation, Languages, LayoutGrid, ArrowRight, ArrowUpRight, MapPin,
   Lock, ListChecks, Search, CornerDownRight
 } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { HeroTryLive, StoreButton } from '../HeroTryLive';
-import { ContactForm } from '../ContactForm';
 import { AnswerSource } from '../AnswerSource';
 import { APP_STORE_URL, GOOGLE_PLAY_URL, LIVE_URL } from '../../lib/links';
 import { latestRelease } from '../../lib/releases';
@@ -232,26 +231,11 @@ const en = {
   roadmapNote: 'Next and Later are plans, and may change.',
   checkedFoot: 'Examples checked on markham.ca, November 15, 2026.',
 
-  // Closing pitch for residents, before the municipal contact form
+  // Closing pitch for residents, at the foot of the page
   closingEyebrow: 'For every resident',
   closingTitle: 'Better access to City information. Less time searching.',
   closingTagline: 'Ask Hey Markham. Get to know your city.',
   closingAsk: 'Try it',
-  closingContact: 'Get in touch',
-
-
-  contactEyebrow: 'For the City of Markham and other municipalities',
-  contactTitle: 'Bring Hey Markham to your residents',
-  contactSubtitle: 'Start with a pilot. See the results. Then decide.',
-  whyTitle: 'Why choose Hey Markham?',
-  why: [
-    { title: 'Quick implementation' },
-    { title: 'Fewer calls in the wrong place' },
-    { title: 'Answers you can audit' },
-    { title: 'Ease the load on staff' },
-    { title: 'Privacy and accessibility first' },
-  ],
-  getInTouchTitle: 'Get in touch',
 };
 
 type HomeCopy = typeof en;
@@ -460,21 +444,6 @@ const zh: HomeCopy = {
   closingTitle: '更方便获取市政信息，更少时间在搜索上。',
   closingTagline: '问问 Hey Markham，更了解您的城市。',
   closingAsk: '试一试',
-  closingContact: '联系我们',
-
-
-  contactEyebrow: '面向万锦市及其他市政机构',
-  contactTitle: '为您的居民引入 Hey Markham',
-  contactSubtitle: '从试点开始。看到成效，再做决定。',
-  whyTitle: '为什么选择 Hey Markham？',
-  why: [
-    { title: '快速部署' },
-    { title: '减少打错电话' },
-    { title: '答案可以审计' },
-    { title: '减轻员工负担' },
-    { title: '隐私与无障碍优先' },
-  ],
-  getInTouchTitle: '联系方式',
 };
 
 // French (Canada): see the translation notes in lib/i18n.ts. Feature names match the app's own French
@@ -683,21 +652,6 @@ const fr: HomeCopy = {
   closingTitle: 'Un meilleur accès à l’information municipale. Moins de temps à chercher.',
   closingTagline: 'Demandez à Hey Markham. Apprenez à connaître votre ville.',
   closingAsk: 'Essayer',
-  closingContact: 'Nous joindre',
-
-
-  contactEyebrow: 'Pour la Ville de Markham et les autres municipalités',
-  contactTitle: 'Offrez Hey Markham à vos résidents',
-  contactSubtitle: 'Commencez par un projet pilote. Constatez les résultats. Puis décidez.',
-  whyTitle: 'Pourquoi choisir Hey Markham?',
-  why: [
-    { title: 'Mise en place rapide' },
-    { title: 'Moins d’appels au mauvais endroit' },
-    { title: 'Des réponses vérifiables' },
-    { title: 'Moins de pression sur le personnel' },
-    { title: 'Confidentialité et accessibilité d’abord' },
-  ],
-  getInTouchTitle: 'Nous joindre',
 };
 
 const copy: Record<Locale, HomeCopy> = { en, zh, fr };
@@ -709,7 +663,6 @@ const scenarioShots: (string | null)[] = ['/screenshots/app-pickup.png', '/scree
 const scenarioShotSize = [[1008, 220], [1040, 800], [1000, 512], [1040, 528]] as const;
 const appExtraIcons = [MessageSquare, MapPin, Mic, Languages, Navigation, Lock, LayoutGrid, Users];
 const trustPointIcons = [Link2, AlertCircle, ListChecks];
-const whyIcons = [Zap, Signpost, Link2, Users, ShieldCheck];
 // Roadmap stages by position: the track segment leading out of each stage, its marker, and a type
 // size and column width that step down as the stage gets further away. Only the live stage's dot is
 // green, because it reports a real state; Next and Later stay Counter Slate and slate
@@ -747,7 +700,7 @@ const PET_LICENCE_URL = 'https://www.markham.ca/permits-licences-taxes/animal-se
 const CLICK_PATH = ['Home', 'About the City of Markham', 'City Hall', 'By-Laws', 'Fences & Swimming Pools'];
 const SEARCHED_FOR = '“How tall can my backyard fence be?”';
 
-// Server-rendered; only ContactForm and InfoTip hydrate in the browser
+// Server-rendered; only InfoTip hydrates in the browser
 export function HomePage({ locale }: { locale: Locale }) {
   const t = copy[locale];
   const home = localeHome(locale);
@@ -1213,69 +1166,7 @@ export function HomePage({ locale }: { locale: Locale }) {
                   <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                   <NewTabHint />
                 </a>
-                <Link
-                  href={`${home}#contact`}
-                  className="inline-flex items-center gap-2 px-6 py-3 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 rounded-lg font-medium text-sm transition-colors focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-300"
-                >
-                  {t.closingContact}
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </Link>
               </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Contact Section */}
-        <section id="contact" className="surface-blue py-16 md:py-20 px-6 bg-primary-50 dark:bg-primary-900 border-t border-primary-100 dark:border-primary-700">
-          <div className="max-w-5xl mx-auto">
-            <div className="text-center mb-12">
-              <p className="text-sm font-semibold uppercase tracking-wider text-primary-700 dark:text-primary-200 mb-3">
-                {t.contactEyebrow}
-              </p>
-              <h2 className="text-2xl md:text-3xl font-serif font-bold text-slate-900 dark:text-white mb-4 text-balance">
-                {t.contactTitle}
-              </h2>
-              <p className="flex items-center justify-center gap-1 text-slate-700 dark:text-primary-100">
-                {t.contactSubtitle}
-              </p>
-            </div>
-
-            <div className="grid md:grid-cols-2 gap-12">
-              {/* Contact Info */}
-              <div className="space-y-8">
-                <div className="text-left">
-                  <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-4">{t.whyTitle}</h3>
-                  <ul className="space-y-3">
-                    {t.why.map((reason, i) => {
-                      const Icon = whyIcons[i];
-                      return (
-                        <li key={reason.title} className="flex items-center gap-4">
-                          <span className="w-10 h-10 bg-white dark:bg-white/10 rounded-lg flex items-center justify-center flex-shrink-0">
-                            <Icon className="w-5 h-5 text-primary-700 dark:text-primary-200" aria-hidden="true" />
-                          </span>
-                          <span className="text-slate-900 dark:text-white font-medium">{reason.title}</span>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </div>
-
-                <div className="pt-6">
-                  <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-4">{t.getInTouchTitle}</h3>
-                  <div className="space-y-3">
-                    <div className="flex items-center gap-3 text-primary-700 dark:text-primary-200">
-                      <Mail className="w-5 h-5" />
-                      <a href="mailto:contact@aydenait.com" className="hover:text-slate-900 dark:hover:text-white transition-colors">contact@aydenait.com</a>
-                    </div>
-                    <div className="flex items-center gap-3 text-primary-700 dark:text-primary-200">
-                      <Phone className="w-5 h-5" />
-                      <a href="tel:+12898599523" className="hover:text-slate-900 dark:hover:text-white transition-colors">289-859-9523</a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <ContactForm locale={locale} />
             </div>
           </div>
         </section>
