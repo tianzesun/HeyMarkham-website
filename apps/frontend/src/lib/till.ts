@@ -131,8 +131,6 @@ export const TILL_TEXT = {
     noKey: 'Open this shop’s till link from Hey Markham.',
     badKey: 'This till link has been turned off.',
     noCamera: 'The camera isn’t available. Type the code instead.',
-    tip: 'The resident shows a QR code and an 8-character code in the Hey Markham app. A code works once, at this shop only. A scanner that types and presses Enter works in the code box.',
-    tipLabel: 'About checking codes',
     language: '中文',
   },
   zh: {
@@ -153,8 +151,6 @@ export const TILL_TEXT = {
     noKey: '请从 Hey Markham 打开本店的核销链接。',
     badKey: '这个核销链接已停用。',
     noCamera: '无法使用摄像头，请手动输入优惠码。',
-    tip: '居民会在 Hey Markham 应用中出示二维码和 8 位优惠码。每个优惠码只能在本店使用一次。扫码枪输入后按回车，也可以直接在输入框中使用。',
-    tipLabel: '关于核销',
     language: 'English',
   },
 } as const

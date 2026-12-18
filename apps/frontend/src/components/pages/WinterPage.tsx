@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 
-import { ANSWER_TEXT, answerPath, fetchPublicAnswers, type AnswerLang } from '@/lib/answers'
+import { answerPath, fetchPublicAnswers, type AnswerLang } from '@/lib/answers'
 import { languageAlternates } from '@/lib/i18n'
 import { WINTER_RULES, WINTER_TEXT, winterAnswers, winterAppLink, winterPath } from '@/lib/winter'
 
@@ -84,8 +84,10 @@ export async function WinterPage({ lang }: { lang: AnswerLang }) {
           </section>
         )}
 
-        <PageFoot info={ANSWER_TEXT[lang].info} tip={t.check}>
+        <PageFoot>
           {t.checked}
+          {lang === 'zh' ? '。' : '. '}
+          {t.check}
         </PageFoot>
       </article>
     </div>

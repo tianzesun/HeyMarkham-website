@@ -4,7 +4,6 @@ import { CheckCircle2, QrCode, X } from 'lucide-react'
 import Link from 'next/link'
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 
-import { InfoTip } from '@/components/InfoTip'
 import {
   TILL_KEY_STORAGE,
   TILL_TEXT,
@@ -142,12 +141,9 @@ export function TillPage({ lang }: { lang: TillLang }) {
           void run('look', typed)
         }}
       >
-        <div className="mb-2 flex items-center gap-1">
-          <label htmlFor="till-code" className="text-sm font-medium text-slate-900 dark:text-white">
-            {t.code}
-          </label>
-          <InfoTip text={t.tip} label={t.tipLabel} />
-        </div>
+        <label htmlFor="till-code" className="mb-2 block text-sm font-medium text-slate-900 dark:text-white">
+          {t.code}
+        </label>
         <div className="flex flex-col sm:flex-row gap-3">
           <input
             id="till-code"

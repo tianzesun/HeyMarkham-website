@@ -1,7 +1,6 @@
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 
-import { InfoTip } from '@/components/InfoTip'
 import type { AnswerLang } from '@/lib/answers'
 import { WINTER_TEXT, winterPath } from '@/lib/winter'
 
@@ -20,12 +19,11 @@ export function AppButton({ href, label }: { href: string; label: string }) {
   )
 }
 
-/** The page's one line about when it was checked, with why in an ⓘ */
-export function PageFoot({ children, info, tip }: { children: ReactNode; info: string; tip: string }) {
+/** The page's one line about when it was checked */
+export function PageFoot({ children }: { children: ReactNode }) {
   return (
-    <footer className="mt-12 pt-4 border-t border-slate-200 dark:border-slate-800 text-sm flex items-center gap-1">
+    <footer className="mt-12 pt-4 border-t border-slate-200 dark:border-slate-800 text-sm">
       {children}
-      <InfoTip label={info} text={tip} />
     </footer>
   )
 }
