@@ -488,10 +488,10 @@ const fr: HomeCopy = {
   scenarios: [
     {
       title: 'Jour de collecte',
-      ask: '« Quand a lieu ma prochaine collecte? »',
+      ask: '« Quand a lieu ma prochaine collecte? »',
       shotAlt: 'La carte Collecte en bordure de rue de l’application Hey Markham : aujourd’hui, ordures, bac vert et trois autres',
       does: [
-        'Votre prochaine collecte en vedette sur l’écran d’accueil : ce qui sort, et quand',
+        'Votre prochaine collecte en vedette sur l’écran d’accueil : ce qui sort, et quand',
         'Votre jour de collecte exact d’après votre adresse, avec un calendrier des prochains mois',
         'Un rappel la veille au soir ou le matin même, et un avertissement quand un jour férié déplace votre collecte',
         'Votre prochaine collecte dans un widget Android sur l’écran d’accueil',
@@ -499,19 +499,19 @@ const fr: HomeCopy = {
     },
     {
       title: 'Neige et chasse-neige',
-      ask: '« Les chasse-neige sont-ils passés? Puis-je me garer dans la rue ce soir? »',
-      shotAlt: 'Mon Markham hivernal dans l’application : état du déneigement, stationnement interdit pendant le déneigement et stationnement de nuit',
+      ask: '« Les chasse-neige sont-ils passés? Puis-je me garer dans la rue ce soir? »',
+      shotAlt: 'Mon Markham hivernal dans l’application : état du déneigement, stationnement interdit pendant le déneigement et stationnement de nuit',
       does: [
         'L’état du déneigement et la carte des chasse-neige de la Ville, avec sa dernière annonce et sa date',
-        'Un avertissement quand la neige arrive : pas de stationnement dans la rue pendant que la Ville déneige',
+        'Un avertissement quand la neige arrive : pas de stationnement dans la rue pendant que la Ville déneige',
         'Les alertes météo d’Environnement Canada, le déneigement des trottoirs et l’état des routes',
         'Partagez les règles de stationnement et de collecte et la carte des chasse-neige avec vos voisins, dans votre langue',
       ],
     },
     {
       title: 'Autobus scolaires et trains GO',
-      ask: '« Mon autobus scolaire est-il en retard? Des retards sur le train GO? »',
-      shotAlt: 'Alertes dans l’application : neige en route, un train GO en retard de 5 minutes à Mount Joy GO sur la ligne Stouffville, et des travaux sur l’autoroute 7',
+      ask: '« Mon autobus scolaire est-il en retard? Des retards sur le train GO? »',
+      shotAlt: 'Alertes dans l’application : neige en route, un train GO en retard de 5 minutes à Mount Joy GO sur la ligne Stouffville, et des travaux sur l’autoroute 7',
       does: [
         'Retards, annulations et avis de service de la ligne Stouffville, si vous activez les notifications du train GO',
         'Retards et annulations des autobus scolaires, votre arrêt et les alertes par courriel, de Student Transportation Services of York Region',
@@ -520,8 +520,8 @@ const fr: HomeCopy = {
     },
     {
       title: 'Nouvelles de la Ville',
-      ask: '« Quoi de neuf à la Ville cette semaine? »',
-      shotAlt: 'Une nouvelle de la Ville dans la boîte de réception de l’application : la greffière de Markham certifie les résultats des élections municipales de 2026',
+      ask: '« Quoi de neuf à la Ville cette semaine? »',
+      shotAlt: 'Une nouvelle de la Ville dans la boîte de réception de l’application : la greffière de Markham certifie les résultats des élections municipales de 2026',
       does: [
         'Les nouvelles de la Ville et celles de la Région de York sur Markham, chacune avec sa source',
         'Fermetures, travaux routiers et avis de service dans votre boîte de réception',
@@ -534,7 +534,7 @@ const fr: HomeCopy = {
   moreLife: [
     { title: 'Impôt foncier', description: 'Les échéances publiées par la Ville, avec un rappel une semaine ou un jour avant.' },
     { title: 'Stationnement et circulation', description: 'Règles de stationnement, permis, contraventions et restrictions routières.' },
-    { title: 'Signaler un problème', description: 'Photographiez un nid-de-poule, un graffiti ou une collecte oubliée : Hey Markham rédige le signalement, et vous l’envoyez à la Ville depuis votre propre courriel.' },
+    { title: 'Signaler un problème', description: 'Photographiez un nid-de-poule, un graffiti ou une collecte oubliée : Hey Markham rédige le signalement, et vous l’envoyez à la Ville depuis votre propre courriel.' },
     { title: 'Parcs et lieux', description: 'Le parc le plus proche, les jeux d’eau et les sentiers, et l’itinéraire vers les bibliothèques et centres communautaires. Ou demandez par quartier : « parcs à Cornell ».' },
     { title: 'Événements', description: 'Ce qui se passe à la Ville cette semaine, avec les dates, heures et lieux.' },
     { title: 'Votre quartier', description: 'Votre quartier, votre conseiller municipal, le maire et vos conseillers régionaux.' },
@@ -552,7 +552,7 @@ const fr: HomeCopy = {
   spotlights: {
     today: {
       title: 'Aujourd’hui, sur votre écran d’accueil',
-      alt: 'L’écran d’accueil de Hey Markham : la météo, la collecte du bac vert et de la boîte bleue demain, un avis de neige, un train GO en retard et des travaux, avec une zone pour poser une question à voix haute ou par écrit',
+      alt: 'L’écran d’accueil de Hey Markham : la météo, la collecte du bac vert et de la boîte bleue demain, un avis de neige, un train GO en retard et des travaux, avec une zone pour poser une question à voix haute ou par écrit',
     },
     report: {
       title: 'Signaler un problème avec une photo',

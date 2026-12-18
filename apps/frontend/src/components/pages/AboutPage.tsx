@@ -143,7 +143,7 @@ const fr: AboutCopy = {
     'Attribution des cours, suivi de la charge de travail et planification des sessions pour les départements.',
     'Détection des similitudes de code et du code rédigé par l’IA, qui fournit des preuves, pas seulement une note.',
     'Correction assistée par l’IA selon une grille, pour les cours de programmation, avec une personne dans la boucle.',
-    'Administration des examens : listes, places et documents d’examen personnalisés.',
+    'Administration des examens : listes, places et documents d’examen personnalisés.',
     'Répond aux questions des résidents sur les services de la Ville de Markham, à voix haute ou par écrit, avec les sources officielles.',
     'Analyse de stratégies d’options et gestion des risques, avec l’IA appliquée aux nouvelles et au sentiment. Ne passe aucun ordre.',
   ],
@@ -272,7 +272,7 @@ export function AboutPage({ locale }: { locale: Locale }) {
       {/* Get in touch */}
       <section className="py-14 md:py-20 px-6">
         <div className="max-w-3xl mx-auto rounded-2xl bg-primary-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-6 py-8 md:px-10 text-center">
-          <h2 className="text-xl md:text-2xl font-semibold text-slate-900 dark:text-white mb-2">{t.ctaTitle}</h2>
+          <h2 className="text-xl md:text-2xl font-serif font-bold text-slate-900 dark:text-white mb-2 text-balance">{t.ctaTitle}</h2>
           <p className="text-slate-600 dark:text-slate-400 mb-6 text-pretty">{t.ctaText}</p>
           <a
             href={BOOKING_URL}
