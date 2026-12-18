@@ -25,6 +25,16 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.77',
+    date: '2026-12-17',
+    delivery: 'automatic',
+    title: 'Air quality every day',
+    improved: [
+      'The air quality now shows every day under the temperature and in your morning brief, in plain words: “Air quality: Good · 2”, Moderate, Poor or Very poor, and whether it’s rising. The ⓘ explains the scale.',
+    ],
+    new: ['Special air quality statements from Environment Canada, such as for wildfire smoke, now appear with the weather alerts in My Markham.'],
+  },
+  {
     version: '1.17.76',
     date: '2026-12-17',
     delivery: 'automatic',
