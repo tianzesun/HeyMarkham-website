@@ -169,7 +169,7 @@ This is not a glossy AI startup. No purple-blue gradients, glowing orbs, sparkle
 - Friendly shapes: pills for badges and the hero action, chat bubbles, 16px card corners.
 - Flat surfaces with 1px slate borders; shadows only for raised or featured things.
 - Light and dark themes are equal, with matching pairs on every surface.
-- Calm motion: content rises 12–20px into place, with reduced-motion fallbacks that fade instead. The home hero has one authored moment of its own (see Motion).
+- Rare motion: content is in place when the page loads, with no scroll reveals or entrance fades. A page gets at most one authored moment (the home hero's write-on, About's "You're here" mark), and nothing moves under reduced motion (see Motion).
 
 ## Colors
 
@@ -309,9 +309,13 @@ The home page's "Why not just search markham.ca?" band. The head is asymmetric f
 The home page's Now / Next / Later band. A left-set eyebrow and a 3rem Merriweather title, then one 2px track: across the top from `lg`, down the left on phones. The track is solid Counter Slate out of the live stage and dashed out of Next, and it stops at Later. Each stage starts with a 20px marker on the track (Now filled with a check, Next an outlined ring, Later a dashed slate ring), cut out of the line by a ring of the band colour. Under it: the stage label as an eyebrow (Now's led by a small green dot, because it reports that the stage is live; Next and Later have none), the stage theme as a Merriweather heading, and its items as ruled rows (the title only, in Source Sans 3 600). The columns narrow as the stages get further away (5, 4 and 3 of 12) and Now's heading is a step larger; from `lg` the stages share a subgrid, so the three lists start on one line. No cards, no icon tiles, no amber, and no shadow. The note that Next and Later are plans sits in the page's foot line.
 
 ### Motion
-Movement is calm and rare. Content rises 12–20px into place with `cubic-bezier(0.22, 1, 0.36, 1)`; under reduced motion it fades instead.
+Movement is rare and authored. Content is in place on first paint: no scroll reveals, no entrance fades or rises, and the header doesn't animate in. Each page has at most one authored moment, which uses an exponential ease-out (`cubic-bezier(0.16, 1, 0.3, 1)`), plays once, rests in its final state when scripts fail, and doesn't run under reduced motion. Small state transitions stay: colour changes, the 2px hover lift on filled buttons, the header's scroll shadow, the mobile menu's height and the ⓘ tooltip.
 
-**The home hero's write-on** is the one authored moment on the home page: the headline's second line is revealed left to right by a clip-path over 1.1s with an exponential ease-out (`cubic-bezier(0.16, 1, 0.3, 1)`), after a 0.2s pause. It clips only, never fades or moves, so the headline is in place for first paint. Under reduced motion it doesn't run. Nothing else in the hero animates. Class: `.hero-write-on` in `globals.css`.
+**The home hero's write-on** is the one authored moment on the home page: the headline's second line is revealed left to right by a clip-path over 1.1s with an exponential ease-out (`cubic-bezier(0.16, 1, 0.3, 1)`), after a 0.2s pause. It clips only, never fades or moves, so the headline is in place for first paint. Under reduced motion it doesn't run. Nothing else on the home page animates. Class: `.hero-write-on` in `globals.css`.
+
+**About's "You're here" mark** is the one authored moment on About: when the product list is mostly in view, the Hey Markham card's Counter Slate Mist tint (primary-900 at 30% in dark) is laid down from the left behind its text, like a marker on a directory board, over 0.9s after a 0.15s pause. Only the tint moves; the card's text, border and pill are there from the start, and without scripts or under reduced motion the card simply rests tinted. Classes: `.here-mark` with `data-moment`, played by `PlayOnView` (`apps/frontend/src/components/PlayOnView.tsx`), which adds `.is-played` once.
+
+Other pages (answers, winter, legal) have no authored moment. Add one only where it carries meaning, and never more than one per page.
 
 ### Section Eyebrow
 Uppercase Label in Counter Slate above a Merriweather section title. It names the section in two or three words and never repeats the title.
@@ -324,7 +328,7 @@ Uppercase Label in Counter Slate above a Merriweather section title. It names th
 - **Do** give every light surface its dark pairing, and check both themes.
 - **Do** use 1px slate borders and tinted bands for structure; keep cards flat at rest.
 - **Do** keep reading columns within `max-w-3xl` and check layouts in English, French and Chinese; French needs the wider breakpoint for navigation.
-- **Do** keep movement calm (12–20px rises, a 2px hover lift, `cubic-bezier(0.22, 1, 0.36, 1)`) and give it a reduced-motion version that fades instead.
+- **Do** keep movement rare: at most one authored moment per page (exponential ease-out, played once, final state at rest), small state transitions such as the 2px hover lift, and nothing moving under reduced motion.
 - **Do** put any necessary explanation in the ⓘ Info Tip.
 
 ### Don't:
@@ -333,4 +337,5 @@ Uppercase Label in Counter Slate above a Merriweather section title. It names th
 - **Don't** borrow City of Markham colours, crest-like marks or page layouts, or anything that implies endorsement.
 - **Don't** add a resting shadow to ordinary cards, or stack shadows to create hierarchy.
 - **Don't** use Merriweather for body text, buttons or labels, or load other Merriweather weights.
+- **Don't** add scroll reveals or the same fade to every element; content is in place when the page loads.
 - **Don't** add explanatory lines under headings, cards or fields, or a subtitle that restates the title (see CLAUDE.md).

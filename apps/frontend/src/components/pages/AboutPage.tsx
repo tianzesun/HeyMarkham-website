@@ -3,7 +3,7 @@ import {
   ArrowRight, ArrowUpRight, BarChart3, Blocks, CalendarCheck, CheckCircle2, ClipboardCheck, MessagesSquare,
   ScanSearch, Workflow
 } from 'lucide-react';
-import { RevealOnScroll } from '../RevealOnScroll';
+import { PlayOnView } from '../PlayOnView';
 import { localisePath, type Locale } from '../../lib/i18n';
 import { NewTabHint } from '../NewTabHint';
 
@@ -173,19 +173,19 @@ export function AboutPage({ locale }: { locale: Locale }) {
 
   return (
     <div className="min-h-screen w-full bg-white dark:bg-slate-950">
-      <RevealOnScroll />
+      <PlayOnView />
 
       {/* Who we are */}
       <section className="relative px-6 pt-14 pb-16 md:pt-20 md:pb-20 bg-gradient-to-br from-primary-50 dark:from-slate-900 via-white dark:via-slate-800 to-primary-50 dark:to-slate-900 overflow-hidden">
         <div className="absolute left-1/2 top-1/2 w-[700px] h-[700px] -translate-x-1/2 -translate-y-1/2 rounded-full pointer-events-none bg-[radial-gradient(circle,rgba(98,125,152,0.18)_0%,transparent_65%)]" />
         <div className="relative z-10 max-w-3xl mx-auto text-center">
-          <p className="animate-fade-up text-sm font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-300 mb-3">{t.eyebrow}</p>
-          <h1 className="animate-rise text-3xl md:text-5xl font-serif font-bold text-slate-900 dark:text-white mb-5 text-balance">{t.title}</h1>
-          <p className="animate-rise [animation-delay:100ms] text-lg md:text-xl text-slate-600 dark:text-slate-300 text-pretty">{t.lead}</p>
+          <p className="text-sm font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-300 mb-3">{t.eyebrow}</p>
+          <h1 className="text-3xl md:text-5xl font-serif font-bold text-slate-900 dark:text-white mb-5 text-balance">{t.title}</h1>
+          <p className="text-lg md:text-xl text-slate-600 dark:text-slate-300 text-pretty">{t.lead}</p>
           <a
             href={COMPANY_SITE}
             target="_blank" rel="noopener noreferrer"
-            className="animate-fade-up [animation-delay:150ms] mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-primary-700 dark:text-primary-200 hover:text-slate-900 dark:hover:text-white transition-colors"
+            className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-primary-700 dark:text-primary-200 hover:text-slate-900 dark:hover:text-white transition-colors"
           >
             {t.leadLink}
             <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
@@ -198,14 +198,14 @@ export function AboutPage({ locale }: { locale: Locale }) {
       <section className="py-14 md:py-20 px-6 bg-slate-50 dark:bg-slate-900">
         <div className="max-w-6xl mx-auto">
           <div className="text-center max-w-3xl mx-auto mb-10">
-            <h2 data-reveal className="text-2xl md:text-3xl font-serif font-bold text-slate-900 dark:text-white mb-3 text-balance">{t.servicesTitle}</h2>
-            <p data-reveal className="text-slate-600 dark:text-slate-400 text-pretty">{t.servicesIntro}</p>
+            <h2 className="text-2xl md:text-3xl font-serif font-bold text-slate-900 dark:text-white mb-3 text-balance">{t.servicesTitle}</h2>
+            <p className="text-slate-600 dark:text-slate-400 text-pretty">{t.servicesIntro}</p>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {t.services.map((item, i) => {
               const Icon = serviceIcons[i];
               return (
-                <div data-reveal key={item.title} className="p-6 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700" style={{ transitionDelay: `${(i % 3) * 0.08}s` }}>
+                <div key={item.title} className="p-6 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
                   <span className="w-10 h-10 mb-4 rounded-lg bg-primary-50 dark:bg-primary-900/50 flex items-center justify-center text-primary-600 dark:text-primary-400">
                     <Icon className="w-5 h-5" aria-hidden="true" />
                   </span>
@@ -221,14 +221,13 @@ export function AboutPage({ locale }: { locale: Locale }) {
       {/* Products, with Hey Markham marked */}
       <section className="py-14 md:py-20 px-6">
         <div className="max-w-6xl mx-auto">
-          <h2 data-reveal className="text-2xl md:text-3xl font-serif font-bold text-slate-900 dark:text-white mb-8 text-center">{t.productsTitle}</h2>
+          <h2 className="text-2xl md:text-3xl font-serif font-bold text-slate-900 dark:text-white mb-8 text-center">{t.productsTitle}</h2>
           <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {PRODUCTS.map((product, i) => (
               <li
-                data-reveal
                 key={product.name}
-                className={`p-5 rounded-2xl border ${product.current ? 'bg-primary-50 dark:bg-primary-900/30 border-primary-200 dark:border-primary-800' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800'}`}
-                style={{ transitionDelay: `${(i % 3) * 0.08}s` }}
+                data-moment={product.current ? '' : undefined}
+                className={`p-5 rounded-2xl border ${product.current ? 'here-mark border-primary-200 dark:border-primary-800' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800'}`}
               >
                 <div className="flex flex-wrap items-center gap-2 mb-2">
                   <p className="text-xs font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-400">{t.sectors[product.sector]}</p>
@@ -253,7 +252,7 @@ export function AboutPage({ locale }: { locale: Locale }) {
 
       {/* Hey Markham as the working example */}
       <section className="py-14 md:py-16 px-6 bg-slate-50 dark:bg-slate-900">
-        <div data-reveal className="max-w-3xl mx-auto">
+        <div className="max-w-3xl mx-auto">
           <h2 className="text-2xl md:text-3xl font-serif font-bold text-slate-900 dark:text-white mb-6 text-balance">{t.proofTitle}</h2>
           <ul className="space-y-3">
             {t.proof.map(item => (
@@ -272,7 +271,7 @@ export function AboutPage({ locale }: { locale: Locale }) {
 
       {/* Get in touch */}
       <section className="py-14 md:py-20 px-6">
-        <div data-reveal className="max-w-3xl mx-auto rounded-2xl bg-primary-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-6 py-8 md:px-10 text-center">
+        <div className="max-w-3xl mx-auto rounded-2xl bg-primary-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-6 py-8 md:px-10 text-center">
           <h2 className="text-xl md:text-2xl font-serif font-bold text-slate-900 dark:text-white mb-2 text-balance">{t.ctaTitle}</h2>
           <p className="text-slate-600 dark:text-slate-400 mb-6 text-pretty">{t.ctaText}</p>
           <a
