@@ -25,6 +25,13 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.78',
+    date: '2026-12-17',
+    delivery: 'automatic',
+    title: 'A plainer air quality line',
+    improved: ['The air quality line no longer has an ⓘ. Tap it for Environment Canada’s page.'],
+  },
+  {
     version: '1.17.77',
     date: '2026-12-17',
     delivery: 'automatic',
