@@ -9,7 +9,7 @@ import { HeroTryLive, StoreButton } from '../HeroTryLive';
 import { AnswerSource } from '../AnswerSource';
 import { APP_STORE_URL, GOOGLE_PLAY_URL, LIVE_URL } from '../../lib/links';
 import { latestRelease } from '../../lib/releases';
-import { localeHome, type Locale } from '../../lib/i18n';
+import { type Locale } from '../../lib/i18n';
 import { NewTabHint } from '../NewTabHint';
 import { InfoTip } from '../InfoTip';
 
@@ -197,11 +197,6 @@ const en = {
   fenceAnswer:
     'Front-yard fences can be up to 1.2 m (4 ft) high, and fences along rear and interior side property lines up to 1.8 m (6 ft). On corner lots, the side facing the street is limited to 1.2 m. Pools deeper than 0.6 m need a 1.2 m fence and a pool enclosure permit before filling.',
   askResult: 'One question, answered with the page it came from',
-  payoffTitle: 'Don’t search for it. Ask for it.',
-  payoffText:
-    'Hey Markham reads the page, gives you the answer, and links the page it came from. Four clicks and a long scroll become one question.',
-  tryLive: 'Try it',
-  seeHowItChecks: 'See how it checks its answers',
 
 
   // Roadmap stages, from what works today to what's planned; Now must match what the app and site really do
@@ -239,8 +234,6 @@ const en = {
       ],
     },
   ],
-  roadmapNote: 'Next and Later are plans, and may change.',
-  checkedFoot: 'Examples checked on markham.ca, November 15, 2026.',
 
   // Closing pitch for residents, at the foot of the page
   closingEyebrow: 'For every resident',
@@ -419,10 +412,6 @@ const zh: HomeCopy = {
   fenceAnswer:
     '前院围栏最高 1.2 米（4 英尺），后院及内侧边界的围栏最高 1.8 米（6 英尺）。转角地块临街一侧限高 1.2 米。深度超过 0.6 米的泳池需要 1.2 米高的围栏，并须在注水前取得泳池围栏许可证。',
   askResult: '一个问题，答案附上出处网页',
-  payoffTitle: '不用搜，直接问。',
-  payoffText: 'Hey Markham 替您读网页、给出答案，并附上出处网页。四次点击加一长段滚动，变成一个问题。',
-  tryLive: '试一试',
-  seeHowItChecks: '看看它如何核实答案',
 
 
   roadmapEyebrow: '发展路线图',
@@ -459,8 +448,6 @@ const zh: HomeCopy = {
       ],
     },
   ],
-  roadmapNote: '“下一步”和“以后”是计划，可能会有调整。',
-  checkedFoot: '示例于 2026 年 11 月 15 日在 markham.ca 上核实。',
 
   closingEyebrow: '为每一位居民',
   closingTitle: '更方便获取市政信息，更少时间在搜索上。',
@@ -637,11 +624,6 @@ const fr: HomeCopy = {
   fenceAnswer:
     'Les clôtures de cour avant peuvent mesurer jusqu’à 1,2 m (4 pi), et celles le long des limites arrière et latérales intérieures, jusqu’à 1,8 m (6 pi). Sur un terrain d’angle, le côté donnant sur la rue est limité à 1,2 m. Une piscine de plus de 0,6 m de profondeur exige une clôture de 1,2 m et un permis d’enceinte de piscine avant le remplissage.',
   askResult: 'Une question, une réponse avec la page d’où elle vient',
-  payoffTitle: 'Ne cherchez pas. Demandez.',
-  payoffText:
-    'Hey Markham lit la page, vous donne la réponse et met en lien la page d’où elle vient. Quatre clics et un long défilement deviennent une seule question.',
-  tryLive: 'Essayer',
-  seeHowItChecks: 'Voir comment il vérifie ses réponses',
 
 
   roadmapEyebrow: 'Feuille de route',
@@ -678,8 +660,6 @@ const fr: HomeCopy = {
       ],
     },
   ],
-  roadmapNote: 'Les étapes Ensuite et Plus tard sont des projets et peuvent changer.',
-  checkedFoot: 'Exemples vérifiés sur markham.ca le 15 novembre 2026.',
 
   closingEyebrow: 'Pour chaque résident',
   closingTitle: 'Un meilleur accès à l’information municipale. Moins de temps à chercher.',
@@ -736,7 +716,6 @@ const SEARCHED_FOR = '“How tall can my backyard fence be?”';
 // Server-rendered; only InfoTip hydrates in the browser
 export function HomePage({ locale }: { locale: Locale }) {
   const t = copy[locale];
-  const home = localeHome(locale);
   const answerSource = (source: string) => (
     <AnswerSource source={source} locale={locale} linkClassName="hover:text-primary-600 dark:hover:text-primary-300" />
   );
@@ -1089,35 +1068,6 @@ export function HomePage({ locale }: { locale: Locale }) {
               </li>
             </ol>
 
-            {/* The payoff: the section's own question, answered, left-set with its two actions */}
-            <div className="mt-12 md:mt-16 grid lg:grid-cols-12 gap-x-12 gap-y-6 lg:items-end">
-              <div className="lg:col-span-7">
-                <h3 className="text-2xl md:text-3xl font-serif font-bold text-slate-900 dark:text-white mb-3 text-balance">
-                  {t.payoffTitle}
-                </h3>
-                <p className="text-slate-600 dark:text-slate-300 max-w-[65ch] leading-relaxed text-pretty">
-                  {t.payoffText}
-                </p>
-              </div>
-              <div className="lg:col-span-5 flex flex-wrap gap-3 lg:justify-end">
-                <a
-                  href={LIVE_URL}
-                  target="_blank" rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-6 py-3 bg-primary-600 hover:bg-primary-700 text-white rounded-lg font-medium text-sm transition-all shadow-sm hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-300"
-                >
-                  {t.tryLive}
-                  <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-                  <NewTabHint />
-                </a>
-                <Link
-                  href={`${home}#trust`}
-                  className="inline-flex items-center gap-2 px-6 py-3 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 rounded-lg font-medium text-sm transition-colors focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-300"
-                >
-                  {t.seeHowItChecks}
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </Link>
-              </div>
-            </div>
           </div>
         </section>
 
@@ -1204,12 +1154,6 @@ export function HomePage({ locale }: { locale: Locale }) {
           </div>
         </section>
 
-        {/* The page's one line about when its examples were checked (CLAUDE.md: once, at the foot) */}
-        <div className="px-6 py-4 bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800">
-          <p className="max-w-7xl mx-auto text-sm text-slate-600 dark:text-slate-400">
-            {[t.checkedFoot, t.roadmapNote].join(locale === 'zh' ? '' : ' ')}
-          </p>
-        </div>
       </div>
     </div>
   );
