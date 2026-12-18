@@ -25,6 +25,15 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.83',
+    date: '2026-12-18',
+    delivery: 'automatic',
+    title: 'Open today',
+    new: [
+      'Open today: whether each outdoor rink is open, the public skates and swims left today, and parks by what they have, like playgrounds, washrooms, tennis or an off-leash area. With your home saved, the nearest come first. Open it from Recreation or Parks & trails.',
+    ],
+  },
+  {
     version: '1.17.82',
     date: '2026-12-18',
     delivery: 'automatic',
