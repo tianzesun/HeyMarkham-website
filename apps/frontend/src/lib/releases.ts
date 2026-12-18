@@ -25,6 +25,22 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.76',
+    date: '2026-12-17',
+    delivery: 'automatic',
+    title: 'Air quality under the weather',
+    new: [
+      'When the air isn’t good, the home screen and your morning brief show the air quality under the temperature, such as “Air quality 5 · Moderate risk”, or warn when it’s rising. Tap it for Environment Canada’s page, or the ⓘ for what the numbers mean. On clean-air days nothing extra shows.',
+    ],
+    fixed: [
+      'A notification you tap opens its screen once, not twice.',
+      'Property-tax due dates that fail to load offer Try again.',
+      'A search in Services that matches nothing says so instead of showing a blank page, and official pages no longer open twice on a double tap.',
+      'Screens that need you signed in offer Sign in instead of a Try again that can’t work, and unknown links take you home.',
+      'My Markham and Your schools refresh on a new day, and the pickup calendar counts today in Markham’s time.',
+    ],
+  },
+  {
     version: '1.17.75',
     date: '2026-12-16',
     delivery: 'automatic',
