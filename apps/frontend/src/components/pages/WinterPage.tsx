@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { shareImage } from '@/app/metadata'
 import Link from 'next/link'
 
 import { answerPath, fetchPublicAnswers, type AnswerLang } from '@/lib/answers'
@@ -22,7 +23,7 @@ export function winterMetadata(lang: AnswerLang): Metadata {
     title: t.title,
     description: t.description,
     alternates: { canonical: path, languages: languageAlternates(path) },
-    openGraph: { title: t.title, description: t.description, locale: lang === 'zh' ? 'zh_CN' : 'en_CA' },
+    openGraph: { title: t.title, description: t.description, locale: lang === 'zh' ? 'zh_CN' : 'en_CA', images: [shareImage] },
   }
 }
 

@@ -821,7 +821,7 @@ export function HomePage({ locale }: { locale: Locale }) {
               </div>
               <div className="lg:col-span-5 lg:justify-self-end lg:pl-10 lg:border-l lg:border-slate-200 dark:lg:border-slate-700">
                 <h3 className="text-lg font-serif font-bold text-slate-900 dark:text-white text-balance">{t.downloadTitle}</h3>
-                <div className="mt-4 flex flex-wrap gap-3">
+                <div className="mt-4 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
                   <StoreButton href={GOOGLE_PLAY_URL} store="Google Play" lead={t.googlePlayLead} soon={t.comingSoon} />
                   <StoreButton href={APP_STORE_URL} store={t.appStore} lead={t.appStoreLead} soon={t.comingSoon} />
                 </div>
