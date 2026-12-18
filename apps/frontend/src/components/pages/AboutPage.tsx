@@ -1,11 +1,9 @@
 import Link from 'next/link';
-import {
-  ArrowRight, ArrowUpRight, BarChart3, Blocks, CalendarCheck, CheckCircle2, ClipboardCheck, MessagesSquare,
-  ScanSearch, Workflow
-} from 'lucide-react';
+import { ArrowRight, ArrowUpRight, CalendarCheck, Check } from 'lucide-react';
 import { PlayOnView } from '../PlayOnView';
 import { localisePath, type Locale } from '../../lib/i18n';
 import { NewTabHint } from '../NewTabHint';
+import { Phrases } from '../Phrases';
 
 // /about, /zh/about and /fr/about: the company behind Hey Markham. Facts come from the company site
 // (aydenait-website.vercel.app: home, /about, /services, /products, read November 27, 2026): Toronto-based,
@@ -166,128 +164,161 @@ const fr: AboutCopy = {
 };
 
 const copy: Record<Locale, AboutCopy> = { en, zh, fr };
-const serviceIcons = [MessagesSquare, ClipboardCheck, ScanSearch, Workflow, BarChart3, Blocks];
+const SECTORS = ['education', 'civic', 'finance'] as const;
+
+// 44px link rows for the page's text links
+const textLink =
+  'inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-primary-700 dark:text-primary-200 underline-offset-4 hover:underline';
 
 export function AboutPage({ locale }: { locale: Locale }) {
   const t = copy[locale];
+  // Keep each product's index into productLines while grouping the list by sector
+  const indexed = PRODUCTS.map((product, i) => ({ ...product, line: t.productLines[i] }));
 
   return (
     <div className="min-h-screen w-full bg-white dark:bg-slate-950">
       <PlayOnView />
 
-      {/* Who we are */}
-      <section className="relative px-6 pt-14 pb-16 md:pt-20 md:pb-20 bg-gradient-to-br from-primary-50 dark:from-slate-900 via-white dark:via-slate-800 to-primary-50 dark:to-slate-900 overflow-hidden">
-        <div className="absolute left-1/2 top-1/2 w-[700px] h-[700px] -translate-x-1/2 -translate-y-1/2 rounded-full pointer-events-none bg-[radial-gradient(circle,rgba(98,125,152,0.18)_0%,transparent_65%)]" />
-        <div className="relative z-10 max-w-3xl mx-auto text-center">
-          <p className="text-sm font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-300 mb-3">{t.eyebrow}</p>
-          <h1 className="text-3xl md:text-5xl font-serif font-bold text-slate-900 dark:text-white mb-5 text-balance">{t.title}</h1>
-          <p className="text-lg md:text-xl text-slate-600 dark:text-slate-300 text-pretty">{t.lead}</p>
-          <a
-            href={COMPANY_SITE}
-            target="_blank" rel="noopener noreferrer"
-            className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-primary-700 dark:text-primary-200 hover:text-slate-900 dark:hover:text-white transition-colors"
-          >
-            {t.leadLink}
-            <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-            <NewTabHint />
-          </a>
-        </div>
-      </section>
-
-      {/* Services */}
-      <section className="py-14 md:py-20 px-6 bg-slate-50 dark:bg-slate-900">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center max-w-3xl mx-auto mb-10">
-            <h2 className="text-2xl md:text-3xl font-serif font-bold text-slate-900 dark:text-white mb-3 text-balance">{t.servicesTitle}</h2>
-            <p className="text-slate-600 dark:text-slate-400 text-pretty">{t.servicesIntro}</p>
+      {/* Who we are: the name set large on the left, what the company does beside it */}
+      <section className="px-6 pt-14 pb-14 md:pt-20 md:pb-20 border-b border-slate-200 dark:border-slate-800">
+        <div className="max-w-6xl mx-auto grid lg:grid-cols-12 gap-x-12 gap-y-6 lg:items-end">
+          <div className="lg:col-span-5">
+            <p className="text-sm font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-300 mb-4">{t.eyebrow}</p>
+            <h1 className="text-4xl md:text-5xl font-serif font-bold leading-[1.15] text-slate-900 dark:text-white">
+              <Phrases text={t.title} lang={locale} />
+            </h1>
           </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {t.services.map((item, i) => {
-              const Icon = serviceIcons[i];
-              return (
-                <div key={item.title} className="p-6 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
-                  <span className="w-10 h-10 mb-4 rounded-lg bg-primary-50 dark:bg-primary-900/50 flex items-center justify-center text-primary-600 dark:text-primary-400">
-                    <Icon className="w-5 h-5" aria-hidden="true" />
-                  </span>
-                  <h3 className="font-semibold text-slate-900 dark:text-white mb-1">{item.title}</h3>
-                  <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">{item.description}</p>
-                </div>
-              );
-            })}
+          <div className="lg:col-span-7 lg:border-l lg:border-slate-200 lg:dark:border-slate-800 lg:pl-12">
+            <p className="text-lg md:text-xl leading-relaxed text-slate-600 dark:text-slate-300 max-w-[60ch]">{t.lead}</p>
+            <a href={COMPANY_SITE} target="_blank" rel="noopener noreferrer" className={`mt-3 ${textLink}`}>
+              {t.leadLink}
+              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+              <NewTabHint />
+            </a>
           </div>
         </div>
       </section>
 
-      {/* Products, with Hey Markham marked */}
-      <section className="py-14 md:py-20 px-6">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="text-2xl md:text-3xl font-serif font-bold text-slate-900 dark:text-white mb-8 text-center">{t.productsTitle}</h2>
-          <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {PRODUCTS.map((product, i) => (
+      {/* Services: the heading holds a left column while the six services run as ruled, numbered rows */}
+      <section className="py-14 md:py-20 px-6 bg-slate-50 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
+        <div className="max-w-6xl mx-auto grid lg:grid-cols-12 gap-x-12 gap-y-8">
+          <div className="lg:col-span-4">
+            <div className="lg:sticky lg:top-24">
+              <h2 className="text-2xl md:text-3xl font-serif font-bold leading-snug text-slate-900 dark:text-white">
+                <Phrases text={t.servicesTitle} lang={locale} />
+              </h2>
+              <p className="mt-4 text-lg text-slate-600 dark:text-slate-400">{t.servicesIntro}</p>
+            </div>
+          </div>
+          <ol className="lg:col-span-8 border-t border-slate-300 dark:border-slate-700">
+            {t.services.map((item, i) => (
               <li
-                key={product.name}
-                data-moment={product.current ? '' : undefined}
-                className={`p-5 rounded-2xl border ${product.current ? 'here-mark border-primary-200 dark:border-primary-800' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800'}`}
+                key={item.title}
+                className="grid grid-cols-[2.5rem_1fr] sm:grid-cols-[3rem_minmax(0,16rem)_1fr] gap-x-4 sm:gap-x-8 gap-y-1 py-5 md:py-6 border-b border-slate-200 dark:border-slate-800"
               >
-                <div className="flex flex-wrap items-center gap-2 mb-2">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-400">{t.sectors[product.sector]}</p>
-                  {product.current && (
-                    <span className="px-2 py-0.5 rounded-full bg-primary-600 text-white text-[11px] font-semibold">{t.youreHere}</span>
-                  )}
-                </div>
-                <h3 className="font-semibold text-slate-900 dark:text-white mb-1">{product.name}</h3>
-                <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">{t.productLines[i]}</p>
+                <span className="pt-0.5 text-sm font-semibold tabular-nums text-slate-500 dark:text-slate-400" aria-hidden="true">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <h3 className="text-lg font-semibold leading-snug text-slate-900 dark:text-white">{item.title}</h3>
+                <p className="col-start-2 sm:col-start-3 sm:row-start-1 text-slate-600 dark:text-slate-400 leading-relaxed max-w-[60ch]">
+                  {item.description}
+                </p>
               </li>
             ))}
-          </ul>
-          <p className="mt-6 text-center">
-            <a href={`${COMPANY_SITE}/products`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary-600 dark:text-primary-400 hover:underline">
+          </ol>
+        </div>
+      </section>
+
+      {/* Products as a directory board, grouped by sector, with Hey Markham marked */}
+      <section className="py-14 md:py-20 px-6">
+        <div className="max-w-6xl mx-auto">
+          <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-2 mb-8">
+            <h2 className="text-2xl md:text-3xl font-serif font-bold text-slate-900 dark:text-white">
+              <Phrases text={t.productsTitle} lang={locale} />
+            </h2>
+            <a href={`${COMPANY_SITE}/products`} target="_blank" rel="noopener noreferrer" className={textLink}>
               {t.allProducts}
               <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
               <NewTabHint />
             </a>
-          </p>
+          </div>
+          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 divide-y divide-slate-200 dark:divide-slate-800">
+            {SECTORS.map(sector => (
+              <div key={sector} className="grid md:grid-cols-12 gap-x-8 gap-y-2 p-4 md:p-6">
+                <h3 className="md:col-span-3 md:pt-3 px-2 text-xs font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-300">
+                  {t.sectors[sector]}
+                </h3>
+                <ul className="md:col-span-9 divide-y divide-slate-100 dark:divide-slate-800/70">
+                  {indexed.filter(product => product.sector === sector).map(product => (
+                    <li
+                      key={product.name}
+                      data-moment={product.current ? '' : undefined}
+                      className={`grid sm:grid-cols-[minmax(0,15rem)_1fr] gap-x-8 gap-y-1 px-2 py-3 ${product.current ? 'here-mark rounded-lg sm:px-4 sm:-mx-2' : ''}`}
+                    >
+                      <h4 className="flex flex-wrap items-center gap-x-2 gap-y-1 font-semibold text-slate-900 dark:text-white">
+                        {product.name}
+                        {product.current && (
+                          <span className="px-2 py-0.5 rounded-full bg-primary-600 text-white text-[11px] font-semibold">{t.youreHere}</span>
+                        )}
+                      </h4>
+                      <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">{product.line}</p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
       {/* Hey Markham as the working example */}
-      <section className="py-14 md:py-16 px-6 bg-slate-50 dark:bg-slate-900">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="text-2xl md:text-3xl font-serif font-bold text-slate-900 dark:text-white mb-6 text-balance">{t.proofTitle}</h2>
-          <ul className="space-y-3">
+      <section className="py-14 md:py-20 px-6 bg-slate-50 dark:bg-slate-900 border-y border-slate-200 dark:border-slate-800">
+        <div className="max-w-6xl mx-auto grid lg:grid-cols-12 gap-x-12 gap-y-6">
+          <div className="lg:col-span-4">
+            <h2 className="text-2xl md:text-3xl font-serif font-bold leading-snug text-slate-900 dark:text-white">
+              <Phrases text={t.proofTitle} lang={locale} />
+            </h2>
+            <Link href={localisePath('/#features', locale)} className={`mt-3 ${textLink}`}>
+              {t.proofLink}
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </Link>
+          </div>
+          <ul className="lg:col-span-8 grid sm:grid-cols-2 gap-x-8 border-t border-slate-300 dark:border-slate-700">
             {t.proof.map(item => (
-              <li key={item} className="flex gap-3 text-slate-700 dark:text-slate-300 leading-relaxed">
-                <CheckCircle2 className="w-5 h-5 mt-0.5 flex-shrink-0 text-primary-600 dark:text-primary-400" aria-hidden="true" />
+              <li key={item} className="flex gap-3 py-4 border-b border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 leading-relaxed">
+                <Check className="w-5 h-5 mt-0.5 flex-shrink-0 text-primary-600 dark:text-primary-300" aria-hidden="true" />
                 {item}
               </li>
             ))}
           </ul>
-          <Link href={localisePath('/#features', locale)} className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-primary-600 dark:text-primary-400 hover:underline">
-            {t.proofLink}
-            <ArrowRight className="w-4 h-4" aria-hidden="true" />
-          </Link>
         </div>
       </section>
 
-      {/* Get in touch */}
-      <section className="py-14 md:py-20 px-6">
-        <div className="max-w-3xl mx-auto rounded-2xl bg-primary-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-6 py-8 md:px-10 text-center">
-          <h2 className="text-xl md:text-2xl font-serif font-bold text-slate-900 dark:text-white mb-2 text-balance">{t.ctaTitle}</h2>
-          <p className="text-slate-600 dark:text-slate-400 mb-6 text-pretty">{t.ctaText}</p>
-          <a
-            href={BOOKING_URL}
-            target="_blank" rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary-600 hover:bg-primary-700 text-white text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-300"
-          >
-            <CalendarCheck className="w-4 h-4" aria-hidden="true" />
-            {t.ctaBook}
-            <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-            <NewTabHint />
-          </a>
-          <p className="mt-4 text-sm text-slate-600 dark:text-slate-400">
-            {t.ctaEmail}{' '}
-            <a href={`mailto:${EMAIL}`} className="text-primary-700 dark:text-primary-200 hover:text-slate-900 dark:hover:text-white underline">{EMAIL}</a>
-          </p>
+      {/* Get in touch: one large left-set headline, with the actions beside it */}
+      <section className="py-16 md:py-24 px-6 bg-primary-50 dark:bg-slate-950">
+        <div className="max-w-6xl mx-auto grid lg:grid-cols-12 gap-x-12 gap-y-6 lg:items-end">
+          <h2 className="lg:col-span-6 text-3xl sm:text-4xl md:text-5xl font-serif font-bold leading-tight text-slate-900 dark:text-white">
+            <Phrases text={t.ctaTitle} lang={locale} />
+          </h2>
+          <div className="lg:col-span-6 lg:pb-1">
+            <p className="text-lg text-slate-700 dark:text-slate-300 max-w-[52ch]">{t.ctaText}</p>
+            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <a
+                href={BOOKING_URL}
+                target="_blank" rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center gap-2 px-6 py-3 rounded-lg bg-primary-600 hover:bg-primary-700 text-white text-sm font-semibold shadow-sm transition-all hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-300"
+              >
+                <CalendarCheck className="w-4 h-4" aria-hidden="true" />
+                {t.ctaBook}
+                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                <NewTabHint />
+              </a>
+              <p className="text-sm text-slate-600 dark:text-slate-400">
+                {t.ctaEmail}{' '}
+                <a href={`mailto:${EMAIL}`} className="inline-flex min-h-11 items-center font-semibold text-primary-700 dark:text-primary-200 underline underline-offset-4 hover:text-slate-900 dark:hover:text-white">{EMAIL}</a>
+              </p>
+            </div>
+          </div>
         </div>
       </section>
     </div>
