@@ -1,5 +1,9 @@
 import type { Metadata, Viewport } from 'next';
 
+// The share card from app/opengraph-image.tsx. Each language has its own root layout, so the file
+// convention alone doesn't reach the pages: every openGraph/twitter block names it explicitly.
+export const shareImage = { url: '/opengraph-image', width: 1200, height: 630, alt: 'Hey Markham: your city life assistant for Markham' };
+
 export const metadata: Metadata = {
   metadataBase: new URL('https://heymarkham.aydenait.com'),
   title: {
@@ -27,12 +31,13 @@ export const metadata: Metadata = {
     siteName: 'Hey Markham',
     locale: 'en_CA',
     type: 'website',
-    // Image comes from app/opengraph-image.tsx
+    images: [shareImage],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Hey Markham: Your City Life Assistant for Markham',
     description: 'Say what you need. Hey Markham finds out from official City pages, points you the right way, and helps you get it done. On the web or in the app.',
+    images: [shareImage],
   },
   robots: {
     index: true,
