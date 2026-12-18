@@ -25,6 +25,24 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.79',
+    date: '2026-12-18',
+    delivery: 'automatic',
+    title: 'Library hours and recreation registration dates',
+    new: [
+      'Library: each branch’s hours today, whether it’s open now, coming holiday closures, and the next two weeks of programs. Open it from Library & culture.',
+      'Recreation: when registration opens for each coming season, with a reminder the evening before or just before it opens.',
+      'In Chinese and Cantonese, the home screen shows the lunar date and the next solar term.',
+    ],
+    fixed: [
+      'Next bus: the stop list no longer goes blank each time you tick a stop.',
+      'Delete account: when you’re offline, it now says it can’t connect instead of asking you to sign in again.',
+      'Turning on pickup or tax reminders no longer fails without a message.',
+      'Try again in Ask now answers in your current language’s voice.',
+      'Screen readers now read the email and Journey button on your profile.',
+    ],
+  },
+  {
     version: '1.17.78',
     date: '2026-12-17',
     delivery: 'automatic',
