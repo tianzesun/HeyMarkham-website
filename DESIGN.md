@@ -180,7 +180,7 @@ A single muted blue-grey on white and cool slate, with green, red and amber used
 - **Counter Slate Deep** (`counter-slate-deep`): hover and pressed state for filled buttons; the resident's chat bubble.
 - **Counter Slate Mist** (`counter-slate-mist`): the light tint behind feature bands, icon tiles, badges and the hero gradient.
 - **Counter Slate Haze** (`counter-slate-haze`) and **Ring** (`counter-slate-ring`): text selection, borders on tinted pills, and the 4px focus ring on buttons.
-- **Counter Slate Ink / Night** (`counter-slate-ink`, `counter-slate-night`): the deep blue surfaces in dark mode only (the hero badge), marked with `.surface-blue` so focus outlines switch to the haze shade there.
+- **Counter Slate Ink / Night** (`counter-slate-ink`, `counter-slate-night`): the deep blue surfaces in dark mode only, marked with `.surface-blue` so focus outlines switch to the haze shade there.
 
 ### Neutral
 - **Paper** (`paper`) and **Paper Tint** (`paper-tint`): page background and the alternate band and tinted card fill.
@@ -244,7 +244,7 @@ Every page ends the same way: the one line saying when it was checked or updated
 Flat by default. Cards and panels sit on the page with a 1px Rule border and a fill one step off the background; bands are separated by tint and a 1px rule, not by shadow. Shadows mark something that floats or that you should look at first.
 
 ### Shadow Vocabulary
-- **Button rest** (`shadow-sm`): filled header and call-to-action buttons, paired with a 2px hover lift.
+- **Button rest** (`shadow-sm`): filled call-to-action buttons, paired with a 2px hover lift.
 - **Header on scroll** (`box-shadow: 0 4px 20px -5px rgba(15,23,42,0.08)`, `rgba(0,0,0,0.25)` in dark): the fixed header gains this soft shadow and a 1px rule only after the page scrolls under it.
 - **Hero action** (`shadow-lg` tinted Counter Slate at 25%): the one pill button in the home hero.
 - **Floating** (`shadow-lg` / `shadow-xl`): the language menu, the ⓘ tooltip, the example chat panel and the featured card in a row of options.
@@ -289,7 +289,7 @@ The home hero's "try it" moment. A flat 16px-corner Paper card (Night Panel in d
 - **Error:** the border turns Stop Red Edge and the field is described by its error message.
 
 ### Navigation
-- **Header:** fixed, 64px, 97% white (slate-900 in dark), solid while the phone menu is open. Logo and wordmark on the left; Body Small 500 links in Ink Body that turn Counter Slate on hover, each a 44px row; the page you're on is marked in Counter Slate Deep with a 2px underline at a 6px offset. Theme toggle, language switcher and one primary button on the right, all 44px tall.
+- **Header:** fixed, 64px, 97% white (slate-900 in dark), solid while the phone menu is open. Logo and wordmark on the left; Body Small 500 links in Ink Body that turn Counter Slate on hover, each a 44px row; the page you're on is marked in Counter Slate Deep with a 2px underline at a 6px offset. Theme toggle and language switcher at the far right, both 44px tall; no button in the header (the hero carries "Try it"). On phones the bar holds the language switcher and the menu button, and the theme toggle sits at the foot of the menu.
 - **Mobile:** the bar holds the logo, the language switcher and a 44px menu button; the theme toggle moves into the menu so the bar fits at 360px. The menu is a solid sheet filling the screen under the bar, and the page behind it doesn't scroll. Its links are ruled rows of Source Sans 3 600 at 1.25rem, each led by a two-digit tabular index in Ink Faint, like the Try Card's rows; the current page turns Counter Slate. The primary button (48px) and the theme toggle sit together at the foot. The sheet opens with its height on an exponential ease-out (`cubic-bezier(0.16, 1, 0.3, 1)`, 0.5s); under reduced motion it only fades. Escape closes it and returns focus to the menu button.
 - **Footer:** on Paper (slate-950 in dark) with a top rule and the header's gutters. From `lg` a 12-column grid: the wordmark and the tagline at Lead size in Ink Body (4 columns), then Explore, Resources and Contact (3, 3 and 2). Column headings are eyebrows (0.75rem, uppercase, Counter Slate); links are Body Small in Ink Faint that turn Counter Slate and underline on hover, 44px rows below `lg` and 36px from it, and links that leave the site carry a small ↗. The phone number is tabular. A ruled foot row carries the copyright on the left and the independence notice, once, on the right (stacked on phones).
 
