@@ -126,12 +126,6 @@ components:
     textColor: "{colors.ink}"
     rounded: "{rounded.sm}"
     padding: "12px 16px"
-  tooltip:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.paper}"
-    typography: "{typography.body-sm}"
-    rounded: "{rounded.sm}"
-    padding: "8px 12px"
     width: "256px"
   chat-bubble-resident:
     backgroundColor: "{colors.counter-slate-deep}"
@@ -185,7 +179,7 @@ A single muted blue-grey on white and cool slate, with green, red and amber used
 ### Neutral
 - **Paper** (`paper`) and **Paper Tint** (`paper-tint`): page background and the alternate band and tinted card fill.
 - **Rule** (`rule`) and **Rule Strong** (`rule-strong`): 1px borders on cards, the header, the footer and section joins; the stronger rule edges form fields and secondary buttons.
-- **Ink** (`ink`): headings and primary text. **Ink Body** (`ink-body`) for nav links and secondary buttons, **Ink Muted** (`ink-muted`) for leads and supporting text, **Ink Faint** (`ink-faint`) for footer links, metadata and the ⓘ icon.
+- **Ink** (`ink`): headings and primary text. **Ink Body** (`ink-body`) for nav links and secondary buttons, **Ink Muted** (`ink-muted`) for leads and supporting text, **Ink Faint** (`ink-faint`) for footer links and metadata.
 - **Night** (`night`), **Night Panel** (`night-panel`), **Night Raised** (`night-raised`): the dark theme's page, panel and raised-card surfaces, with slate-700/800 borders.
 
 ### Status
@@ -234,7 +228,7 @@ The site shell is a fixed 64px header over a centred `max-w-7xl` (80rem) contain
 
 Breakpoints are Tailwind's defaults (640 / 768 / 1024 / 1280px). Desktop navigation appears at 1024px, or at 1280px for French, whose longer labels need the room. Below that the header shows a menu button that opens a full-width panel.
 
-Every page ends the same way: the one line saying when it was checked or updated, with an ⓘ, then the site footer carrying the independence notice once. The home page has no checked line; it ends with the closing band and the footer.
+Every page ends the same way: the one line saying when it was checked or updated (and, on answer and winter pages, that rules can change), then the site footer carrying the independence notice once. The home page has no checked line; it ends with the closing band and the footer.
 
 ### Named Rules
 **The Once At The Foot Rule.** The independence notice and "last checked/updated" appear once per page, at the bottom, never per section (see CLAUDE.md).
@@ -247,14 +241,14 @@ Flat by default. Cards and panels sit on the page with a 1px Rule border and a f
 - **Button rest** (`shadow-sm`): filled call-to-action buttons, paired with a 2px hover lift.
 - **Header on scroll** (`box-shadow: 0 4px 20px -5px rgba(15,23,42,0.08)`, `rgba(0,0,0,0.25)` in dark): the fixed header gains this soft shadow and a 1px rule only after the page scrolls under it.
 - **Hero action** (`shadow-lg` tinted Counter Slate at 25%): the one pill button in the home hero.
-- **Floating** (`shadow-lg` / `shadow-xl`): the language menu, the ⓘ tooltip, the example chat panel and the featured card in a row of options.
+- **Floating** (`shadow-lg` / `shadow-xl`): the language menu, the example chat panel and the featured card in a row of options.
 
 ### Named Rules
 **The Flat-By-Default Rule.** A card at rest has a border, not a shadow. Add a shadow only when the element floats above the page or is the one featured choice in its row.
 
 ## Shapes
 
-Friendly, rounded and consistent. Four corners cover everything: 8px for buttons, fields, icon tiles, the tooltip and logo; 12px for menus and the buttons on reading and till pages; 16px for cards, panels and chat bubbles; and full pills for badges, step numbers, the hero action and some store and share buttons. Chat bubbles tighten one corner to 2px on the speaker's side (top right for the resident, top left for the answer). Borders are 1px slate; a featured card uses a 2px Counter Slate border. Icons are Lucide line icons at 16–20px, set in 36–40px icon tiles inside cards.
+Friendly, rounded and consistent. Four corners cover everything: 8px for buttons, fields, icon tiles and logo; 12px for menus and the buttons on reading and till pages; 16px for cards, panels and chat bubbles; and full pills for badges, step numbers, the hero action and some store and share buttons. Chat bubbles tighten one corner to 2px on the speaker's side (top right for the resident, top left for the answer). Borders are 1px slate; a featured card uses a 2px Counter Slate border. Icons are Lucide line icons at 16–20px, set in 36–40px icon tiles inside cards.
 
 ### Named Rules
 **The Pill Means Invitation Rule.** Pills are for things a resident can try or recognise at a glance (badges, the hero's "try it" action). Working buttons in forms and panels keep the 8–12px corner.
@@ -293,9 +287,6 @@ The home hero's "try it" moment. A flat 16px-corner Paper card (Night Panel in d
 - **Mobile:** the bar holds the logo, the language switcher and a 44px menu button; the theme toggle moves into the menu so the bar fits at 360px. The menu is a solid sheet filling the screen under the bar, and the page behind it doesn't scroll. Its links are ruled rows of Source Sans 3 600 at 1.25rem, each led by a two-digit tabular index in Ink Faint, like the Try Card's rows; the current page turns Counter Slate. The primary button (48px) and the theme toggle sit together at the foot. The sheet opens with its height on an exponential ease-out (`cubic-bezier(0.16, 1, 0.3, 1)`, 0.5s); under reduced motion it only fades. Escape closes it and returns focus to the menu button.
 - **Footer:** on Paper (slate-950 in dark) with a top rule and the header's gutters. From `lg` a 12-column grid: the wordmark and the tagline at Lead size in Ink Body (4 columns), then Explore, Resources and Contact (3, 3 and 2). Column headings are eyebrows (0.75rem, uppercase, Counter Slate); links are Body Small in Ink Faint that turn Counter Slate and underline on hover, 44px rows below `lg` and 36px from it, and links that leave the site carry a small ↗. The phone number is tabular. A ruled foot row carries the copyright on the left and the independence notice, once, on the right (stacked on phones).
 
-### ⓘ Info Tip (signature)
-The one place for explanations (rule 6 in CLAUDE.md). A 24px round button with a 16px Lucide info icon in Ink Faint, its tap area padded to 44px by an invisible `::before`; on hover, focus or tap it opens a 256px Ink tooltip (Body Small, white, 8px corners, `shadow-lg`) above the icon, nudged in from the screen edge. It always sits outside a `<label>`. Component: `apps/frontend/src/components/InfoTip.tsx`.
-
 ### Chat Example (signature)
 A 16px-corner Paper Tint `<figure>` with `shadow-xl` holding a real exchange, beside the numbered answer steps (it stays in view while they scroll past from `lg`). Its caption ("A real example") sits in a ruled head row. The resident's message is a Counter Slate Deep bubble on the right; the answer is a bordered white bubble on the left with its official source in a ruled foot row inside the bubble; the next step follows as a pill. Small filled step numbers (28px, tabular) mark the parts of the exchange that show a numbered step, and match the 40px numbers on the steps' rail; screen readers hear "Step n". The trust points close the panel in a ruled row. It shows how the product works rather than describing it.
 
@@ -303,7 +294,7 @@ A 16px-corner Paper Tint `<figure>` with `shadow-xl` holding a real exchange, be
 The home page's app band. The head is asymmetric from `lg`: eyebrow and a 3rem Merriweather title left (7 of 12 columns), and the download block right, set off by a 1px rule (the download heading, the two store buttons and the "What's new" link with a tabular version number). Below, four real app screenshots in flat phone frames (slate-900 bezel, 4px slate-700 rim, no shadow) stand on one shared 1px Rule Strong "counter" line that crops their lower part. Their tops step down by different amounts like a skyline (two columns on phones, four from `lg`), and each screen is captioned under the line with a two-digit tabular number in Counter Slate and its title as a Merriweather heading, with no explanation under it. The other app features follow as a ruled list of titles. No tiles, no icon chips and no hover lift on the screens.
 
 ### Search Comparison
-The home page's "Why not just search markham.ca?" band. The head is asymmetric from `lg`: eyebrow, title and lead on the left (5 of 12 columns), and on the right, set off by a 1px rule, the one real question in Source Sans 3 700 at 1.875rem → 3rem (tight tracking, Chinese at normal tracking and line-height 1.25) under a small "A real question" label. Below, the three paths are one 16px-corner bordered ledger split by 1px rules (stacked on phones, three columns from `lg`), not three cards. Each column has a two-digit tabular number and a Merriweather heading, then what the resident sees: the menu path stepping one indent deeper per click, the search field with its query over a dashed empty results box, and the answer as a chat answer bubble with its source. The columns share three subgrid rows, so each outcome sits on one rule at the foot and reads across in Ink semibold; the menu and search outcomes carry their detail in an ⓘ. Only the Hey Markham column is tinted (Counter Slate Mist; Night Raised in dark). No red or green: these outcomes are comparisons, not states.
+The home page's "Why not just search markham.ca?" band. The head is asymmetric from `lg`: eyebrow, title and lead on the left (5 of 12 columns), and on the right, set off by a 1px rule, the one real question in Source Sans 3 700 at 1.875rem → 3rem (tight tracking, Chinese at normal tracking and line-height 1.25) under a small "A real question" label. Below, the three paths are one 16px-corner bordered ledger split by 1px rules (stacked on phones, three columns from `lg`), not three cards. Each column has a two-digit tabular number and a Merriweather heading, then what the resident sees: the menu path stepping one indent deeper per click, the search field with its query over a dashed empty results box, and the answer as a chat answer bubble with its source. The columns share three subgrid rows, so each outcome sits on one rule at the foot and reads across in Ink semibold. Only the Hey Markham column is tinted (Counter Slate Mist; Night Raised in dark). No red or green: these outcomes are comparisons, not states.
 
 ### Roadmap
 The home page's Now / Next / Later band. A left-set eyebrow and a 3rem Merriweather title, then one 2px track: across the top from `lg`, down the left on phones. The track is solid Counter Slate out of the live stage and dashed out of Next, and it stops at Later. Each stage starts with a 20px marker on the track (Now filled with a check, Next an outlined ring, Later a dashed slate ring), cut out of the line by a ring of the band colour. Under it: the stage label as an eyebrow (Now's led by a small green dot, because it reports that the stage is live; Next and Later have none), the stage theme as a Merriweather heading, and its items as ruled rows (the title only, in Source Sans 3 600). The columns narrow as the stages get further away (5, 4 and 3 of 12) and Now's heading is a step larger; from `lg` the stages share a subgrid, so the three lists start on one line. No cards, no icon tiles, no amber, and no shadow.
@@ -315,7 +306,7 @@ The `/answers` index and each answer page, one `max-w-3xl` column. The index ope
 `/winter` and `/zh/winter`, one `max-w-3xl` column. The title is split at its colon into two balanced lines, 2.25rem → 3rem Merriweather: the place in Ink, the topics in Counter Slate (primary-300 in dark), with one "Get snow alerts" button under it and a rule closing the header. "When it snows" runs the rules as one numbered list, most important first: the first rule leads on a borderless Counter Slate Mist panel (slate-900 in dark) with a 1.5rem → 1.75rem Merriweather heading and its detail at Lead size; the rest follow as ruled rows, each a two-digit tabular index in Ink Faint, a 1.125rem → 1.25rem Merriweather heading and its detail capped at 68ch. Each rule's City page sits on its own line under the detail as a 44px link with ↗, never inside the sentence. Each rule keeps its `id` (`#snow-clearing`, `#overnight`…), clears the header when linked to, and a linked row rests tinted (no animation). The winter questions reuse the answers index's ruled, numbered rows with the sliding arrow. Then the one foot line. No cards and no authored moment.
 
 ### Motion
-Movement is rare and authored. Content is in place on first paint: no scroll reveals, no entrance fades or rises, and the header doesn't animate in. Each page has at most one authored moment, which uses an exponential ease-out (`cubic-bezier(0.16, 1, 0.3, 1)`), plays once, rests in its final state when scripts fail, and doesn't run under reduced motion. Small state transitions stay: colour changes, the 2px hover lift on filled buttons, the header's scroll shadow, the mobile menu's height and the ⓘ tooltip.
+Movement is rare and authored. Content is in place on first paint: no scroll reveals, no entrance fades or rises, and the header doesn't animate in. Each page has at most one authored moment, which uses an exponential ease-out (`cubic-bezier(0.16, 1, 0.3, 1)`), plays once, rests in its final state when scripts fail, and doesn't run under reduced motion. Small state transitions stay: colour changes, the 2px hover lift on filled buttons, the header's scroll shadow and the mobile menu's height.
 
 **The home hero's write-on** is the one authored moment on the home page: the headline's second line is revealed left to right by a clip-path over 1.1s with an exponential ease-out (`cubic-bezier(0.16, 1, 0.3, 1)`), after a 0.2s pause. It clips only, never fades or moves, so the headline is in place for first paint. Under reduced motion it doesn't run. Nothing else on the home page animates. Class: `.hero-write-on` in `globals.css`.
 
@@ -337,7 +328,6 @@ Uppercase Label in Counter Slate above a Merriweather section title. It names th
 - **Do** use 1px slate borders and tinted bands for structure; keep cards flat at rest.
 - **Do** keep reading columns within `max-w-3xl` and check layouts in English, French and Chinese; French needs the wider breakpoint for navigation.
 - **Do** keep movement rare: at most one authored moment per page (exponential ease-out, played once, final state at rest), small state transitions such as the 2px hover lift, and nothing moving under reduced motion.
-- **Do** put any necessary explanation in the ⓘ Info Tip.
 
 ### Don't:
 - **Don't** use the warm taupe `accent` scale or introduce a second brand colour.

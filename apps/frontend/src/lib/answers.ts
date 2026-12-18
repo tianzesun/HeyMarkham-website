@@ -244,7 +244,6 @@ export const ANSWER_TEXT: Record<
     cta: string
     askInApp: string
     all: string
-    info: string
   }
 > = {
   en: {
@@ -259,7 +258,6 @@ export const ANSWER_TEXT: Record<
     cta: 'Get pickup and tax reminders',
     askInApp: 'Ask in the app',
     all: 'More Markham questions',
-    info: 'More information',
   },
   zh: {
     indexTitle: '万锦市常见问题解答',
@@ -272,6 +270,5 @@ export const ANSWER_TEXT: Record<
     cta: '获取收垃圾和地税提醒',
     askInApp: '在 App 里提问',
     all: '更多万锦问答',
-    info: '更多信息',
   },
 }

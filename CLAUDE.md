@@ -11,6 +11,6 @@ Every screen and page follows these six rules (set by the product owner, Decembe
 3. **Disclaimers and "last updated" appear once, at the foot.** The independence notice ("not affiliated with the City of Markham") and when something was checked or updated: once per page or screen, at the bottom, never repeated per section.
 4. **Buttons say what they do.** Label a button with its action ("Get snow alerts", "Check code"); never add text like "Tap the button to…" / "点击按钮即可…".
 5. **Empty states are one sentence and one action button.** For example: "No deals yet." + [New deal].
-6. **Necessary explanations go in an ⓘ tooltip, hidden by default.** Use the shared component (`apps/frontend/src/components/InfoTip.tsx`); keep it out of a `<label>` so the label still names its field.
+6. **No ⓘ tooltips.** Leave out explanations a resident doesn't need. A note they do need (such as "rules can change: check the page before you act") goes once, in the page's foot line (rule 3).
 
 Translations follow the same rules in every language.

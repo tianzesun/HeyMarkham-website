@@ -2,7 +2,8 @@ import type { Metadata } from 'next'
 import { ArrowRight } from 'lucide-react'
 import Link from 'next/link'
 
-import { ANSWER_TEXT, answerPath, fetchPublicAnswers, type AnswerLang, type PublicAnswer } from '@/lib/answers'
+import { shareImage } from '@/app/metadata'
+import { answerPath, fetchPublicAnswers, type AnswerLang, type PublicAnswer } from '@/lib/answers'
 import { languageAlternates } from '@/lib/i18n'
 import { WINTER_RULES, WINTER_TEXT, winterAnswers, winterAppLink, winterPath, type WinterRule } from '@/lib/winter'
 
@@ -122,7 +123,7 @@ export function winterMetadata(lang: AnswerLang): Metadata {
     title: t.title,
     description: t.description,
     alternates: { canonical: path, languages: languageAlternates(path) },
-    openGraph: { title: t.title, description: t.description, locale: lang === 'zh' ? 'zh_CN' : 'en_CA' },
+    openGraph: { title: t.title, description: t.description, locale: lang === 'zh' ? 'zh_CN' : 'en_CA', images: [shareImage] },
   }
 }
 
@@ -175,8 +176,10 @@ export async function WinterPage({ lang }: { lang: AnswerLang }) {
           </section>
         )}
 
-        <PageFoot info={ANSWER_TEXT[lang].info} tip={t.check}>
+        <PageFoot>
           {t.checked}
+          {lang === 'zh' ? '。' : '. '}
+          {t.check}
         </PageFoot>
       </article>
     </div>

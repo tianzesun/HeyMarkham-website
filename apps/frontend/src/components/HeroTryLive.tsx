@@ -199,7 +199,7 @@ export function HeroTryLive({ locale = 'en' }: { locale?: Locale }) {
             <Smartphone className="mt-0.5 h-4 w-4 flex-shrink-0" aria-hidden="true" />
             {t.getApp}
           </p>
-          <div className="mt-4 flex flex-wrap gap-3">
+          <div className="mt-4 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
             <StoreButton href={GOOGLE_PLAY_URL} store="Google Play" lead={t.googlePlayLead} soon={t.comingSoon} />
             <StoreButton href={APP_STORE_URL} store={t.appStore} lead={t.appStoreLead} soon={t.comingSoon} />
           </div>
@@ -217,7 +217,7 @@ export function StoreButton({ href, store, lead, soon = 'Coming soon to' }: { hr
       <span className={`block text-base font-semibold ${href ? 'text-white' : 'text-slate-700 dark:text-white'}`}>{store}</span>
     </>
   )
-  const base = 'min-w-[11rem] px-5 py-2.5 rounded-xl border text-left leading-tight'
+  const base = 'min-w-0 sm:min-w-[11rem] px-4 sm:px-5 py-2.5 rounded-xl border text-left leading-tight'
   if (!href) {
     return (
       <span aria-disabled="true" className={`${base} border-dashed border-slate-300 bg-white/70 dark:border-slate-600 dark:bg-slate-800/60 cursor-default`}>

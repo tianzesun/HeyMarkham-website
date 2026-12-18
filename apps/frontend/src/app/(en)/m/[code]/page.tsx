@@ -3,7 +3,6 @@ import { headers } from 'next/headers'
 import Link from 'next/link'
 
 import { StoreButton } from '@/components/HeroTryLive'
-import { InfoTip } from '@/components/InfoTip'
 import { appStoreUrl, merchantChannel, merchantDeepLink, playStoreUrl, sanitizeRefCode } from '@/lib/attribution'
 import { APP_STORE_PROVIDER_TOKEN, APP_STORE_URL, GOOGLE_PLAY_URL } from '@/lib/links'
 import { fetchMerchantPage, MERCHANT_TEXT, pickLang } from '@/lib/merchant-page'
@@ -65,11 +64,10 @@ export default async function MerchantPage({
             )}
 
             {code && (
-              <p className="flex items-center gap-2">
+              <p>
                 <a href={merchantDeepLink(code)} className={button}>
                   {t.open}
                 </a>
-                <InfoTip label={t.info} text={t.openTip} />
               </p>
             )}
           </>

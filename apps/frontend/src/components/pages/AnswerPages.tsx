@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { shareImage } from '@/app/metadata'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import Link from 'next/link'
 import { notFound, permanentRedirect } from 'next/navigation'
@@ -142,7 +143,7 @@ export async function answerMetadata(lang: AnswerLang, slug: string): Promise<Me
     title: text.question,
     description: shorten(plainAnswer(text.answer), 155),
     alternates: { canonical: answerPath(answer, lang), languages: answerAlternates(answer) },
-    openGraph: { title: text.question, type: 'article', locale: lang === 'zh' ? 'zh_CN' : 'en_CA' },
+    openGraph: { title: text.question, type: 'article', locale: lang === 'zh' ? 'zh_CN' : 'en_CA', images: [shareImage] },
   }
 }
 
@@ -243,8 +244,10 @@ export async function AnswerPage({ lang, slug }: { lang: AnswerLang; slug: strin
           </section>
         )}
 
-        <PageFoot info={t.info} tip={t.check}>
+        <PageFoot>
           <time dateTime={text.verifiedAt}>{t.verified(formatDate(text.verifiedAt, lang))}</time>
+          {lang === 'zh' ? '。' : '. '}
+          {t.check}
         </PageFoot>
       </article>
     </div>

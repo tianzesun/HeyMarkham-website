@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { shareImage } from '../metadata'
 
 import { HomePage } from '@/components/pages/HomePage'
 import { languageAlternates } from '@/lib/i18n'
@@ -11,8 +12,8 @@ export const metadata: Metadata = {
   title: { absolute: title },
   description,
   alternates: { canonical: '/fr', languages: languageAlternates('/fr') },
-  openGraph: { title, description, url: '/fr', siteName: 'Hey Markham', locale: 'fr_CA', type: 'website' },
-  twitter: { card: 'summary_large_image', title, description },
+  openGraph: { title, description, url: '/fr', siteName: 'Hey Markham', locale: 'fr_CA', type: 'website', images: [shareImage] },
+  twitter: { card: 'summary_large_image', title, description, images: [shareImage] },
 }
 
 export default function HomeFr() {

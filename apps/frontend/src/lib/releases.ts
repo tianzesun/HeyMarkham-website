@@ -25,6 +25,16 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.80',
+    date: '2026-12-18',
+    delivery: 'automatic',
+    title: 'Drop-ins and community centre hours',
+    new: [
+      'Community centres: this week’s drop-in swims, skates, sports, fitness and 55+ activities by day, with spots left, each opening the City’s booking page. Open it from Recreation.',
+      'Each community centre’s hours today, whether it’s open now, and pool or rink closures.',
+    ],
+  },
+  {
     version: '1.17.79',
     date: '2026-12-18',
     delivery: 'automatic',
