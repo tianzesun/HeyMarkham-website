@@ -25,6 +25,20 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.93',
+    date: '2026-12-19',
+    delivery: 'automatic',
+    title: 'A quicker, tidier home',
+    improved: [
+      'Home: coming back from a chat or another screen shows your bus and train times straight away, without loading again.',
+      'Home: the air quality badge says “Air quality” and how it is, at the end of the temperature row.',
+      'Home: the My Markham button is now a map pin with an M.',
+      'Library: branches and programs are simpler. An open branch has a green icon, and a full program a grey one.',
+      'Rows that open a web page now show the same arrow as every other row.',
+      'Settings: “On the home screen” is now “Customize home screen”. Next bus left the menu; it still opens from the bus row on your home screen.',
+    ],
+  },
+  {
     version: '1.17.92',
     date: '2026-12-19',
     delivery: 'automatic',
