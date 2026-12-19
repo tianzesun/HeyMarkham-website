@@ -25,6 +25,16 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.84',
+    date: '2026-12-18',
+    delivery: 'automatic',
+    title: 'Quicker way to the City’s page',
+    improved: [
+      'On a services topic, tap its title to open the City’s page for it. The rest of the City’s pages stay listed below.',
+      'Roads now includes highway events from Ontario 511.',
+    ],
+  },
+  {
     version: '1.17.83',
     date: '2026-12-18',
     delivery: 'automatic',
