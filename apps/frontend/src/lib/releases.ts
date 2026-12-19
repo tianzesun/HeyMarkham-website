@@ -25,6 +25,16 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.90',
+    date: '2026-12-19',
+    delivery: 'automatic',
+    title: 'Next bus shows when far-off buses leave',
+    improved: [
+      'Next bus: a bus more than a day away shows the weekday it leaves, or the date if it’s a week or more away.',
+      'Next bus: when none of your stops has a bus coming, the nearest stop that does is added, marked Nearest to home.',
+    ],
+  },
+  {
     version: '1.17.89',
     date: '2026-12-19',
     delivery: 'automatic',
