@@ -25,6 +25,21 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.92',
+    date: '2026-12-19',
+    delivery: 'automatic',
+    title: 'A page for each school',
+    new: [
+      'Schools: tap a school for its own page with the days off still to come, the last day of school and the evening-before reminder. Add the days off to your phone’s calendar, or open the board’s calendar and the school’s website.',
+      'A “School days off” row for your home screen tells you when tomorrow or today is a day off. It’s off until you turn it on.',
+    ],
+    improved: [
+      'My Markham lists each school on one line with its next day off.',
+      'Home: air quality is a coloured badge beside the temperature.',
+      'Answers in the chat scroll more smoothly as they arrive.',
+    ],
+  },
+  {
     version: '1.17.91',
     date: '2026-12-19',
     delivery: 'automatic',
