@@ -25,6 +25,16 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.89',
+    date: '2026-12-19',
+    delivery: 'automatic',
+    title: 'Next bus is easier to reach',
+    improved: [
+      'Next bus: open it from the home menu or from Roads & snow, even when its row isn’t on Home.',
+      'Home: on a small screen, the next bus keeps its row over a pickup that can wait. Alerts and anything due today or tomorrow still come first.',
+    ],
+  },
+  {
     version: '1.17.88',
     date: '2026-12-19',
     delivery: 'automatic',
