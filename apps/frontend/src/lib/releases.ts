@@ -25,6 +25,41 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.95',
+    date: '2026-12-19',
+    delivery: 'automatic',
+    title: 'Invites without rewards',
+    improved: [
+      'Inviting a neighbour no longer offers bonus minutes, and Account and Read-aloud minutes no longer show invite rows. You can still invite from the menu, and bonus minutes you already earned still count.',
+    ],
+  },
+  {
+    version: '1.17.94',
+    date: '2026-12-19',
+    delivery: 'automatic',
+    title: 'Every data source in one place',
+    improved: [
+      'Settings › About › Data sources lists every source the app uses, now including Ontario 511, Markham Public Library and Visit Markham. Each says what it provides, in your language, and opens its website so you can check the data yourself.',
+      'Pages no longer end with their own credit lines; the credits and the independence notice are together at the foot of Data sources, in smaller print.',
+      'Drop-ins: a full drop-in has a grey icon instead of the word Full.',
+      'Home: a little more space between Today and the cards below it.',
+    ],
+  },
+  {
+    version: '1.17.93',
+    date: '2026-12-19',
+    delivery: 'automatic',
+    title: 'A quicker, tidier home',
+    improved: [
+      'Home: coming back from a chat or another screen shows your bus and train times straight away, without loading again.',
+      'Home: the air quality badge says “Air quality” and how it is, at the end of the temperature row.',
+      'Home: the My Markham button is now a map pin with an M.',
+      'Library: branches and programs are simpler. An open branch has a green icon, and a full program a grey one.',
+      'Rows that open a web page now show the same arrow as every other row.',
+      'Settings: “On the home screen” is now “Customize home screen”. Next bus left the menu; it still opens from the bus row on your home screen.',
+    ],
+  },
+  {
     version: '1.17.92',
     date: '2026-12-19',
     delivery: 'automatic',
