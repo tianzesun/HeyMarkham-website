@@ -25,6 +25,15 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.85',
+    date: '2026-12-18',
+    delivery: 'automatic',
+    title: 'Roads on a map',
+    new: [
+      'Roads: tap the pin beside a closure or construction project to see it on a map. With your home saved, it shows the spot nearest you.',
+    ],
+  },
+  {
     version: '1.17.84',
     date: '2026-12-18',
     delivery: 'automatic',
