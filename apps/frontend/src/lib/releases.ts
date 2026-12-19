@@ -25,6 +25,18 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.94',
+    date: '2026-12-19',
+    delivery: 'automatic',
+    title: 'Every data source in one place',
+    improved: [
+      'Settings › About › Data sources lists every source the app uses, now including Ontario 511, Markham Public Library and Visit Markham. Each says what it provides, in your language, and opens its website so you can check the data yourself.',
+      'Pages no longer end with their own credit lines; the credits and the independence notice are together at the foot of Data sources, in smaller print.',
+      'Drop-ins: a full drop-in has a grey icon instead of the word Full.',
+      'Home: a little more space between Today and the cards below it.',
+    ],
+  },
+  {
     version: '1.17.93',
     date: '2026-12-19',
     delivery: 'automatic',
