@@ -25,6 +25,17 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.97',
+    date: '2026-12-19',
+    delivery: 'automatic',
+    title: 'Your councillor, next pickup and snow ban on My Markham',
+    improved: [
+      'My Markham: your councillor’s name is shown on its own, with their ward under it.',
+      'My Markham: the pickup row shows the next collection day and what goes out, for example “Thu · Garbage, Green bin”.',
+      'My Markham: once snow has started, the snow-clearing parking ban is marked “In effect”.',
+    ],
+  },
+  {
     version: '1.17.96',
     date: '2026-12-19',
     delivery: 'automatic',
