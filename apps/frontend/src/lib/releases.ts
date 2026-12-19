@@ -25,6 +25,46 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.87',
+    date: '2026-12-19',
+    delivery: 'automatic',
+    title: 'School days off',
+    new: [
+      'My schools: each York Region public and Catholic school shows its next PA day, holiday or break. Turn on a reminder to get a notification the evening before.',
+    ],
+    improved: [
+      'Home: late at night, with no bus in the next 90 minutes, the bus row shows when the next one leaves.',
+    ],
+  },
+  {
+    version: '1.17.86',
+    date: '2026-12-18',
+    delivery: 'automatic',
+    title: 'Live GO train times',
+    new: [
+      'Next bus: at a GO station, train times are now GO’s live ones, with the platform and how late a train is, or Cancelled. Times from the timetable keep the calendar icon.',
+    ],
+  },
+  {
+    version: '1.17.85',
+    date: '2026-12-18',
+    delivery: 'automatic',
+    title: 'Roads on a map',
+    new: [
+      'Roads: tap the pin beside a closure or construction project to see it on a map. With your home saved, it shows the spot nearest you.',
+    ],
+  },
+  {
+    version: '1.17.84',
+    date: '2026-12-18',
+    delivery: 'automatic',
+    title: 'Quicker way to the City’s page',
+    improved: [
+      'On a services topic, tap its title to open the City’s page for it. The rest of the City’s pages stay listed below.',
+      'Roads now includes highway events from Ontario 511.',
+    ],
+  },
+  {
     version: '1.17.83',
     date: '2026-12-18',
     delivery: 'automatic',
