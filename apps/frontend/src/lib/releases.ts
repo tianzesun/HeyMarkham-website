@@ -25,6 +25,16 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.96',
+    date: '2026-12-19',
+    delivery: 'automatic',
+    title: 'Snow warnings on Home',
+    improved: [
+      'Home: in winter, the roads row appears when snow is coming or falling, with a reminder that street parking isn’t allowed during clearing. Tap it to open Roads. The winter parking rule is on Roads.',
+      'School reminders now include French-language schools from Viamonde and MonAvenir.',
+    ],
+  },
+  {
     version: '1.17.95',
     date: '2026-12-19',
     delivery: 'automatic',
