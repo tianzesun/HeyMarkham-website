@@ -25,6 +25,20 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.88',
+    date: '2026-12-19',
+    delivery: 'automatic',
+    title: 'Council items near home',
+    new: [
+      'My Markham: Near home now lists Council agenda items about your street or ward, with the meeting and when it is. Tap one to open the agenda.',
+    ],
+    fixed: [
+      'School reminders: a PA day followed by a holiday no longer sends two reminders the same evening.',
+      'What’s on: events that end after midnight stay on today’s list.',
+      'Libraries and community centres: a place with no hours listed for today no longer says Closed.',
+    ],
+  },
+  {
     version: '1.17.87',
     date: '2026-12-19',
     delivery: 'automatic',
