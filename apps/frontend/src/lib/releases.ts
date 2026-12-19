@@ -25,6 +25,15 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.95',
+    date: '2026-12-19',
+    delivery: 'automatic',
+    title: 'Invites without rewards',
+    improved: [
+      'Inviting a neighbour no longer offers bonus minutes, and Account and Read-aloud minutes no longer show invite rows. You can still invite from the menu, and bonus minutes you already earned still count.',
+    ],
+  },
+  {
     version: '1.17.94',
     date: '2026-12-19',
     delivery: 'automatic',
