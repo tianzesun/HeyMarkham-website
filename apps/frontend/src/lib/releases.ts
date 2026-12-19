@@ -25,6 +25,20 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.91',
+    date: '2026-12-19',
+    delivery: 'automatic',
+    title: 'Choose what your home screen shows',
+    new: [
+      'Settings › On the home screen: turn the rows and cards on your home screen on or off and put them in the order you want. City alerts always come first.',
+      'A GO train row for your home screen, and rows for property tax and City events. They’re off until you turn them on.',
+      'The app asks once how you get around (bus, GO train or car) and sets up your home screen to match.',
+    ],
+    improved: [
+      'On a small screen, the bus and urgent rows stay in view; the chat you left and a matter’s next step make room first.',
+    ],
+  },
+  {
     version: '1.17.90',
     date: '2026-12-19',
     delivery: 'automatic',
