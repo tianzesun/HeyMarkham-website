@@ -1,5 +1,5 @@
 import {
-  Mic, MessageSquare, CheckCircle2, Check, AlertCircle, Users, Link2,
+  Mic, MessageSquare, Check, AlertCircle, Users, Link2,
   Navigation, Languages, LayoutGrid, ArrowRight, ArrowUpRight, MapPin,
   Lock, ListChecks, Search, CornerDownRight
 } from 'lucide-react';
@@ -100,6 +100,7 @@ const en = {
   appOnlyLink: 'in a web browser',
   appOnlyEnd: '.',
 
+  // The four facts under the closing Try it button
   trustBar: ['No account needed', 'Answers link to official sources', 'Powered by public city data', 'Available 24/7'],
 
   // App section: each spotlight pairs a screenshot with the feature it shows; keep in step with lib/releases.ts
@@ -231,7 +232,6 @@ const en = {
   ],
 
   // Closing pitch for residents, at the foot of the page
-  closingEyebrow: 'For every resident',
   closingTitle: 'Better access to City information. Less time searching.',
   closingTagline: 'Ask Hey Markham. Get to know your city.',
   closingAsk: 'Try it',
@@ -440,7 +440,6 @@ const zh: HomeCopy = {
     },
   ],
 
-  closingEyebrow: '为每一位居民',
   closingTitle: '更方便获取市政信息，更少时间在搜索上。',
   closingTagline: '问问 Hey Markham，更了解您的城市。',
   closingAsk: '试一试',
@@ -648,7 +647,6 @@ const fr: HomeCopy = {
     },
   ],
 
-  closingEyebrow: 'Pour chaque résident',
   closingTitle: 'Un meilleur accès à l’information municipale. Moins de temps à chercher.',
   closingTagline: 'Demandez à Hey Markham. Apprenez à connaître votre ville.',
   closingAsk: 'Essayer',
@@ -721,7 +719,7 @@ export function HomePage({ locale }: { locale: Locale }) {
 
         {/* The four things residents check every week, first after the hero: the title holds the left
             column while the features and the rest of city life read down the right, as ruled rows */}
-        <section id="features" className="py-16 md:py-24 px-6 bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 scroll-mt-16">
+        <section id="features" className="py-16 md:py-24 px-6 bg-white dark:bg-slate-950 border-y border-slate-200 dark:border-slate-800 scroll-mt-16">
           <div className="max-w-7xl mx-auto grid lg:grid-cols-12 gap-x-12 gap-y-10">
             <div className="lg:col-span-4">
               <div className="lg:sticky lg:top-28">
@@ -735,41 +733,50 @@ export function HomePage({ locale }: { locale: Locale }) {
             </div>
 
             <div className="lg:col-span-8">
+              {/* Each job leads with the resident's own question, set large; the job's name is the small
+                  heading above it, and what the app does follows as plain ruled rows beside the app itself */}
               <ol className="border-t border-slate-900 dark:border-slate-200">
                 {t.scenarios.map((scenario, i) => (
                   <li
                     key={scenarioKeys[i]}
-                    className="grid md:grid-cols-5 gap-x-10 gap-y-5 py-8 md:py-10 border-b border-slate-200 dark:border-slate-800"
+                    className="py-10 md:py-14 border-b border-slate-200 dark:border-slate-800"
                   >
-                    <div className="md:col-span-2">
-                      <p className="text-sm font-semibold tabular-nums text-primary-600 dark:text-primary-400 mb-2" aria-hidden="true">
+                    <div className="flex items-baseline gap-3">
+                      <span className="text-sm font-semibold tabular-nums text-primary-600 dark:text-primary-400" aria-hidden="true">
                         {String(i + 1).padStart(2, '0')}
-                      </p>
-                      <h3 className="text-xl md:text-2xl font-serif font-bold text-slate-900 dark:text-white text-balance">
+                      </span>
+                      <h3 className="text-lg md:text-xl font-serif font-bold text-slate-900 dark:text-white text-balance">
                         {scenario.title}
                       </h3>
-                      <p className="mt-3 text-lg leading-snug text-primary-700 dark:text-primary-300 text-pretty">
-                        {scenario.ask}
-                      </p>
+                    </div>
+                    {/* The opening quote mark hangs in the margin, so every line starts on the column edge */}
+                    <p
+                      className={`mt-4 max-w-[30ch] text-2xl sm:text-3xl xl:text-[2rem] font-bold text-slate-900 dark:text-white text-balance ${
+                        locale === 'zh' ? 'leading-[1.35]' : 'leading-[1.18] tracking-tight'
+                      } ${locale === 'fr' ? '-indent-[0.72em]' : '-indent-[0.4em]'}`}
+                    >
+                      {scenario.ask}
+                    </p>
+
+                    <div className="mt-8 grid md:grid-cols-12 gap-x-10 gap-y-8 md:items-start">
+                      <ul className="md:col-span-7 border-t border-slate-200 dark:border-slate-800">
+                        {scenario.does.map(item => (
+                          <li key={item} className="py-3 border-b border-slate-200 dark:border-slate-800 text-base text-slate-700 dark:text-slate-300 leading-relaxed text-pretty">
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
                       {scenarioShots[i] && scenario.shotAlt && (
                         <Image
                           src={scenarioShots[i]!}
                           alt={scenario.shotAlt}
                           width={scenarioShotSize[i]![0]}
                           height={scenarioShotSize[i]![1]}
-                          sizes="(min-width: 768px) 320px, 90vw"
-                          className="mt-6 w-full max-w-xs rounded-2xl border border-slate-200 dark:border-slate-700 shadow-lg"
+                          sizes="(min-width: 1024px) 300px, (min-width: 768px) 38vw, 90vw"
+                          className="md:col-span-5 w-full max-w-xs md:max-w-none rounded-2xl border border-slate-200 dark:border-slate-700"
                         />
                       )}
                     </div>
-                    <ul className="md:col-span-3 space-y-3 md:pt-7">
-                      {scenario.does.map(item => (
-                        <li key={item} className="flex gap-3 text-base text-slate-700 dark:text-slate-300 leading-relaxed max-w-prose">
-                          <CheckCircle2 className="w-4 h-4 mt-1 flex-shrink-0 text-primary-600 dark:text-primary-400" aria-hidden="true" />
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
                   </li>
                 ))}
               </ol>
@@ -796,15 +803,6 @@ export function HomePage({ locale }: { locale: Locale }) {
         </section>
 
 
-
-        {/* Trust bar: four facts on one ruled line, no repeated icon */}
-        <section className="py-5 bg-primary-50 dark:bg-primary-950 border-y border-primary-100 dark:border-primary-700">
-          <ul className="max-w-7xl mx-auto px-6 grid grid-cols-2 gap-y-2 sm:flex sm:flex-wrap sm:justify-center sm:gap-y-2 sm:divide-x sm:divide-primary-200 dark:sm:divide-primary-700 text-center text-sm font-medium text-primary-800 dark:text-primary-100">
-            {t.trustBar.map(item => (
-              <li key={item} className="px-3 sm:px-6">{item}</li>
-            ))}
-          </ul>
-        </section>
 
         {/* In the App: the title and the store buttons share one asymmetric head, then the four screens
             stand on one counter rule, staggered like a skyline, each captioned under the rule */}
@@ -1109,32 +1107,31 @@ export function HomePage({ locale }: { locale: Locale }) {
           </div>
         </section>
 
-        {/* Closing pitch for residents: one large left-set headline, with the actions beside it */}
+        {/* Closing pitch for residents: the headline set large and left, and beside it the one action
+            with the four facts that make it easy to try, as a short ruled list under the button */}
         <section className="py-16 md:py-24 px-6 bg-primary-50 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800">
-          <div className="max-w-7xl mx-auto grid lg:grid-cols-12 gap-x-12 gap-y-8 lg:items-end">
-            <div className="lg:col-span-8">
-              <p className="text-sm font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-300 mb-4">
-                {t.closingEyebrow}
-              </p>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif font-bold leading-tight text-slate-900 dark:text-white text-balance">
-                {t.closingTitle}
-              </h2>
-            </div>
-            <div className="lg:col-span-4 lg:pb-2">
+          <div className="max-w-7xl mx-auto grid lg:grid-cols-12 gap-x-12 gap-y-10 lg:items-end">
+            <h2 className="lg:col-span-8 text-3xl sm:text-4xl md:text-5xl font-serif font-bold leading-tight text-slate-900 dark:text-white text-balance">
+              {t.closingTitle}
+            </h2>
+            <div className="lg:col-span-4 lg:pl-8 lg:border-l lg:border-primary-200 dark:lg:border-slate-700">
               <p className="text-lg font-medium text-primary-700 dark:text-primary-300 text-pretty">
                 {t.closingTagline}
               </p>
-              <div className="mt-5 flex flex-wrap gap-3">
-                <a
-                  href={LIVE_URL}
-                  target="_blank" rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-6 py-3 bg-primary-600 hover:bg-primary-700 text-white rounded-lg font-medium text-sm transition-all shadow-sm hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-300"
-                >
-                  {t.closingAsk}
-                  <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-                  <NewTabHint />
-                </a>
-              </div>
+              <a
+                href={LIVE_URL}
+                target="_blank" rel="noopener noreferrer"
+                className="mt-5 inline-flex items-center gap-2 min-h-11 px-6 py-3 bg-primary-600 hover:bg-primary-700 text-white rounded-lg font-medium text-sm transition-all shadow-sm hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-300"
+              >
+                {t.closingAsk}
+                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                <NewTabHint />
+              </a>
+              <ul className="mt-8 grid grid-cols-2 gap-x-6 border-t border-primary-200 dark:border-slate-700 text-sm font-medium text-slate-700 dark:text-slate-300">
+                {t.trustBar.map(item => (
+                  <li key={item} className="py-3 border-b border-primary-200 dark:border-slate-700 text-pretty">{item}</li>
+                ))}
+              </ul>
             </div>
           </div>
         </section>
