@@ -8,8 +8,8 @@ import { inviteDeepLink, sanitizeInviteCode } from '@/lib/invite'
 
 // Where a resident's invite link goes (the API's referrals.invite_link setting,
 // https://heymarkham.aydenait.com/i/{code}). The app opens heymarkham://invite/<code>, keeps the
-// code and sends it after sign-in; a code can also be typed in the app. The bonus minutes are
-// dashboard settings, so this page names no numbers.
+// code and sends it after sign-in; a code can also be typed in the app. Invites give no reward,
+// so this page offers none.
 
 export const metadata: Metadata = {
   title: 'You’re invited to Hey Markham',
@@ -34,7 +34,7 @@ export default async function InvitePage({ params }: { params: Promise<{ code: s
             </h1>
             <p className="mb-8 text-lg">
               Hey Markham answers your questions about life in Markham, from garbage day to property tax, and can read
-              its answers aloud. Sign in with this invite, and you and your neighbour both get bonus read-aloud minutes.
+              its answers aloud. Open the app and sign in to accept your neighbour’s invite.
             </p>
 
             <a

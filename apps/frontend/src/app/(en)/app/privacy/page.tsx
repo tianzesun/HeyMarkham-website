@@ -64,12 +64,11 @@ export default function AppPrivacyPage() {
         </p>
         <p>
           <b>Invites (signed in only).</b> Your account has a random invite code that says nothing about you. When
-          someone new signs in with your code, we record that their account joined from yours, so that you both get
-          bonus read-aloud minutes. To keep invites fair, it counts only for a new account that signed in with Google,
+          someone new signs in with your code, we record that their account joined from yours. To keep invites fair, it counts only for a new account that signed in with Google,
           Apple, Microsoft or a confirmed email, and only once per person: we check how they signed in at that moment
           and keep a one-way scrambled (hashed) copy of their sign-in identifier, never their email or name. You see
           only how many people joined from your invite, never who. Our staff can see invites by account identifier
-          only, to take back bonus minutes from an invite that is abused.
+          only, to deal with an invite that is abused.
         </p>
         <p>
           <b>Merchant deals.</b> Deals are offers from local businesses, marked as sponsored, not from the City of
@@ -357,8 +356,8 @@ export default function AppPrivacyPage() {
           includes what was remembered, is kept for two years.
           Deleting your account deletes your read-aloud minutes, bonus minutes and invite code, and removes your account
           from any invite, so no record links you to the person who invited you or the people you invited. The
-          scrambled copy of your sign-in identifier from an invite is kept, so the same person can&rsquo;t earn an
-          invite bonus twice.
+          scrambled copy of your sign-in identifier from an invite is kept, so the same person isn&rsquo;t counted
+          twice.
         </p>
       </Section>
 
