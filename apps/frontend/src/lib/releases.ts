@@ -25,6 +25,15 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.86',
+    date: '2026-12-18',
+    delivery: 'automatic',
+    title: 'Live GO train times',
+    new: [
+      'Next bus: at a GO station, train times are now GO’s live ones, with the platform and how late a train is, or Cancelled. Times from the timetable keep the calendar icon.',
+    ],
+  },
+  {
     version: '1.17.85',
     date: '2026-12-18',
     delivery: 'automatic',
