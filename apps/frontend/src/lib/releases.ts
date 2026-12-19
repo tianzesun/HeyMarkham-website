@@ -25,6 +25,35 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.92',
+    date: '2026-12-19',
+    delivery: 'automatic',
+    title: 'A page for each school',
+    new: [
+      'Schools: tap a school for its own page with the days off still to come, the last day of school and the evening-before reminder. Add the days off to your phone’s calendar, or open the board’s calendar and the school’s website.',
+      'A “School days off” row for your home screen tells you when tomorrow or today is a day off. It’s off until you turn it on.',
+    ],
+    improved: [
+      'My Markham lists each school on one line with its next day off.',
+      'Home: air quality is a coloured badge beside the temperature.',
+      'Answers in the chat scroll more smoothly as they arrive.',
+    ],
+  },
+  {
+    version: '1.17.91',
+    date: '2026-12-19',
+    delivery: 'automatic',
+    title: 'Choose what your home screen shows',
+    new: [
+      'Settings › On the home screen: turn the rows and cards on your home screen on or off and put them in the order you want. City alerts always come first.',
+      'A GO train row for your home screen, and rows for property tax and City events. They’re off until you turn them on.',
+      'The app asks once how you get around (bus, GO train or car) and sets up your home screen to match.',
+    ],
+    improved: [
+      'On a small screen, the bus and urgent rows stay in view; the chat you left and a matter’s next step make room first.',
+    ],
+  },
+  {
     version: '1.17.90',
     date: '2026-12-19',
     delivery: 'automatic',
