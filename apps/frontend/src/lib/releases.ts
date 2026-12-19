@@ -25,6 +25,18 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.87',
+    date: '2026-12-19',
+    delivery: 'automatic',
+    title: 'School days off',
+    new: [
+      'My schools: each York Region public and Catholic school shows its next PA day, holiday or break. Turn on a reminder to get a notification the evening before.',
+    ],
+    improved: [
+      'Home: late at night, with no bus in the next 90 minutes, the bus row shows when the next one leaves.',
+    ],
+  },
+  {
     version: '1.17.86',
     date: '2026-12-18',
     delivery: 'automatic',
