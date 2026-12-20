@@ -25,6 +25,16 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.18.2',
+    date: '2026-12-20',
+    delivery: 'automatic',
+    title: 'A quieter header',
+    improved: [
+      'My Markham: change or remove your home address with the button at the top; Settings > Profile opens the same form.',
+      'Home: the trending button and the first-run icon bubble are gone; press and hold an icon to see its name.',
+    ],
+  },
+  {
     version: '1.18.1',
     date: '2026-12-20',
     delivery: 'automatic',
