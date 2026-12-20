@@ -25,6 +25,16 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.18.5',
+    date: '2026-12-20',
+    delivery: 'automatic',
+    title: 'School days off on a calendar',
+    improved: [
+      'School: days off ahead show on a month calendar, coloured by PA day, holiday or break, with the last day of school marked. Tap a day off to see its name and dates.',
+      'Power, gas, water & internet: Rogers and Bell by name, in a card of their own.',
+    ],
+  },
+  {
     version: '1.18.4',
     date: '2026-12-20',
     delivery: 'automatic',
