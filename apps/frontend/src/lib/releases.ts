@@ -25,6 +25,15 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.102',
+    date: '2026-12-19',
+    delivery: 'automatic',
+    title: 'A better-fitting schools sheet',
+    improved: [
+      'My Markham: the schools sheet is as tall as your list when you edit it, and rises nearly to the top, above the keyboard, when you add a school.',
+    ],
+  },
+  {
     version: '1.17.101',
     date: '2026-12-19',
     delivery: 'automatic',
