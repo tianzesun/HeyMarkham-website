@@ -25,6 +25,16 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.18.1',
+    date: '2026-12-20',
+    delivery: 'automatic',
+    title: 'A shorter My Markham',
+    improved: [
+      'My Markham: the alerts section is gone; alert types, follows and the morning brief are in Settings.',
+      'My Markham: winter shows the plows, the snow-clearing ban, overnight parking and the latest announcement.',
+    ],
+  },
+  {
     version: '1.18.0',
     date: '2026-12-20',
     delivery: 'automatic',
