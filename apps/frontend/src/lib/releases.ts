@@ -25,6 +25,20 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.104',
+    date: '2026-12-20',
+    delivery: 'automatic',
+    title: 'Registration and public meeting reminders',
+    new: [
+      'My Markham: the next recreation registration within three weeks, with a bell for a reminder at 7 PM the evening before.',
+      'My Markham: a bell on public meetings near your home sets a reminder at 7 PM the evening before. Nothing leaves your phone.',
+    ],
+    fixed: [
+      'A sheet you pull down and then keep open springs back up instead of staying part-way off the screen.',
+      'Undo in the schools sheet no longer lists a school twice.',
+    ],
+  },
+  {
     version: '1.17.103',
     date: '2026-12-19',
     delivery: 'automatic',
