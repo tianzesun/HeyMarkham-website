@@ -25,6 +25,16 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.18.0',
+    date: '2026-12-20',
+    delivery: 'automatic',
+    title: 'My Markham opens on what matters this season',
+    improved: [
+      'My Markham: the page opens on this season\'s services; your address and ward are at the bottom, where you can change or remove them.',
+      'My Markham has a new icon: the Hey Markham hm with its gold star.',
+    ],
+  },
+  {
     version: '1.17.105',
     date: '2026-12-20',
     delivery: 'automatic',
