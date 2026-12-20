@@ -25,6 +25,15 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.101',
+    date: '2026-12-19',
+    delivery: 'automatic',
+    title: 'Air quality in Environment Canada’s colours',
+    improved: [
+      'Home: the air quality number is coloured the way Environment Canada colours its AQHI scale, from blue for low risk to deep red for very high, so 3 now shows blue.',
+    ],
+  },
+  {
     version: '1.17.100',
     date: '2026-12-19',
     delivery: 'automatic',
