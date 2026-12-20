@@ -25,6 +25,20 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.100',
+    date: '2026-12-19',
+    delivery: 'automatic',
+    title: 'Edit your schools in a half sheet',
+    new: [
+      'My Markham: Edit in Schools opens a half sheet. Remove a school (with Undo), hold and drag to reorder, and add schools near home or search by name or initials, up to five.',
+    ],
+    improved: [
+      'My Markham: each section is one card you can fold, with a count when it’s folded. Winter rules fit on one line, with the full rule behind ⓘ.',
+      'News, Events and Deals: the link at the end is named for its tab, and News links to the City’s news page.',
+      'Events: words that only describe an event, like “Free Guided Walk”, move from the front of the title to the line below.',
+    ],
+  },
+  {
     version: '1.17.99',
     date: '2026-12-19',
     delivery: 'automatic',
