@@ -25,6 +25,15 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.103',
+    date: '2026-12-19',
+    delivery: 'automatic',
+    title: 'All events in What’s on',
+    improved: [
+      'My Markham: “See all events” on the Events tab opens What’s on, with every City and Visit Markham event over the next month, by day.',
+    ],
+  },
+  {
     version: '1.17.102',
     date: '2026-12-19',
     delivery: 'automatic',
