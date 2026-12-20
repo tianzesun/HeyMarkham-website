@@ -25,6 +25,33 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.103',
+    date: '2026-12-19',
+    delivery: 'automatic',
+    title: 'All events in What’s on',
+    improved: [
+      'My Markham: “See all events” on the Events tab opens What’s on, with every City and Visit Markham event over the next month, by day.',
+    ],
+  },
+  {
+    version: '1.17.102',
+    date: '2026-12-19',
+    delivery: 'automatic',
+    title: 'A better-fitting schools sheet',
+    improved: [
+      'My Markham: the schools sheet is as tall as your list when you edit it, and rises nearly to the top, above the keyboard, when you add a school.',
+    ],
+  },
+  {
+    version: '1.17.101',
+    date: '2026-12-19',
+    delivery: 'automatic',
+    title: 'Air quality in Environment Canada’s colours',
+    improved: [
+      'Home: the air quality number is coloured the way Environment Canada colours its AQHI scale, from blue for low risk to deep red for very high, so 3 now shows blue.',
+    ],
+  },
+  {
     version: '1.17.100',
     date: '2026-12-19',
     delivery: 'automatic',
