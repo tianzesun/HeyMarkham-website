@@ -25,6 +25,18 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.99',
+    date: '2026-12-19',
+    delivery: 'automatic',
+    title: 'More City services to browse',
+    new: [
+      'Services: new topics for Seniors, Environment, Jobs & volunteering, and Elections.',
+    ],
+    improved: [
+      'Services: more City pages under existing topics, including Markham Museum, Heintzman House, fitness, parking penalty notices, bids and tenders, and open data.',
+    ],
+  },
+  {
     version: '1.17.98',
     date: '2026-12-19',
     delivery: 'automatic',
