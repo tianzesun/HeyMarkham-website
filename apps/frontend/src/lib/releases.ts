@@ -25,6 +25,22 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.105',
+    date: '2026-12-20',
+    delivery: 'automatic',
+    title: 'Utility outage links in My Markham',
+    new: [
+      'My Markham: a Utilities section with official links for power outages (Alectra), the Enbridge Gas emergency line, Markham water and sewer, and Rogers and Bell outages.',
+    ],
+    improved: [
+      'My Markham: your address and ward are one line at the top; tap it to change your home.',
+      'My Markham has a new icon: a bold m.',
+    ],
+    fixed: [
+      'Pickup: a holiday change to your next pickup is mentioned once, not twice.',
+    ],
+  },
+  {
     version: '1.17.104',
     date: '2026-12-20',
     delivery: 'automatic',
