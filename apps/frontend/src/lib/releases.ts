@@ -29,6 +29,9 @@ export const releases: Release[] = [
     date: '2026-12-20',
     delivery: 'automatic',
     title: 'A quieter header',
+    new: [
+      'Power, water and gas: one page with the Alectra outage map and line, the Enbridge Gas emergency line, Markham\'s water lines for daytime and after hours, and Rogers and Bell outages. Open it from Services or My Markham.',
+    ],
     improved: [
       'My Markham: change or remove your home address with the button at the top; Settings > Profile opens the same form.',
       'Home: the trending button and the first-run icon bubble are gone; press and hold an icon to see its name.',
