@@ -25,6 +25,16 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.18.4',
+    date: '2026-12-20',
+    delivery: 'automatic',
+    title: 'Power, gas, water & internet',
+    improved: [
+      'The Power, water and gas page is now Power, gas, water & internet, named for everything on it.',
+      'Its phone lines and outage maps sit in one card, told apart by their icons; both water lines stay.',
+    ],
+  },
+  {
     version: '1.18.3',
     date: '2026-12-20',
     delivery: 'automatic',
