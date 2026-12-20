@@ -25,6 +25,15 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.17.98',
+    date: '2026-12-19',
+    delivery: 'automatic',
+    title: 'A shorter winter section on snow days',
+    improved: [
+      'My Markham: with a weather alert or snow, the winter section shows only what matters today: alerts, the snow parking ban, plow status and the latest City announcement. Overnight parking and older announcements are under “More winter services”.',
+    ],
+  },
+  {
     version: '1.17.97',
     date: '2026-12-19',
     delivery: 'automatic',
