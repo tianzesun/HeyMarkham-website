@@ -25,19 +25,27 @@ export interface Release {
 
 export const releases: Release[] = [
   {
-    version: '1.18.2',
+    version: '1.18.3',
     date: '2026-12-20',
     delivery: 'automatic',
-    title: 'A quieter header',
+    title: 'Power, water and gas in one place',
     new: [
       'Power, water and gas: one page with the Alectra outage map and line, the Enbridge Gas emergency line, Markham\'s water lines for daytime and after hours, and Rogers and Bell outages. Open it from Services or My Markham.',
     ],
     improved: [
-      'My Markham: change or remove your home address with the button at the top; Settings > Profile opens the same form.',
-      'Home: the trending button and the first-run icon bubble are gone; press and hold an icon to see its name.',
       'Roads: each closure says where and which lanes in your language, with the original notice in its ⓘ and the end date once. Highways by number in Chinese and French.',
       'Roads: the same highway closure no longer shows twice, and street parking fits on one line.',
       'Roads: sections are "Closures now" and "York Region projects", the map pin looks like a button, and the snow forecast is silver-white.',
+    ],
+  },
+  {
+    version: '1.18.2',
+    date: '2026-12-20',
+    delivery: 'automatic',
+    title: 'A quieter header',
+    improved: [
+      'My Markham: change or remove your home address with the button at the top; Settings > Profile opens the same form.',
+      'Home: the trending button and the first-run icon bubble are gone; press and hold an icon to see its name.',
     ],
   },
   {
