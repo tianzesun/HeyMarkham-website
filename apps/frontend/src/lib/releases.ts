@@ -25,6 +25,17 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.18.12',
+    date: '2026-12-21',
+    delivery: 'automatic',
+    title: 'Services in two groups and gas safety steps',
+    improved: [
+      'Services: everyday topics (parking, recreation, parks, property tax) come first, with property, building and business topics in a card of their own. Your own order still comes first.',
+      'Power, gas, water & internet: each line shows its hours, water has Emergency and General buttons, and the gas Emergency button first shows what to do if you smell gas, with buttons to call Enbridge Gas or 911.',
+      'Pickup day: the button to look up your pickup day on markham.ca says so.',
+    ],
+  },
+  {
     version: '1.18.11',
     date: '2026-12-21',
     delivery: 'automatic',
