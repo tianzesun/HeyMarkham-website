@@ -25,6 +25,18 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.18.7',
+    date: '2026-12-20',
+    delivery: 'automatic',
+    title: 'A Neon theme',
+    new: [
+      'Neon theme (Settings → Appearance): a deep navy background with softly glowing cyan-edged cards.',
+    ],
+    improved: [
+      'Power, gas, water & internet: one list, with round buttons to open the map or call. The gas emergency line is in red.',
+    ],
+  },
+  {
     version: '1.18.6',
     date: '2026-12-20',
     delivery: 'automatic',
