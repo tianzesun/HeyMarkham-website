@@ -25,6 +25,15 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.18.11',
+    date: '2026-12-21',
+    delivery: 'automatic',
+    title: 'A reminder for smoke and CO alarms',
+    new: [
+      'My Markham: a reminder on the mornings the clocks change, in March and November, to test your smoke and carbon monoxide alarms and put in new batteries, as Markham Fire advises. Turn it on with the bell beside Smoke & CO alarms.',
+    ],
+  },
+  {
     version: '1.18.10',
     date: '2026-12-21',
     delivery: 'automatic',
