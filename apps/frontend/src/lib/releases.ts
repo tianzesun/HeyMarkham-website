@@ -25,6 +25,16 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.18.13',
+    date: '2026-12-21',
+    delivery: 'automatic',
+    title: 'Services in three groups and a tidier Home',
+    improved: [
+      'Services: topics are in three groups: everyday and family services first, then public and municipal services, then property, building and business. Customize services is at the bottom of the page.',
+      'Home: City updates wrap more evenly, bus and train times name GO stations the same way, and there’s more room above the question bar.',
+    ],
+  },
+  {
     version: '1.18.12',
     date: '2026-12-21',
     delivery: 'automatic',
