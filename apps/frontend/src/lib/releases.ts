@@ -25,6 +25,23 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.18.9',
+    date: '2026-12-21',
+    delivery: 'automatic',
+    title: 'A calmer Home sky',
+    improved: [
+      'Home: a smooth sky with slow clouds and fog, no falling rain, snow or stars; outline icons on the cards; the temperature’s unit small at the top.',
+      'Roads: no ⓘ beside street parking, closures or York Region projects.',
+      'Services: your home address no longer shows under My Markham.',
+    ],
+    fixed: [
+      'Where a tablet can’t make calls, the number is shown instead.',
+      'School days off: a day off inside a break can be chosen, the calendar says when it couldn’t load (with Try again), and school search ignores accents.',
+      'Roads: an unusual date in a closure no longer breaks the screen.',
+      'What goes where: a failed second photo stops the first one’s read.',
+    ],
+  },
+  {
     version: '1.18.8',
     date: '2026-12-20',
     delivery: 'automatic',
