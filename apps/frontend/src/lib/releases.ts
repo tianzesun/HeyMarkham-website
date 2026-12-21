@@ -25,6 +25,29 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.18.10',
+    date: '2026-12-21',
+    delivery: 'automatic',
+    title: 'Support lines for Rogers and Bell',
+    improved: [
+      'Power, gas, water & internet: Rogers and Bell each have their own row, with buttons to check for an outage or call their technical support (Rogers 24/7, Bell 6 a.m. to 11 p.m.).',
+    ],
+  },
+  {
+    version: '1.18.9',
+    date: '2026-12-21',
+    delivery: 'automatic',
+    title: 'A calmer Home sky',
+    improved: [
+      'Home: the sky is a smooth wash of colour with slow clouds and fog, the cards use outline icons, and the temperature reads more clearly.',
+      'Services: your home address no longer shows under My Markham.',
+    ],
+    fixed: [
+      'Where a device can’t place a call, such as a tablet, the number is shown instead.',
+      'School days off: a day off inside a break can be chosen, and the calendar offers Try again if it couldn’t load.',
+    ],
+  },
+  {
     version: '1.18.8',
     date: '2026-12-20',
     delivery: 'automatic',
