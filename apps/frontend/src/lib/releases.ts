@@ -25,6 +25,15 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.18.8',
+    date: '2026-12-20',
+    delivery: 'automatic',
+    title: 'A clearer school calendar',
+    improved: [
+      'School days off: breaks show as one band across their days and single days off as a circle, coloured by kind. Today is highlighted, and each month names its next day off.',
+    ],
+  },
+  {
     version: '1.18.7',
     date: '2026-12-20',
     delivery: 'automatic',
