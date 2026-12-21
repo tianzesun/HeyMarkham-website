@@ -25,6 +25,17 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.18.6',
+    date: '2026-12-20',
+    delivery: 'automatic',
+    title: 'Events on the Services page',
+    improved: [
+      'Services: Events is now one of the four tiles at the top. School bus moves to the list below.',
+      'Power, gas, water & internet: a card for each utility, with buttons to call, open the map or open the page.',
+      'School: the days-off calendar no longer has a heading over it.',
+    ],
+  },
+  {
     version: '1.18.5',
     date: '2026-12-20',
     delivery: 'automatic',
