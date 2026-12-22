@@ -25,6 +25,16 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.18.17',
+    date: '2026-12-22',
+    delivery: 'automatic',
+    title: 'Drop-ins named in your language',
+    improved: [
+      'Community centres and Open today: in French and Chinese, drop-ins like Lane Swim or Badminton are named in your language.',
+      'Inbox: a message no longer repeats its title at the top.',
+    ],
+  },
+  {
     version: '1.18.16',
     date: '2026-12-22',
     delivery: 'automatic',
