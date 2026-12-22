@@ -25,6 +25,17 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.18.16',
+    date: '2026-12-22',
+    delivery: 'automatic',
+    title: 'Tidier times and the right sign-in prompt',
+    improved: [
+      'Times like “3–3:30 PM” say AM or PM once, on What’s on, Library and Community centres.',
+      'Community centres: in Chinese, the spots left take less room, so each drop-in is easier to read.',
+      'Invite a neighbour: if you’re not signed in, it asks you to sign in to invite.',
+    ],
+  },
+  {
     version: '1.18.15',
     date: '2026-12-22',
     delivery: 'automatic',
