@@ -25,6 +25,17 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.18.14',
+    date: '2026-12-22',
+    delivery: 'automatic',
+    title: 'Clearer sign-in prompts and organization notes',
+    improved: [
+      'Pages that need an account say so in one sentence, with a Sign in button, in the same place.',
+      'Settings › Morning brief: if the next brief can’t be loaded, tap it to try again.',
+      'Services: on a topic’s Other organizations card, what each one handles is behind the ⓘ beside its name, with its phone number underneath.',
+    ],
+  },
+  {
     version: '1.18.13',
     date: '2026-12-21',
     delivery: 'automatic',
