@@ -25,6 +25,17 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.18.15',
+    date: '2026-12-22',
+    delivery: 'automatic',
+    title: 'Rink status and road work in your language',
+    improved: [
+      'Open today: an outdoor rink’s status is in your language, and a closed rink shows just the reason, such as ice conditions.',
+      'Roads: York Region projects say the kind of work in your language, and a long project lists its first stretch and how many more.',
+      'In French, road names start with a capital and a utility’s hours are no longer cut off.',
+    ],
+  },
+  {
     version: '1.18.14',
     date: '2026-12-22',
     delivery: 'automatic',
