@@ -25,6 +25,16 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.18.18',
+    date: '2026-12-22',
+    delivery: 'automatic',
+    title: 'The full temperature on Home, in French too',
+    improved: [
+      'Home: in French, the temperature is shown in full beside the air quality.',
+      'Utilities: in Chinese, Bell’s phone support hours read as morning and evening.',
+    ],
+  },
+  {
     version: '1.18.17',
     date: '2026-12-22',
     delivery: 'automatic',
