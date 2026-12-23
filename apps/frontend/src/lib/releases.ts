@@ -25,6 +25,20 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.18.19',
+    date: '2026-12-23',
+    delivery: 'automatic',
+    title: 'Clearer loading and error messages, and plainer English on Roads',
+    improved: [
+      'Open today: if the community centres’ drop-ins can’t be loaded, you see why and can try again.',
+      'What goes where: when nothing matches, one button lets you ask Hey Markham instead.',
+      'Reminders, My reports and Feedback: help sits beside the title, like the rest of the app.',
+      'Roads: project lines read “between” and name the work, such as “Road reconstruction”.',
+      'Utilities: the outage map button now simply says “Outages”.',
+      'French: times and ages no longer break across lines.',
+    ],
+  },
+  {
     version: '1.18.18',
     date: '2026-12-22',
     delivery: 'automatic',
