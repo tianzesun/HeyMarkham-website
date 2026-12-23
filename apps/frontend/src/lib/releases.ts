@@ -26,7 +26,7 @@ export interface Release {
 export const releases: Release[] = [
   {
     version: '1.18.19',
-    date: '2026-12-23',
+    date: '2026-12-22',
     delivery: 'automatic',
     title: 'Clearer loading and error messages, and plainer English on Roads',
     improved: [
