@@ -25,6 +25,17 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.18.20',
+    date: '2026-12-22',
+    delivery: 'automatic',
+    title: 'Home is one tap away on every page',
+    improved: [
+      'Every page has a Home button at the top right, so you can go straight back to the home screen.',
+      'Pages that are loading show the same “Loading…” line everywhere.',
+      'History, Delete account and school pages are spaced like the rest of the app.',
+    ],
+  },
+  {
     version: '1.18.19',
     date: '2026-12-22',
     delivery: 'automatic',
