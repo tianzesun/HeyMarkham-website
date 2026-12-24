@@ -25,6 +25,19 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.18.22',
+    date: '2026-12-24',
+    delivery: 'automatic',
+    title: 'More on Home, and a heads-up when program registration opens',
+    new: [
+      'Program registration: the day before a season’s registration opens, and on the day, Home tells you, then shows “Registration is open” for the rest of that day. Tap it to go to Recreation, or turn it off in Customize home screen.',
+    ],
+    improved: [
+      'School days off, property tax and City events now show on Home by default, each only when there’s something to tell you. If you changed these settings yourself, your choices are kept.',
+      'The utilities page is now “Power, gas & water”, with one provider to call for each.',
+    ],
+  },
+  {
     version: '1.18.21',
     date: '2026-12-23',
     delivery: 'automatic',
