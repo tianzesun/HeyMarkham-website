@@ -25,6 +25,22 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.18.21',
+    date: '2026-12-23',
+    delivery: 'automatic',
+    title: 'A clearer “thinking” moment, and a morning brief that keeps Markham’s day',
+    improved: [
+      'While Hey Markham looks for an answer, a turning sparkle shows what it’s doing, above shimmering lines where the answer will go. It stays still when Reduce Motion is on.',
+    ],
+    fixed: [
+      'The morning brief follows Markham’s clock and weekday, so a phone set to another time zone no longer skips a morning.',
+      'A meeting reminder your phone can’t schedule no longer shows an error.',
+      'Opening Deals while signed in but offline no longer sends you to sign in or clears your code.',
+      'A reopened Cantonese chat stays in Cantonese.',
+      'Your chats shows, opens, shares and searches questions from the inbox as they appear in the list.',
+    ],
+  },
+  {
     version: '1.18.20',
     date: '2026-12-22',
     delivery: 'automatic',
