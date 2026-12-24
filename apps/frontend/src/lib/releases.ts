@@ -25,6 +25,19 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.18.23',
+    date: '2026-12-24',
+    delivery: 'automatic',
+    title: 'School bus delays and cancellations on Home',
+    new: [
+      'If you’ve saved a York Region District or York Catholic school, Home tells you when one of its buses is late or cancelled, or when buses across the region are cancelled. Tap it to open Student Transportation’s alerts.',
+      'School bus notifications: turn them on in Notifications, or in Your schools, to hear about cancellations right away.',
+    ],
+    fixed: [
+      'Small fixes to answers, first-time setup, My Markham and places, and TalkBack now says which choice is selected.',
+    ],
+  },
+  {
     version: '1.18.22',
     date: '2026-12-24',
     delivery: 'automatic',
