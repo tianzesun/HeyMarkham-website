@@ -53,7 +53,7 @@ pnpm check-sources    # every FAQ source page on markham.ca still loads (also ru
 ### Answer pages
 
 `/answers` and `/zh/answers` publish the questions residents ask most, from the Hey Markham API's
-`GET /api/answers/public`. That endpoint lists only answers a person verified against the official page.
+`GET /api/gkl/v1/markham/answers`. That endpoint lists only answers a person verified against the official page.
 Each page leads with the answer, then its official sources and the date it was last verified, with FAQPage
 structured data and a **Get reminders in the app** link (`/get?c=seo_en` or `seo_zh`). The pages,
 `/sitemap.xml` and `/llms.txt` re-read the answers hourly. Without `HEYMARKHAM_API_URL`, the list is empty.

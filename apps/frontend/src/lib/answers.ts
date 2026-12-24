@@ -1,5 +1,6 @@
 // Public answer pages (/answers and /zh/answers): the most asked questions whose stored answers a
-// person verified against the official page, from the Hey Markham API (GET /api/answers/public).
+// person verified against the official page, from the Hey Markham API's knowledge layer
+// (GET /api/gkl/v1/markham/answers).
 // Each page leads with the answer, then the official source and the date it was checked, so
 // search engines and AI assistants can quote it. Nothing about the visitor is used or kept.
 
@@ -77,19 +78,28 @@ export function toPublicAnswers(body: unknown): PublicAnswer[] {
   })
 }
 
+// Where the answers are read: the knowledge layer's read API, then the route it replaces while
+// an API without it is still deployed (that route goes one release after this one)
+export const ANSWER_PATHS = ['/api/gkl/v1/markham/answers?limit=100', '/api/answers/public?limit=100']
+
 /** The verified answers, most asked first; empty when the API isn't set or doesn't answer. */
 export async function fetchPublicAnswers(): Promise<PublicAnswer[]> {
   if (!API_URL) return []
-  try {
-    const response = await fetch(`${API_URL}/api/answers/public?limit=100`, {
-      next: { revalidate: 3600 },
-      signal: AbortSignal.timeout(5000),
-    })
-    if (!response.ok) return []
-    return toPublicAnswers(await response.json())
-  } catch {
-    return []
+  for (const path of ANSWER_PATHS) {
+    try {
+      const response = await fetch(`${API_URL}${path}`, {
+        next: { revalidate: 3600 },
+        signal: AbortSignal.timeout(5000),
+      })
+      // Only a missing route tries the next one: an API that is down stays down
+      if (response.status === 404) continue
+      if (!response.ok) return []
+      return toPublicAnswers(await response.json())
+    } catch {
+      return []
+    }
   }
+  return []
 }
 
 /** A few words of the English question for the URL: "how-do-i-pay-a-parking-ticket" */
