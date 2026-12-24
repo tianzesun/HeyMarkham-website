@@ -61,7 +61,7 @@ The website explains what Hey Markham does, links to the live assistant, drives 
 - App screenshots: `apps/frontend/public/screenshots/` (answer, events, home, inbox, report, services).
 - Release history: `apps/frontend/src/lib/releases.ts`.
 - FAQ answers with cited official sources: `apps/frontend/src/lib/faq-data.ts`, kept current by `pnpm check-sources`.
-- Verified public answers, from the API's `GET /api/answers/public`.
+- Verified public answers, from the API's `GET /api/gkl/v1/markham/answers`.
 - **Not on hand, so never fabricate:** testimonials, user or usage counts, municipal partners or pilots, press, ratings or benchmarks.
 
 ## Product Principles
