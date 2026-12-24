@@ -25,6 +25,15 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.18.24',
+    date: '2026-12-24',
+    delivery: 'automatic',
+    title: 'Yes or No when the assistant asks “Did you mean…”',
+    fixed: [
+      'When the assistant asks “Did you mean…”, Yes and No are always there to tap, and they don’t come back once you’ve answered.',
+    ],
+  },
+  {
     version: '1.18.23',
     date: '2026-12-24',
     delivery: 'automatic',
