@@ -25,8 +25,24 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.18.21',
+    date: '2026-12-23',
+    delivery: 'automatic',
+    title: 'A new look while Hey Markham thinks, and a steadier morning brief',
+    improved: [
+      'While Hey Markham looks for an answer, a turning sparkle shows what it’s doing, such as searching official City sources.',
+    ],
+    fixed: [
+      'The morning brief follows Markham’s day and weekday, even when your phone is set to another time zone.',
+      'Deals: if you’re signed in but offline, the app no longer asks you to sign in again or clears your code.',
+      'A Cantonese chat you reopen stays in Cantonese.',
+      'Your chats lists and searches inbox questions the way they’re shown.',
+      'Meeting reminders that your phone won’t schedule no longer cause an error.',
+    ],
+  },
+  {
     version: '1.18.20',
-    date: '2026-12-22',
+    date: '2026-12-23',
     delivery: 'automatic',
     title: 'Home is one tap away on every page',
     improved: [
