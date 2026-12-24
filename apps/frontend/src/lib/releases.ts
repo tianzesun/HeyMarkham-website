@@ -25,6 +25,17 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.18.25',
+    date: '2026-12-24',
+    delivery: 'automatic',
+    title: 'School bus cancellations shown first',
+    fixed: [
+      'When several of your school’s buses are affected, Home shows a cancellation before a delay, and an old alert no longer flashes when you come back to Home.',
+      'The school bus notifications switch stays on Your schools while it’s on, so you can still turn it off after removing your last school.',
+      'A chat you come back to keeps its follow-up questions, and correcting your ward stops the old answer being read aloud.',
+    ],
+  },
+  {
     version: '1.18.24',
     date: '2026-12-24',
     delivery: 'automatic',
