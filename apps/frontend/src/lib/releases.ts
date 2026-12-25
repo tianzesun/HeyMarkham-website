@@ -25,6 +25,31 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.18.26',
+    date: '2026-12-24',
+    delivery: 'automatic',
+    title: 'Find out who handles it when it isn’t the City',
+    new: [
+      'Search Services for something the City doesn’t handle, like a pothole on a York Region road or a passport, to see who does, with their page and phone number.',
+    ],
+    improved: [
+      'With large text, Home and Inbox cards have more room and show more of each line.',
+      'Air quality on Home is shown as a word, like Good or Moderate, in its colour.',
+      'Services has a cleaner look, with a heading on every group and a clearer pickup day.',
+    ],
+  },
+  {
+    version: '1.18.25',
+    date: '2026-12-24',
+    delivery: 'automatic',
+    title: 'School bus cancellations shown first',
+    fixed: [
+      'When several of your school’s buses are affected, Home shows a cancellation before a delay, and an old alert no longer flashes when you come back to Home.',
+      'The school bus notifications switch stays on Your schools while it’s on, so you can still turn it off after removing your last school.',
+      'A chat you come back to keeps its follow-up questions, and correcting your ward stops the old answer being read aloud.',
+    ],
+  },
+  {
     version: '1.18.24',
     date: '2026-12-24',
     delivery: 'automatic',
