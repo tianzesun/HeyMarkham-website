@@ -25,6 +25,66 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.18.26',
+    date: '2026-12-24',
+    delivery: 'automatic',
+    title: 'Find out who handles it when it isn’t the City',
+    new: [
+      'Search Services for something the City doesn’t handle, like a pothole on a York Region road or a passport, to see who does, with their page and phone number.',
+    ],
+    improved: [
+      'With large text, Home and Inbox cards have more room and show more of each line.',
+      'Air quality on Home is shown as a word, like Good or Moderate, in its colour.',
+      'Services has a cleaner look, with a heading on every group and a clearer pickup day.',
+    ],
+  },
+  {
+    version: '1.18.25',
+    date: '2026-12-24',
+    delivery: 'automatic',
+    title: 'School bus cancellations shown first',
+    fixed: [
+      'When several of your school’s buses are affected, Home shows a cancellation before a delay, and an old alert no longer flashes when you come back to Home.',
+      'The school bus notifications switch stays on Your schools while it’s on, so you can still turn it off after removing your last school.',
+      'A chat you come back to keeps its follow-up questions, and correcting your ward stops the old answer being read aloud.',
+    ],
+  },
+  {
+    version: '1.18.24',
+    date: '2026-12-24',
+    delivery: 'automatic',
+    title: 'Yes or No when the assistant asks “Did you mean…”',
+    fixed: [
+      'When the assistant asks “Did you mean…”, Yes and No are always there to tap, and they don’t come back once you’ve answered.',
+    ],
+  },
+  {
+    version: '1.18.23',
+    date: '2026-12-24',
+    delivery: 'automatic',
+    title: 'School bus delays and cancellations on Home',
+    new: [
+      'If you’ve saved a York Region District or York Catholic school, Home tells you when one of its buses is late or cancelled, or when buses across the region are cancelled. Tap it to open Student Transportation’s alerts.',
+      'School bus notifications: turn them on in Notifications, or in Your schools, to hear about cancellations right away.',
+    ],
+    fixed: [
+      'Small fixes to answers, first-time setup, My Markham and places, and TalkBack now says which choice is selected.',
+    ],
+  },
+  {
+    version: '1.18.22',
+    date: '2026-12-24',
+    delivery: 'automatic',
+    title: 'More on Home, and a heads-up when program registration opens',
+    new: [
+      'Program registration: the day before a season’s registration opens, and on the day, Home tells you, then shows “Registration is open” for the rest of that day. Tap it to go to Recreation, or turn it off in Customize home screen.',
+    ],
+    improved: [
+      'School days off, property tax and City events now show on Home by default, each only when there’s something to tell you. If you changed these settings yourself, your choices are kept.',
+      'The utilities page is now “Power, gas & water”, with one provider to call for each.',
+    ],
+  },
+  {
     version: '1.18.21',
     date: '2026-12-23',
     delivery: 'automatic',
