@@ -25,6 +25,19 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.18.29',
+    date: '2026-12-25',
+    delivery: 'automatic',
+    title: 'A glass look for Home at night',
+    improved: [
+      'On dark themes and at night, Home’s cards, quick questions and ask bar have a glass look.',
+      'Power, gas and water has moved out of My Markham; find it in Services.',
+    ],
+    fixed: [
+      'On Home, “Open full details” for a closure, road work or event near you opens that notice instead of My Markham.',
+    ],
+  },
+  {
     version: '1.18.28',
     date: '2026-12-25',
     delivery: 'automatic',
