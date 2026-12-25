@@ -25,6 +25,18 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.18.27',
+    date: '2026-12-24',
+    delivery: 'automatic',
+    title: 'Small fixes for schools, dates and follows',
+    fixed: [
+      'After removing your last school, Your schools still shows the school bus switch, so you can turn bus alerts off.',
+      'Library programs, Centres and What’s on label the right day as “Tomorrow” on the nights the clocks change.',
+      'A road or event you just followed no longer disappears from your list on a slow connection.',
+      'School and What goes where no longer show an empty card when there’s nothing to show.',
+    ],
+  },
+  {
     version: '1.18.26',
     date: '2026-12-24',
     delivery: 'automatic',
