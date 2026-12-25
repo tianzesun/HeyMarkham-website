@@ -25,6 +25,16 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.18.30',
+    date: '2026-12-25',
+    delivery: 'automatic',
+    title: 'Swipe or hold any row on Home',
+    improved: [
+      'Next bus, GO train, school days off, school bus, registration and snow rows on Home now slide left to remind you later or hide them, like the other rows.',
+      'Hold any row on Home to ask about it, hide it for today, or customize your home screen.',
+    ],
+  },
+  {
     version: '1.18.29',
     date: '2026-12-25',
     delivery: 'automatic',
