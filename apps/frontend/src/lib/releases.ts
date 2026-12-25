@@ -25,6 +25,20 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.18.26',
+    date: '2026-12-24',
+    delivery: 'automatic',
+    title: 'Find out who handles it when it isn’t the City',
+    new: [
+      'Search Services for something the City doesn’t handle, like a pothole on a York Region road or a passport, to see who does, with their page and phone number.',
+    ],
+    improved: [
+      'With large text, Home and Inbox cards have more room and show more of each line.',
+      'Air quality on Home is shown as a word, like Good or Moderate, in its colour.',
+      'Services has a cleaner look, with a heading on every group and a clearer pickup day.',
+    ],
+  },
+  {
     version: '1.18.25',
     date: '2026-12-24',
     delivery: 'automatic',
