@@ -25,6 +25,36 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.18.29',
+    date: '2026-12-25',
+    delivery: 'automatic',
+    title: 'A glass look for Home at night',
+    improved: [
+      'On dark themes and at night, Home’s cards, quick questions and ask bar have a glass look.',
+      'Power, gas and water has moved out of My Markham; find it in Services.',
+    ],
+    fixed: [
+      'On Home, “Open full details” for a closure, road work or event near you opens that notice instead of My Markham.',
+    ],
+  },
+  {
+    version: '1.18.28',
+    date: '2026-12-25',
+    delivery: 'automatic',
+    title: 'Holidays and clock changes in your morning brief',
+    new: [
+      'On a statutory holiday, your morning brief says so first and shows what’s open and closed that day.',
+      'When the clocks change, your morning brief reminds you to test your smoke and CO alarms, and Home offers a Smoke alarms question that weekend.',
+    ],
+    improved: [
+      'The weather in your morning brief shows how cold it feels, and flags strong wind, wind chill, freezing rain and weather alerts. On a windy pickup day it tells you that you can put your bins out by 7 AM instead.',
+    ],
+    fixed: [
+      'Opening a notification right as the app starts no longer marks your earlier Inbox messages as unread again.',
+      'Inbox no longer stays filtered by an old search after you select messages.',
+    ],
+  },
+  {
     version: '1.18.27',
     date: '2026-12-24',
     delivery: 'automatic',
