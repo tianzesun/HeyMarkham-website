@@ -25,6 +25,64 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.18.35',
+    date: '2026-12-25',
+    delivery: 'automatic',
+    title: 'The chat in dark mode',
+    improved: [
+      'In dark mode, answers and your questions sit on the same glass as the home screen.',
+      'Suggested next questions and earlier questions use the lighter glass buttons too.',
+    ],
+  },
+  {
+    version: '1.18.34',
+    date: '2026-12-25',
+    delivery: 'automatic',
+    title: 'The inbox and filters in dark mode',
+    improved: [
+      'In dark mode, the inbox sits on the same glass background as the home screen, and unread messages stand out.',
+      'Filter and choice buttons are lighter in dark mode, like the ones on the home screen.',
+    ],
+  },
+  {
+    version: '1.18.33',
+    date: '2026-12-25',
+    delivery: 'automatic',
+    title: 'A cleaner mic in the ask bar',
+    improved: [
+      'The mic in the ask bar no longer sits in a coloured circle.',
+    ],
+  },
+  {
+    version: '1.18.32',
+    date: '2026-12-25',
+    delivery: 'automatic',
+    title: 'Every page gets the glass look at night',
+    improved: [
+      'On dark themes and at night, every page of cards has the same glass look as Home and Services.',
+    ],
+  },
+  {
+    version: '1.18.31',
+    date: '2026-12-25',
+    delivery: 'automatic',
+    title: 'Services gets the glass look at night',
+    improved: [
+      'On dark themes and at night, the Services page has the same glass look as Home.',
+      'Roads in Services now shows a road with a snowflake, so it no longer looks like the weather.',
+    ],
+  },
+  {
+    version: '1.18.30',
+    date: '2026-12-25',
+    delivery: 'automatic',
+    title: 'Swipe or hold any row on Home',
+    improved: [
+      'Next bus, GO train, school days off, school bus, registration and snow rows on Home now slide left to remind you later or hide them, like the other rows.',
+      'Hold any row on Home to ask about it, hide it for today, or customize your home screen.',
+    ],
+  },
+  {
     version: '1.18.29',
     date: '2026-12-25',
     delivery: 'automatic',
