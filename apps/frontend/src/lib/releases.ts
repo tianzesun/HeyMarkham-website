@@ -25,6 +25,16 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.18.31',
+    date: '2026-12-25',
+    delivery: 'automatic',
+    title: 'Services gets the glass look at night',
+    improved: [
+      'On dark themes and at night, the Services page has the same glass look as Home.',
+      'Roads in Services now shows a road with a snowflake, so it no longer looks like the weather.',
+    ],
+  },
+  {
     version: '1.18.30',
     date: '2026-12-25',
     delivery: 'automatic',
