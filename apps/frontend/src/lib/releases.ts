@@ -25,6 +25,16 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.18.34',
+    date: '2026-12-25',
+    delivery: 'automatic',
+    title: 'The inbox and filters in dark mode',
+    improved: [
+      'In dark mode, the inbox sits on the same glass background as the home screen, and unread messages stand out.',
+      'Filter and choice buttons are lighter in dark mode, like the ones on the home screen.',
+    ],
+  },
+  {
     version: '1.18.33',
     date: '2026-12-25',
     delivery: 'automatic',
