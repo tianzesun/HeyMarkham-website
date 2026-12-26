@@ -202,7 +202,7 @@ export const releases: Release[] = [
   },
   {
     version: '1.18.20',
-    date: '2026-12-22',
+    date: '2026-12-23',
     delivery: 'automatic',
     title: 'Home is one tap away on every page',
     improved: [
