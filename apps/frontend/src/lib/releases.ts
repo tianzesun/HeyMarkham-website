@@ -25,6 +25,16 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.18.35',
+    date: '2026-12-25',
+    delivery: 'automatic',
+    title: 'The chat in dark mode',
+    improved: [
+      'In dark mode, answers and your questions sit on the same glass as the home screen.',
+      'Suggested next questions and earlier questions use the lighter glass buttons too.',
+    ],
+  },
+  {
     version: '1.18.34',
     date: '2026-12-25',
     delivery: 'automatic',
