@@ -25,6 +25,17 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.18.36',
+    date: '2026-12-25',
+    delivery: 'automatic',
+    title: 'Fixes for quick double taps',
+    fixed: [
+      'Tapping a reminder’s step twice quickly no longer leaves it showing the wrong state.',
+      'Tapping the link to a home card’s full details twice opens it once, not twice.',
+      'When you report a problem, your phone buzzes only once the photo has been read.',
+    ],
+  },
+  {
     version: '1.18.35',
     date: '2026-12-25',
     delivery: 'automatic',
