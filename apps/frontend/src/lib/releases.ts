@@ -25,6 +25,19 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.18.37',
+    date: '2026-12-26',
+    delivery: 'automatic',
+    title: 'Settings in dark mode',
+    improved: [
+      'In dark mode, Settings pages like Delete account, Feedback and Your profile sit on the same glass as the home screen.',
+    ],
+    fixed: [
+      '“Ask your own question” on a topic page now opens the question bar with that topic.',
+      'A question about a taxi no longer shows up under fees and taxes in your inbox.',
+    ],
+  },
+  {
     version: '1.18.36',
     date: '2026-12-25',
     delivery: 'automatic',
