@@ -7,13 +7,6 @@ const bundleAnalyzer = withBundleAnalyzer({
 
 const isDev = process.env.NODE_ENV !== 'production'
 
-// The demo app lives on its own server. Requests to this host are proxied there unchanged (the
-// address bar keeps app.heymarkham.aydenait.com); none of this site's pages, redirects or headers
-// apply to it.
-const DEMO_HOST = 'app.heymarkham.aydenait.com'
-const DEMO_ORIGIN = 'https://neurosmx10.utsc.utoronto.ca'
-const demoHost = [{ type: 'host' as const, value: DEMO_HOST }]
-
 // Content Security Policy: only this site's own scripts, styles, fonts and connections.
 // 'unsafe-inline' scripts are needed for the statically rendered pages' inline Next.js data
 // (nonces would force every page to render per request). Dev adds what hot reload needs.
@@ -53,8 +46,6 @@ const nextConfig: NextConfig = {
   // The old Vercel address sends every path (and its query string) to the real domain. Only this
   // exact host matches, so preview deployments on other *.vercel.app addresses still load.
   redirects: async () => [
-    // The demo app lives under /heymarkham on its server; the bare demo address goes there
-    { source: '/', has: demoHost, destination: '/heymarkham', permanent: false },
     {
       source: '/:path*',
       has: [{ type: 'host', value: 'heymarkham.vercel.app' }],
@@ -64,29 +55,13 @@ const nextConfig: NextConfig = {
     // Hiring moved to the company site; old links to the careers page (any language) go there
     ...['/careers', '/zh/careers', '/fr/careers'].map(source => ({
       source,
-      missing: demoHost,
       destination: 'https://aydenait.com/careers',
       permanent: true,
     })),
   ],
-  // beforeFiles runs before this site's pages and public files, so every path on the demo host
-  // (including /, /_next/* and /api/*) goes to the demo server.
-  rewrites: async () => ({
-    beforeFiles: [
-      {
-        source: '/:path*',
-        has: demoHost,
-        destination: `${DEMO_ORIGIN}/:path*`,
-      },
-    ],
-    afterFiles: [],
-    fallback: [],
-  }),
-  // The demo server sets its own headers; this site's CSP would block its scripts
   headers: async () => [
     {
       source: '/(.*)',
-      missing: demoHost,
       headers: [
         {
           key: 'Content-Security-Policy',
@@ -123,7 +98,6 @@ const nextConfig: NextConfig = {
       // The till page scans residents' QR codes with this site's own camera access (a later
       // match replaces the header above)
       source: '/till',
-      missing: demoHost,
       headers: [{ key: 'Permissions-Policy', value: 'camera=(self), microphone=(), geolocation=()' }],
     },
   ],
