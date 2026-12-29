@@ -3,7 +3,7 @@ import type { MetadataRoute } from 'next'
 import { availableLocales, languageAlternates, localisePath } from '@/lib/i18n'
 import { latestRelease } from '@/lib/releases'
 
-const SITE = 'https://heymarkham.vercel.app'
+const SITE = 'https://heymarkham.aydenait.com'
 
 // hreflang links for a page, one per language it exists in
 const languages = (path: string) => ({
@@ -21,7 +21,7 @@ const translations = (path: string, entry: Omit<MetadataRoute.Sitemap[number], '
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
-      url: 'https://heymarkham.vercel.app',
+      url: 'https://heymarkham.aydenait.com',
       lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 1,
@@ -29,31 +29,37 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     ...translations('/', { lastModified: new Date(), changeFrequency: 'monthly', priority: 0.9 }),
     {
-      url: 'https://heymarkham.vercel.app/privacy',
+      url: 'https://heymarkham.aydenait.com/municipalities',
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+    {
+      url: 'https://heymarkham.aydenait.com/privacy',
       lastModified: new Date(),
       changeFrequency: 'yearly',
       priority: 0.3,
     },
     {
-      url: 'https://heymarkham.vercel.app/app/privacy',
+      url: 'https://heymarkham.aydenait.com/app/privacy',
       lastModified: new Date(),
       changeFrequency: 'yearly',
       priority: 0.3,
     },
     {
-      url: 'https://heymarkham.vercel.app/app/terms',
+      url: 'https://heymarkham.aydenait.com/app/terms',
       lastModified: new Date(),
       changeFrequency: 'yearly',
       priority: 0.3,
     },
     {
-      url: 'https://heymarkham.vercel.app/app/delete-account',
+      url: 'https://heymarkham.aydenait.com/app/delete-account',
       lastModified: new Date(),
       changeFrequency: 'yearly',
       priority: 0.3,
     },
     {
-      url: 'https://heymarkham.vercel.app/app/support',
+      url: 'https://heymarkham.aydenait.com/app/support',
       lastModified: new Date(),
       changeFrequency: 'yearly',
       priority: 0.3,
@@ -61,7 +67,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     ...translations('/app/support', { lastModified: new Date(), changeFrequency: 'yearly', priority: 0.3 }),
     {
-      url: 'https://heymarkham.vercel.app/app/journey',
+      url: 'https://heymarkham.aydenait.com/app/journey',
       lastModified: new Date(),
       changeFrequency: 'yearly',
       priority: 0.3,
@@ -69,7 +75,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     ...translations('/app/journey', { lastModified: new Date(), changeFrequency: 'yearly', priority: 0.3 }),
     {
-      url: 'https://heymarkham.vercel.app/careers',
+      url: 'https://heymarkham.aydenait.com/careers',
       lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.6,
@@ -77,7 +83,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     ...translations('/careers', { lastModified: new Date(), changeFrequency: 'monthly', priority: 0.6 }),
     {
-      url: 'https://heymarkham.vercel.app/app/releases',
+      url: 'https://heymarkham.aydenait.com/app/releases',
       lastModified: new Date(`${latestRelease.date}T12:00:00Z`),
       changeFrequency: 'monthly',
       priority: 0.5,

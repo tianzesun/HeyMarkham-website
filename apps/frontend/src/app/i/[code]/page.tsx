@@ -6,8 +6,8 @@ import { StoreButton } from '@/components/HeroTryLive'
 import { APP_STORE_URL, GOOGLE_PLAY_URL } from '@/lib/links'
 import { inviteDeepLink, sanitizeInviteCode } from '@/lib/invite'
 
-// Where a resident's invite link goes (the API's referrals.invite_link setting,
-// https://heymarkham.vercel.app/i/{code}). The app opens heymarkham://invite/<code>, keeps the
+// Where a resident's invite link goes (the API's referrals.invite_link setting, /i/{code} on this
+// site: heymarkham.aydenait.com, or the older heymarkham.vercel.app, which serves the same pages). The app opens heymarkham://invite/<code>, keeps the
 // code and sends it after sign-in; a code can also be typed in the app. The bonus minutes are
 // dashboard settings, so this page names no numbers.
 

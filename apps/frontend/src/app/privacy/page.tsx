@@ -25,7 +25,7 @@ export default function PrivacyPage() {
 
         <Section title="Who we are">
           <p>
-            Hey Markham is operated by Aydenait Solutions. It is an independent service and is not
+            Hey Markham is operated by AydenAIT Solutions. It is an independent service and is not
             affiliated with or endorsed by the City of Markham. Questions about this policy can be emailed
             to <a href={`mailto:${EMAIL}`} className="text-primary-600 dark:text-primary-400 underline">{EMAIL}</a> or
             asked by phone at <a href="tel:+12898599523" className="text-primary-600 dark:text-primary-400 underline">{PHONE}</a>.

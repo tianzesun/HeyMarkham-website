@@ -59,7 +59,7 @@ const copy: Record<Locale, {
     badType: 'Please choose a PDF or Word file (.pdf, .doc or .docx).',
     privacyTitle: 'Privacy notice',
     privacy:
-      'Aydenait Solutions, which makes Hey Markham, uses your application only to consider you for roles with us. It’s sent by email to our hiring team through our email provider, Resend, which processes it in the United States; it isn’t stored on this website. We keep applications for 12 months, then delete them. To see your application or have it deleted sooner, email contact@aydenait.com.',
+      'AydenAIT Solutions, which makes Hey Markham, uses your application only to consider you for roles with us. It’s sent by email to our hiring team through our email provider, Resend, which processes it in the United States; it isn’t stored on this website. We keep applications for 12 months, then delete them. To see your application or have it deleted sooner, email contact@aydenait.com.',
     consent: 'I’ve read the privacy notice and agree to my application being used this way.',
     submit: 'Submit application',
     sending: 'Sending…',
@@ -90,7 +90,7 @@ const copy: Record<Locale, {
     badType: '请选择 PDF 或 Word 文件（.pdf、.doc 或 .docx）。',
     privacyTitle: '隐私声明',
     privacy:
-      'Hey Markham 的开发者 Aydenait Solutions 仅将您的申请用于考虑您是否适合我们的职位。申请会通过我们的邮件服务商 Resend 以电子邮件发送给招聘团队，Resend 在美国处理这些信息；本网站不会保存您的申请。我们会保留申请 12 个月，之后删除。如需查看您的申请或提前删除，请发邮件至 contact@aydenait.com。',
+      'Hey Markham 的开发者 AydenAIT Solutions 仅将您的申请用于考虑您是否适合我们的职位。申请会通过我们的邮件服务商 Resend 以电子邮件发送给招聘团队，Resend 在美国处理这些信息；本网站不会保存您的申请。我们会保留申请 12 个月，之后删除。如需查看您的申请或提前删除，请发邮件至 contact@aydenait.com。',
     consent: '我已阅读隐私声明，并同意按上述方式使用我的申请。',
     submit: '提交申请',
     sending: '提交中…',
@@ -121,7 +121,7 @@ const copy: Record<Locale, {
     badType: 'Veuillez choisir un fichier PDF ou Word (.pdf, .doc ou .docx).',
     privacyTitle: 'Avis de confidentialité',
     privacy:
-      'Aydenait Solutions, qui conçoit Hey Markham, utilise votre candidature uniquement pour l’examiner en vue de postes chez nous. Elle est envoyée par courriel à notre équipe de recrutement par l’intermédiaire de notre fournisseur de courriel, Resend, qui la traite aux États-Unis; elle n’est pas conservée sur ce site. Nous conservons les candidatures 12 mois, puis les supprimons. Pour consulter votre candidature ou la faire supprimer plus tôt, écrivez à contact@aydenait.com.',
+      'AydenAIT Solutions, qui conçoit Hey Markham, utilise votre candidature uniquement pour l’examiner en vue de postes chez nous. Elle est envoyée par courriel à notre équipe de recrutement par l’intermédiaire de notre fournisseur de courriel, Resend, qui la traite aux États-Unis; elle n’est pas conservée sur ce site. Nous conservons les candidatures 12 mois, puis les supprimons. Pour consulter votre candidature ou la faire supprimer plus tôt, écrivez à contact@aydenait.com.',
     consent: 'J’ai lu l’avis de confidentialité et j’accepte que ma candidature soit utilisée de cette façon.',
     submit: 'Envoyer ma candidature',
     sending: 'Envoi en cours…',

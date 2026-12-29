@@ -1,6 +1,7 @@
 # Hey Markham Website
 
-The website for Hey Markham, a city life assistant for Markham residents: https://heymarkham.vercel.app
+The website for Hey Markham, a city life assistant for Markham residents: https://heymarkham.aydenait.com
+(the older https://heymarkham.vercel.app address serves the same site; the mobile app still links to it)
 
 Residents say what they need, by voice or text. Hey Markham finds the answer in official City of Markham
 information and shows its sources, points them to whoever handles it (including agencies that aren't the
@@ -13,6 +14,9 @@ The site explains what Hey Markham does, links to the live assistant, and hosts 
 
 - **Home** (`/`): what Hey Markham does, the app, how answers are checked, the roadmap and a contact
   form for municipalities and residents
+- **For municipalities** (`/municipalities`, English only): the business model (free for residents, an
+  annual subscription for municipalities priced by population, usually after a paid pilot, and an optional
+  premium tier for residents), what a subscription covers and how a city starts. No prices are published
 - **App pages** (`/app/*`): What's new (release notes, opened from the app's Settings), support, privacy
   policy, terms of use, account deletion and the Community Journey
 - **Invites** (`/i/<code>`): the page a shared invite code opens
@@ -101,4 +105,4 @@ Vercel deploys every push to `main`. Production only goes live after the GitHub 
 ---
 
 Hey Markham is independent and isn't affiliated with the City of Markham. Built by
-[Aydenait Solutions](https://aydenait.com).
+[AydenAIT Solutions](https://aydenait.com).

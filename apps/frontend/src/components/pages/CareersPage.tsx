@@ -211,7 +211,7 @@ const en = {
     'Fill in the form with your résumé and, if you like, a cover letter. It takes a few minutes, and we’ll reply by email.',
   applyOther: 'Don’t see your role? Choose “Something else” in the form and tell us how you’d help in your cover letter.',
   accommodation: 'Accommodations are available on request for candidates taking part in all aspects of the selection process.',
-  employer: 'Hey Markham is built by Aydenait Solutions.',
+  employer: 'Hey Markham is built by AydenAIT Solutions.',
 };
 
 type CareersCopy = typeof en;
@@ -388,7 +388,7 @@ const zh: CareersCopy = {
   applyText: '在下方表单中上传您的简历，也可以附上求职信。只需几分钟，我们会通过邮件回复您。',
   applyOther: '没有看到适合您的职位？在表单中选择“其他”，并在求职信中告诉我们您能如何帮忙。',
   accommodation: '在招聘流程的各个环节，候选人均可申请无障碍便利安排。',
-  employer: 'Hey Markham 由 Aydenait Solutions 开发。',
+  employer: 'Hey Markham 由 AydenAIT Solutions 开发。',
 };
 
 const fr: CareersCopy = {
@@ -571,7 +571,7 @@ const fr: CareersCopy = {
     'Remplissez le formulaire avec votre CV et, si vous le souhaitez, une lettre de présentation. Cela prend quelques minutes, et nous vous répondrons par courriel.',
   applyOther: 'Vous ne voyez pas votre poste? Choisissez «\u00a0Autre\u00a0» dans le formulaire et dites-nous dans votre lettre comment vous pourriez aider.',
   accommodation: 'Des mesures d’adaptation sont offertes sur demande aux candidats à toutes les étapes du processus de sélection.',
-  employer: 'Hey Markham est conçu par Aydenait Solutions.',
+  employer: 'Hey Markham est conçu par AydenAIT Solutions.',
 };
 
 const copy: Record<Locale, CareersCopy> = { en, zh, fr };

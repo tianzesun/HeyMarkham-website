@@ -7,7 +7,7 @@ import { Mic, Menu, X, ArrowUpRight } from 'lucide-react';
 import { ThemeToggle } from './ThemeToggle';
 import { LIVE_URL } from '../lib/links';
 import { LanguageSwitcher } from './LanguageSwitcher';
-import { localeHome, localeOf, type Locale } from '../lib/i18n';
+import { localeHome, localeOf, localisePath, type Locale } from '../lib/i18n';
 
 const copy: Record<Locale, {
   nav: { name: string; href: string }[];
@@ -20,7 +20,7 @@ const copy: Record<Locale, {
       { name: 'What It Does', href: '#features' },
       { name: 'The App', href: '#app' },
       { name: 'Why Trust It', href: '#trust' },
-      { name: 'For Municipalities', href: '#contact' },
+      { name: 'For Municipalities', href: '/municipalities' },
     ],
     tryItLive: 'Try it live',
     openMenu: 'Open menu',
@@ -31,7 +31,7 @@ const copy: Record<Locale, {
       { name: '功能介绍', href: '#features' },
       { name: '手机应用', href: '#app' },
       { name: '为何可信', href: '#trust' },
-      { name: '面向市政机构', href: '#contact' },
+      { name: '面向市政机构', href: '/municipalities' },
     ],
     tryItLive: '在线体验',
     openMenu: '打开菜单',
@@ -42,7 +42,7 @@ const copy: Record<Locale, {
       { name: 'Ce qu’il fait', href: '#features' },
       { name: 'L’application', href: '#app' },
       { name: 'Pourquoi s’y fier', href: '#trust' },
-      { name: 'Pour les municipalités', href: '#contact' },
+      { name: 'Pour les municipalités', href: '/municipalities' },
     ],
     tryItLive: 'Essayer en ligne',
     openMenu: 'Ouvrir le menu',
@@ -59,7 +59,11 @@ export const Header: React.FC = () => {
   const locale = localeOf(pathname);
   const t = copy[locale];
   const home = localeHome(locale);
-  const navigation = t.nav.map((item) => ({ name: item.name, href: `${home}${item.href}` }));
+  // '#…' links are sections of this locale's home page; '/…' links are pages (English if not translated)
+  const navigation = t.nav.map((item) => ({
+    name: item.name,
+    href: item.href.startsWith('/') ? localisePath(item.href, locale) : `${home}${item.href}`,
+  }));
 
   // Shadow and border appear once the page scrolls under the header
   useEffect(() => {

@@ -345,6 +345,7 @@ const en = {
   contactEyebrow: 'For the City of Markham and other municipalities',
   contactTitle: 'Bring Hey Markham to Your Residents',
   contactSubtitle: 'Start with a pilot. See the results. Then decide.',
+  contactModelLink: 'How pricing and pilots work',
   contactResidents: 'Residents: have feedback or a question about Hey Markham? Use the same form.',
   whyTitle: 'Why Choose Hey Markham?',
   why: [
@@ -660,6 +661,7 @@ const zh: HomeCopy = {
   contactEyebrow: '面向万锦市及其他市政机构',
   contactTitle: '为您的居民引入 Hey Markham',
   contactSubtitle: '从试点开始。看到成效，再做决定。',
+  contactModelLink: '了解定价与试点方式（英文）',
   contactResidents: '居民朋友：对 Hey Markham 有意见或疑问？也请使用同一个表单。',
   whyTitle: '为什么选择 Hey Markham？',
   why: [
@@ -980,6 +982,7 @@ const fr: HomeCopy = {
   contactEyebrow: 'Pour la Ville de Markham et les autres municipalités',
   contactTitle: 'Offrez Hey Markham à vos résidents',
   contactSubtitle: 'Commencez par un projet pilote. Constatez les résultats. Puis décidez.',
+  contactModelLink: 'Tarifs et projets pilotes (en anglais)',
   contactResidents: 'Résidents : vous avez un commentaire ou une question sur Hey Markham? Utilisez le même formulaire.',
   whyTitle: 'Pourquoi choisir Hey Markham?',
   why: [
@@ -1762,6 +1765,12 @@ export function HomePage({ locale }: { locale: Locale }) {
               </h2>
               <p data-reveal className="text-primary-100" style={{ transitionDelay: '0.1s' }}>
                 {t.contactSubtitle}
+              </p>
+              <p className="mt-3">
+                <Link href={localisePath('/municipalities', locale)} className="inline-flex items-center gap-1.5 text-sm font-medium text-white underline underline-offset-4 hover:no-underline">
+                  {t.contactModelLink}
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </Link>
               </p>
               <p className="mt-3 text-sm text-primary-200">
                 {t.contactResidents}

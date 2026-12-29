@@ -12,7 +12,7 @@ const check = async (url: string): Promise<{ ok: boolean; detail: string }> => {
       const response = await fetch(url, {
         redirect: 'follow',
         signal: AbortSignal.timeout(TIMEOUT_MS),
-        headers: { 'User-Agent': 'HeyMarkham source-link check (+https://heymarkham.vercel.app)' },
+        headers: { 'User-Agent': 'HeyMarkham source-link check (+https://heymarkham.aydenait.com)' },
       });
       // A redirect to a different page usually means the content moved
       const moved = response.url.replace(/\/$/, '') !== url.replace(/\/$/, '');
