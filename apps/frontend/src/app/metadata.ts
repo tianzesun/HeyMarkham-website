@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: 'Hey Markham' }],
   creator: 'Hey Markham',
-  publisher: 'Aydenait Solutions',
+  publisher: 'AydenAIT Solutions',
   formatDetection: {
     email: false,
     address: false,

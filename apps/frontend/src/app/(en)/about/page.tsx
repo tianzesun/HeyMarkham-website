@@ -4,9 +4,9 @@ import { AboutPage } from '@/components/pages/AboutPage'
 import { languageAlternates } from '@/lib/i18n'
 
 export const metadata: Metadata = {
-  title: 'About Aydenait Solutions',
+  title: 'About AydenAIT Solutions',
   description:
-    'Hey Markham is made by Aydenait Solutions, a Toronto-based AI company that designs, builds and supports AI systems for education, civic services and finance.',
+    'Hey Markham is made by AydenAIT Solutions, a software startup in Toronto that designs, builds and runs Hey Markham, the city life assistant for residents.',
   alternates: { canonical: '/about', languages: languageAlternates('/about') },
 }
 

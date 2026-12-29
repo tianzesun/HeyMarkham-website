@@ -4,9 +4,9 @@ import { AboutPage } from '@/components/pages/AboutPage'
 import { languageAlternates } from '@/lib/i18n'
 
 export const metadata: Metadata = {
-  title: 'À propos d’Aydenait Solutions',
+  title: 'À propos d’AydenAIT Solutions',
   description:
-    'Hey Markham est conçu par Aydenait Solutions, une entreprise d’IA établie à Toronto qui conçoit, bâtit et soutient des systèmes d’IA pour l’éducation, les services municipaux et la finance.',
+    'Hey Markham est conçu par AydenAIT Solutions, une jeune entreprise de logiciels de Toronto qui conçoit, bâtit et exploite Hey Markham.',
   alternates: { canonical: '/fr/about', languages: languageAlternates('/fr/about') },
 }
 
