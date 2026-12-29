@@ -13,8 +13,8 @@ export default function AppTermsPage() {
   return (
     <AppLegalPage title="Terms of Use">
       <p className="mb-8 text-lg">
-        These terms apply to the Hey Markham app, made by AydenAIT Solutions (AydenAIT Solution Inc.,
-        &ldquo;we&rdquo;). By using the app you agree to them.
+        These terms apply to the Hey Markham app, made by AydenAIT Solutions Inc.
+        (&ldquo;we&rdquo;). By using the app you agree to them.
       </p>
 
       <Section title="Not the City of Markham">
@@ -79,7 +79,7 @@ export default function AppTermsPage() {
         <p>
           Email <Mail />.
           <br />
-          AydenAIT Solutions (AydenAIT Solution Inc.), Toronto, Ontario, Canada
+          AydenAIT Solutions Inc., Toronto, Ontario, Canada
         </p>
       </Section>
     </AppLegalPage>

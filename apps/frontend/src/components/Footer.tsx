@@ -153,7 +153,7 @@ export const Footer: React.FC = () => {
         {/* The foot: copyright, then the independence notice, once */}
         <div className="mt-12 flex flex-col gap-3 border-t border-slate-200 pt-6 text-xs leading-relaxed text-slate-500 dark:border-slate-800 dark:text-slate-400 md:flex-row md:items-baseline md:justify-between md:gap-12">
           <p className="shrink-0 tabular-nums">
-            © {currentYear} <a href="https://www.aydenait.com" target="_blank" rel="noopener noreferrer" className="text-primary-600 dark:text-primary-300 underline underline-offset-4 hover:no-underline">AydenAIT Solutions<NewTabHint /></a>. {t.rights}
+            © {currentYear} <a href="https://www.aydenait.com" target="_blank" rel="noopener noreferrer" className="text-primary-600 dark:text-primary-300 underline underline-offset-4 hover:no-underline">AydenAIT Solutions Inc.<NewTabHint /></a> {t.rights}
           </p>
           <p className="max-w-[75ch] md:text-right">
             {t.disclaimer}
