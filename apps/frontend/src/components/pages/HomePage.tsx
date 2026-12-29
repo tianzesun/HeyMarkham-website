@@ -137,6 +137,7 @@ const en = {
 
   downloadTitle: 'Get the Hey Markham app',
   whatsNew: 'What’s new in version {version}',
+  testingNote: 'In testing now, ahead of its store release.',
   googlePlayLead: 'Get it on',
   appStoreLead: 'Download on',
   appStore: 'the App Store',
@@ -352,6 +353,7 @@ const zh: HomeCopy = {
 
   downloadTitle: '下载 Hey Markham 应用',
   whatsNew: '{version} 版更新内容',
+  testingNote: '目前正在测试，即将在应用商店上架。',
   googlePlayLead: '立即下载',
   appStoreLead: '前往下载',
   appStore: 'App Store',
@@ -559,6 +561,7 @@ const fr: HomeCopy = {
 
   downloadTitle: 'Téléchargez l’application Hey Markham',
   whatsNew: 'Nouveautés de la version {version} (en anglais)',
+  testingNote: 'En test, avant sa sortie dans les boutiques d’applications.',
   googlePlayLead: 'Disponible sur',
   appStoreLead: 'Télécharger dans',
   appStore: 'l’App Store',
@@ -823,6 +826,10 @@ export function HomePage({ locale }: { locale: Locale }) {
                   <StoreButton href={GOOGLE_PLAY_URL} store="Google Play" lead={t.googlePlayLead} soon={t.comingSoon} />
                   <StoreButton href={APP_STORE_URL} store={t.appStore} lead={t.appStoreLead} soon={t.comingSoon} />
                 </div>
+                {/* Until the app is listed, say why it has versions but no store page */}
+                {!GOOGLE_PLAY_URL && !APP_STORE_URL && (
+                  <p className="mt-3 text-sm text-slate-600 dark:text-slate-300">{t.testingNote}</p>
+                )}
                 {/* The release notes are English-only, so every language links to the same page */}
                 <Link href="/app/releases" className="mt-3 inline-flex min-h-11 items-center gap-1 text-sm font-medium text-primary-700 dark:text-primary-300 underline-offset-4 hover:underline">
                   <span className="tabular-nums">{t.whatsNew.replace('{version}', latestRelease.version)}</span>
