@@ -56,7 +56,7 @@ const copy: Record<Locale, {
     appHelp: 'Mobile app help & privacy',
     contact: 'Contact',
     rights: 'All rights reserved.',
-    disclaimer: 'Hey Markham is an independent service by AydenAIT Solutions and is not affiliated with or endorsed by the City of Markham.',
+    disclaimer: 'Hey Markham is an independent product of AydenAIT Solutions Inc. and is not affiliated with or endorsed by the City of Markham.',
   },
   zh: {
     tagline: '用语音或文字，快速获取万锦市服务信息。',
@@ -73,7 +73,7 @@ const copy: Record<Locale, {
     appHelp: '应用帮助与隐私',
     contact: '联系我们',
     rights: '版权所有。',
-    disclaimer: 'Hey Markham 是 AydenAIT Solutions 提供的独立服务，与万锦市没有隶属关系，也未获得万锦市的背书。',
+    disclaimer: 'Hey Markham 是 AydenAIT Solutions Inc. 的独立产品，与万锦市没有隶属关系，也未获得万锦市的背书。',
   },
   fr: {
     tagline: 'Des réponses rapides sur les services de la Ville de Markham, à voix haute ou par écrit.',
@@ -90,7 +90,7 @@ const copy: Record<Locale, {
     appHelp: 'Aide et confidentialité de l’application mobile',
     contact: 'Nous joindre',
     rights: 'Tous droits réservés.',
-    disclaimer: 'Hey Markham est un service indépendant d’AydenAIT Solutions, qui n’est ni affilié à la Ville de Markham ni approuvé par celle-ci.',
+    disclaimer: 'Hey Markham est un produit indépendant d’AydenAIT Solutions Inc., qui n’est ni affilié à la Ville de Markham ni approuvé par celle-ci.',
   },
 };
 
