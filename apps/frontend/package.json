@@ -17,6 +17,8 @@
     "check-sources": "node scripts/check-sources.ts"
   },
   "dependencies": {
+    "@fontsource-variable/geist-mono": "^5.3.1",
+    "@fontsource-variable/mona-sans": "^5.3.1",
     "@next/third-parties": "^16.2.3",
     "@vercel/analytics": "^2.0.1",
     "jsqr": "^1.4.0",

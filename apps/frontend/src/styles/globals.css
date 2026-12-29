@@ -29,6 +29,15 @@ html {
   }
 }
 
+/* The AydenAIT night stage's overhead light (as .light-wash on aydenait.com): a soft white pool from the
+   top centre and a faint cyan one to its right. Only on night-stage sections, never behind reading text
+   on paper; hidden under reduced motion is not needed (it doesn't move). */
+.stage-light {
+  background:
+    radial-gradient(60% 55% at 50% -8%, rgb(243 244 246 / 0.09), transparent 70%),
+    radial-gradient(38% 40% at 70% 0%, rgb(76 211 234 / 0.07), transparent 70%);
+}
+
 body {
   @apply bg-white dark:bg-slate-950 text-slate-900 dark:text-white;
   -webkit-font-smoothing: antialiased;

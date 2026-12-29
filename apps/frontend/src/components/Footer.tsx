@@ -7,6 +7,7 @@ import { LIVE_URL } from '../lib/links';
 import { localeOf, localisePath, type Locale } from '../lib/i18n';
 import { ArrowUpRight } from 'lucide-react';
 import { NewTabHint } from './NewTabHint';
+import { CompanyWordmark } from './CompanyWordmark';
 
 // Footer links: slate-500 on white (4.8:1), slate-400 on slate-950 (7.9:1). Each is a 44px row on phones
 // and tablets, so it's an easy tap target, and 36px from lg; the list pulls up by the row's spare height so
@@ -14,7 +15,7 @@ import { NewTabHint } from './NewTabHint';
 const link = 'inline-flex min-h-11 lg:min-h-9 items-center text-sm text-slate-500 dark:text-slate-400 hover:text-primary-600 dark:hover:text-primary-300 underline-offset-4 hover:underline transition-colors';
 const list = '-mt-2.5 lg:-mt-1.5';
 // Column headings are h2s (the footer starts a new section of the page), set as eyebrows
-const heading = 'mb-3 text-xs font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-300';
+const heading = 'mb-3 text-xs font-medium text-slate-500 dark:text-slate-400';
 // A link leaving the site: its label, with a ↗ that stays on the last word when the label wraps
 const External = ({ children }: { children: React.ReactNode }) => (
   <span>
@@ -26,6 +27,7 @@ const External = ({ children }: { children: React.ReactNode }) => (
 
 const copy: Record<Locale, {
   tagline: string;
+  productOf: string;
   explore: string;
   features: string;
   tryItLive: string;
@@ -43,6 +45,7 @@ const copy: Record<Locale, {
 }> = {
   en: {
     tagline: 'Quick answers about City of Markham services, by voice or text.',
+    productOf: 'A product of',
     explore: 'Explore',
     features: 'Features',
     tryItLive: 'Try it',
@@ -60,6 +63,7 @@ const copy: Record<Locale, {
   },
   zh: {
     tagline: '用语音或文字，快速获取万锦市服务信息。',
+    productOf: '出品方',
     explore: '快速链接',
     features: '功能介绍',
     tryItLive: '试一试',
@@ -77,6 +81,7 @@ const copy: Record<Locale, {
   },
   fr: {
     tagline: 'Des réponses rapides sur les services de la Ville de Markham, à voix haute ou par écrit.',
+    productOf: 'Un produit de',
     explore: 'Explorer',
     features: 'Fonctionnalités',
     tryItLive: 'Essayer',
@@ -103,7 +108,8 @@ export const Footer: React.FC = () => {
   const internal = (path: string) => localisePath(path, locale);
 
   return (
-    <footer className="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 sm:px-6 lg:px-8 pt-14 pb-10 md:pt-16">
+    // The AydenAIT night stage closes every page, as on aydenait.com (the `dark` class pins the night colours inside)
+    <footer className="dark border-t border-slate-800 bg-slate-950 px-4 sm:px-6 lg:px-8 pt-14 pb-10 md:pt-16">
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-12 lg:gap-x-8">
           {/* Who we are: the wordmark, then the tagline at lead size as the footer's one large line (break-keep: Chinese breaks only at its punctuation) */}
@@ -115,6 +121,12 @@ export const Footer: React.FC = () => {
             <p className="mt-4 max-w-[30ch] text-lg leading-snug text-slate-700 text-balance break-keep dark:text-slate-300 sm:text-xl">
               {t.tagline}
             </p>
+            {/* The company behind the product, in the company's own lock-up */}
+            <a href="https://www.aydenait.com" target="_blank" rel="noopener noreferrer" className="group mt-6 -mx-1 inline-flex flex-col gap-2 rounded-lg px-1 py-1">
+              <span className="text-xs text-slate-400">{t.productOf}</span>
+              <CompanyWordmark className="text-xl" />
+              <NewTabHint />
+            </a>
           </div>
 
           {/* Explore: the app, then the company */}

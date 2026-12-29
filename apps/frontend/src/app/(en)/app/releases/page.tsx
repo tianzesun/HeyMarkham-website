@@ -57,7 +57,7 @@ function ReleaseEntry({ release, latest }: { release: Release; latest: boolean }
         aria-hidden="true"
       />
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-        <h2 className="text-2xl font-serif font-bold text-slate-900 dark:text-white">
+        <h2 className="text-2xl font-display font-semibold tracking-tight text-slate-900 dark:text-white">
           <a href={`#${id}`} className="group inline-flex items-center gap-2">
             Version {release.version}
             <Link2
@@ -87,7 +87,7 @@ function ReleaseEntry({ release, latest }: { release: Release; latest: boolean }
         if (!items?.length) return null
         return (
           <section key={key} className="mb-5">
-            <h3 className={`mb-2 flex items-center gap-1.5 text-sm font-semibold uppercase tracking-wide ${tone}`}>
+            <h3 className={`mb-2 flex items-center gap-1.5 text-sm font-medium ${tone}`}>
               <Icon className="h-4 w-4" aria-hidden="true" />
               {label}
             </h3>

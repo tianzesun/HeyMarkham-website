@@ -726,10 +726,10 @@ export function HomePage({ locale }: { locale: Locale }) {
           <div className="max-w-7xl mx-auto grid lg:grid-cols-12 gap-x-12 gap-y-10">
             <div className="lg:col-span-4">
               <div className="lg:sticky lg:top-28">
-                <p className="text-sm font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-400 mb-3">
+                <p className="text-sm font-medium text-slate-500 dark:text-slate-400 mb-3">
                   {t.featuresEyebrow}
                 </p>
-                <h2 className="text-3xl md:text-4xl font-serif font-bold text-slate-900 dark:text-white text-balance">
+                <h2 className="text-3xl md:text-4xl font-display font-semibold tracking-tight text-slate-900 dark:text-white text-balance">
                   {t.featuresTitle}
                 </h2>
               </div>
@@ -748,7 +748,7 @@ export function HomePage({ locale }: { locale: Locale }) {
                       <span className="text-sm font-semibold tabular-nums text-primary-600 dark:text-primary-400" aria-hidden="true">
                         {String(i + 1).padStart(2, '0')}
                       </span>
-                      <h3 className="text-lg md:text-xl font-serif font-bold text-slate-900 dark:text-white text-balance">
+                      <h3 className="text-lg md:text-xl font-display font-semibold tracking-tight text-slate-900 dark:text-white text-balance">
                         {scenario.title}
                       </h3>
                     </div>
@@ -785,7 +785,7 @@ export function HomePage({ locale }: { locale: Locale }) {
               </ol>
 
               {/* The rest of city life: a two-column index, title and one line each */}
-              <h3 className="mt-14 mb-2 text-sm font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
+              <h3 className="mt-14 mb-2 text-sm font-medium text-slate-600 dark:text-slate-400">
                 {t.moreLifeTitle}
               </h3>
               <dl className="grid sm:grid-cols-2 gap-x-10">
@@ -813,15 +813,15 @@ export function HomePage({ locale }: { locale: Locale }) {
           <div className="max-w-7xl mx-auto">
             <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 lg:items-end mb-12 md:mb-16">
               <div className="lg:col-span-7">
-                <p className="text-sm font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-300 mb-3">
+                <p className="text-sm font-medium text-slate-500 dark:text-slate-400 mb-3">
                   {t.appEyebrow}
                 </p>
-                <h2 className="text-3xl md:text-4xl lg:text-5xl font-serif font-bold leading-tight text-slate-900 dark:text-white text-balance">
+                <h2 className="text-3xl md:text-4xl lg:text-5xl font-display font-semibold tracking-tight leading-tight text-slate-900 dark:text-white text-balance">
                   {t.appTitle}
                 </h2>
               </div>
               <div className="lg:col-span-5 lg:justify-self-end lg:pl-10 lg:border-l lg:border-slate-200 dark:lg:border-slate-700">
-                <h3 className="text-lg font-serif font-bold text-slate-900 dark:text-white text-balance">{t.downloadTitle}</h3>
+                <h3 className="text-lg font-display font-semibold tracking-tight text-slate-900 dark:text-white text-balance">{t.downloadTitle}</h3>
                 <div className="mt-4 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
                   <StoreButton href={GOOGLE_PLAY_URL} store="Google Play" lead={t.googlePlayLead} soon={t.comingSoon} />
                   <StoreButton href={APP_STORE_URL} store={t.appStore} lead={t.appStoreLead} soon={t.comingSoon} />
@@ -866,10 +866,10 @@ export function HomePage({ locale }: { locale: Locale }) {
           <div className="max-w-7xl mx-auto grid lg:grid-cols-12 gap-x-12 xl:gap-x-16 gap-y-12">
             <div className="lg:col-span-5">
               <div className="mb-10 md:mb-12">
-                <p className="text-sm font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-400 mb-4">
+                <p className="text-sm font-medium text-slate-500 dark:text-slate-400 mb-4">
                   {t.trustEyebrow}
                 </p>
-                <h2 className="text-3xl md:text-4xl font-serif font-bold leading-tight text-slate-900 dark:text-white text-balance">
+                <h2 className="text-3xl md:text-4xl font-display font-semibold tracking-tight leading-tight text-slate-900 dark:text-white text-balance">
                   {t.trustTitle}
                 </h2>
               </div>
@@ -895,7 +895,7 @@ export function HomePage({ locale }: { locale: Locale }) {
               <figure
                 className="lg:sticky lg:top-24 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden"
               >
-                <figcaption className="px-5 sm:px-8 py-4 border-b border-slate-200 dark:border-slate-800 text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
+                <figcaption className="px-5 sm:px-8 py-4 border-b border-slate-200 dark:border-slate-800 text-xs font-medium text-slate-600 dark:text-slate-400">
                   {t.exampleLabel}
                 </figcaption>
 
@@ -922,7 +922,7 @@ export function HomePage({ locale }: { locale: Locale }) {
                     href={PET_LICENCE_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 min-h-11 rounded-full bg-primary-600 hover:bg-primary-700 text-white text-sm sm:text-base font-semibold px-5 py-2.5 transition-colors focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-300"
+                    className="bg-slate-950 text-white hover:bg-slate-800 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-200 inline-flex items-center gap-2 min-h-11 rounded-full text-sm sm:text-base font-semibold px-5 py-2.5 transition-colors focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-300"
                   >
                     {t.workedExample.action}
                     <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
@@ -953,11 +953,11 @@ export function HomePage({ locale }: { locale: Locale }) {
           <div className="max-w-7xl mx-auto">
             <div className="grid lg:grid-cols-12 gap-x-12 gap-y-10 lg:items-end mb-10 md:mb-14">
               <div className="lg:col-span-5">
-                <p className="text-sm font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-400 mb-3">
+                <p className="text-sm font-medium text-slate-500 dark:text-slate-400 mb-3">
                   {t.hardEyebrow}
                 </p>
                 {/* Chinese breaks only at the space, so 搜索 never splits from itself */}
-                <h2 className={`text-2xl md:text-3xl font-serif font-bold text-slate-900 dark:text-white mb-4 text-balance ${locale === 'zh' ? 'break-keep' : ''}`}>
+                <h2 className={`text-2xl md:text-3xl font-display font-semibold tracking-tight text-slate-900 dark:text-white mb-4 text-balance ${locale === 'zh' ? 'break-keep' : ''}`}>
                   {t.hardTitle}
                 </h2>
                 <p className="text-lg text-slate-600 dark:text-slate-400 text-pretty max-w-[65ch]">
@@ -967,7 +967,7 @@ export function HomePage({ locale }: { locale: Locale }) {
 
               {/* The one question every path below starts from: the section's typographic moment */}
               <div className="lg:col-span-7 lg:border-l lg:border-slate-300 lg:dark:border-slate-700 lg:pl-12">
-                <p className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-3">
+                <p className="text-xs font-medium text-slate-600 dark:text-slate-400 mb-3">
                   {t.realQuestionLabel}
                 </p>
                 {/* Chinese keeps normal tracking and a looser line, as in the hero */}
@@ -989,7 +989,7 @@ export function HomePage({ locale }: { locale: Locale }) {
               <li className="flex flex-col lg:row-span-3 lg:grid lg:grid-rows-subgrid">
                 <div className="flex items-baseline gap-3 px-6 pt-6 md:px-8 md:pt-8">
                   <span className="text-sm font-semibold tabular-nums text-slate-500 dark:text-slate-400" aria-hidden="true">01</span>
-                  <h3 className="text-lg font-serif font-bold text-slate-900 dark:text-white text-balance">{t.menusTitle}</h3>
+                  <h3 className="text-lg font-display font-semibold tracking-tight text-slate-900 dark:text-white text-balance">{t.menusTitle}</h3>
                 </div>
 
                 <ol className="px-6 py-6 md:px-8 space-y-2 text-sm" lang="en-CA">
@@ -1012,7 +1012,7 @@ export function HomePage({ locale }: { locale: Locale }) {
               <li className="flex flex-col lg:row-span-3 lg:grid lg:grid-rows-subgrid">
                 <div className="flex items-baseline gap-3 px-6 pt-6 md:px-8 md:pt-8">
                   <span className="text-sm font-semibold tabular-nums text-slate-500 dark:text-slate-400" aria-hidden="true">02</span>
-                  <h3 className="text-lg font-serif font-bold text-slate-900 dark:text-white text-balance">{t.searchTitle}</h3>
+                  <h3 className="text-lg font-display font-semibold tracking-tight text-slate-900 dark:text-white text-balance">{t.searchTitle}</h3>
                 </div>
 
                 <dl className="px-6 py-6 md:px-8 space-y-4 text-sm">
@@ -1037,10 +1037,10 @@ export function HomePage({ locale }: { locale: Locale }) {
               </li>
 
               {/* Path 3: the answer, with the page it came from; the one tinted column */}
-              <li className="flex flex-col lg:row-span-3 lg:grid lg:grid-rows-subgrid bg-primary-50 dark:bg-slate-800 rounded-b-[15px] lg:rounded-bl-none lg:rounded-r-[15px]">
+              <li className="flex flex-col lg:row-span-3 lg:grid lg:grid-rows-subgrid bg-slate-100 dark:bg-slate-800 rounded-b-[15px] lg:rounded-bl-none lg:rounded-r-[15px]">
                 <div className="flex items-baseline gap-3 px-6 pt-6 md:px-8 md:pt-8">
                   <span className="text-sm font-semibold tabular-nums text-primary-700 dark:text-primary-300" aria-hidden="true">03</span>
-                  <h3 className="text-lg font-serif font-bold text-slate-900 dark:text-white text-balance">{t.askTitle}</h3>
+                  <h3 className="text-lg font-display font-semibold tracking-tight text-slate-900 dark:text-white text-balance">{t.askTitle}</h3>
                 </div>
 
                 <div className="px-6 py-6 md:px-8">
@@ -1052,7 +1052,7 @@ export function HomePage({ locale }: { locale: Locale }) {
                   </p>
                 </div>
 
-                <p className="mt-auto lg:mt-0 border-t border-primary-200 dark:border-slate-700 px-6 py-4 md:px-8 text-base font-semibold text-primary-800 dark:text-primary-100 text-pretty">
+                <p className="mt-auto lg:mt-0 border-t border-slate-300 dark:border-slate-700 px-6 py-4 md:px-8 text-base font-semibold text-primary-800 dark:text-primary-100 text-pretty">
                   {t.askResult}
                 </p>
               </li>
@@ -1068,10 +1068,10 @@ export function HomePage({ locale }: { locale: Locale }) {
         <section className="py-16 md:py-24 px-6 bg-slate-100 dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800">
           <div className="max-w-7xl mx-auto">
             <div className="max-w-3xl mb-12 md:mb-16">
-              <p className="text-sm font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-400 mb-4">
+              <p className="text-sm font-medium text-slate-500 dark:text-slate-400 mb-4">
                 {t.roadmapEyebrow}
               </p>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif font-bold leading-tight text-slate-900 dark:text-white text-balance">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-semibold tracking-tight leading-tight text-slate-900 dark:text-white text-balance">
                 {t.roadmapTitle}
               </h2>
             </div>
@@ -1092,11 +1092,11 @@ export function HomePage({ locale }: { locale: Locale }) {
                       {style.key === 'now' && <Check className="w-3 h-3" strokeWidth={3} />}
                     </span>
 
-                    <p className={`flex items-center gap-2 text-sm font-semibold uppercase tracking-wider leading-5 ${style.label}`}>
+                    <p className={`flex items-center gap-2 text-sm font-medium leading-5 ${style.label}`}>
                       {style.key === 'now' && <span className="w-2 h-2 rounded-full bg-green-600 dark:bg-green-500" aria-hidden="true" />}
                       {stage.label}
                     </p>
-                    <h3 className={`mt-3 font-serif font-bold leading-snug text-slate-900 dark:text-white text-balance ${style.heading}`}>
+                    <h3 className={`mt-3 font-display font-semibold tracking-tight leading-snug text-slate-900 dark:text-white text-balance ${style.heading}`}>
                       {stage.theme}
                     </h3>
 
@@ -1116,27 +1116,27 @@ export function HomePage({ locale }: { locale: Locale }) {
 
         {/* Closing pitch for residents: the headline set large and left, and beside it the one action
             with the four facts that make it easy to try, as a short ruled list under the button */}
-        <section className="py-16 md:py-24 px-6 bg-primary-50 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800">
+        <section className="py-16 md:py-24 px-6 bg-slate-100 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800">
           <div className="max-w-7xl mx-auto grid lg:grid-cols-12 gap-x-12 gap-y-10 lg:items-end">
-            <h2 className="lg:col-span-8 text-3xl sm:text-4xl md:text-5xl font-serif font-bold leading-tight text-slate-900 dark:text-white text-balance">
+            <h2 className="lg:col-span-8 text-3xl sm:text-4xl md:text-5xl font-display font-semibold tracking-tight leading-tight text-slate-900 dark:text-white text-balance">
               {t.closingTitle}
             </h2>
-            <div className="lg:col-span-4 lg:pl-8 lg:border-l lg:border-primary-200 dark:lg:border-slate-700">
-              <p className="text-lg font-medium text-primary-700 dark:text-primary-300 text-pretty">
+            <div className="lg:col-span-4 lg:pl-8 lg:border-l lg:border-slate-300 dark:lg:border-slate-700">
+              <p className="text-lg font-medium text-slate-900 dark:text-white text-pretty">
                 {t.closingTagline}
               </p>
               <a
                 href={LIVE_URL}
                 target="_blank" rel="noopener noreferrer"
-                className="mt-5 inline-flex items-center gap-2 min-h-11 px-6 py-3 bg-primary-600 hover:bg-primary-700 text-white rounded-lg font-medium text-sm transition-all shadow-sm hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-300"
+                className="bg-slate-950 text-white hover:bg-slate-800 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-200 mt-5 inline-flex items-center gap-2 min-h-11 px-6 py-3 rounded-full font-medium text-sm transition-colors focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-300"
               >
                 {t.closingAsk}
                 <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                 <NewTabHint />
               </a>
-              <ul className="mt-8 grid grid-cols-2 gap-x-6 border-t border-primary-200 dark:border-slate-700 text-sm font-medium text-slate-700 dark:text-slate-300">
+              <ul className="mt-8 grid grid-cols-2 gap-x-6 border-t border-slate-300 dark:border-slate-700 text-sm font-medium text-slate-700 dark:text-slate-300">
                 {t.trustBar.map(item => (
-                  <li key={item} className="py-3 border-b border-primary-200 dark:border-slate-700 text-pretty">{item}</li>
+                  <li key={item} className="py-3 border-b border-slate-300 dark:border-slate-700 text-pretty">{item}</li>
                 ))}
               </ul>
             </div>
@@ -1179,7 +1179,7 @@ function AppScreen({ feature, n }: { feature: SpotlightFeature; n: number }) {
         <span className="block mb-1 sm:mb-0 sm:pt-0.5 text-sm font-semibold tabular-nums text-primary-700 dark:text-primary-300" aria-hidden="true">
           {String(n).padStart(2, '0')}
         </span>
-        <h3 className="text-base sm:text-lg font-serif font-bold leading-snug text-slate-900 dark:text-white text-balance">
+        <h3 className="text-base sm:text-lg font-display font-semibold tracking-tight leading-snug text-slate-900 dark:text-white text-balance">
           {feature.title}
         </h3>
       </div>

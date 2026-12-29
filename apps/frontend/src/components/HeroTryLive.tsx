@@ -111,9 +111,11 @@ export function HeroTryLive({ locale = 'en' }: { locale?: Locale }) {
     <section
       id="try"
       aria-labelledby="hero-title"
-      // A flat tinted band, like the counter itself: no glow, no pattern; the type carries the hero
-      className="relative overflow-hidden bg-slate-50 pt-10 pb-14 md:pt-16 md:pb-20 lg:pt-20 lg:pb-24 dark:bg-slate-900"
+      // The AydenAIT night stage, as on aydenait.com: near-black whatever the theme (the `dark` class pins the
+      // night colours inside), with a soft overhead light. The type carries the hero.
+      className="dark relative overflow-hidden bg-slate-950 pt-10 pb-14 md:pt-16 md:pb-20 lg:pt-20 lg:pb-24"
     >
+      <div aria-hidden="true" className="stage-light pointer-events-none absolute inset-0" />
       {/* Old links to /#demo land here too */}
       <span id="demo" className="absolute -top-16" aria-hidden="true" />
 
@@ -124,10 +126,10 @@ export function HeroTryLive({ locale = 'en' }: { locale?: Locale }) {
             id="hero-title"
             // Tight Latin tracking and leading; Chinese glyphs need their full em and a little more air, and
             // start a step smaller on phones so 交给 Hey Markham。 fits on one line at 360px
-            className={`font-bold text-slate-900 sm:text-[3rem] lg:text-[3.75rem] xl:text-[4.25rem] dark:text-white ${locale === 'zh' ? 'text-[2.125rem] leading-[1.2] [line-break:strict]' : 'text-[2.5rem] leading-[1.08] tracking-[-0.02em]'}`}
+            className={`font-display font-semibold text-slate-900 sm:text-[3rem] lg:text-[3.75rem] xl:text-[4.25rem] dark:text-white ${locale === 'zh' ? 'text-[2.125rem] leading-[1.2] [line-break:strict]' : 'text-[2.5rem] leading-[1.05] tracking-[-0.03em]'}`}
           >
             <span className="block text-balance"><Phrases text={t.titleLead} lang={locale} /></span>
-            <span className="hero-write-on mt-1 block text-balance text-primary-600 dark:text-primary-300"><Phrases text={t.titleRest} lang={locale} /></span>
+            <span className="hero-write-on mt-1 block text-balance text-slate-400"><Phrases text={t.titleRest} lang={locale} /></span>
           </h1>
 
           {/* The honest limit gets its own line in Ink: it is the promise residents test first */}
@@ -142,7 +144,7 @@ export function HeroTryLive({ locale = 'en' }: { locale?: Locale }) {
               href={LIVE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-primary-600 px-5 py-4 text-center text-base font-semibold leading-tight text-balance sm:px-8 sm:text-lg text-white shadow-lg shadow-primary-600/25 transition hover:-translate-y-0.5 hover:bg-primary-700 focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-300 motion-reduce:hover:translate-y-0 sm:flex-none dark:shadow-primary-900/40"
+              className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-white px-5 py-3.5 text-center text-base font-medium leading-tight text-balance sm:px-7 sm:text-lg text-slate-950 transition-colors hover:bg-slate-200 sm:flex-none"
             >
               {t.tryLive}
               <ArrowUpRight className="h-5 w-5 flex-shrink-0" aria-hidden="true" />
@@ -172,8 +174,8 @@ export function HeroTryLive({ locale = 'en' }: { locale?: Locale }) {
               />
             </div>
           </div>
-          <div className="relative rounded-2xl border border-slate-200 bg-white lg:mt-[14rem] lg:shadow-xl lg:shadow-slate-900/10 xl:mt-[20.5rem] 2xl:mt-[22rem] dark:border-slate-700 dark:bg-slate-950 dark:lg:shadow-black/40">
-            <p id="hero-examples" className="px-5 pt-5 text-xs font-semibold uppercase tracking-wider text-primary-600 sm:px-6 sm:pt-6 dark:text-primary-300">
+          <div className="relative rounded-2xl border border-slate-200 bg-white lg:mt-[14rem] xl:mt-[20.5rem] 2xl:mt-[22rem] dark:border-slate-700 dark:bg-slate-950">
+            <p id="hero-examples" className="px-5 pt-5 text-xs font-medium text-slate-500 sm:px-6 sm:pt-6 dark:text-slate-400">
               {t.examplesLabel}
             </p>
             <ul aria-labelledby="hero-examples" className="mt-3 divide-y divide-slate-200 border-t border-slate-200 dark:divide-slate-800 dark:border-slate-800">

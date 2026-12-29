@@ -29,13 +29,13 @@ export function NotFound({ locale }: { locale: Locale }) {
   return (
     <div className="min-h-[70vh] flex items-center justify-center px-6 py-20 bg-white dark:bg-slate-950">
       <div className="text-center max-w-md">
-        <p className="text-sm font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-400 mb-3">{t.label}</p>
-        <h1 className="text-3xl md:text-4xl font-serif font-bold text-slate-900 dark:text-white mb-4 text-balance">
+        <p className="text-sm font-medium text-slate-500 dark:text-slate-400 mb-3">{t.label}</p>
+        <h1 className="text-3xl md:text-4xl font-display font-semibold tracking-tight text-slate-900 dark:text-white mb-4 text-balance">
           {t.title}
         </h1>
         <p className="text-slate-600 dark:text-slate-400 mb-8">{t.text}</p>
         <div className="flex flex-wrap justify-center gap-3">
-          <a href={LIVE_URL} target="_blank" rel="noopener noreferrer" className="px-5 py-2.5 bg-primary-600 hover:bg-primary-700 text-white rounded-lg font-medium text-sm transition-colors">
+          <a href={LIVE_URL} target="_blank" rel="noopener noreferrer" className="bg-slate-950 text-white hover:bg-slate-800 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-200 px-5 py-2.5 rounded-full font-medium text-sm transition-colors">
             {t.tryLive}
             <NewTabHint />
           </a>

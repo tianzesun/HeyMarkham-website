@@ -1,24 +1,13 @@
-import { Source_Sans_3, Merriweather } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
+// The AydenAIT Solutions type system, shared with aydenait.com: Mona Sans (variable) for text and
+// headings, Geist Mono for codes and figures. Self-hosted, so no request leaves for a font service.
+import '@fontsource-variable/mona-sans/wght.css'
+import '@fontsource-variable/geist-mono/wght.css'
 import '../styles/globals.css'
 import { Header } from './Header'
 import { Footer } from './Footer'
 import { SkipLink } from './SkipLink'
 import { htmlLang, type Locale } from '../lib/i18n'
-
-const sourceSans = Source_Sans_3({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-sans',
-})
-
-const merriweather = Merriweather({
-  subsets: ['latin'],
-  // Only bold is used (headings)
-  weight: ['700'],
-  display: 'swap',
-  variable: '--font-serif',
-})
 
 /**
  * The <html> document every page shares. Each language has its own root layout
@@ -28,7 +17,7 @@ const merriweather = Merriweather({
 export function RootDocument({ locale, children }: { locale: Locale; children: React.ReactNode }) {
   return (
     // suppressHydrationWarning: theme-init.js may add the "dark" class before React hydrates
-    <html lang={htmlLang[locale]} className={`scroll-smooth ${sourceSans.variable} ${merriweather.variable}`} suppressHydrationWarning>
+    <html lang={htmlLang[locale]} className="scroll-smooth" suppressHydrationWarning>
       {/* A plain <head> is right here: this renders the root layouts' document (app/(en), app/zh, app/fr) */}
       {/* eslint-disable-next-line @next/next/no-head-element */}
       <head>
