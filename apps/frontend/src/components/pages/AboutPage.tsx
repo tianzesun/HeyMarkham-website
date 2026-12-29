@@ -7,21 +7,17 @@ import { Phrases } from '../Phrases';
 
 // /about, /zh/about and /fr/about: the company behind Hey Markham. AydenAIT Solutions is a software product
 // company with one product, Hey Markham; never describe it as a consultancy, agency or services firm.
-// How municipalities subscribe (the business model), pilot requests and careers are on the company site.
+// This site is about the product, for residents. Everything about the company (how municipalities subscribe,
+// pilot requests, careers) is on the company site, aydenait.com: link to it once, don't repeat it here.
 // No client names, awards, prices or figures that aren't approved.
 
 const COMPANY_SITE = 'https://www.aydenait.com';
-const MUNICIPALITIES_URL = 'https://aydenait.com/municipalities';
-const PILOT_URL = 'https://aydenait.com/municipalities#pilot';
-const CAREERS_URL = 'https://aydenait.com/careers';
-const EMAIL = 'contact@aydenait.com';
 
 const en = {
   eyebrow: 'About us',
   title: 'AydenAIT Solutions',
   lead:
     'Hey Markham is made by AydenAIT Solutions, a software startup in Toronto. Hey Markham is our product: we design, build and run it.',
-  leadLink: 'Visit our company website',
 
   proofTitle: 'Hey Markham, in practice',
   proof: [
@@ -32,16 +28,9 @@ const en = {
   ],
   proofLink: 'See what Hey Markham does',
 
-  cityTitle: 'For municipalities',
-  cityText:
-    'Residents use Hey Markham free. Municipalities subscribe to bring it to their own residents, usually after a pilot on their own official information.',
-  cityModel: 'How pilots and subscriptions work',
-  cityPilot: 'Request a pilot',
-
-  ctaTitle: 'Work with us',
-  ctaText: 'We’re hiring for Hey Markham. See the open roles on our company site, or email us.',
-  ctaCareers: 'See open roles',
-  ctaEmail: 'Or email',
+  companyTitle: 'The company behind Hey Markham',
+  companyText: 'For municipalities, careers and everything else about the company, visit our company website.',
+  companyLink: 'Visit aydenait.com',
 };
 
 type AboutCopy = typeof en;
@@ -50,7 +39,6 @@ const zh: AboutCopy = {
   eyebrow: '关于我们',
   title: 'AydenAIT Solutions',
   lead: 'Hey Markham 由 AydenAIT Solutions 开发。我们是一家位于多伦多的软件初创公司，Hey Markham 是我们的产品，由我们设计、开发并运营。',
-  leadLink: '访问公司官网',
 
   proofTitle: 'Hey Markham 的实际应用',
   proof: [
@@ -61,15 +49,9 @@ const zh: AboutCopy = {
   ],
   proofLink: '了解 Hey Markham 的功能',
 
-  cityTitle: '面向市政府',
-  cityText: '居民免费使用 Hey Markham。市政府通过订阅为本市居民提供这项服务，通常先用本市的官方信息进行试点。',
-  cityModel: '了解试点与订阅方式（英文）',
-  cityPilot: '申请试点（英文）',
-
-  ctaTitle: '加入我们',
-  ctaText: '我们正在为 Hey Markham 招聘。请在公司官网查看职位，或发邮件联系我们。',
-  ctaCareers: '查看职位（英文）',
-  ctaEmail: '或发邮件至',
+  companyTitle: 'Hey Markham 背后的公司',
+  companyText: '市政合作、招聘以及公司的其他信息，请访问我们的公司官网。',
+  companyLink: '访问 aydenait.com（英文）',
 };
 
 const fr: AboutCopy = {
@@ -77,7 +59,6 @@ const fr: AboutCopy = {
   title: 'AydenAIT Solutions',
   lead:
     'Hey Markham est conçu par AydenAIT Solutions, une jeune entreprise de logiciels établie à Toronto. Hey Markham est notre produit : nous le concevons, le bâtissons et l’exploitons.',
-  leadLink: 'Visiter le site de l’entreprise (en anglais)',
 
   proofTitle: 'Hey Markham, concrètement',
   proof: [
@@ -88,16 +69,9 @@ const fr: AboutCopy = {
   ],
   proofLink: 'Découvrir ce que fait Hey Markham',
 
-  cityTitle: 'Pour les municipalités',
-  cityText:
-    'Les résidents utilisent Hey Markham gratuitement. Les municipalités s’y abonnent pour l’offrir à leurs résidents, habituellement après un projet pilote fondé sur leur propre information officielle.',
-  cityModel: 'Projets pilotes et abonnements (en anglais)',
-  cityPilot: 'Demander un projet pilote (en anglais)',
-
-  ctaTitle: 'Travailler avec nous',
-  ctaText: 'Nous recrutons pour Hey Markham. Consultez les postes ouverts sur le site de l’entreprise, ou écrivez-nous.',
-  ctaCareers: 'Voir les postes (en anglais)',
-  ctaEmail: 'Ou écrivez à',
+  companyTitle: 'L’entreprise derrière Hey Markham',
+  companyText: 'Pour les municipalités, les carrières et tout ce qui concerne l’entreprise, visitez notre site d’entreprise.',
+  companyLink: 'Visiter aydenait.com (en anglais)',
 };
 
 const copy: Record<Locale, AboutCopy> = { en, zh, fr };
@@ -124,11 +98,6 @@ export function AboutPage({ locale }: { locale: Locale }) {
           </div>
           <div className="lg:col-span-7 lg:border-l lg:border-slate-200 lg:dark:border-slate-800 lg:pl-12">
             <p className="text-lg md:text-xl leading-relaxed text-slate-600 dark:text-slate-300 max-w-[60ch]">{t.lead}</p>
-            <a href={COMPANY_SITE} target="_blank" rel="noopener noreferrer" className={`mt-3 ${textLink}`}>
-              {t.leadLink}
-              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-              <NewTabHint />
-            </a>
           </div>
         </div>
       </section>
@@ -156,53 +125,23 @@ export function AboutPage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      {/* For municipalities: the business model in a sentence, with the details on the company site */}
-      <section className="py-14 md:py-20 px-6">
-        <div className="max-w-6xl mx-auto grid lg:grid-cols-12 gap-x-12 gap-y-6">
-          <h2 className="lg:col-span-4 text-2xl md:text-3xl font-serif font-bold leading-snug text-slate-900 dark:text-white">
-            <Phrases text={t.cityTitle} lang={locale} />
-          </h2>
-          <div className="lg:col-span-8">
-            <p className="text-lg text-slate-700 dark:text-slate-300 leading-relaxed max-w-[60ch]">{t.cityText}</p>
-            <div className="mt-4 flex flex-wrap gap-x-8 gap-y-1">
-              <a href={MUNICIPALITIES_URL} target="_blank" rel="noopener noreferrer" className={textLink}>
-                {t.cityModel}
-                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-                <NewTabHint />
-              </a>
-              <a href={PILOT_URL} target="_blank" rel="noopener noreferrer" className={textLink}>
-                {t.cityPilot}
-                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-                <NewTabHint />
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Get in touch: one large left-set headline, with the actions beside it */}
+      {/* The company: one link to aydenait.com, where municipalities, careers and company information live */}
       <section className="py-16 md:py-24 px-6 bg-primary-50 dark:bg-slate-950">
         <div className="max-w-6xl mx-auto grid lg:grid-cols-12 gap-x-12 gap-y-6 lg:items-end">
           <h2 className="lg:col-span-6 text-3xl sm:text-4xl md:text-5xl font-serif font-bold leading-tight text-slate-900 dark:text-white">
-            <Phrases text={t.ctaTitle} lang={locale} />
+            <Phrases text={t.companyTitle} lang={locale} />
           </h2>
           <div className="lg:col-span-6 lg:pb-1">
-            <p className="text-lg text-slate-700 dark:text-slate-300 max-w-[52ch]">{t.ctaText}</p>
-            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
-              <a
-                href={CAREERS_URL}
-                target="_blank" rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center gap-2 px-6 py-3 rounded-lg bg-primary-600 hover:bg-primary-700 text-white text-sm font-semibold shadow-sm transition-all hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-300"
-              >
-                {t.ctaCareers}
-                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-                <NewTabHint />
-              </a>
-              <p className="text-sm text-slate-600 dark:text-slate-400">
-                {t.ctaEmail}{' '}
-                <a href={`mailto:${EMAIL}`} className="inline-flex min-h-11 items-center font-semibold text-primary-700 dark:text-primary-200 underline underline-offset-4 hover:text-slate-900 dark:hover:text-white">{EMAIL}</a>
-              </p>
-            </div>
+            <p className="text-lg text-slate-700 dark:text-slate-300 max-w-[52ch]">{t.companyText}</p>
+            <a
+              href={COMPANY_SITE}
+              target="_blank" rel="noopener noreferrer"
+              className="mt-6 inline-flex min-h-11 items-center gap-2 px-6 py-3 rounded-lg bg-primary-600 hover:bg-primary-700 text-white text-sm font-semibold shadow-sm transition-all hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-300"
+            >
+              {t.companyLink}
+              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+              <NewTabHint />
+            </a>
           </div>
         </div>
       </section>
