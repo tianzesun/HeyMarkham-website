@@ -49,14 +49,14 @@ const copy: Record<Locale, {
     getApp: 'Get the app',
     whatsNew: 'What’s new in the app',
     answers: 'Common questions',
-    about: 'About Aydenait Solutions',
+    about: 'About AydenAIT Solutions',
     resources: 'Resources',
     citySite: 'City of Markham (official site)',
     privacy: 'Privacy Policy',
     appHelp: 'Mobile app help & privacy',
     contact: 'Contact',
     rights: 'All rights reserved.',
-    disclaimer: 'Hey Markham is an independent service by Aydenait Solutions and is not affiliated with or endorsed by the City of Markham.',
+    disclaimer: 'Hey Markham is an independent service by AydenAIT Solutions and is not affiliated with or endorsed by the City of Markham.',
   },
   zh: {
     tagline: '用语音或文字，快速获取万锦市服务信息。',
@@ -66,14 +66,14 @@ const copy: Record<Locale, {
     getApp: '下载应用',
     whatsNew: '应用更新日志',
     answers: '常见问题',
-    about: '关于 Aydenait Solutions',
+    about: '关于 AydenAIT Solutions',
     resources: '相关资源',
     citySite: '万锦市官网',
     privacy: '隐私政策',
     appHelp: '应用帮助与隐私',
     contact: '联系我们',
     rights: '版权所有。',
-    disclaimer: 'Hey Markham 是 Aydenait Solutions 提供的独立服务，与万锦市没有隶属关系，也未获得万锦市的背书。',
+    disclaimer: 'Hey Markham 是 AydenAIT Solutions 提供的独立服务，与万锦市没有隶属关系，也未获得万锦市的背书。',
   },
   fr: {
     tagline: 'Des réponses rapides sur les services de la Ville de Markham, à voix haute ou par écrit.',
@@ -83,14 +83,14 @@ const copy: Record<Locale, {
     getApp: 'Télécharger l’application',
     whatsNew: 'Nouveautés de l’application (en anglais)',
     answers: 'Questions fréquentes (en anglais)',
-    about: 'À propos d’Aydenait Solutions',
+    about: 'À propos d’AydenAIT Solutions',
     resources: 'Ressources',
     citySite: 'Ville de Markham (site officiel)',
     privacy: 'Politique de confidentialité (en anglais)',
     appHelp: 'Aide et confidentialité de l’application mobile',
     contact: 'Nous joindre',
     rights: 'Tous droits réservés.',
-    disclaimer: 'Hey Markham est un service indépendant d’Aydenait Solutions, qui n’est ni affilié à la Ville de Markham ni approuvé par celle-ci.',
+    disclaimer: 'Hey Markham est un service indépendant d’AydenAIT Solutions, qui n’est ni affilié à la Ville de Markham ni approuvé par celle-ci.',
   },
 };
 
@@ -153,7 +153,7 @@ export const Footer: React.FC = () => {
         {/* The foot: copyright, then the independence notice, once */}
         <div className="mt-12 flex flex-col gap-3 border-t border-slate-200 pt-6 text-xs leading-relaxed text-slate-500 dark:border-slate-800 dark:text-slate-400 md:flex-row md:items-baseline md:justify-between md:gap-12">
           <p className="shrink-0 tabular-nums">
-            © {currentYear} <a href="https://www.aydenait.com" target="_blank" rel="noopener noreferrer" className="text-primary-600 dark:text-primary-300 underline underline-offset-4 hover:no-underline">Aydenait Solutions<NewTabHint /></a>. {t.rights}
+            © {currentYear} <a href="https://www.aydenait.com" target="_blank" rel="noopener noreferrer" className="text-primary-600 dark:text-primary-300 underline underline-offset-4 hover:no-underline">AydenAIT Solutions<NewTabHint /></a>. {t.rights}
           </p>
           <p className="max-w-[75ch] md:text-right">
             {t.disclaimer}

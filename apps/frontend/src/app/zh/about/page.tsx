@@ -4,9 +4,9 @@ import { AboutPage } from '@/components/pages/AboutPage'
 import { languageAlternates } from '@/lib/i18n'
 
 export const metadata: Metadata = {
-  title: '关于 Aydenait Solutions',
+  title: '关于 AydenAIT Solutions',
   description:
-    'Hey Markham 由 Aydenait Solutions 开发。这是一家总部位于多伦多的 AI 公司，为教育、市政服务和金融领域设计、开发并维护 AI 系统。',
+    'Hey Markham 由 AydenAIT Solutions 开发。这是一家位于多伦多的软件初创公司，负责设计、开发并运营 Hey Markham。',
   alternates: { canonical: '/zh/about', languages: languageAlternates('/zh/about') },
 }
 
