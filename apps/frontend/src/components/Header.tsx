@@ -109,16 +109,16 @@ export const Header: React.FC = () => {
     };
   }, [isMenuOpen, desktop.query]);
 
-  // Lifted (border and soft shadow) once the page scrolls under it, or while the phone menu covers the page
+  // Lifted (a hairline) once the page scrolls under it, or while the phone menu covers the page
   const lifted = isScrolled || isMenuOpen;
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-[100] border-b transition-[box-shadow,border-color] duration-300 ${
-        isMenuOpen ? 'bg-white dark:bg-slate-900' : 'bg-white/[0.97] dark:bg-slate-900/[0.97]'
-      } ${
-        lifted ? 'border-slate-200 dark:border-slate-700/80 shadow-[0_4px_20px_-5px_rgba(15,23,42,0.08)] dark:shadow-[0_4px_20px_-5px_rgba(0,0,0,0.25)]' : 'border-transparent'
-      }`}
+      // On the AydenAIT night stage in both themes, as aydenait.com's navbar (the `dark` class pins the night
+      // colours inside); a hairline, not a shadow, once the page scrolls under it
+      className={`dark fixed top-0 left-0 right-0 z-[100] border-b transition-colors duration-300 ${
+        isMenuOpen ? 'bg-slate-950' : 'bg-slate-950/[0.97]'
+      } ${lifted ? 'border-slate-800' : 'border-transparent'}`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center gap-3 h-16">

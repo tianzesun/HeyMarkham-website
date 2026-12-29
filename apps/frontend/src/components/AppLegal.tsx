@@ -88,7 +88,7 @@ export function AppLegalPage({
     <div className="bg-white dark:bg-slate-950">
       <article className="max-w-3xl mx-auto px-6 py-16 md:py-20 text-slate-700 dark:text-slate-300 leading-relaxed">
         <p className="text-sm font-medium text-primary-600 dark:text-primary-400 mb-2">{t.eyebrow}</p>
-        <h1 className="text-3xl md:text-4xl font-serif font-bold text-slate-900 dark:text-white mb-3">{title}</h1>
+        <h1 className="text-3xl md:text-4xl font-display font-semibold tracking-tight text-slate-900 dark:text-white mb-3">{title}</h1>
         <p className="text-sm text-slate-500 dark:text-slate-400 mb-10">{t.lastUpdated} {updated ?? APP_UPDATED[locale]}</p>
         {children}
         <p className="mt-12 flex flex-wrap gap-x-6 gap-y-2 text-sm">
@@ -109,7 +109,7 @@ export function AppLegalPage({
 export function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="mb-10 [&_p]:mb-4 [&_ul]:list-disc [&_ul]:ml-6 [&_ul]:mb-4 [&_ol]:list-decimal [&_ol]:ml-6 [&_ol]:mb-4 [&_li]:mb-1">
-      <h2 className="text-xl font-serif font-bold text-slate-900 dark:text-white mb-3">{title}</h2>
+      <h2 className="text-xl font-display font-semibold tracking-tight text-slate-900 dark:text-white mb-3">{title}</h2>
       {children}
     </section>
   )

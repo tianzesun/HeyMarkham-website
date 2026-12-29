@@ -20,7 +20,7 @@ import {
 
 const button =
   'inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-base font-semibold focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-300 disabled:opacity-60'
-const primary = `${button} bg-primary-600 hover:bg-primary-700 text-white`
+const primary = `${button} bg-slate-950 text-white hover:bg-slate-800 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-200`
 const secondary = `${button} border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-900`
 
 function stored(): string | null {
@@ -115,7 +115,7 @@ export function TillPage({ lang }: { lang: TillLang }) {
     <div className="bg-white dark:bg-slate-950" lang={lang === 'zh' ? 'zh-Hans' : 'en'}>
       <div className="max-w-xl mx-auto px-4 sm:px-6 py-10 md:py-14 text-slate-700 dark:text-slate-300">
         <div className="flex items-start justify-between gap-4 mb-6">
-          <h1 className="text-2xl md:text-3xl font-serif font-bold text-slate-900 dark:text-white">{shop ?? t.title}</h1>
+          <h1 className="text-2xl md:text-3xl font-display font-semibold tracking-tight text-slate-900 dark:text-white">{shop ?? t.title}</h1>
           <Link href={`/till?lang=${other}`} className="shrink-0 text-sm font-medium text-primary-700 dark:text-primary-300 underline-offset-4 hover:underline">
             {t.language}
           </Link>

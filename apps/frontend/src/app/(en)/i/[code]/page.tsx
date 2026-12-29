@@ -29,7 +29,7 @@ export default async function InvitePage({ params }: { params: Promise<{ code: s
         <p className="text-sm font-medium text-primary-600 dark:text-primary-400 mb-2">Hey Markham app</p>
         {code ? (
           <>
-            <h1 className="text-3xl md:text-4xl font-serif font-bold text-slate-900 dark:text-white mb-4">
+            <h1 className="text-3xl md:text-4xl font-display font-semibold tracking-tight text-slate-900 dark:text-white mb-4">
               A neighbour invited you to Hey Markham
             </h1>
             <p className="mb-8 text-lg">
@@ -39,7 +39,7 @@ export default async function InvitePage({ params }: { params: Promise<{ code: s
 
             <a
               href={inviteDeepLink(code)}
-              className="inline-flex items-center justify-center rounded-xl bg-primary-600 hover:bg-primary-700 px-6 py-3 text-base font-semibold text-white focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-300"
+              className="bg-slate-950 text-white hover:bg-slate-800 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-200 inline-flex items-center justify-center rounded-full px-6 py-3 text-base font-semibold focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-300"
             >
               Open in Hey Markham
             </a>
@@ -48,7 +48,7 @@ export default async function InvitePage({ params }: { params: Promise<{ code: s
             </p>
 
             <section className="mt-10 rounded-2xl border border-slate-200 dark:border-slate-800 p-6">
-              <h2 className="text-xl font-serif font-bold text-slate-900 dark:text-white mb-2">Your invite code</h2>
+              <h2 className="text-xl font-display font-semibold tracking-tight text-slate-900 dark:text-white mb-2">Your invite code</h2>
               <p
                 className="font-mono text-3xl md:text-4xl font-bold tracking-[0.2em] text-slate-900 dark:text-white mb-4"
                 aria-label={`Invite code ${code.split('').join(' ')}`}
@@ -63,7 +63,7 @@ export default async function InvitePage({ params }: { params: Promise<{ code: s
           </>
         ) : (
           <>
-            <h1 className="text-3xl md:text-4xl font-serif font-bold text-slate-900 dark:text-white mb-4">
+            <h1 className="text-3xl md:text-4xl font-display font-semibold tracking-tight text-slate-900 dark:text-white mb-4">
               This invite link isn&rsquo;t complete
             </h1>
             <p className="mb-8 text-lg">
@@ -74,7 +74,7 @@ export default async function InvitePage({ params }: { params: Promise<{ code: s
         )}
 
         {/* Download band, as on the home page */}
-        <div className="mt-10 rounded-2xl bg-primary-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
+        <div className="mt-10 rounded-2xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
           <div>
             <h2 className="text-xl font-semibold text-slate-900 dark:text-white mb-1">Get the Hey Markham app</h2>
             <p className="text-sm text-slate-600 dark:text-slate-400">

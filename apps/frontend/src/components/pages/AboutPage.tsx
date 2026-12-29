@@ -91,8 +91,8 @@ export function AboutPage({ locale }: { locale: Locale }) {
       <section className="px-6 pt-14 pb-14 md:pt-20 md:pb-20 border-b border-slate-200 dark:border-slate-800">
         <div className="max-w-6xl mx-auto grid lg:grid-cols-12 gap-x-12 gap-y-6 lg:items-end">
           <div className="lg:col-span-5">
-            <p className="text-sm font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-300 mb-4">{t.eyebrow}</p>
-            <h1 className="text-4xl md:text-5xl font-serif font-bold leading-[1.15] text-slate-900 dark:text-white">
+            <p className="text-sm font-medium text-slate-500 dark:text-slate-400 mb-4">{t.eyebrow}</p>
+            <h1 className="text-4xl md:text-5xl font-display font-semibold tracking-tight leading-[1.15] text-slate-900 dark:text-white">
               <Phrases text={t.title} lang={locale} />
             </h1>
           </div>
@@ -106,7 +106,7 @@ export function AboutPage({ locale }: { locale: Locale }) {
       <section className="py-14 md:py-20 px-6 bg-slate-50 dark:bg-slate-900 border-y border-slate-200 dark:border-slate-800">
         <div className="max-w-6xl mx-auto grid lg:grid-cols-12 gap-x-12 gap-y-6">
           <div className="lg:col-span-4">
-            <h2 className="text-2xl md:text-3xl font-serif font-bold leading-snug text-slate-900 dark:text-white">
+            <h2 className="text-2xl md:text-3xl font-display font-semibold tracking-tight leading-snug text-slate-900 dark:text-white">
               <Phrases text={t.proofTitle} lang={locale} />
             </h2>
             <Link href={localisePath('/#features', locale)} className={`mt-3 ${textLink}`}>
@@ -126,9 +126,9 @@ export function AboutPage({ locale }: { locale: Locale }) {
       </section>
 
       {/* The company: one link to aydenait.com, where municipalities, careers and company information live */}
-      <section className="py-16 md:py-24 px-6 bg-primary-50 dark:bg-slate-950">
+      <section className="py-16 md:py-24 px-6 bg-slate-100 dark:bg-slate-950">
         <div className="max-w-6xl mx-auto grid lg:grid-cols-12 gap-x-12 gap-y-6 lg:items-end">
-          <h2 className="lg:col-span-6 text-3xl sm:text-4xl md:text-5xl font-serif font-bold leading-tight text-slate-900 dark:text-white">
+          <h2 className="lg:col-span-6 text-3xl sm:text-4xl md:text-5xl font-display font-semibold tracking-tight leading-tight text-slate-900 dark:text-white">
             <Phrases text={t.companyTitle} lang={locale} />
           </h2>
           <div className="lg:col-span-6 lg:pb-1">
@@ -136,7 +136,7 @@ export function AboutPage({ locale }: { locale: Locale }) {
             <a
               href={COMPANY_SITE}
               target="_blank" rel="noopener noreferrer"
-              className="mt-6 inline-flex min-h-11 items-center gap-2 px-6 py-3 rounded-lg bg-primary-600 hover:bg-primary-700 text-white text-sm font-semibold shadow-sm transition-all hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-300"
+              className="bg-slate-950 text-white hover:bg-slate-800 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-200 mt-6 inline-flex min-h-11 items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-300"
             >
               {t.companyLink}
               <ArrowUpRight className="w-4 h-4" aria-hidden="true" />

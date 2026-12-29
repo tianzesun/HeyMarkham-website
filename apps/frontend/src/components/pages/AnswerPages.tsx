@@ -111,7 +111,7 @@ export async function AnswersIndexPage({ lang }: { lang: AnswerLang }) {
   return (
     <div className="bg-white dark:bg-slate-950" lang={htmlLang(lang)}>
       <article className="max-w-3xl mx-auto px-6 py-16 md:py-24 text-slate-700 dark:text-slate-300 leading-relaxed">
-        <h1 className="text-4xl md:text-5xl font-serif font-bold leading-[1.15] text-slate-900 dark:text-white mb-6 md:mb-8 text-balance">
+        <h1 className="text-4xl md:text-5xl font-display font-semibold tracking-tight leading-[1.15] text-slate-900 dark:text-white mb-6 md:mb-8 text-balance">
           <Phrases text={t.indexTitle} lang={lang} />
         </h1>
         {isWinterSeason() && <WinterGuideLink lang={lang} />}
@@ -178,7 +178,7 @@ export async function AnswerPage({ lang, slug }: { lang: AnswerLang; slug: strin
             {t.eyebrow}
           </Link>
         </p>
-        <h1 className="text-3xl md:text-[2.75rem] font-serif font-bold leading-[1.2] text-slate-900 dark:text-white mb-8 md:mb-10 text-balance">
+        <h1 className="text-3xl md:text-[2.75rem] font-display font-semibold tracking-tight leading-[1.2] text-slate-900 dark:text-white mb-8 md:mb-10 text-balance">
           <Phrases text={text.question} lang={lang} />
         </h1>
 
@@ -204,7 +204,7 @@ export async function AnswerPage({ lang, slug }: { lang: AnswerLang; slug: strin
         </div>
 
         <section aria-labelledby="sources" className="mt-12 border-t border-slate-300 dark:border-slate-700 pt-5">
-          <h2 id="sources" className="text-sm font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-300 mb-2">
+          <h2 id="sources" className="text-sm font-medium text-slate-500 dark:text-slate-400 mb-2">
             {t.sources}
           </h2>
           <ol className="space-y-1">
@@ -237,7 +237,7 @@ export async function AnswerPage({ lang, slug }: { lang: AnswerLang; slug: strin
 
         {related.length > 0 && (
           <section aria-labelledby="more" className="mt-16">
-            <h2 id="more" className="text-2xl font-serif font-bold text-slate-900 dark:text-white mb-5 text-balance">
+            <h2 id="more" className="text-2xl font-display font-semibold tracking-tight text-slate-900 dark:text-white mb-5 text-balance">
               {t.all}
             </h2>
             <QuestionList answers={related} lang={lang} />

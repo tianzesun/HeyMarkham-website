@@ -54,13 +54,13 @@ function RuleList({ lang }: { lang: AnswerLang }) {
     <ol>
       <li
         id={lead.id}
-        className="scroll-mt-24 rounded-2xl bg-primary-50 dark:bg-slate-900 px-4 py-6 sm:p-6 md:p-8 grid grid-cols-[2.25rem_1fr] gap-x-3 sm:gap-x-4"
+        className="scroll-mt-24 rounded-2xl bg-slate-100 dark:bg-slate-900 px-4 py-6 sm:p-6 md:p-8 grid grid-cols-[2.25rem_1fr] gap-x-3 sm:gap-x-4"
       >
         <span aria-hidden="true" className="pt-1.5 text-sm font-semibold tabular-nums text-primary-700 dark:text-primary-200">
           {index(0)}
         </span>
         <div>
-          <h3 className="text-2xl md:text-[1.75rem] font-serif font-bold leading-snug text-slate-900 dark:text-white">
+          <h3 className="text-2xl md:text-[1.75rem] font-display font-semibold tracking-tight leading-snug text-slate-900 dark:text-white">
             <Phrases text={lead.title[lang]} lang={lang} />
           </h3>
           <p className="mt-3 max-w-[68ch] text-lg md:text-xl leading-relaxed text-slate-800 dark:text-slate-200">
@@ -73,13 +73,13 @@ function RuleList({ lang }: { lang: AnswerLang }) {
         <li
           key={rule.id}
           id={rule.id}
-          className="scroll-mt-24 grid grid-cols-[2.25rem_1fr] gap-x-3 sm:gap-x-4 border-b border-slate-200 dark:border-slate-800 py-6 px-4 sm:px-6 md:px-8 target:bg-primary-50 dark:target:bg-slate-900"
+          className="scroll-mt-24 grid grid-cols-[2.25rem_1fr] gap-x-3 sm:gap-x-4 border-b border-slate-200 dark:border-slate-800 py-6 px-4 sm:px-6 md:px-8 target:bg-slate-100 dark:target:bg-slate-900"
         >
           <span aria-hidden="true" className="pt-0.5 text-sm font-semibold tabular-nums text-slate-500 dark:text-slate-400">
             {index(i + 1)}
           </span>
           <div>
-            <h3 className="text-lg md:text-xl font-serif font-bold leading-snug text-slate-900 dark:text-white">
+            <h3 className="text-lg md:text-xl font-display font-semibold tracking-tight leading-snug text-slate-900 dark:text-white">
               <Phrases text={rule.title[lang]} lang={lang} />
             </h3>
             <p className="mt-2 max-w-[68ch] text-slate-800 dark:text-slate-200">{rule.detail[lang]}</p>
@@ -137,7 +137,7 @@ export async function WinterPage({ lang }: { lang: AnswerLang }) {
       <article className="max-w-3xl mx-auto px-6 py-16 md:py-24 text-slate-700 dark:text-slate-300 leading-relaxed">
         <header className="pb-10 md:pb-12 border-b border-slate-200 dark:border-slate-800">
           <h1
-            className={`text-4xl md:text-5xl font-serif font-bold text-slate-900 dark:text-white ${lang === 'zh' ? 'leading-[1.25]' : 'leading-[1.15]'}`}
+            className={`text-4xl md:text-5xl font-display font-semibold tracking-tight text-slate-900 dark:text-white ${lang === 'zh' ? 'leading-[1.25]' : 'leading-[1.15]'}`}
           >
             {title ? (
               <>
@@ -158,7 +158,7 @@ export async function WinterPage({ lang }: { lang: AnswerLang }) {
         </header>
 
         <section className="mt-12 md:mt-16" aria-labelledby="winter-rules">
-          <h2 id="winter-rules" className="text-2xl md:text-3xl font-serif font-bold text-slate-900 dark:text-white mb-6">
+          <h2 id="winter-rules" className="text-2xl md:text-3xl font-display font-semibold tracking-tight text-slate-900 dark:text-white mb-6">
             {t.rulesTitle}
           </h2>
           <RuleList lang={lang} />
@@ -168,7 +168,7 @@ export async function WinterPage({ lang }: { lang: AnswerLang }) {
           <section className="mt-14 md:mt-20" aria-labelledby="winter-questions">
             <h2
               id="winter-questions"
-              className="text-2xl md:text-3xl font-serif font-bold text-slate-900 dark:text-white mb-6"
+              className="text-2xl md:text-3xl font-display font-semibold tracking-tight text-slate-900 dark:text-white mb-6"
             >
               <Phrases text={t.questionsTitle} lang={lang} />
             </h2>

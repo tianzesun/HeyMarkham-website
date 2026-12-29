@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 }
 
 const button =
-  'inline-flex items-center justify-center rounded-xl bg-primary-600 hover:bg-primary-700 px-6 py-3 text-base font-semibold text-white focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-300'
+  'bg-slate-950 text-white hover:bg-slate-800 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-200 inline-flex items-center justify-center rounded-full px-6 py-3 text-base font-semibold focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-300'
 
 export default async function MerchantPage({
   params,
@@ -40,7 +40,7 @@ export default async function MerchantPage({
     <div className="bg-white dark:bg-slate-950" lang={lang === 'zh' ? 'zh-Hans' : 'en'}>
       <article className="max-w-3xl mx-auto px-6 py-16 md:py-20 text-slate-700 dark:text-slate-300 leading-relaxed">
         <p className="text-sm font-medium text-primary-600 dark:text-primary-400 mb-2">{t.eyebrow}</p>
-        <h1 className="text-3xl md:text-4xl font-serif font-bold text-slate-900 dark:text-white mb-4">
+        <h1 className="text-3xl md:text-4xl font-display font-semibold tracking-tight text-slate-900 dark:text-white mb-4">
           {known ? t.title(known.name) : t.titleUnknown}
         </h1>
 
@@ -74,7 +74,7 @@ export default async function MerchantPage({
         )}
 
         {/* Download band, as on the home page */}
-        <div className="mt-10 rounded-2xl bg-primary-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
+        <div className="mt-10 rounded-2xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
           <h2 className="text-xl font-semibold text-slate-900 dark:text-white">{t.get}</h2>
           <div className="flex flex-wrap justify-center gap-3 flex-shrink-0">
             <StoreButton href={playStoreUrl(GOOGLE_PLAY_URL, channel, 'merchant')} store="Google Play" lead="Get it on" />

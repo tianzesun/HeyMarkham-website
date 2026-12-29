@@ -7,7 +7,7 @@ import { WINTER_TEXT, winterPath } from '@/lib/winter'
 // Pieces the answer pages and the winter guide share.
 
 const button =
-  'inline-flex items-center justify-center rounded-xl bg-primary-600 hover:bg-primary-700 px-6 py-3 text-base font-semibold text-white focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-300'
+  'bg-slate-950 text-white hover:bg-slate-800 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-200 inline-flex items-center justify-center rounded-full px-6 py-3 text-base font-semibold focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-300'
 const link = 'text-primary-600 dark:text-primary-400 font-medium hover:underline'
 
 /** The app's store link as a button that says what it does; /get redirects to the visitor's store */
