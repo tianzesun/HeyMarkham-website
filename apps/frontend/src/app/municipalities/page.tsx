@@ -58,6 +58,34 @@ const covers = [
   'Hosting, maintenance and updates, run by us',
 ]
 
+// Why the model holds up: each point follows from how the product is built and sold today
+const scale = [
+  {
+    title: 'Recurring revenue',
+    description: 'Municipalities pay an annual subscription and renew it, rather than paying for a one-off project.',
+  },
+  {
+    title: 'One product for every city',
+    description: 'Each city runs the same product on its own official information, so an improvement made once reaches every city.',
+  },
+  {
+    title: 'Easy to start',
+    description: 'A pilot starts from the information already on the city’s public website, with no system to replace.',
+  },
+  {
+    title: 'Free to residents',
+    description: 'Residents never pay to ask, so nothing holds back the use that cities subscribe for.',
+  },
+]
+
+// Why a city subscribes; keep in step with the home page's "Why Choose Hey Markham?"
+const reasons = [
+  { title: 'Fewer calls in the wrong place', description: 'Residents are sent to the department or agency that handles their request, including the ones that aren’t the city.' },
+  { title: 'Answers you can audit', description: 'Every answer traces back to the pages it came from, and staff review the answers to the most common questions.' },
+  { title: 'Less load on staff', description: 'Routine questions are answered around the clock, so staff can focus on the complex ones.' },
+  { title: 'Privacy and accessibility first', description: 'Designed around Canadian privacy law and accessibility standards.' },
+]
+
 const steps = [
   {
     title: 'Talk to us',
@@ -123,7 +151,7 @@ export default function MunicipalitiesPage() {
           <div className="space-y-4 text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
             <p>
               AydenAIT Solutions is a software startup in Toronto. Hey Markham is our product: we build it, host it and
-              keep improving it, and cities pay for it by subscription, not by the hour.
+              keep improving it, and municipalities subscribe to it.
             </p>
             <p>
               Every city gets the same product, set up on its own official information, so an improvement made for one
@@ -157,6 +185,46 @@ export default function MunicipalitiesPage() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Why cities subscribe */}
+      <section className="py-14 md:py-20 px-6">
+        <div className="max-w-5xl mx-auto">
+          <h2 data-reveal className={`${h2} mb-8 text-center`}>Why Cities Subscribe</h2>
+          <ul className="grid sm:grid-cols-2 gap-5">
+            {reasons.map((r, i) => (
+              <li
+                data-reveal
+                key={r.title}
+                className="p-6 rounded-2xl border border-slate-200 dark:border-slate-700"
+                style={{ transitionDelay: `${i * 0.08}s` }}
+              >
+                <h3 className="font-semibold text-slate-900 dark:text-white mb-1">{r.title}</h3>
+                <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{r.description}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* Why the model scales */}
+      <section className="py-14 md:py-20 px-6 bg-slate-50 dark:bg-slate-900">
+        <div className="max-w-5xl mx-auto">
+          <h2 data-reveal className={`${h2} mb-8 text-center`}>Built to Scale</h2>
+          <ul className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {scale.map((item, i) => (
+              <li
+                data-reveal
+                key={item.title}
+                className="p-6 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700"
+                style={{ transitionDelay: `${i * 0.08}s` }}
+              >
+                <h3 className="font-semibold text-slate-900 dark:text-white mb-1">{item.title}</h3>
+                <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{item.description}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
