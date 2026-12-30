@@ -1,7 +1,7 @@
 import { ArrowUpRight, Smartphone } from 'lucide-react'
 import Image from 'next/image'
 
-import { APP_STORE_URL, GOOGLE_PLAY_URL, LIVE_URL } from '../lib/links'
+import { LIVE_URL } from '../lib/links'
 
 import { quote, type Locale } from '../lib/i18n'
 import { NewTabHint } from './NewTabHint'
@@ -16,10 +16,6 @@ const copy: Record<Locale, {
   examples: string[]
   tryLive: string
   getApp: string
-  googlePlayLead: string
-  appStoreLead: string
-  appStore: string
-  comingSoon: string
   answerAlt: string
 }> = {
   en: {
@@ -39,10 +35,6 @@ const copy: Record<Locale, {
     ],
     tryLive: 'Try it',
     getApp: 'The app is coming soon: ask by voice, in English, French, Mandarin or Cantonese',
-    googlePlayLead: 'Get it on',
-    appStoreLead: 'Download on',
-    appStore: 'the App Store',
-    comingSoon: 'Coming soon to',
     answerAlt: 'The Hey Markham app answering “When is yard waste picked up?”, with five official markham.ca sources',
   },
   zh: {
@@ -61,10 +53,6 @@ const copy: Record<Locale, {
     ],
     tryLive: '试一试',
     getApp: '应用即将推出：支持语音提问，可使用英语、法语、普通话或粤语',
-    googlePlayLead: '立即下载',
-    appStoreLead: '前往下载',
-    appStore: 'App Store',
-    comingSoon: '即将登陆',
     answerAlt: 'Hey Markham 应用回答“庭院垃圾什么时候收？”，并附上五个 markham.ca 官方来源',
   },
   fr: {
@@ -83,10 +71,6 @@ const copy: Record<Locale, {
     ],
     tryLive: 'Essayer',
     getApp: 'L’application arrive bientôt\u00a0: posez vos questions à voix haute, en anglais, en français, en mandarin ou en cantonais',
-    googlePlayLead: 'Disponible sur',
-    appStoreLead: 'Télécharger dans',
-    appStore: 'l’App Store',
-    comingSoon: 'Bientôt sur',
     answerAlt: 'L’application Hey Markham répond à «\u00a0Quand les résidus de jardin sont-ils ramassés?\u00a0», avec cinq sources officielles de markham.ca',
   },
 }
@@ -197,17 +181,13 @@ export function HeroTryLive({ locale = 'en' }: { locale?: Locale }) {
             <Smartphone className="mt-0.5 h-4 w-4 flex-shrink-0" aria-hidden="true" />
             {t.getApp}
           </p>
-          <div className="mt-4 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
-            <StoreButton href={GOOGLE_PLAY_URL} store="Google Play" lead={t.googlePlayLead} soon={t.comingSoon} />
-            <StoreButton href={APP_STORE_URL} store={t.appStore} lead={t.appStoreLead} soon={t.comingSoon} />
-          </div>
         </div>
       </div>
     </section>
   )
 }
 
-// Also used by the homepage's app section
+// The store badges in the homepage's app section
 export function StoreButton({ href, store, lead, soon = 'Coming soon to' }: { href: string; store: string; lead: string; soon?: string }) {
   const body = (
     <>
