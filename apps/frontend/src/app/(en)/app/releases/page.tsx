@@ -24,15 +24,6 @@ const delivery: Record<Release['delivery'], string> = {
 export default function AppReleasesPage() {
   return (
     <AppLegalPage title="What&rsquo;s New" updated={formatReleaseDate(latestRelease.date)}>
-      <p className="mb-4 text-lg">
-        What changed in each version of the Hey Markham app, newest first. Your version is at the bottom of
-        Settings in the app.
-      </p>
-      <p className="mb-12 text-sm text-slate-500 dark:text-slate-400">
-        New features come in versions like 1.1 and 1.2, through the App Store or Google Play. Fixes come in versions
-        like 1.1.1 and may arrive on their own the next time you open the app.
-      </p>
-
       <ol className="relative border-l border-slate-200 dark:border-slate-800">
         {releases.map((release) => (
           <ReleaseEntry key={release.version} release={release} latest={release === latestRelease} />
@@ -40,7 +31,8 @@ export default function AppReleasesPage() {
       </ol>
 
       <p className="mt-4 text-sm">
-        Something not working after an update? Email <Mail />, and include your version.
+        Something not working after an update? Email <Mail /> with your version, from the bottom of Settings in the
+        app.
       </p>
     </AppLegalPage>
   )

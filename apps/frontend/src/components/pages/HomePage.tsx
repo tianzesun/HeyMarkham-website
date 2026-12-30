@@ -666,7 +666,7 @@ const appExtraIcons = [MessageSquare, MapPin, Mic, Languages, Navigation, Lock, 
 const trustPointIcons = [Link2, AlertCircle, ListChecks];
 // Roadmap stages by position: the track segment leading out of each stage, its marker, and a type
 // size and column width that step down as the stage gets further away. Only the live stage's dot is
-// green, because it reports a real state; Next and Later stay Counter Slate and slate
+// green, because it reports a real state; Next and Later stay accent and slate
 const roadmapStages = [
   {
     key: 'now', span: 'lg:col-span-5',
