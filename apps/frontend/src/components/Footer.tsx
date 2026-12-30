@@ -41,7 +41,6 @@ const copy: Record<Locale, {
   appHelp: string;
   contact: string;
   rights: string;
-  disclaimer: string;
 }> = {
   en: {
     tagline: 'Quick answers about City of Markham services, by voice or text.',
@@ -59,7 +58,6 @@ const copy: Record<Locale, {
     appHelp: 'Mobile app help & privacy',
     contact: 'Contact',
     rights: 'All rights reserved.',
-    disclaimer: 'Hey Markham is an independent product of AydenAIT Solutions Inc. and is not affiliated with or endorsed by the City of Markham.',
   },
   zh: {
     tagline: '用语音或文字，快速获取万锦市服务信息。',
@@ -77,7 +75,6 @@ const copy: Record<Locale, {
     appHelp: '应用帮助与隐私',
     contact: '联系我们',
     rights: '版权所有。',
-    disclaimer: 'Hey Markham 是 AydenAIT Solutions Inc. 的独立产品，与万锦市没有隶属关系，也未获得万锦市的背书。',
   },
   fr: {
     tagline: 'Des réponses rapides sur les services de la Ville de Markham, à voix haute ou par écrit.',
@@ -95,7 +92,6 @@ const copy: Record<Locale, {
     appHelp: 'Aide et confidentialité de l’application mobile',
     contact: 'Nous joindre',
     rights: 'Tous droits réservés.',
-    disclaimer: 'Hey Markham est un produit indépendant d’AydenAIT Solutions Inc., qui n’est ni affilié à la Ville de Markham ni approuvé par celle-ci.',
   },
 };
 
@@ -162,13 +158,10 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
-        {/* The foot: copyright, then the independence notice, once */}
+        {/* The foot: copyright */}
         <div className="mt-12 flex flex-col gap-3 border-t border-slate-200 pt-6 text-xs leading-relaxed text-slate-500 dark:border-slate-800 dark:text-slate-400 md:flex-row md:items-baseline md:justify-between md:gap-12">
           <p className="shrink-0 tabular-nums">
             © {currentYear} <a href="https://www.aydenait.com" target="_blank" rel="noopener noreferrer" className="text-primary-600 dark:text-primary-300 underline underline-offset-4 hover:no-underline">AydenAIT Solutions Inc.<NewTabHint /></a> {t.rights}
-          </p>
-          <p className="max-w-[75ch] md:text-right">
-            {t.disclaimer}
           </p>
         </div>
       </div>
