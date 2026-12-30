@@ -33,7 +33,6 @@ const copy: Record<Locale, {
   tryItLive: string;
   getApp: string;
   whatsNew: string;
-  answers: string;
   about: string;
   resources: string;
   citySite: string;
@@ -50,7 +49,6 @@ const copy: Record<Locale, {
     tryItLive: 'Try it',
     getApp: 'Get the app',
     whatsNew: 'What’s new in the app',
-    answers: 'Common questions',
     about: 'About AydenAIT Solutions',
     resources: 'Resources',
     citySite: 'City of Markham (official site)',
@@ -67,7 +65,6 @@ const copy: Record<Locale, {
     tryItLive: '试一试',
     getApp: '下载应用',
     whatsNew: '应用更新日志',
-    answers: '常见问题',
     about: '关于 AydenAIT Solutions',
     resources: '相关资源',
     citySite: '万锦市官网',
@@ -84,7 +81,6 @@ const copy: Record<Locale, {
     tryItLive: 'Essayer',
     getApp: 'Télécharger l’application',
     whatsNew: 'Nouveautés de l’application (en anglais)',
-    answers: 'Questions fréquentes (en anglais)',
     about: 'À propos d’AydenAIT Solutions',
     resources: 'Ressources',
     citySite: 'Ville de Markham (site officiel)',
@@ -132,7 +128,6 @@ export const Footer: React.FC = () => {
               <li><Link href={internal('/#features')} className={link}>{t.features}</Link></li>
               <li><a href={LIVE_URL} target="_blank" rel="noopener noreferrer" className={link}><External>{t.tryItLive}</External></a></li>
               <li><Link href={internal('/#app')} className={link}>{t.getApp}</Link></li>
-              <li><Link href={internal('/answers')} className={link}>{t.answers}</Link></li>
               <li><Link href={internal('/app/releases')} className={link}>{t.whatsNew}</Link></li>
               <li><Link href={internal('/about')} className={link}>{t.about}</Link></li>
             </ul>
@@ -161,7 +156,7 @@ export const Footer: React.FC = () => {
         {/* The foot: copyright */}
         <div className="mt-12 flex flex-col gap-3 border-t border-slate-200 pt-6 text-xs leading-relaxed text-slate-500 dark:border-slate-800 dark:text-slate-400 md:flex-row md:items-baseline md:justify-between md:gap-12">
           <p className="shrink-0 tabular-nums">
-            © {currentYear} <a href="https://www.aydenait.com" target="_blank" rel="noopener noreferrer" className="text-primary-600 dark:text-primary-300 underline underline-offset-4 hover:no-underline">AydenAIT Solutions Inc.<NewTabHint /></a> {t.rights}
+            © {currentYear} AydenAIT Solutions Inc. {t.rights}
           </p>
         </div>
       </div>
