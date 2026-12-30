@@ -131,6 +131,8 @@ export const WINTER_TEXT: Record<
     check: string
     questionsTitle: string
     cta: string
+    /** The button while the app isn't in a store: opens the live assistant */
+    ask: string
     guideLink: string
   }
 > = {
@@ -144,6 +146,7 @@ export const WINTER_TEXT: Record<
     check: 'Checked against the City’s pages. Rules can change: check the City’s page before you act.',
     questionsTitle: 'Winter questions residents ask',
     cta: 'Get snow alerts',
+    ask: 'Ask Hey Markham',
     guideLink: 'Winter guide: parking, plows and snow clearing',
   },
   zh: {
@@ -155,6 +158,7 @@ export const WINTER_TEXT: Record<
     check: '已对照市政府网页核对。规定可能会变，行动前请查看市政府网页。',
     questionsTitle: '居民常问的冬季问题',
     cta: '接收下雪提醒',
+    ask: '向 Hey Markham 提问',
     guideLink: '冬季指南：停车、铲雪与清雪',
   },
 }

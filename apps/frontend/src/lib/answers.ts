@@ -253,6 +253,8 @@ export const ANSWER_TEXT: Record<
     check: string
     cta: string
     askInApp: string
+    /** The button while the app isn't in a store: opens the live assistant */
+    ask: string
     all: string
   }
 > = {
@@ -267,6 +269,7 @@ export const ANSWER_TEXT: Record<
     check: 'Checked by a person against the official page. Rules and dates can change: check the page before you act.',
     cta: 'Get pickup and tax reminders',
     askInApp: 'Ask in the app',
+    ask: 'Ask Hey Markham',
     all: 'More Markham questions',
   },
   zh: {
@@ -279,6 +282,7 @@ export const ANSWER_TEXT: Record<
     check: '由工作人员对照官方网页核对。规定和日期可能会变，办事前请先查看官方网页。',
     cta: '获取收垃圾和地税提醒',
     askInApp: '在 App 里提问',
+    ask: '向 Hey Markham 提问',
     all: '更多万锦问答',
   },
 }

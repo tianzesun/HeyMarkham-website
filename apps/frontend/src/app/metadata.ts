@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'Hey Markham: Your City Life Assistant for Markham',
-    description: 'Say what you need. Hey Markham finds out from official City pages, points you the right way, and helps you get it done. On the web or in the app.',
+    description: 'Say what you need. Hey Markham finds out from official City pages, points you the right way, and helps you get it done. On the web now, with the app coming soon.',
     url: 'https://heymarkham.aydenait.com',
     siteName: 'Hey Markham',
     locale: 'en_CA',
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Hey Markham: Your City Life Assistant for Markham',
-    description: 'Say what you need. Hey Markham finds out from official City pages, points you the right way, and helps you get it done. On the web or in the app.',
+    description: 'Say what you need. Hey Markham finds out from official City pages, points you the right way, and helps you get it done. On the web now, with the app coming soon.',
     images: [shareImage],
   },
   robots: {

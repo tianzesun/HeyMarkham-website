@@ -10,6 +10,9 @@ export const LIVE_URL = 'https://neurosmx10.utsc.utoronto.ca/heymarkham'
 export const GOOGLE_PLAY_URL = ''
 export const APP_STORE_URL = ''
 
+/** Whether the app is in a store yet. Until it is, "get the app" buttons open the live assistant instead. */
+export const APP_LISTED = Boolean(APP_STORE_URL || GOOGLE_PLAY_URL)
+
 /**
  * App Store Connect's provider token (App Analytics → Campaigns → a link's `pt`), so campaign
  * and merchant QR links are counted by campaign there. Not a secret. Empty: links go to the

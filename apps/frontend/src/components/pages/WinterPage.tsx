@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { shareImage } from '@/app/metadata'
 import { answerPath, fetchPublicAnswers, type AnswerLang, type PublicAnswer } from '@/lib/answers'
 import { languageAlternates } from '@/lib/i18n'
+import { APP_LISTED, LIVE_URL } from '@/lib/links'
 import { WINTER_RULES, WINTER_TEXT, winterAnswers, winterAppLink, winterPath, type WinterRule } from '@/lib/winter'
 
 import { AppButton, PageFoot } from './PageParts'
@@ -153,7 +154,7 @@ export async function WinterPage({ lang }: { lang: AnswerLang }) {
             )}
           </h1>
           <div className="mt-8">
-            <AppButton href={winterAppLink(lang)} label={t.cta} />
+            <AppButton href={APP_LISTED ? winterAppLink(lang) : LIVE_URL} label={APP_LISTED ? t.cta : t.ask} />
           </div>
         </header>
 
