@@ -1,127 +1,97 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-13T06:01:44+00:00",
+  "generatedAt": "2026-12-30T19:36:00.832Z",
   "title": "Design System: Hey Markham",
   "extensions": {
     "colorMeta": {
-      "counter-slate": {
+      "accent": {
         "role": "primary",
-        "displayName": "Counter Slate",
-        "canonical": "#486581",
+        "displayName": "Accent",
+        "canonical": "#08687f",
         "tonalRamp": [
-          "#0a1929",
-          "#102a43",
-          "#334e68",
-          "#486581",
-          "#627d98",
-          "#9fb3c8",
-          "#d9e2ec",
-          "#f0f4f8"
+          "#063a47",
+          "#054b5c",
+          "#08687f",
+          "#0b7d94",
+          "#22b8d4",
+          "#4cd3ea",
+          "#9be9f6",
+          "#ecfbfe"
         ]
       },
-      "counter-slate-deep": {
+      "accent-deep": {
         "role": "primary",
-        "displayName": "Counter Slate Deep",
-        "canonical": "#334e68",
+        "displayName": "Accent Deep",
+        "canonical": "#054b5c",
         "tonalRamp": [
-          "#0a1929",
-          "#102a43",
-          "#334e68",
-          "#486581",
-          "#627d98",
-          "#9fb3c8",
-          "#d9e2ec",
-          "#f0f4f8"
+          "#063a47",
+          "#054b5c",
+          "#08687f",
+          "#0b7d94",
+          "#22b8d4",
+          "#4cd3ea",
+          "#9be9f6",
+          "#ecfbfe"
         ]
       },
-      "counter-slate-soft": {
+      "accent-night": {
         "role": "primary",
-        "displayName": "Counter Slate Soft",
-        "canonical": "#829ab1",
+        "displayName": "Accent Night",
+        "canonical": "#4cd3ea",
         "tonalRamp": [
-          "#0a1929",
-          "#102a43",
-          "#334e68",
-          "#486581",
-          "#627d98",
-          "#9fb3c8",
-          "#d9e2ec",
-          "#f0f4f8"
+          "#063a47",
+          "#054b5c",
+          "#08687f",
+          "#0b7d94",
+          "#22b8d4",
+          "#4cd3ea",
+          "#9be9f6",
+          "#ecfbfe"
         ]
       },
-      "counter-slate-ring": {
+      "accent-night-strong": {
         "role": "primary",
-        "displayName": "Counter Slate Ring",
-        "canonical": "#9fb3c8",
+        "displayName": "Accent Night Strong",
+        "canonical": "#9be9f6",
         "tonalRamp": [
-          "#0a1929",
-          "#102a43",
-          "#334e68",
-          "#486581",
-          "#627d98",
-          "#9fb3c8",
-          "#d9e2ec",
-          "#f0f4f8"
+          "#063a47",
+          "#054b5c",
+          "#08687f",
+          "#0b7d94",
+          "#22b8d4",
+          "#4cd3ea",
+          "#9be9f6",
+          "#ecfbfe"
         ]
       },
-      "counter-slate-haze": {
+      "accent-mist": {
         "role": "primary",
-        "displayName": "Counter Slate Haze",
-        "canonical": "#bcccdc",
+        "displayName": "Accent Mist",
+        "canonical": "#ecfbfe",
         "tonalRamp": [
-          "#0a1929",
-          "#102a43",
-          "#334e68",
-          "#486581",
-          "#627d98",
-          "#9fb3c8",
-          "#d9e2ec",
-          "#f0f4f8"
+          "#063a47",
+          "#054b5c",
+          "#08687f",
+          "#0b7d94",
+          "#22b8d4",
+          "#4cd3ea",
+          "#9be9f6",
+          "#ecfbfe"
         ]
       },
-      "counter-slate-mist": {
-        "role": "primary",
-        "displayName": "Counter Slate Mist",
-        "canonical": "#f0f4f8",
+      "glow": {
+        "role": "tertiary",
+        "displayName": "Glow",
+        "canonical": "#9682ff",
         "tonalRamp": [
-          "#0a1929",
-          "#102a43",
-          "#334e68",
-          "#486581",
-          "#627d98",
-          "#9fb3c8",
-          "#d9e2ec",
-          "#f0f4f8"
-        ]
-      },
-      "counter-slate-ink": {
-        "role": "primary",
-        "displayName": "Counter Slate Ink",
-        "canonical": "#102a43",
-        "tonalRamp": [
-          "#0a1929",
-          "#102a43",
-          "#334e68",
-          "#486581",
-          "#627d98",
-          "#9fb3c8",
-          "#d9e2ec",
-          "#f0f4f8"
-        ]
-      },
-      "counter-slate-night": {
-        "role": "primary",
-        "displayName": "Counter Slate Night",
-        "canonical": "#0a1929",
-        "tonalRamp": [
-          "#0a1929",
-          "#102a43",
-          "#334e68",
-          "#486581",
-          "#627d98",
-          "#9fb3c8",
-          "#d9e2ec",
-          "#f0f4f8"
+          "#0b0523",
+          "#261c4e",
+          "#44377e",
+          "#6455b1",
+          "#8774e7",
+          "#aa9aff",
+          "#d0c5ff",
+          "#eae2ff"
         ]
       },
       "paper": {
@@ -129,209 +99,209 @@
         "displayName": "Paper",
         "canonical": "#ffffff",
         "tonalRamp": [
-          "#020617",
-          "#0f172a",
-          "#1e293b",
-          "#334155",
-          "#475569",
-          "#64748b",
-          "#cbd5e1",
-          "#f1f5f9"
+          "#08090b",
+          "#18191e",
+          "#2a2d33",
+          "#3f434a",
+          "#60666f",
+          "#9aa0a9",
+          "#e2e4e8",
+          "#fafafa"
         ]
       },
       "paper-tint": {
         "role": "neutral",
         "displayName": "Paper Tint",
-        "canonical": "#f8fafc",
+        "canonical": "#fafafa",
         "tonalRamp": [
-          "#020617",
-          "#0f172a",
-          "#1e293b",
-          "#334155",
-          "#475569",
-          "#64748b",
-          "#cbd5e1",
-          "#f1f5f9"
+          "#08090b",
+          "#18191e",
+          "#2a2d33",
+          "#3f434a",
+          "#60666f",
+          "#9aa0a9",
+          "#e2e4e8",
+          "#fafafa"
+        ]
+      },
+      "band": {
+        "role": "neutral",
+        "displayName": "Band",
+        "canonical": "#f1f2f4",
+        "tonalRamp": [
+          "#08090b",
+          "#18191e",
+          "#2a2d33",
+          "#3f434a",
+          "#60666f",
+          "#9aa0a9",
+          "#e2e4e8",
+          "#fafafa"
         ]
       },
       "rule": {
         "role": "neutral",
         "displayName": "Rule",
-        "canonical": "#e2e8f0",
+        "canonical": "#e2e4e8",
         "tonalRamp": [
-          "#020617",
-          "#0f172a",
-          "#1e293b",
-          "#334155",
-          "#475569",
-          "#64748b",
-          "#cbd5e1",
-          "#f1f5f9"
+          "#08090b",
+          "#18191e",
+          "#2a2d33",
+          "#3f434a",
+          "#60666f",
+          "#9aa0a9",
+          "#e2e4e8",
+          "#fafafa"
         ]
       },
       "rule-strong": {
         "role": "neutral",
         "displayName": "Rule Strong",
-        "canonical": "#cbd5e1",
+        "canonical": "#c9cdd3",
         "tonalRamp": [
-          "#020617",
-          "#0f172a",
-          "#1e293b",
-          "#334155",
-          "#475569",
-          "#64748b",
-          "#cbd5e1",
-          "#f1f5f9"
+          "#08090b",
+          "#18191e",
+          "#2a2d33",
+          "#3f434a",
+          "#60666f",
+          "#9aa0a9",
+          "#e2e4e8",
+          "#fafafa"
         ]
       },
       "ink-faint": {
         "role": "neutral",
         "displayName": "Ink Faint",
-        "canonical": "#64748b",
+        "canonical": "#60666f",
         "tonalRamp": [
-          "#020617",
-          "#0f172a",
-          "#1e293b",
-          "#334155",
-          "#475569",
-          "#64748b",
-          "#cbd5e1",
-          "#f1f5f9"
+          "#08090b",
+          "#18191e",
+          "#2a2d33",
+          "#3f434a",
+          "#60666f",
+          "#9aa0a9",
+          "#e2e4e8",
+          "#fafafa"
         ]
       },
       "ink-muted": {
         "role": "neutral",
         "displayName": "Ink Muted",
-        "canonical": "#475569",
+        "canonical": "#3f434a",
         "tonalRamp": [
-          "#020617",
-          "#0f172a",
-          "#1e293b",
-          "#334155",
-          "#475569",
-          "#64748b",
-          "#cbd5e1",
-          "#f1f5f9"
+          "#08090b",
+          "#18191e",
+          "#2a2d33",
+          "#3f434a",
+          "#60666f",
+          "#9aa0a9",
+          "#e2e4e8",
+          "#fafafa"
         ]
       },
       "ink-body": {
         "role": "neutral",
         "displayName": "Ink Body",
-        "canonical": "#334155",
+        "canonical": "#2a2d33",
         "tonalRamp": [
-          "#020617",
-          "#0f172a",
-          "#1e293b",
-          "#334155",
-          "#475569",
-          "#64748b",
-          "#cbd5e1",
-          "#f1f5f9"
+          "#08090b",
+          "#18191e",
+          "#2a2d33",
+          "#3f434a",
+          "#60666f",
+          "#9aa0a9",
+          "#e2e4e8",
+          "#fafafa"
         ]
       },
       "ink": {
         "role": "neutral",
         "displayName": "Ink",
-        "canonical": "#0f172a",
+        "canonical": "#08090b",
         "tonalRamp": [
-          "#020617",
-          "#0f172a",
-          "#1e293b",
-          "#334155",
-          "#475569",
-          "#64748b",
-          "#cbd5e1",
-          "#f1f5f9"
+          "#08090b",
+          "#18191e",
+          "#2a2d33",
+          "#3f434a",
+          "#60666f",
+          "#9aa0a9",
+          "#e2e4e8",
+          "#fafafa"
         ]
       },
       "night-raised": {
         "role": "neutral",
         "displayName": "Night Raised",
-        "canonical": "#1e293b",
+        "canonical": "#18191e",
         "tonalRamp": [
-          "#020617",
-          "#0f172a",
-          "#1e293b",
-          "#334155",
-          "#475569",
-          "#64748b",
-          "#cbd5e1",
-          "#f1f5f9"
+          "#08090b",
+          "#18191e",
+          "#2a2d33",
+          "#3f434a",
+          "#60666f",
+          "#9aa0a9",
+          "#e2e4e8",
+          "#fafafa"
         ]
       },
       "night-panel": {
         "role": "neutral",
         "displayName": "Night Panel",
-        "canonical": "#0f172a",
+        "canonical": "#0f1013",
         "tonalRamp": [
-          "#020617",
-          "#0f172a",
-          "#1e293b",
-          "#334155",
-          "#475569",
-          "#64748b",
-          "#cbd5e1",
-          "#f1f5f9"
+          "#08090b",
+          "#18191e",
+          "#2a2d33",
+          "#3f434a",
+          "#60666f",
+          "#9aa0a9",
+          "#e2e4e8",
+          "#fafafa"
         ]
       },
       "night": {
         "role": "neutral",
         "displayName": "Night",
-        "canonical": "#020617",
+        "canonical": "#08090b",
         "tonalRamp": [
-          "#020617",
-          "#0f172a",
-          "#1e293b",
-          "#334155",
-          "#475569",
-          "#64748b",
-          "#cbd5e1",
-          "#f1f5f9"
+          "#08090b",
+          "#18191e",
+          "#2a2d33",
+          "#3f434a",
+          "#60666f",
+          "#9aa0a9",
+          "#e2e4e8",
+          "#fafafa"
         ]
       },
       "done-green": {
         "role": "status",
         "displayName": "Done Green",
-        "canonical": "#15803d",
+        "canonical": "#047857",
         "tonalRamp": [
-          "#052e16",
-          "#14532d",
-          "#15803d",
-          "#16a34a",
-          "#4ade80",
-          "#86efac",
-          "#bbf7d0",
-          "#f0fdf4"
+          "#064e3b",
+          "#065f46",
+          "#047857",
+          "#059669",
+          "#10b981",
+          "#6ee7b7",
+          "#d1fae5",
+          "#ecfdf5"
         ]
       },
-      "stop-red": {
+      "done-green-fill": {
         "role": "status",
-        "displayName": "Stop Red",
-        "canonical": "#b91c1c",
+        "displayName": "Done Green Fill",
+        "canonical": "#059669",
         "tonalRamp": [
-          "#450a0a",
-          "#7f1d1d",
-          "#b91c1c",
-          "#dc2626",
-          "#ef4444",
-          "#fca5a5",
-          "#fecaca",
-          "#fef2f2"
-        ]
-      },
-      "stop-red-edge": {
-        "role": "status",
-        "displayName": "Stop Red Edge",
-        "canonical": "#ef4444",
-        "tonalRamp": [
-          "#450a0a",
-          "#7f1d1d",
-          "#b91c1c",
-          "#dc2626",
-          "#ef4444",
-          "#fca5a5",
-          "#fecaca",
-          "#fef2f2"
+          "#064e3b",
+          "#065f46",
+          "#047857",
+          "#059669",
+          "#10b981",
+          "#6ee7b7",
+          "#d1fae5",
+          "#ecfdf5"
         ]
       },
       "caution-amber": {
@@ -339,13 +309,13 @@
         "displayName": "Caution Amber",
         "canonical": "#b45309",
         "tonalRamp": [
-          "#451a03",
           "#78350f",
+          "#92400e",
           "#b45309",
           "#d97706",
-          "#fbbf24",
+          "#f59e0b",
           "#fcd34d",
-          "#fde68a",
+          "#fef3c7",
           "#fffbeb"
         ]
       }
@@ -353,85 +323,79 @@
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "Home hero headline only; second line in Counter Slate."
+        "purpose": "The home hero headline only, left-aligned, its two lines set as separate balanced blocks, the second in the night stage's grey (slate-400). 2.5rem → 3rem → 3.75rem → 4.25rem."
       },
       "headline": {
         "displayName": "Headline",
-        "purpose": "Page titles (h1) on About, Careers, answers and winter pages."
+        "purpose": "Page titles (h1). 1.875rem → 3rem."
       },
       "title": {
         "displayName": "Title",
-        "purpose": "Section headings, balanced."
+        "purpose": "Section headings, with text-balance. 1.5rem → 3rem."
       },
       "lead": {
         "displayName": "Lead",
-        "purpose": "The line under a page title or section heading, when it carries content."
+        "purpose": "The line under a page title or section heading, when it carries content. 1.125rem → 1.25rem."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Running text, capped at max-w-3xl."
+        "purpose": "Running text; answer bodies run at 1.125rem. Reading columns capped at max-w-3xl, running text at 68ch."
       },
       "body-sm": {
         "displayName": "Body Small",
-        "purpose": "Cards, nav, footer, forms, metadata; the working UI size."
+        "purpose": "Cards, nav, footer, forms and metadata."
       },
       "label": {
-        "displayName": "Label / Eyebrow",
-        "purpose": "Uppercase section eyebrow in Counter Slate."
+        "displayName": "Label",
+        "purpose": "The small sentence-case label above a section title or naming a list, in Ink Faint. Never uppercase or tracked."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Geist Mono, only for codes and figures (the till page's code field, \"Solutions\" in the company lock-up)."
       }
     },
     "shadows": [
       {
-        "name": "button-rest",
-        "value": "0 1px 2px 0 rgba(0,0,0,0.05)",
-        "purpose": "Filled header and call-to-action buttons, with a 2px hover lift."
-      },
-      {
-        "name": "header-scrolled",
-        "value": "0 4px 20px -5px rgba(15,23,42,0.08)",
-        "purpose": "Fixed header once the page scrolls under it (rgba(0,0,0,0.25) in dark)."
-      },
-      {
-        "name": "hero-action",
-        "value": "0 10px 15px -3px rgba(72,101,129,0.25), 0 4px 6px -4px rgba(72,101,129,0.25)",
-        "purpose": "The one pill action in the home hero."
-      },
-      {
         "name": "floating",
-        "value": "0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.1)",
-        "purpose": "Tooltip and other small floating layers."
-      },
-      {
-        "name": "featured",
-        "value": "0 20px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.1)",
-        "purpose": "Language menu, example chat panel, the featured card in a row."
+        "value": "0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1)",
+        "purpose": "Tailwind shadow-xl, only on things that genuinely float: the Chat Example figure and the language menu. Keys, cards and the header have none."
       }
     ],
     "motion": [
       {
-        "name": "ease-arrive",
-        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
-        "purpose": "Entrances, scroll reveal and hover lifts."
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The exponential ease-out every authored moment, the phone menu and the sliding arrows use."
       },
       {
-        "name": "fade-up",
-        "value": "600ms, translateY(16px) → 0 with opacity",
-        "purpose": "Above-the-fold entrances; fades in place under reduced motion."
+        "name": "write-on",
+        "value": "clip-path inset(-0.15em 100% -0.25em -0.1em) → inset(-0.15em -0.1em -0.25em -0.1em), 1.1s cubic-bezier(0.16, 1, 0.3, 1), 0.2s delay, both",
+        "purpose": "The home hero's one authored moment: the headline's second line revealed left to right; clips only, never fades or moves. None under reduced motion. .hero-write-on in globals.css."
       },
       {
-        "name": "rise",
-        "value": "600ms, translateY(12px) → 0, no fade",
-        "purpose": "Headlines, so they stay visible for LCP; none under reduced motion."
+        "name": "here-mark",
+        "value": "::before transform scaleX(0) → none from the left, 0.9s cubic-bezier(0.16, 1, 0.3, 1), 0.15s delay",
+        "purpose": "About's \"You're here\" mark: the row's tint is laid down once the product list is in view (PlayOnView adds .is-played). Rests tinted without scripts or under reduced motion."
       },
       {
-        "name": "reveal",
-        "value": "opacity 500ms ease-out, transform 500ms ease-arrive, translateY(20px)",
-        "purpose": "Scroll reveal, only when scripts run; fade only under reduced motion."
+        "name": "found-source",
+        "value": "background-color primary-100 (#cff4fb; slate-900 in dark) → transparent, 1.6s cubic-bezier(0.16, 1, 0.3, 1), 0.15s delay",
+        "purpose": "The answer page's one authored moment: a followed citation's source row lights up and settles back. A steady tint under reduced motion. .answer-source:target in globals.css."
       },
       {
-        "name": "hover-lift",
-        "value": "translateY(-2px)",
-        "purpose": "Filled buttons on hover; off under reduced motion."
+        "name": "menu-sheet",
+        "value": "grid-template-rows 0fr → 1fr and opacity, 500ms cubic-bezier(0.16, 1, 0.3, 1); opacity only, 200ms, under reduced motion",
+        "purpose": "The phone menu sheet opening under the header."
+      },
+      {
+        "name": "arrow-slide",
+        "value": "transform translateX(4px), 300ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The small arrow on ruled answer rows on hover (2px back on back links). Off under reduced motion."
+      },
+      {
+        "name": "state-colour",
+        "value": "color, background-color, border-color 150ms cubic-bezier(0.4, 0, 0.2, 1); 300ms on the header",
+        "purpose": "Tailwind transition-colors on keys, links and the header's scroll hairline. No hover lift."
       }
     ],
     "breakpoints": [
@@ -441,158 +405,174 @@
       },
       {
         "name": "md",
-        "value": "768px"
+        "value": "768px",
+        "purpose": "Home bands widen to 80px vertical padding"
       },
       {
         "name": "lg",
         "value": "1024px",
-        "purpose": "Desktop navigation (en, zh)"
+        "purpose": "Desktop navigation (en, zh); asymmetric 12-column heads"
       },
       {
         "name": "xl",
         "value": "1280px",
         "purpose": "Desktop navigation (fr)"
+      },
+      {
+        "name": "2xl",
+        "value": "1536px",
+        "purpose": "Hero phone grows to 336px"
       }
     ]
   },
   "components": [
     {
-      "name": "Primary Button",
+      "name": "Key",
       "kind": "button",
-      "refersTo": "button-primary",
-      "description": "The one filled action in an area; label says what it does.",
-      "html": "<button class=\"ds-btn-primary\">Get snow alerts</button>",
-      "css": ".ds-btn-primary{font-family:'Source Sans 3',system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 24px;border:none;border-radius:8px;background:#486581;color:#fff;font-size:14px;font-weight:500;box-shadow:0 1px 2px rgba(0,0,0,0.05);cursor:pointer;transition:background-color .15s,transform .15s cubic-bezier(0.22, 1, 0.36, 1);}.ds-btn-primary:hover{background:#334e68;transform:translateY(-2px);}.ds-btn-primary:focus-visible{outline:none;box-shadow:0 0 0 4px #9fb3c8;}.ds-btn-primary:active{transform:none;}@media (prefers-reduced-motion:reduce){.ds-btn-primary:hover{transform:none;}}"
+      "refersTo": "key",
+      "description": "The primary action: a solid ink pill, no shadow and no lift; hover steps the fill one grey. An up-right arrow when it opens a new tab.",
+      "html": "<a class=\"ds-key\" href=\"#\">Get snow alerts <svg class=\"ds-key-icon\" xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/></svg></a>",
+      "css": ".ds-key { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 12px 24px; border-radius: 9999px; background: #08090b; color: #ffffff; font-family: \"Mona Sans Variable\", ui-sans-serif, system-ui, sans-serif; font-size: 1rem; line-height: 1.5rem; font-weight: 600; text-decoration: none; transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1), background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), border-color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-key:hover { background: #18191e; } .ds-key:focus-visible { outline: none; box-shadow: 0 0 0 4px #4cd3ea; } .ds-key-icon { width: 16px; height: 16px; flex-shrink: 0; }"
     },
     {
-      "name": "Hero Button",
-      "kind": "button",
-      "refersTo": "button-hero",
-      "description": "The single pill action in the home hero; opens the live assistant.",
-      "html": "<a class=\"ds-btn-hero\" href=\"#\">Try Hey Markham live <svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/></svg></a>",
-      "css": ".ds-btn-hero{font-family:'Source Sans 3',system-ui,sans-serif;display:inline-flex;align-items:center;gap:8px;padding:16px 32px;border-radius:9999px;background:#486581;color:#fff;font-size:18px;font-weight:600;text-decoration:none;box-shadow:0 10px 15px -3px rgba(72,101,129,0.25),0 4px 6px -4px rgba(72,101,129,0.25);transition:background-color .15s;}.ds-btn-hero:hover{background:#334e68;}.ds-btn-hero:focus-visible{outline:none;box-shadow:0 0 0 4px #9fb3c8;}"
-    },
-    {
-      "name": "Secondary Button",
+      "name": "Secondary Key",
       "kind": "button",
       "refersTo": "button-secondary",
-      "description": "Bordered companion action, e.g. Cancel or Scan again.",
-      "html": "<button class=\"ds-btn-secondary\">Scan again</button>",
-      "css": ".ds-btn-secondary{font-family:'Source Sans 3',system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;padding:12px 24px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#334155;font-size:14px;font-weight:600;cursor:pointer;transition:background-color .15s;}.ds-btn-secondary:hover{background:#f8fafc;}.ds-btn-secondary:focus-visible{outline:none;box-shadow:0 0 0 4px #9fb3c8;}"
+      "description": "The outlined companion to a key, as on the till page (Scan, Cancel): Rule Strong edge, Ink Body text, hover fills Paper Tint. 12px corners there.",
+      "html": "<button type=\"button\" class=\"ds-key-secondary\">Cancel</button>",
+      "css": ".ds-key-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border-radius: 12px; border: 1px solid #c9cdd3; background: #ffffff; color: #18191e; font-family: \"Mona Sans Variable\", ui-sans-serif, system-ui, sans-serif; font-size: 1rem; line-height: 1.5rem; font-weight: 600; cursor: pointer; transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1), background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), border-color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-key-secondary:hover { background: #fafafa; } .ds-key-secondary:focus-visible { outline: none; box-shadow: 0 0 0 4px #4cd3ea; } .ds-key-secondary:disabled { opacity: 0.6; }"
     },
     {
-      "name": "Example Chip",
+      "name": "Badge",
       "kind": "chip",
-      "refersTo": "chip-example",
-      "description": "A real question residents can ask, listed under the hero.",
-      "html": "<ul class=\"ds-chips\"><li class=\"ds-chip\">When is my next garbage pickup?</li><li class=\"ds-chip\">Who is my councillor?</li><li class=\"ds-badge\">Latest</li></ul>",
-      "css": ".ds-chips{font-family:'Source Sans 3',system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0;}.ds-chip{padding:6px 12px;border:1px solid #e2e8f0;border-radius:9999px;background:#fff;color:#334155;font-size:14px;}.ds-badge{align-self:center;padding:2px 10px;border-radius:9999px;background:#f0f4f8;color:#334e68;font-size:12px;font-weight:500;}"
+      "refersTo": "badge",
+      "description": "A small Accent Mist pill with Accent Deep text for short status, such as \"Latest\" on the release notes.",
+      "html": "<span class=\"ds-badge\">Latest</span>",
+      "css": ".ds-badge { display: inline-block; padding: 2px 10px; border-radius: 9999px; background: #ecfbfe; color: #054b5c; font-family: \"Mona Sans Variable\", ui-sans-serif, system-ui, sans-serif; font-size: 0.75rem; line-height: 1rem; font-weight: 500; }"
     },
     {
-      "name": "Text Field",
-      "kind": "input",
-      "refersTo": "input",
-      "description": "Contact and application form field with its label above.",
-      "html": "<div class=\"ds-field\"><label class=\"ds-label\" for=\"ds-email\">Email</label><input class=\"ds-input\" id=\"ds-email\" type=\"email\" placeholder=\"you@example.com\"></div>",
-      "css": ".ds-field{font-family:'Source Sans 3',system-ui,sans-serif;display:flex;flex-direction:column;max-width:320px;}.ds-label{margin-bottom:8px;font-size:14px;font-weight:500;color:#334155;}.ds-input{font-family:'Source Sans 3',system-ui,sans-serif;padding:12px 16px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#0f172a;font-size:16px;transition:border-color .15s,box-shadow .15s;}.ds-input::placeholder{color:#64748b;}.ds-input:focus{outline:none;box-shadow:0 0 0 2px rgba(98,125,152,0.4);}.ds-input[aria-invalid=true]{border-color:#ef4444;}"
+      "name": "Citation Chip",
+      "kind": "chip",
+      "refersTo": "badge",
+      "description": "The 24px numbered chip a citation and its source share on an answer page, so [1] in the text finds 1 below. Tabular figures.",
+      "html": "<p class=\"ds-cite-text\">Most residential fences can be up to 2 metres tall in a back yard.<a class=\"ds-cite-chip\" href=\"#\">1</a></p>",
+      "css": ".ds-cite-text { margin: 0; max-width: 65ch; font-family: \"Mona Sans Variable\", ui-sans-serif, system-ui, sans-serif; font-size: 1.125rem; line-height: 1.7; color: #08090b; } .ds-cite-chip { display: inline-flex; align-items: center; justify-content: center; min-width: 24px; height: 24px; margin-left: 4px; padding: 0 6px; border-radius: 6px; vertical-align: 0.15em; background: #cff4fb; color: #054b5c; font-family: \"Mona Sans Variable\", ui-sans-serif, system-ui, sans-serif; font-size: 0.75rem; line-height: 1; font-weight: 600; font-variant-numeric: tabular-nums; text-decoration: none; transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1), background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), border-color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-cite-chip:hover { background: #9be9f6; } .ds-cite-chip:focus-visible { outline: none; box-shadow: 0 0 0 2px #0b7d94; }"
     },
     {
-      "name": "Feature Card",
+      "name": "Card",
       "kind": "card",
       "refersTo": "card",
-      "description": "Flat bordered card with an icon tile, eyebrow and heading.",
-      "html": "<article class=\"ds-card\"><span class=\"ds-icon-tile\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2 12h20\"/><path d=\"M12 2v20\"/><path d=\"m20 16-4-4 4-4\"/><path d=\"m4 8 4 4-4 4\"/><path d=\"m16 4-4 4-4-4\"/><path d=\"m8 20 4-4 4 4\"/></svg></span><p class=\"ds-eyebrow\">Winter</p><h3 class=\"ds-card-title\">[Feature title]</h3><p class=\"ds-card-body\">[One line of real feature copy]</p></article>",
-      "css": ".ds-card{font-family:'Source Sans 3',system-ui,sans-serif;max-width:340px;padding:24px;border:1px solid #e2e8f0;border-radius:16px;background:#fff;}.ds-icon-tile{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:8px;background:#f0f4f8;color:#486581;margin-bottom:16px;}.ds-eyebrow{margin:0 0 4px;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;color:#486581;}.ds-card-title{margin:0 0 8px;font-family:Merriweather,Georgia,serif;font-weight:700;font-size:18px;color:#0f172a;}.ds-card-body{margin:0;font-size:14px;line-height:1.625;color:#475569;}"
+      "description": "A flat panel: 16px corners, Paper fill, 1px Rule border, 24px padding, no shadow at rest. Shown as the till page's code card.",
+      "html": "<div class=\"ds-card\"><p class=\"ds-card-badge\">10% off</p><p class=\"ds-card-title\">Any coffee, Monday to Friday</p><p class=\"ds-card-code\">ABCD 2345</p></div>",
+      "css": ".ds-card { max-width: 28rem; padding: 24px; border-radius: 16px; border: 1px solid #e2e4e8; background: #ffffff; color: #2a2d33; font-family: \"Mona Sans Variable\", ui-sans-serif, system-ui, sans-serif; } .ds-card-badge { margin: 0; font-size: 1.875rem; line-height: 2.25rem; font-weight: 700; color: #08687f; } .ds-card-title { margin: 4px 0 0; font-size: 1.125rem; line-height: 1.75rem; color: #0f1013; } .ds-card-code { margin: 8px 0 0; font-family: \"Geist Mono Variable\", ui-monospace, SFMono-Regular, monospace; font-size: 1.125rem; line-height: 1.75rem; letter-spacing: 0.1em; }"
+    },
+    {
+      "name": "Code Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "The till page's code field and its key: label above in Body Small 500, a Rule Strong edge, Geist Mono uppercase (the one tracked text), a 4px Accent Night ring on focus.",
+      "html": "<form class=\"ds-field\" onsubmit=\"return false\"><label class=\"ds-field-label\" for=\"ds-till-code\">Code</label><div class=\"ds-field-row\"><input id=\"ds-till-code\" class=\"ds-field-input\" placeholder=\"ABCD 2345\" autocomplete=\"off\" spellcheck=\"false\" maxlength=\"24\"><button type=\"submit\" class=\"ds-field-key\">Check code</button></div></form>",
+      "css": ".ds-field { max-width: 36rem; font-family: \"Mona Sans Variable\", ui-sans-serif, system-ui, sans-serif; } .ds-field-label { display: block; margin-bottom: 8px; font-size: 0.875rem; line-height: 1.25rem; font-weight: 500; color: #0f1013; } .ds-field-row { display: flex; flex-wrap: wrap; gap: 12px; } .ds-field-input { flex: 1 1 12rem; min-width: 0; padding: 12px 16px; border-radius: 12px; border: 1px solid #c9cdd3; background: #ffffff; color: #0f1013; font-family: \"Geist Mono Variable\", ui-monospace, SFMono-Regular, monospace; font-size: 1.25rem; line-height: 1.75rem; text-transform: uppercase; letter-spacing: 0.1em; } .ds-field-input::placeholder { color: #60666f; } .ds-field-input:focus { outline: none; } .ds-field-input:focus-visible { box-shadow: 0 0 0 4px #4cd3ea; } .ds-field-key { display: inline-flex; align-items: center; justify-content: center; padding: 12px 20px; border: none; border-radius: 12px; background: #08090b; color: #ffffff; font-family: \"Mona Sans Variable\", ui-sans-serif, system-ui, sans-serif; font-size: 1rem; line-height: 1.5rem; font-weight: 600; cursor: pointer; transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1), background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), border-color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-field-key:hover { background: #18191e; } .ds-field-key:focus-visible { outline: none; box-shadow: 0 0 0 4px #4cd3ea; }"
     },
     {
       "name": "Header Navigation",
       "kind": "nav",
       "refersTo": "nav-header",
-      "description": "Fixed 64px header: wordmark, links, one primary button.",
-      "html": "<nav class=\"ds-nav\"><span class=\"ds-nav-brand\">Hey Markham</span><a class=\"ds-nav-link\" href=\"#\">Features</a><a class=\"ds-nav-link\" href=\"#\">Answers</a><a class=\"ds-nav-link\" href=\"#\">About</a><a class=\"ds-nav-cta\" href=\"#\">Try it live</a></nav>",
-      "css": ".ds-nav{font-family:'Source Sans 3',system-ui,sans-serif;display:flex;align-items:center;gap:24px;height:64px;padding:0 24px;border-bottom:1px solid #e2e8f0;background:rgba(255,255,255,0.97);box-shadow:0 4px 20px -5px rgba(15,23,42,0.08);}.ds-nav-brand{font-size:18px;font-weight:700;color:#0f172a;margin-right:auto;}.ds-nav-link{font-size:14px;font-weight:500;color:#334155;text-decoration:none;transition:color .15s;}.ds-nav-link:hover{color:#486581;}.ds-nav-link:focus-visible{outline:2px solid #627d98;outline-offset:2px;}.ds-nav-cta{padding:10px 20px;border-radius:8px;background:#486581;color:#fff;font-size:14px;font-weight:500;text-decoration:none;box-shadow:0 1px 2px rgba(0,0,0,0.05);transition:background-color .15s,transform .15s;}.ds-nav-cta:hover{background:#334e68;transform:translateY(-2px);}.ds-nav-cta:focus-visible{outline:none;box-shadow:0 0 0 4px #9fb3c8;}"
+      "description": "The fixed 64px header on the night stage in both themes: wordmark left, Body Small 500 links that turn Accent Night Strong on hover, the current page underlined (2px at a 6px offset), a hairline once the page scrolls. The menu button stands in below lg.",
+      "html": "<header class=\"ds-nav\"><a class=\"ds-nav-brand\" href=\"#\"><span class=\"ds-nav-logo\"></span>Hey Markham</a><nav class=\"ds-nav-links\" aria-label=\"Main\"><a class=\"ds-nav-link\" href=\"#\">What it does</a><a class=\"ds-nav-link\" href=\"#\">The app</a><a class=\"ds-nav-link\" href=\"#\">Why trust it</a><a class=\"ds-nav-link\" href=\"#\" aria-current=\"page\">About</a></nav><button type=\"button\" class=\"ds-nav-menu\" aria-label=\"Open menu\"><svg class=\"\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 5h16\"/><path d=\"M4 12h16\"/><path d=\"M4 19h16\"/></svg></button></header>",
+      "css": ".ds-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 64px; padding: 0 24px; background: rgb(8 9 11 / 0.97); border-bottom: 1px solid #18191e; font-family: \"Mona Sans Variable\", ui-sans-serif, system-ui, sans-serif; transition: border-color 300ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-nav-brand { display: flex; align-items: center; gap: 12px; min-height: 44px; color: #ffffff; font-size: 1.125rem; font-weight: 700; text-decoration: none; white-space: nowrap; } .ds-nav-logo { width: 36px; height: 36px; border-radius: 8px; background: #18191e; border: 1px solid #2a2d33; } .ds-nav-links { display: flex; align-items: center; gap: 4px; } .ds-nav-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; border-radius: 6px; color: #ffffff; font-size: 0.875rem; line-height: 1.25rem; font-weight: 500; text-decoration: none; text-decoration-thickness: 2px; text-underline-offset: 6px; white-space: nowrap; transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1), background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), border-color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-nav-link:hover { color: #9be9f6; } .ds-nav-link[aria-current=\"page\"] { color: #9be9f6; text-decoration-line: underline; } .ds-nav-link:focus-visible, .ds-nav-brand:focus-visible { outline: 2px solid #0b7d94; outline-offset: 2px; } .ds-nav-menu { display: none; align-items: center; justify-content: center; width: 44px; height: 44px; border: none; border-radius: 8px; background: transparent; color: #e2e4e8; cursor: pointer; transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1), background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), border-color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-nav-menu:hover { background: rgb(255 255 255 / 0.1); color: #ffffff; } .ds-nav-menu:focus-visible { outline: 2px solid #0b7d94; outline-offset: 2px; } @media (max-width: 1023px) { .ds-nav-links { display: none; } .ds-nav-menu { display: inline-flex; } }"
     },
     {
-      "name": "Info Tip",
+      "name": "Try Card",
       "kind": "custom",
-      "refersTo": "tooltip",
-      "description": "The ⓘ that holds any necessary explanation, hidden until hover, focus or tap.",
-      "html": "<span class=\"ds-tip\"><span class=\"ds-tip-text\">Last checked [date]</span><button class=\"ds-tip-btn\" aria-label=\"Why this date\" aria-describedby=\"ds-tip-bubble\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4\"/><path d=\"M12 8h.01\"/></svg></button><span class=\"ds-tip-bubble\" id=\"ds-tip-bubble\" role=\"tooltip\">[Why this date matters]</span></span>",
-      "css": ".ds-tip{font-family:'Source Sans 3',system-ui,sans-serif;position:relative;display:inline-flex;align-items:center;gap:4px;font-size:14px;color:#475569;}.ds-tip-btn{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;padding:0;border:none;border-radius:9999px;background:none;color:#64748b;cursor:pointer;}.ds-tip-btn:hover{color:#334155;}.ds-tip-btn:focus-visible{outline:none;box-shadow:0 0 0 4px #9fb3c8;}.ds-tip-bubble{display:none;position:absolute;bottom:100%;right:-110px;margin-bottom:8px;width:256px;padding:8px 12px;border-radius:8px;background:#0f172a;color:#fff;font-size:14px;line-height:1.375;box-shadow:0 10px 15px -3px rgba(0,0,0,0.1),0 4px 6px -4px rgba(0,0,0,0.1);}.ds-tip:hover .ds-tip-bubble,.ds-tip-btn:focus-visible+.ds-tip-bubble{display:block;}"
+      "refersTo": "try-card",
+      "description": "Signature: the home hero on the night stage, under its overhead light. The white night key (\"Try it\", up-right arrow) and the card of real questions as ruled, numbered rows with hanging quote marks; the rows are a list, not buttons.",
+      "html": "<section class=\"ds-try\"><a class=\"ds-try-key\" href=\"#\">Try it <svg class=\"ds-try-key-icon\" xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/></svg></a><div class=\"ds-try-card\"><p class=\"ds-try-label\" id=\"ds-try-label\">Things you can ask</p><ul class=\"ds-try-list\" aria-labelledby=\"ds-try-label\"><li class=\"ds-try-row\"><span class=\"ds-try-n\" aria-hidden=\"true\">01</span><span class=\"ds-try-q\">“When is my garbage pickup?”</span></li><li class=\"ds-try-row\"><span class=\"ds-try-n\" aria-hidden=\"true\">02</span><span class=\"ds-try-q\">“Can I park on the street overnight in winter?”</span></li><li class=\"ds-try-row\"><span class=\"ds-try-n\" aria-hidden=\"true\">03</span><span class=\"ds-try-q\">“How tall can my backyard fence be?”</span></li></ul></div></section>",
+      "css": ".ds-try { position: relative; display: grid; gap: 28px; justify-items: start; padding: 40px 24px; background-color: #08090b; background-image: radial-gradient(60% 55% at 50% -8%, rgb(243 244 246 / 0.09), transparent 70%), radial-gradient(38% 40% at 70% 0%, rgb(76 211 234 / 0.07), transparent 70%); font-family: \"Mona Sans Variable\", ui-sans-serif, system-ui, sans-serif; } .ds-try-key { display: inline-flex; align-items: center; gap: 8px; padding: 14px 28px; border-radius: 9999px; background: #ffffff; color: #08090b; font-size: 1.125rem; line-height: 1.25; font-weight: 500; text-decoration: none; transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1), background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), border-color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-try-key:hover { background: #e2e4e8; } .ds-try-key:focus-visible { outline: 2px solid #0b7d94; outline-offset: 2px; } .ds-try-key-icon { width: 20px; height: 20px; flex-shrink: 0; } .ds-try-card { width: 100%; max-width: 26rem; border-radius: 16px; border: 1px solid #2a2d33; background: #08090b; } .ds-try-label { margin: 0; padding: 24px 24px 0; font-size: 0.75rem; line-height: 1rem; font-weight: 500; color: #9aa0a9; } .ds-try-list { list-style: none; margin: 12px 0 0; padding: 0; border-top: 1px solid #18191e; } .ds-try-row { display: flex; align-items: baseline; gap: 16px; padding: 14px 24px; } .ds-try-row + .ds-try-row { border-top: 1px solid #18191e; } .ds-try-n { width: 20px; flex-shrink: 0; font-size: 0.875rem; color: #9aa0a9; font-variant-numeric: tabular-nums; } .ds-try-q { display: block; padding-left: 0.4em; text-indent: -0.4em; font-size: 1.125rem; line-height: 1.75rem; color: #f1f2f4; }"
     },
     {
       "name": "Chat Example",
       "kind": "custom",
       "refersTo": "chat-bubble-resident",
-      "description": "A real exchange: resident bubble right, sourced answer left.",
-      "html": "<div class=\"ds-chat\"><p class=\"ds-bubble-me\">Does my cat need a licence if it’s microchipped?</p><div class=\"ds-bubble-answer\"><p class=\"ds-bubble-who\">Hey Markham</p><p class=\"ds-bubble-text\">Yes. Dogs and cats in Markham need a licence, even if they have a microchip. You can register online, and licences expire on December 31 each year.</p><p class=\"ds-bubble-src\">Source: markham.ca</p></div></div>",
-      "css": ".ds-chat{font-family:'Source Sans 3',system-ui,sans-serif;display:flex;flex-direction:column;gap:12px;max-width:420px;padding:20px;border:1px solid #e2e8f0;border-radius:16px;background:#f8fafc;box-shadow:0 20px 25px -5px rgba(0,0,0,0.1),0 8px 10px -6px rgba(0,0,0,0.1);}.ds-bubble-me{align-self:flex-end;max-width:85%;margin:0;padding:12px 16px;border-radius:16px 2px 16px 16px;background:#334e68;color:#fff;font-size:14px;}.ds-bubble-answer{padding:12px 16px;border:1px solid #e2e8f0;border-radius:2px 16px 16px 16px;background:#fff;}.ds-bubble-who{margin:0 0 4px;font-size:12px;font-weight:500;color:#64748b;}.ds-bubble-text{margin:0;font-size:14px;line-height:1.625;color:#1e293b;}.ds-bubble-src{margin:12px 0 0;font-size:12px;color:#64748b;}"
+      "description": "Signature: a real exchange in a 16px Paper Tint figure with the Floating shadow. Resident in an Accent Deep bubble on the right, the answer in a bordered white bubble with its source in a ruled foot row, the next step as a key; small filled step numbers point back to the numbered steps.",
+      "html": "<figure class=\"ds-chat\"><figcaption class=\"ds-chat-cap\">A real example</figcaption><div class=\"ds-chat-body\"><div class=\"ds-chat-ask\"><span class=\"ds-chat-step\">1</span><p class=\"ds-chat-resident\">Do I need a licence for my dog?</p></div><div class=\"ds-chat-answer\"><div class=\"ds-chat-answer-text\"><p class=\"ds-chat-who\">Hey Markham</p><p class=\"ds-chat-said\">Yes. Every dog and cat in Markham needs a licence, renewed each year.</p></div><div class=\"ds-chat-source\"><span class=\"ds-chat-step\">2</span><p>markham.ca · Pet licence</p></div></div><a class=\"ds-chat-key\" href=\"#\">Get a pet licence <svg class=\"ds-chat-key-icon\" xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/></svg></a></div></figure>",
+      "css": ".ds-chat { margin: 0; max-width: 36rem; overflow: hidden; border-radius: 16px; border: 1px solid #e2e4e8; background: #fafafa; box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1); font-family: \"Mona Sans Variable\", ui-sans-serif, system-ui, sans-serif; } .ds-chat-cap { padding: 16px 32px; border-bottom: 1px solid #e2e4e8; font-size: 0.75rem; line-height: 1rem; font-weight: 500; color: #3f434a; } .ds-chat-body { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; padding: 32px; } .ds-chat-ask { display: flex; align-self: stretch; justify-content: flex-end; align-items: flex-start; gap: 12px; } .ds-chat-resident { margin: 0; max-width: 85%; padding: 16px 20px; border-radius: 16px 2px 16px 16px; background: #054b5c; color: #ffffff; font-size: 1.125rem; line-height: 1.375; } .ds-chat-step { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 28px; height: 28px; border-radius: 9999px; background: #08687f; color: #ffffff; font-size: 0.75rem; font-weight: 700; font-variant-numeric: tabular-nums; } .ds-chat-answer { align-self: stretch; margin-right: 40px; border-radius: 2px 16px 16px 16px; border: 1px solid #e2e4e8; background: #ffffff; } .ds-chat-answer-text { padding: 16px 20px 20px; } .ds-chat-who { margin: 0 0 6px; font-size: 0.75rem; font-weight: 600; color: #3f434a; } .ds-chat-said { margin: 0; font-size: 1.125rem; line-height: 1.625; color: #0f1013; } .ds-chat-source { display: flex; align-items: center; gap: 12px; padding: 12px 20px; border-top: 1px solid #e2e4e8; font-size: 0.875rem; color: #3f434a; } .ds-chat-source p { margin: 0; } .ds-chat-key { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 20px; border-radius: 9999px; background: #08090b; color: #ffffff; font-size: 1rem; font-weight: 600; text-decoration: none; transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1), background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), border-color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-chat-key:hover { background: #18191e; } .ds-chat-key:focus-visible { outline: none; box-shadow: 0 0 0 4px #4cd3ea; } .ds-chat-key-icon { width: 16px; height: 16px; }"
+    },
+    {
+      "name": "Roadmap",
+      "kind": "custom",
+      "refersTo": "roadmap",
+      "description": "Signature: Now / Next / Later on one 2px track on the neutral band. Solid Accent out of Now, dashed out of Next, stopping at Later; 20px markers cut out of the line by a ring of the band colour; columns narrow 5 / 4 / 3. Only Now's green dot reports a state.",
+      "html": "<section class=\"ds-road\"><ol class=\"ds-road-track\"><li class=\"ds-road-stage ds-road-now\"><span class=\"ds-road-marker\"><svg class=\"\" xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"/></svg></span><p class=\"ds-road-label\"><span class=\"ds-road-live\"></span>Now</p><h3 class=\"ds-road-theme ds-road-theme-lg\">Answers you can check</h3><ul class=\"ds-road-items\"><li>Pickup days and reminders</li><li>Winter parking rules</li></ul></li><li class=\"ds-road-stage ds-road-next\"><span class=\"ds-road-marker\"></span><p class=\"ds-road-label\">Next</p><h3 class=\"ds-road-theme\">More of the city</h3><ul class=\"ds-road-items\"><li>Library holds</li></ul></li><li class=\"ds-road-stage ds-road-later\"><span class=\"ds-road-marker\"></span><p class=\"ds-road-label\">Later</p><h3 class=\"ds-road-theme\">Every resident</h3><ul class=\"ds-road-items\"><li>More languages</li></ul></li></ol></section>",
+      "css": ".ds-road { padding: 48px 24px 32px; background: #f1f2f4; font-family: \"Mona Sans Variable\", ui-sans-serif, system-ui, sans-serif; } .ds-road-track { display: grid; grid-template-columns: 5fr 4fr 3fr; margin: 0; padding: 0; list-style: none; } .ds-road-stage { position: relative; padding: 40px 40px 0 0; border-top: 2px solid #08687f; } .ds-road-next { border-top: 2px dashed #22b8d4; } .ds-road-later { padding-right: 0; border-top-color: transparent; } .ds-road-marker { position: absolute; left: 0; top: -11px; display: flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 9999px; box-shadow: 0 0 0 4px #f1f2f4; } .ds-road-now .ds-road-marker { background: #08687f; color: #ffffff; } .ds-road-next .ds-road-marker { background: #f1f2f4; border: 2px solid #08687f; } .ds-road-later .ds-road-marker { background: #f1f2f4; border: 2px dashed #9aa0a9; } .ds-road-label { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 0.875rem; line-height: 1.25rem; font-weight: 500; color: #054b5c; } .ds-road-later .ds-road-label { color: #3f434a; } .ds-road-live { width: 8px; height: 8px; border-radius: 9999px; background: #16a34a; } .ds-road-theme { margin: 12px 0 0; font-size: 1.25rem; line-height: 1.375; font-weight: 600; letter-spacing: -0.025em; color: #08090b; } .ds-road-theme-lg { font-size: 1.5rem; } .ds-road-items { margin: 24px 0 0; padding: 0; list-style: none; border-top: 1px solid #c9cdd3; } .ds-road-items li { padding: 14px 0; border-bottom: 1px solid #c9cdd3; font-size: 1rem; font-weight: 600; color: #08090b; } .ds-road-later .ds-road-items li { color: #2a2d33; } @media (max-width: 639px) { .ds-road-track { grid-template-columns: 1fr; } .ds-road-stage { padding: 0 0 48px 32px; border-top: none; border-left: 2px solid #08687f; } .ds-road-next { border-left: 2px dashed #22b8d4; } .ds-road-later { border-left-color: transparent; padding-bottom: 0; } .ds-road-marker { left: -11px; top: 0; } }"
     }
   ],
   "narrative": {
     "northStar": "The Front Counter",
-    "overview": "Hey Markham looks like a good service counter: calm, well lit, one clear next step, and someone who will tell you which counter to go to when it isn't this one. A resident walks up with a question about their pickup day or a parking ticket. The answer comes first, its sources sit beside it, and the next step is a single filled button. Nothing competes for attention, because the people at this counter include Chinese-speaking seniors, busy parents and municipal staff judging whether it can be trusted.\n\nThe palette is one quiet blue-grey (Counter Slate) on white and slate, with no second brand colour. Headings are set in Merriweather and everything else in Source Sans 3: the serif gives the page the steadiness of a printed notice, and the sans keeps it easy to read in English, French and Chinese. The shapes are friendly rather than official. Pill-shaped example chips, a pill on the hero's main button, chat bubbles with one tight corner and softly rounded cards make it feel approachable, while thin borders keep it orderly. Surfaces stay flat. Structure comes from borders and tinted bands, and a shadow means something sits above the page.\n\nDark mode is a full theme, not an afterthought. Every surface has a dark pairing, set with Tailwind's `dark:` class, and the saved or system theme is applied before first paint.\n\nThis is not a glossy AI startup. No purple-blue gradients, glowing orbs, sparkle-heavy hero sections or \"magic\" styling. It is also never mistaken for an official City of Markham page.",
+    "overview": "One company, one system. Hey Markham is a product of AydenAIT Solutions Inc., and its site uses the company's visual system, Stage, the same as aydenait.com (see `DESIGN.md` in the aydenait-website repo). A visitor moving between the two sites should feel they never left the company: the same night stage at the top and foot of every page, the same type, the same pill keys, the same greys and the same cyan accent. What makes this site Hey Markham is its content, its app icon and its screens, not a separate look.\n\nCreative North Star: \"The Front Counter\" still holds for the content: calm, well lit, one clear next step, and someone who will tell you which counter to go to when it isn't this one. A resident walks up with a question about their pickup day or a parking ticket; the answer comes first, its sources beside it, and the next step is a single key. The people at this counter include Chinese-speaking seniors, busy parents and municipal staff judging whether it can be trusted, so the reading stays plain and open.\n\nThe night stage. The header, the home hero and the footer sit on the company's near-black night stage in both themes (the `dark` class on those elements pins the night colours inside them). The hero carries the company's soft overhead light (`.stage-light`: a faint white pool from the top centre and a fainter cyan one), and nothing else on the site has a glow. The reading in between follows the theme: white paper by day, near-black by night.\n\nDark mode is a full theme, not an afterthought. Every surface has a dark pairing, set with Tailwind's `dark:` class, and the saved or system theme is applied before first paint.\n\nThis is not a glossy AI startup page. No purple-blue gradients, glowing orbs, sparkle-heavy hero sections or \"magic\" styling; the only violet is inside the AydenAIT logo. It is also never mistaken for an official City of Markham page.",
     "keyCharacteristics": [
-      "One brand colour, Counter Slate, used for actions, links and small labels; everything else is white and slate.",
-      "Merriweather bold headings over Source Sans 3 text.",
-      "Friendly shapes: pills for chips and the hero action, chat bubbles, 16px card corners.",
-      "Flat surfaces with 1px slate borders; shadows only for raised or featured things.",
-      "Light and dark themes are equal, with matching pairs on every surface.",
-      "Calm motion: content rises 12–20px into place, with reduced-motion fallbacks that fade instead."
+      "The AydenAIT Stage palette: near-neutral greys (Tailwind's `slate` is remapped to them) and one accent, the company cyan (`primary`).",
+      "Mona Sans for everything readable; headings are the same face, semibold and tight. Geist Mono only for codes and figures.",
+      "Night stage for the header, the home hero and the footer, in both themes.",
+      "Keys are pills: solid ink (white on the night stage), no shadow, no lift.",
+      "Hairline rules and rows carry most content; panels are flat with a 1px rule.",
+      "Sentence-case labels; no uppercase tracked eyebrows.",
+      "The footer signs off with the AydenAIT Solutions lock-up (\"A product of\"), linking to aydenait.com.",
+      "Rare motion: content is in place when the page loads. A page gets at most one authored moment (the home hero's write-on, About's \"You're here\" mark), and nothing moves under reduced motion (see Motion)."
     ],
     "rules": [
       {
-        "name": "The One Counter Rule",
-        "body": "Counter Slate is the only brand colour. The warm taupe `accent` scale in `tailwind.config.ts` is not part of the system; don't use it.",
+        "name": "The One Company Rule",
+        "body": "Hey Markham uses the company palette. Don't bring back the old Accent blue-grey, the warm taupe `accent` scale, or any product-only colour.",
         "section": "colors"
       },
       {
         "name": "The Status Is Not Decoration Rule",
-        "body": "Green, red and amber appear only when they report a real state (sent, invalid, needs attention), never as accents for variety.",
+        "body": "Green and amber appear only when they report a real state (done, can't be used, needs attention), never as accents for variety.",
         "section": "colors"
       },
       {
-        "name": "The Serif Means Heading Rule",
-        "body": "Merriweather is for headings only, and only in bold. Body copy, buttons, labels and numbers are always Source Sans 3.",
+        "name": "The No Shouting Rule",
+        "body": "No uppercase tracked labels anywhere (the exceptions: a code a person types, such as the till page's code field, and \"Solutions\" in the company lock-up, both in Geist Mono).",
         "section": "typography"
       },
       {
         "name": "The Small-Sizes-Carry-Content Rule",
-        "body": "0.875rem is the working size for UI text, so keep it at Ink Muted or darker on light surfaces (slate-400 or lighter in dark mode) to stay at WCAG AA contrast.",
+        "body": "0.875rem is the working size for UI text: keep it at `slate-500` or darker on light surfaces (`slate-400` or lighter in dark mode) to stay at WCAG AA contrast.",
         "section": "typography"
       },
       {
         "name": "The Once At The Foot Rule",
-        "body": "The independence notice and \"last checked/updated\" appear once per page, at the bottom, never per section (see CLAUDE.md).",
+        "body": "A disclaimer and \"last checked/updated\" appear once per page, at the bottom, never per section (see CLAUDE.md).",
         "section": "layout"
       },
       {
         "name": "The Flat-By-Default Rule",
-        "body": "A card at rest has a border, not a shadow. Add a shadow only when the element floats above the page or is the one featured choice in its row.",
+        "body": "A card at rest has a border, not a shadow. Don't add shadows for emphasis.",
         "section": "elevation"
       },
       {
-        "name": "The Pill Means Invitation Rule",
-        "body": "Pills are for things a resident can try or recognise at a glance (example questions, badges, the hero's \"try it\" action). Working buttons in forms and panels keep the 8–12px corner.",
+        "name": "The Pill Means Action Rule",
+        "body": "Every key is a pill, as on aydenait.com.",
         "section": "shapes"
       }
     ],
     "dos": [
-      "**Do** use Counter Slate for every action and link, and keep each area to one filled button.",
-      "**Do** set every heading in Merriweather 700 and everything else in Source Sans 3.",
-      "**Do** give every light surface its dark pairing, and check both themes.",
-      "**Do** use 1px slate borders and tinted bands for structure; keep cards flat at rest.",
-      "**Do** keep reading columns within `max-w-3xl` and check layouts in English, French and Chinese; French needs the wider breakpoint for navigation.",
-      "**Do** keep movement calm (12–20px rises, a 2px hover lift, `cubic-bezier(0.22, 1, 0.36, 1)`) and give it a reduced-motion version that fades instead.",
-      "**Do** put any necessary explanation in the ⓘ Info Tip."
+      "Do match aydenait.com: night stage at the top and foot, Mona Sans, ink pill keys, neutral greys, the cyan accent for links and marks.",
+      "Do change the shared tokens in both repos together (this site's `tailwind.config.ts`, and the `index.css` stylesheet in aydenait-website's `src` folder).",
+      "Do give every light surface its dark pairing, and check both themes.",
+      "Do use 1px rules and neutral bands for structure; keep cards flat.",
+      "Do keep reading columns within `max-w-3xl` and check layouts in English, French and Chinese; French needs the wider breakpoint for navigation.",
+      "Do keep movement rare: at most one authored moment per page, and nothing moving under reduced motion."
     ],
     "donts": [
-      "**Don't** use the warm taupe `accent` scale or introduce a second brand colour.",
-      "**Don't** drift toward a glossy AI startup look: no purple-blue gradients, glowing orbs, sparkle-heavy heroes or \"magic\" styling. The hero's faint radial glow and dot grid are the ceiling.",
-      "**Don't** borrow City of Markham colours, crest-like marks or page layouts, or anything that implies endorsement.",
-      "**Don't** add a resting shadow to ordinary cards, or stack shadows to create hierarchy.",
-      "**Don't** use Merriweather for body text, buttons or labels, or load other Merriweather weights.",
-      "**Don't** add explanatory lines under headings, cards or fields, or a subtitle that restates the title (see CLAUDE.md)."
+      "Don't bring back the old Hey Markham look: the Counter Slate blue-grey, Merriweather headings, Source Sans 3, uppercase eyebrows or shadowed keys.",
+      "Don't tint bands cyan; the accent is for links, marks and small badges.",
+      "Don't drift toward a glossy AI startup look: no purple-blue gradients, glowing orbs or \"magic\" styling; the stage light is the only atmosphere, and only on the night stage.",
+      "Don't borrow City of Markham colours, crest-like marks or page layouts, or anything that implies endorsement.",
+      "Don't add shadows to keys, cards or the header.",
+      "Don't put the AydenAIT tile beside the full word \"AydenAIT\"; the lock-up's first letter is the logo's own A.",
+      "Don't add explanatory lines under headings, cards or fields, or a subtitle that restates the title (see CLAUDE.md)."
     ]
   }
 }
