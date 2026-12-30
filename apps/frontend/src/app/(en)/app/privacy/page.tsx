@@ -347,8 +347,8 @@ export default function AppPrivacyPage() {
           answers in the service&rsquo;s records is removed after 12 months, and conversations kept for follow-up
           questions are deleted after 12 months. Ratings are kept for up to 12 months, and app feedback for up to 12
           months once we&rsquo;ve dealt with it; after that their text and any email address are removed.{' '}
-          {/* CONFIRM: backup retention (30 days assumed). */}
-          Deleted data can remain in backups for up to 30 days before it is removed. Anonymous usage counts are daily
+          {/* Backups: nightly database dumps kept 14 days, no other copy (confirmed by the owner, 2026-12-30). */}
+          Deleted data can remain in backups for up to 14 days before it is removed. Anonymous usage counts are daily
           totals with nothing about any one person, and are kept for two years.
           With memory on, a remembered fact is deleted 12 months after you last set or confirmed it, an answer
           preference 12 months after you last set or used it, and a service note 12 months after you last set it;
