@@ -116,5 +116,5 @@ Vercel deploys every push to `main`. Production only goes live after the GitHub 
 
 ---
 
-Hey Markham is independent and isn't affiliated with the City of Markham. Built by
+Built by
 [AydenAIT Solutions](https://www.aydenait.com).

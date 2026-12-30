@@ -215,10 +215,10 @@ The site shell is a fixed 64px header over a centred `max-w-7xl` (80rem) contain
 
 Breakpoints are Tailwind's defaults (640 / 768 / 1024 / 1280px). Desktop navigation appears at 1024px, or at 1280px for French, whose longer labels need the room. Below that the header shows a menu button that opens a full-width panel.
 
-Every page ends the same way: the one line saying when it was checked or updated (and, on answer and winter pages, that rules can change), then the site footer carrying the independence notice once. The home page has no checked line; it ends with the closing band and the footer.
+Every page ends the same way: the one line saying when it was checked or updated (and, on answer and winter pages, that rules can change), then the site footer. The home page has no checked line; it ends with the closing band and the footer.
 
 ### Named Rules
-**The Once At The Foot Rule.** The independence notice and "last checked/updated" appear once per page, at the bottom, never per section (see CLAUDE.md).
+**The Once At The Foot Rule.** A disclaimer and "last checked/updated" appear once per page, at the bottom, never per section (see CLAUDE.md).
 
 ## Elevation & Depth
 

@@ -90,8 +90,7 @@ export default async function InvitePage({ params }: { params: Promise<{ code: s
         </div>
 
         <p className="mt-10 text-sm">
-          Hey Markham is an independent app by AydenAIT Solutions, not affiliated with the City of Markham. See the{' '}
-          <Link href="/app/privacy" className={link}>app privacy policy</Link> for how invites work.
+          How invites work: <Link href="/app/privacy" className={link}>app privacy policy</Link>.
         </p>
         <p className="mt-6">
           <Link href="/" className="text-primary-600 dark:text-primary-400 font-medium hover:underline">

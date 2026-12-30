@@ -49,7 +49,7 @@ The website explains what Hey Markham does, links to the live assistant, drives 
 ## Brand Commitments
 
 - **Sources shown, no guessing.** Answers cite official markham.ca pages. Saying "I don't know" is part of the product.
-- **Independence.** Hey Markham is independent and isn't affiliated with or endorsed by the City of Markham. Never use City branding or imply endorsement. The disclaimer stays on the site.
+- **Pilot.** Hey Markham is in a pilot; the site doesn't name the partner. The site carries no "not affiliated with the City of Markham" notice (removed December 2026). Don't use City branding or claim City endorsement unless the founder confirms it.
 - **Language parity.** English, French and Chinese pages carry the same content, and copy and layouts must work in all three. Known gap: French has no `/fr/answers` or `/fr/winter` pages yet; they should be added to match English and Chinese.
 - **Claims match releases.** Every feature claim must match a release note in `src/lib/releases.ts` or the app and API code.
 - Made by Aydenait Solutions, a Toronto-based AI company.
