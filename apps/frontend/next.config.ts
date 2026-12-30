@@ -58,6 +58,12 @@ const nextConfig: NextConfig = {
       destination: 'https://aydenait.com/careers',
       permanent: true,
     })),
+    // A short address for the account deletion page (e.g. for app store listings)
+    {
+      source: '/delete-account',
+      destination: '/app/delete-account',
+      permanent: true,
+    },
   ],
   headers: async () => [
     {
