@@ -25,6 +25,20 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.18.38',
+    date: '2026-12-30',
+    delivery: 'automatic',
+    title: 'Fixes for reports and deals',
+    fixed: [
+      'Tapping Send twice when you report a problem opens one email, with no “No mail app” message.',
+      'Using your location again where there’s no street address clears the old address.',
+      'Tapping Follow up twice on one of your reports opens one email, not two.',
+      'Screen readers now read each matter’s next step in Reminders.',
+      'A deal that ends at midnight leaves the home screen and Deals at midnight, not the next evening.',
+      'Tapping “Not now” under an answer shows the spinner on that button, not on the other one.',
+    ],
+  },
+  {
     version: '1.18.37',
     date: '2026-12-26',
     delivery: 'automatic',
