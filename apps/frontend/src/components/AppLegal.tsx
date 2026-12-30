@@ -12,7 +12,6 @@ import { NewTabHint } from './NewTabHint'
 // CONFIRM before publishing (each is marked where it appears):
 // - whether any question is sent to an external AI service (e.g. Google Gemini) in production
 // - how long question logs that aren't linked to an account are kept
-// - how long deleted data can remain in backups
 
 export const APP_EMAIL = 'contact@aydenait.com'
 export const APP_UPDATED: Record<Locale, string> = {
