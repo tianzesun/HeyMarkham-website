@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-30T19:36:00.832Z",
+  "generatedAt": "2026-12-30T19:41:23+00:00",
   "title": "Design System: Hey Markham",
   "extensions": {
     "colorMeta": {
@@ -553,7 +553,7 @@
       },
       {
         "name": "The Pill Means Action Rule",
-        "body": "Every key is a pill, as on aydenait.com.",
+        "body": "Every key a resident sees is a pill, as on aydenait.com. The one exception is the till page, a staff tool used at the counter, whose keys and code field have 12px corners.",
         "section": "shapes"
       }
     ],
