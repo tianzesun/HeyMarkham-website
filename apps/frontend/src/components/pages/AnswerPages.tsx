@@ -23,6 +23,7 @@ import {
   type PublicAnswer,
 } from '@/lib/answers'
 import { languageAlternates } from '@/lib/i18n'
+import { APP_LISTED, LIVE_URL } from '@/lib/links'
 import { isWinterSeason } from '@/lib/winter'
 
 import { AppButton, PageFoot, WinterGuideLink } from './PageParts'
@@ -118,7 +119,7 @@ export async function AnswersIndexPage({ lang }: { lang: AnswerLang }) {
         {answers.length === 0 ? (
           <div className="mt-10 space-y-6">
             <p className="text-lg">{t.empty}</p>
-            <AppButton href={appLink(lang)} label={t.askInApp} />
+            <AppButton href={APP_LISTED ? appLink(lang) : LIVE_URL} label={APP_LISTED ? t.askInApp : t.ask} />
           </div>
         ) : (
           <>
@@ -126,7 +127,7 @@ export async function AnswersIndexPage({ lang }: { lang: AnswerLang }) {
               <QuestionList answers={answers} lang={lang} large />
             </div>
             <div className="mt-10">
-              <AppButton href={appLink(lang)} label={t.cta} />
+              <AppButton href={APP_LISTED ? appLink(lang) : LIVE_URL} label={APP_LISTED ? t.cta : t.ask} />
             </div>
           </>
         )}
@@ -232,7 +233,7 @@ export async function AnswerPage({ lang, slug }: { lang: AnswerLang; slug: strin
         </section>
 
         <div className="mt-10">
-          <AppButton href={appLink(lang)} label={t.cta} />
+          <AppButton href={APP_LISTED ? appLink(lang) : LIVE_URL} label={APP_LISTED ? t.cta : t.ask} />
         </div>
 
         {related.length > 0 && (
