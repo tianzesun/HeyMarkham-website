@@ -5,19 +5,19 @@ import { A, AppLegalPage, Mail, Notice, Section } from '@/components/AppLegal'
 export const metadata: Metadata = {
   title: 'App Terms of Use',
   description:
-    'Terms for using the Hey Markham mobile app, including how its AI answers should be used and its independence from the City of Markham.',
+    'Terms for using the Hey Markham mobile app, including how its AI answers should be used.',
   alternates: { canonical: '/app/terms' },
 }
 
 export default function AppTermsPage() {
   return (
-    <AppLegalPage title="Terms of Use">
+    <AppLegalPage title="Terms of Use" updated="December 2026">
       <p className="mb-8 text-lg">
         These terms apply to the Hey Markham app, made by AydenAIT Solutions Inc.
         (&ldquo;we&rdquo;). By using the app you agree to them.
       </p>
 
-      <Section title="Not the City of Markham">
+      <Section title="Official decisions">
         <Notice />
       </Section>
 

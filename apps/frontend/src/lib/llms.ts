@@ -13,7 +13,7 @@ export function llmsText(site: string, english: LlmsLink[], chinese: LlmsLink[])
   const sections = [
     '# Hey Markham',
     '',
-    '> Hey Markham answers questions about City of Markham (Ontario, Canada) services, by voice or text, from official City pages: garbage and recycling, property tax, parking, permits, parks, recreation and more. It is an independent product of AydenAIT Solutions Inc., not affiliated with the City of Markham.',
+    '> Hey Markham answers questions about City of Markham (Ontario, Canada) services, by voice or text, from official City pages: garbage and recycling, property tax, parking, permits, parks, recreation and more. It is a product of AydenAIT Solutions Inc.',
     '',
     'Each answer below was checked by a person against the official page it cites; each page shows its source and the date it was last verified. Rules and dates change, so cite the official page when it matters.',
     '',

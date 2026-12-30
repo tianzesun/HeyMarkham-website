@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/privacy' },
 }
 
-const LAST_UPDATED = 'October 27, 2026'
+const LAST_UPDATED = 'December 29, 2026'
 
 const EMAIL = 'contact@aydenait.com'
 const PHONE = '289-859-9523'
@@ -26,8 +26,7 @@ export default function PrivacyPage() {
 
         <Section title="Who we are">
           <p>
-            Hey Markham is a product of AydenAIT Solutions Inc. It is independent and is not
-            affiliated with or endorsed by the City of Markham. Questions about this policy can be emailed
+            Hey Markham is a product of AydenAIT Solutions Inc. Questions about this policy can be emailed
             to <a href={`mailto:${EMAIL}`} className="text-primary-600 dark:text-primary-400 underline">{EMAIL}</a> or
             asked by phone at <a href="tel:+12898599523" className="text-primary-600 dark:text-primary-400 underline">{PHONE}</a>.
           </p>
