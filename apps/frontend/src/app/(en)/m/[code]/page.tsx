@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { headers } from 'next/headers'
-import Link from 'next/link'
+import { BackLink } from '@/components/AppLegal'
 
 import { StoreButton } from '@/components/HeroTryLive'
 import { appStoreUrl, merchantChannel, merchantDeepLink, playStoreUrl, sanitizeRefCode } from '@/lib/attribution'
@@ -87,9 +87,7 @@ export default async function MerchantPage({
         </div>
 
         <p className="mt-6">
-          <Link href="/" className="text-primary-600 dark:text-primary-400 font-medium hover:underline">
-            &larr; Hey Markham
-          </Link>
+          <BackLink href="/">Hey Markham</BackLink>
         </p>
       </article>
     </div>

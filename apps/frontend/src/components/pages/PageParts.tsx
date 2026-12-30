@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { ArrowRight } from 'lucide-react'
 import type { ReactNode } from 'react'
 
 import type { AnswerLang } from '@/lib/answers'
@@ -32,8 +33,12 @@ export function PageFoot({ children }: { children: ReactNode }) {
 export function WinterGuideLink({ lang }: { lang: AnswerLang }) {
   return (
     <p className="mb-8">
-      <Link href={winterPath(lang)} className={link}>
-        {WINTER_TEXT[lang].guideLink} →
+      <Link href={winterPath(lang)} className={`${link} group inline-block py-3 -my-3`}>
+        {WINTER_TEXT[lang].guideLink}
+        <ArrowRight
+          aria-hidden="true"
+          className="ml-1.5 inline-block h-4 w-4 align-[-0.1875em] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
+        />
       </Link>
     </p>
   )
