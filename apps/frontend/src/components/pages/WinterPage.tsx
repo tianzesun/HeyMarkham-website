@@ -46,7 +46,7 @@ function RuleSource({ rule, lang }: { rule: WinterRule; lang: AnswerLang }) {
 }
 
 /**
- * The rules, most important first. The first one leads on a Counter Slate Mist panel at lead size;
+ * The rules, most important first. The first one leads on a neutral band panel (slate-100) at lead size;
  * the rest follow as ruled, numbered rows. Each rule keeps its id, so the app can link to it.
  */
 function RuleList({ lang }: { lang: AnswerLang }) {
