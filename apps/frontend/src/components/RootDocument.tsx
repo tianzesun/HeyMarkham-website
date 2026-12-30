@@ -25,10 +25,10 @@ export function RootDocument({ locale, children }: { locale: Locale; children: R
         {/* eslint-disable-next-line @next/next/no-sync-scripts */}
         <script src="/theme-init.js" />
       </head>
-      <body className="font-sans relative overflow-x-hidden">
+      <body className="font-sans relative overflow-x-hidden flex min-h-dvh flex-col">
         <SkipLink />
         <Header />
-        <main id="main-content" className="pt-16 relative z-10">
+        <main id="main-content" className="pt-16 relative z-10 flex-1">
           {children}
         </main>
         <Footer />

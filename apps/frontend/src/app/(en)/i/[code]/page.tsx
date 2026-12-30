@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { BackLink } from '@/components/AppLegal'
 
 import { CopyCode } from '@/components/CopyCode'
 import { StoreButton } from '@/components/HeroTryLive'
@@ -93,9 +94,7 @@ export default async function InvitePage({ params }: { params: Promise<{ code: s
           How invites work: <Link href="/app/privacy" className={link}>app privacy policy</Link>.
         </p>
         <p className="mt-6">
-          <Link href="/" className="text-primary-600 dark:text-primary-400 font-medium hover:underline">
-            &larr; Back to Hey Markham
-          </Link>
+          <BackLink href="/">Back to Hey Markham</BackLink>
         </p>
       </article>
     </div>

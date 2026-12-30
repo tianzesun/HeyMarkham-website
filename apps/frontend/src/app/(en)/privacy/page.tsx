@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { NewTabHint } from '@/components/NewTabHint'
+import { LegalFoot } from '@/components/AppLegal'
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',
@@ -17,8 +18,7 @@ export default function PrivacyPage() {
   return (
     <div className="bg-white dark:bg-slate-950">
       <article className="max-w-3xl mx-auto px-6 py-16 md:py-20 text-slate-700 dark:text-slate-300 leading-relaxed">
-        <h1 className="text-3xl md:text-4xl font-display font-semibold tracking-tight text-slate-900 dark:text-white mb-3">Privacy Policy</h1>
-        <p className="text-sm text-slate-500 dark:text-slate-400 mb-10">Last updated: {LAST_UPDATED}</p>
+        <h1 className="text-3xl md:text-4xl font-display font-semibold tracking-tight text-slate-900 dark:text-white mb-10">Privacy Policy</h1>
         <p className="mb-10">
           This policy covers this website. For the Hey Markham mobile app, see the{' '}
           <Link href="/app/privacy" className="text-primary-600 dark:text-primary-400 underline">app privacy policy</Link>.
@@ -107,6 +107,7 @@ export default function PrivacyPage() {
         <p className="mt-12">
           <Link href="/" className="text-primary-600 dark:text-primary-400 font-medium hover:underline">&larr; Back to Hey Markham</Link>
         </p>
+        <LegalFoot>Last updated: {LAST_UPDATED}</LegalFoot>
       </article>
     </div>
   )

@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { ArrowLeft } from 'lucide-react'
 
 import { localeHome, localisePath, type Locale } from '../lib/i18n'
 import { NewTabHint } from './NewTabHint'
@@ -41,7 +42,7 @@ const copy: Record<Locale, {
     deleteAccount: 'Delete your account',
     support: 'App support',
     whatsNew: 'What’s new',
-    back: '← Back to Hey Markham',
+    back: 'Back to Hey Markham',
     notice:
       'Answers are based on publicly available City of Markham information. For official decisions or anything about your own City account, contact the City of Markham directly.',
   },
@@ -53,7 +54,7 @@ const copy: Record<Locale, {
     deleteAccount: '删除账户',
     support: '应用帮助',
     whatsNew: '更新日志',
-    back: '← 返回 Hey Markham',
+    back: '返回 Hey Markham',
     notice:
       '回答基于万锦市公开发布的信息。如需官方决定，或涉及您本人的市政府账户，请直接联系万锦市。',
   },
@@ -65,7 +66,7 @@ const copy: Record<Locale, {
     deleteAccount: 'Supprimer votre compte',
     support: 'Aide sur l’application',
     whatsNew: 'Nouveautés',
-    back: '← Retour à Hey Markham',
+    back: 'Retour à Hey Markham',
     notice:
       'Les réponses sont fondées sur l’information publique de la Ville de Markham. Pour une décision officielle ou toute question sur votre propre compte municipal, communiquez directement avec la Ville de Markham.',
   },
@@ -88,8 +89,7 @@ export function AppLegalPage({
     <div className="bg-white dark:bg-slate-950">
       <article className="max-w-3xl mx-auto px-6 py-16 md:py-20 text-slate-700 dark:text-slate-300 leading-relaxed">
         <p className="text-sm font-medium text-primary-600 dark:text-primary-400 mb-2">{t.eyebrow}</p>
-        <h1 className="text-3xl md:text-4xl font-display font-semibold tracking-tight text-slate-900 dark:text-white mb-3">{title}</h1>
-        <p className="text-sm text-slate-500 dark:text-slate-400 mb-10">{t.lastUpdated} {updated ?? APP_UPDATED[locale]}</p>
+        <h1 className="text-3xl md:text-4xl font-display font-semibold tracking-tight text-slate-900 dark:text-white mb-10">{title}</h1>
         {children}
         <p className="mt-12 flex flex-wrap gap-x-6 gap-y-2 text-sm">
           <Link href={internal('/app/privacy')} className={link}>{t.privacy}</Link>
@@ -99,8 +99,9 @@ export function AppLegalPage({
           <Link href={internal('/app/releases')} className={link}>{t.whatsNew}</Link>
         </p>
         <p className="mt-6">
-          <Link href={localeHome(locale)} className="text-primary-600 dark:text-primary-400 font-medium hover:underline">{t.back}</Link>
+          <BackLink href={localeHome(locale)}>{t.back}</BackLink>
         </p>
+        <LegalFoot>{t.lastUpdated} {updated ?? APP_UPDATED[locale]}</LegalFoot>
       </article>
     </div>
   )
@@ -131,4 +132,29 @@ export function A({ href, locale = 'en', children }: { href: string; locale?: Lo
 
 export function Notice({ locale = 'en' }: { locale?: Locale }) {
   return <p>{copy[locale].notice}</p>
+}
+
+/** A link back to a parent page, led by the arrow icon (never a ← glyph) */
+export function BackLink({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <Link
+      href={href}
+      className="group inline-flex items-center gap-1.5 py-3 -my-3 text-primary-600 dark:text-primary-400 font-medium hover:underline underline-offset-4"
+    >
+      <ArrowLeft
+        aria-hidden="true"
+        className="h-4 w-4 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
+      />
+      {children}
+    </Link>
+  )
+}
+
+/** The page's one foot line: when it was last updated */
+export function LegalFoot({ children }: { children: React.ReactNode }) {
+  return (
+    <footer className="mt-12 pt-4 border-t border-slate-200 dark:border-slate-800 text-sm text-slate-500 dark:text-slate-400">
+      {children}
+    </footer>
+  )
 }
