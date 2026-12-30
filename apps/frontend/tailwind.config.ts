@@ -40,6 +40,28 @@ const config: Config = {
           900: '#0f1013',
           950: '#08090b',
         },
+        // Status colours (DESIGN.md "Status"): only to report a real state, never as accents.
+        // done: a confirmed state (Tailwind's emerald). caution: warnings and errors (Tailwind's amber). The site has no red.
+        done: {
+          50: '#ecfdf5',
+          400: '#34d399',
+          500: '#10b981',
+          600: '#059669',
+          700: '#047857',
+          800: '#065f46',
+        },
+        caution: {
+          50: '#fffbeb',
+          200: '#fde68a',
+          400: '#fbbf24',
+          700: '#b45309',
+          900: '#78350f',
+          950: '#451a03',
+        },
+        // paper: the day page. Same value as Tailwind's white, named here so the palette is complete in one file.
+        white: '#ffffff',
+        // glow: the company's night violet, inside the AydenAIT logo's gradient only.
+        glow: '#9682ff',
       },
       fontFamily: {
         sans: ['"Mona Sans Variable"', 'ui-sans-serif', 'system-ui', 'sans-serif'],

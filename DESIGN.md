@@ -156,13 +156,13 @@ This is not a glossy AI startup page. No purple-blue gradients, glowing orbs, sp
 
 ## Colors
 
-The company's near-neutral greys with one accent, the AydenAIT cyan, and green and amber used only to report a state. The accent and grey scales live in `apps/frontend/tailwind.config.ts`, copied from the company site's tokens (the `index.css` stylesheet in aydenait-website's `src` folder); change them together. Paper (`white`) and the status colours come from Tailwind's built-in palette (`emerald`, `green`, `amber`), and the logo's violet is set in `CompanyWordmark.tsx`.
+The company's near-neutral greys with one accent, the AydenAIT cyan, and green and amber used only to report a state. Every colour lives in `apps/frontend/tailwind.config.ts`: the accent (`primary`) and grey (`slate`) scales, copied from the company site's tokens (the `index.css` stylesheet in aydenait-website's `src` folder; change them together), the status scales `done` and `caution`, `white` and `glow`.
 
 ### Accent
 - **Accent** (`primary-600`, `#08687f`; `primary-300`, `#4cd3ea` on night): links, focus, check marks, step numbers, the active nav underline. In dark mode, links step up to `primary-300`/`400` so they stay readable on near-black.
 - **Accent Deep** (`primary-700`/`800`): the resident's chat bubble; text on the light accent tint.
 - **Accent Mist** (`primary-50`): badges and citation chips only. Bands are neutral, never tinted cyan.
-- **Glow** (violet, the company's night value): inside the AydenAIT logo's gradient only, in `CompanyWordmark.tsx`.
+- **Glow** (`glow`, the company's night violet): inside the AydenAIT logo's gradient only (`CompanyWordmark.tsx`).
 
 ### Neutral (`slate`, remapped to the company greys)
 - **Paper** (`white`) and **Paper Tint** (`slate-50`): page and alternate band.
@@ -172,8 +172,8 @@ The company's near-neutral greys with one accent, the AydenAIT cyan, and green a
 - **Night** (`slate-950`, `#08090b`), **Night Panel** (`slate-900`), **Night Raised** (`slate-800`): the night stage and the dark theme's panels.
 
 ### Status
-- **Done Green** (`emerald-700`, `emerald-400` in dark) and **Done Green Fill** (`emerald-600`): a confirmed state, such as a redeemed code on the till page and the "New" items in release notes; the dot on the roadmap's live stage is `green-600` (`green-500` in dark).
-- **Caution Amber** (`amber-700`, `amber-400` in dark): warnings and errors, with a pale amber fill (`amber-50`, `amber-950` in dark), such as a code the till page can't redeem, and the "Fixed" items in release notes. The site has no red.
+- **Done Green** (`done-700`, `done-400` in dark) and **Done Green Fill** (`done-600`): a confirmed state, such as a redeemed code on the till page, the "New" items in release notes and the dot on the roadmap's live stage (`done-600`, `done-500` in dark).
+- **Caution Amber** (`caution-700`, `caution-400` in dark): warnings and errors, with a pale fill (`caution-50`, `caution-950` in dark), such as a code the till page can't redeem, and the "Fixed" items in release notes. The site has no red.
 
 ### Named Rules
 **The One Company Rule.** Hey Markham uses the company palette. Don't bring back the old Accent blue-grey, the warm taupe `accent` scale, or any product-only colour.
