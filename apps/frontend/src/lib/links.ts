@@ -1,7 +1,7 @@
 // Where visitors try Hey Markham. One place to change them.
 
 /** The live Hey Markham assistant in the browser. */
-export const LIVE_URL = 'https://neurosmx10.utsc.utoronto.ca/heymarkham'
+export const LIVE_URL = 'https://app.heymarkham.aydenait.com/'
 
 /**
  * Store pages for the mobile app. Empty until the app is published: the buttons then show
