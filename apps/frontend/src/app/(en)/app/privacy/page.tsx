@@ -38,7 +38,9 @@ export default function AppPrivacyPage() {
           it can be answered. If you are signed in, the question and its answer are added to your history. Every
           question and answer is also kept in the service&rsquo;s records, without your name, so we can review them to
           improve answers; after 12 months their text is removed. If you are signed in, those copies are deleted when
-          you delete the question, clear your history or delete your account.
+          you delete the question, clear your history or delete your account. Each question and the start of its
+          answer are also written to a service log without your name, account or session; that log is cleared after
+          12 months, not when you delete a question or your account.
         </p>
         <p>
           <b>Trending.</b> The app&rsquo;s Trending list shows questions residents are asking often this week, so
@@ -53,7 +55,9 @@ export default function AppPrivacyPage() {
           in the voice you choose, by Microsoft Azure AI Speech in Canada: the Hey Markham service sends it the
           answer&rsquo;s text, which can include your address if the answer is about your home, and plays back the
           audio. {/* CONFIRM: Microsoft's current retention terms for text-to-speech input. */}
-          If that isn&rsquo;t available, your phone speaks the answer instead.
+          Audio for an answer that several residents asked for may be kept on our server for up to 7 days so it can be
+          reused; audio for an answer about you alone isn&rsquo;t kept. If read-aloud isn&rsquo;t available, your phone
+          speaks the answer instead.
         </p>
         <p>
           <b>Read-aloud minutes.</b> Read-aloud has a number of minutes a day. To count them, the service records how
@@ -124,14 +128,18 @@ export default function AppPrivacyPage() {
           <b>Notifications (only if you allow them).</b> The app asks once whether it may send notifications. If you
           allow them, your phone is registered with the Hey Markham service using a random identifier created by the
           app, a push token from your phone&rsquo;s notification service, the kinds of message you chose (alerts, news,
-          service updates, offers), and your phone&rsquo;s platform, system version and app version. This isn&rsquo;t
-          linked to your account. It is used only to send the messages you chose, and is no longer used once your
+          service updates, offers), and your phone&rsquo;s platform, system version and app version. If you are signed
+          in, your phone is also linked to your account, so we can send your own reminders, news about the streets and
+          words you follow, and road work near your home address; the link is removed when you sign out. It is used
+          only to send the messages you chose, and is no longer used once your
           phone stops accepting them, for example after you remove the app. You can change your choices in the inbox
           or turn notifications off in your phone&rsquo;s settings.
         </p>
         <p>
           <b>Ratings.</b> If you rate an answer as helpful or not, we receive the rating, and the reason you pick if you
-          pick one (for example &ldquo;Out of date&rdquo;), with the question and answer, not linked to your account.
+          pick one (for example &ldquo;Out of date&rdquo;), with the question and answer. If you are signed in, the
+          rating is linked to that question in your account; when you delete your account, its question, answer and
+          reason are removed and only the rating stays.
         </p>
         <p>
           <b>Improving answers.</b> We use ratings, their reasons and the questions residents ask to find answers that
@@ -142,7 +150,8 @@ export default function AppPrivacyPage() {
           <b>App feedback (only if you send it).</b> If you send feedback from Settings, we receive your message, the
           app&rsquo;s version, platform and language, and your email address only if you give it for a reply. Phone
           numbers, email addresses and similar details you type in the message are replaced with placeholders before
-          it is stored. We use it to look into what you tell us and, if you asked, to reply.
+          it is stored. We use it to look into what you tell us and, if you asked, to reply. If you are signed in,
+          sending feedback also counts toward your Community Journey.
         </p>
         <p>
           <b>Crash reports (on unless you turn them off).</b> &ldquo;Send crash reports&rdquo; in Settings is on
@@ -156,8 +165,8 @@ export default function AppPrivacyPage() {
         <p>
           <b>Anonymous usage counts (on unless you turn them off).</b> So we can tell which features help, the app
           adds one to daily totals on our service: once a day, that the app was opened and on how many of the last 7
-          days (your phone works this out and keeps those dates itself), and which row of the home screen&rsquo;s Today
-          card was tapped. Each count carries only the platform (iOS or Android) and the app&rsquo;s version. There is
+          days (your phone works this out and keeps those dates itself), which row of the home screen&rsquo;s Today
+          card was tapped, and which kind of notification was tapped. Each count carries only the platform (iOS or Android) and the app&rsquo;s version. There is
           no device identifier, no account, nothing you typed, and the network address isn&rsquo;t stored with it, so a
           count can&rsquo;t be traced to you. A new install also counts, once each, whether it went on to ask a
           question, add a home address, come back the next week, sign in and get a deal, with where the install came
@@ -168,7 +177,7 @@ export default function AppPrivacyPage() {
         <p>
           <b>Server logs.</b> Like most online services, our servers record when each request arrives and the network
           (IP) address it comes from, to keep the service secure and working.{' '}
-          {/* CONFIRM: server and proxy log retention (30 days assumed). */}
+          {/* Confirmed 2026-12-30 by the owner: API, web server and system logs are kept 30 days or less. */}
           These logs are kept for up to 30 days and don&rsquo;t include your questions.
         </p>
         <p>
@@ -265,6 +274,16 @@ export default function AppPrivacyPage() {
           is sent for this.
         </p>
         <p>
+          <b>Streets and words you follow (signed in, only if you add them).</b> The streets and event words you
+          follow are stored, encrypted, with your account and used to send you news and road work notices about them.
+          They&rsquo;re kept until you remove them or delete your account.
+        </p>
+        <p>
+          <b>Community Journey (signed in).</b> Your level and points, the days you opened the app, your answers to the
+          daily &ldquo;which bin?&rdquo; quiz and points for sending feedback are kept with your account until you
+          delete it.
+        </p>
+        <p>
           <b>What we don&rsquo;t collect.</b> No location unless you allow it, and never in the background; no
           contacts or files, no photos except one you add to a problem report or search with in What goes where, no advertising identifiers, no tracking across other apps or websites, and no ads. Please don&rsquo;t include personal
           details such as your SIN, health information or account numbers in a question.
@@ -288,14 +307,15 @@ export default function AppPrivacyPage() {
           <li>
             <b>The Hey Markham service</b> runs on Google Cloud servers in Toronto, Ontario, Canada, which Google
             operates for us as our hosting provider.{' '}
-            {/* Confirmed 2026-11-24: answers come from the local model; no Gemini or OpenAI client is used (HeyMarkham#311). */}
+            {/* Rechecked 2026-12-30 (API b350f9a1): answers come from the local model; an OpenAI-compatible provider slot exists but is off by default. */}
             Answers are generated on those servers; questions are not sent to outside AI companies.
           </li>
           <li>
             <b>Google</b> (Google Identity Platform) manages sign-in and, if you choose it, Sign in with Google.
           </li>
           <li>
-            <b>Apple</b>, if you choose Sign in with Apple. We ask Apple for no name or email.
+            <b>Apple</b>, if you choose Sign in with Apple. We ask Apple only for your email address, and you can choose
+            Apple&rsquo;s Hide My Email.
           </li>
           <li>
             <b>Microsoft</b>, if you choose Continue with Microsoft. We ask Microsoft only for your email address.
@@ -314,13 +334,14 @@ export default function AppPrivacyPage() {
             zone. It doesn&rsquo;t receive your account or location.
           </li>
           <li>
-            <b>Sentry</b> (Functional Software, Inc.) receives crash reports, only if you turn them on. They don&rsquo;t
+            <b>Sentry</b> (Functional Software, Inc.) receives crash reports, unless you turn them off. They don&rsquo;t
             include your questions, answers or account.
           </li>
           <li>
             <b>Expo</b> (650 Industries, Inc.) and your phone&rsquo;s notification service (Apple Push Notification
             service or Google Firebase Cloud Messaging) deliver notifications, if you allow them. They receive the push
-            token and the message, not your questions or account.
+            token and the message, not your questions or account. The app also checks Expo&rsquo;s servers for app
+            updates.
           </li>
         </ul>
         <p>
@@ -333,8 +354,10 @@ export default function AppPrivacyPage() {
       <Section title="How we protect it">
         <ul>
           <li>All connections use encrypted HTTPS</li>
-          <li>Your profile, question history and saved questions are encrypted in our database (AES-256-GCM)</li>
-          <li>Questions are kept out of our application logs</li>
+          <li>
+            Your profile, question history, saved questions, memory and followed streets and words are encrypted in our
+            database (AES-256-GCM)
+          </li>
           <li>Access to personal information is limited to the people who need it to run the service</li>
         </ul>
       </Section>
@@ -351,8 +374,9 @@ export default function AppPrivacyPage() {
           Deleted data can remain in backups for up to 14 days before it is removed. Anonymous usage counts are daily
           totals with nothing about any one person, and are kept for two years.
           With memory on, a remembered fact is deleted 12 months after you last set or confirmed it, an answer
-          preference 12 months after you last set or used it, and a service note 12 months after you last set it;
-          things you&rsquo;re working on stay until you delete them. The record of changes to your memory, which never
+          preference 12 months after you last set it (a year later if it&rsquo;s used in its last month), and a service note 12 months after you last set it;
+          things you&rsquo;re working on stay until you delete them, and suggestions you haven&rsquo;t accepted are
+          removed after 30 days. The record of changes to your memory, which never
           includes what was remembered, is kept for two years.
           Deleting your account deletes your read-aloud minutes, bonus minutes and invite code, and removes your account
           from any invite, so no record links you to the person who invited you or the people you invited. The

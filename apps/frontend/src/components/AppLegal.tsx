@@ -10,8 +10,7 @@ import { NewTabHint } from './NewTabHint'
 // (HeyMarkham-mobile and HeyMarkham repos).
 //
 // CONFIRM before publishing (each is marked where it appears):
-// - whether any question is sent to an external AI service (e.g. Google Gemini) in production
-// - how long question logs that aren't linked to an account are kept
+// - Microsoft's current retention terms for text-to-speech input (app privacy page)
 
 export const APP_EMAIL = 'contact@aydenait.com'
 export const APP_UPDATED: Record<Locale, string> = {
