@@ -1093,7 +1093,7 @@ export function HomePage({ locale }: { locale: Locale }) {
                     </span>
 
                     <p className={`flex items-center gap-2 text-sm font-medium leading-5 ${style.label}`}>
-                      {style.key === 'now' && <span className="w-2 h-2 rounded-full bg-green-600 dark:bg-green-500" aria-hidden="true" />}
+                      {style.key === 'now' && <span className="w-2 h-2 rounded-full bg-done-600 dark:bg-done-500" aria-hidden="true" />}
                       {stage.label}
                     </p>
                     <h3 className={`mt-3 font-display font-semibold tracking-tight leading-snug text-slate-900 dark:text-white text-balance ${style.heading}`}>

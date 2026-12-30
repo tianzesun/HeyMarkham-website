@@ -12,8 +12,8 @@ export function CompanyWordmark({ className = '' }: { className?: string }) {
         <svg viewBox="16 14 32 36.5" className="mr-[0.02em] block h-[0.72em] w-auto shrink-0 overflow-visible" aria-hidden="true" focusable="false">
           <defs>
             <linearGradient id={id} gradientUnits="userSpaceOnUse" x1="16" y1="14" x2="48" y2="50">
-              <stop offset="0" stopColor="#4cd3ea" />
-              <stop offset="1" stopColor="#9682ff" />
+              <stop offset="0" className="[stop-color:theme(colors.primary.300)]" />
+              <stop offset="1" className="[stop-color:theme(colors.glow)]" />
             </linearGradient>
           </defs>
           <path d="M19.5 47 L32 17.5 L44.5 47" fill="none" stroke={`url(#${id})`} strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />

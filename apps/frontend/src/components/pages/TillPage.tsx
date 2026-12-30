@@ -190,13 +190,13 @@ export function TillPage({ lang }: { lang: TillLang }) {
 
       <div aria-live="polite">
         {shown && result?.kind === 'redeemed' && (
-          <div className="rounded-2xl bg-emerald-600 text-white p-6 text-center">
+          <div className="rounded-2xl bg-done-600 text-white p-6 text-center">
             <CheckCircle2 aria-hidden className="mx-auto h-14 w-14 mb-2" />
             <p className="text-2xl font-bold">{t.redeemed}</p>
             <p className="mt-1 text-lg">{shown.badge}</p>
             <p className="mt-1 font-mono tracking-widest">{spacedCode(shown.code)}</p>
             {shown.redeemedAt && <p className="mt-1 text-sm">{usedAt(shown.redeemedAt, lang)}</p>}
-            <button type="button" className={`${button} mt-5 bg-white text-emerald-800 hover:bg-emerald-50`} onClick={reset}>
+            <button type="button" className={`${button} mt-5 bg-white text-done-800 hover:bg-done-50`} onClick={reset}>
               {t.next}
             </button>
           </div>
@@ -208,7 +208,7 @@ export function TillPage({ lang }: { lang: TillLang }) {
             <p className="mt-1 text-lg text-slate-900 dark:text-white">{shown.title}</p>
             <p className="mt-2 font-mono text-lg tracking-widest">{spacedCode(shown.code)}</p>
             {shown.redeemedAt ? (
-              <p className="mt-4 rounded-xl bg-amber-50 dark:bg-amber-950 px-4 py-3 font-semibold text-amber-900 dark:text-amber-200">
+              <p className="mt-4 rounded-xl bg-caution-50 dark:bg-caution-950 px-4 py-3 font-semibold text-caution-900 dark:text-caution-200">
                 {t.used(usedAt(shown.redeemedAt, lang))}
               </p>
             ) : shown.ended ? (
