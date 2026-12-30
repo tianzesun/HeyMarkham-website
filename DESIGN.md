@@ -7,7 +7,7 @@ colors:
   accent-night: "#4cd3ea"
   accent-night-strong: "#9be9f6"
   accent-mist: "#ecfbfe"
-  glow: "#6352e6"
+  glow: "#9682ff"
   paper: "#ffffff"
   paper-tint: "#fafafa"
   band: "#f1f2f4"
@@ -20,9 +20,8 @@ colors:
   night-raised: "#18191e"
   night-panel: "#0f1013"
   night: "#08090b"
-  done-green: "#15803d"
-  stop-red: "#b91c1c"
-  stop-red-edge: "#ef4444"
+  done-green: "#047857"
+  done-green-fill: "#059669"
   caution-amber: "#b45309"
 typography:
   display:
@@ -157,13 +156,13 @@ This is not a glossy AI startup page. No purple-blue gradients, glowing orbs, sp
 
 ## Colors
 
-The company's near-neutral greys with one accent, the AydenAIT cyan, and green, red and amber used only to report a state. The scales live in `apps/frontend/tailwind.config.ts`, copied from the company site's tokens (`src/index.css` in aydenait-website); change them together.
+The company's near-neutral greys with one accent, the AydenAIT cyan, and green and amber used only to report a state. The accent and grey scales live in `apps/frontend/tailwind.config.ts`, copied from the company site's tokens (the `index.css` stylesheet in aydenait-website's `src` folder); change them together. Paper (`white`) and the status colours come from Tailwind's built-in palette (`emerald`, `green`, `amber`), and the logo's violet is set in `CompanyWordmark.tsx`.
 
 ### Accent
 - **Accent** (`primary-600`, `#08687f`; `primary-300`, `#4cd3ea` on night): links, focus, check marks, step numbers, the active nav underline. In dark mode, links step up to `primary-300`/`400` so they stay readable on near-black.
 - **Accent Deep** (`primary-700`/`800`): the resident's chat bubble; text on the light accent tint.
 - **Accent Mist** (`primary-50`): badges and citation chips only. Bands are neutral, never tinted cyan.
-- **Glow** (violet): inside the AydenAIT logo's gradient only.
+- **Glow** (violet, the company's night value): inside the AydenAIT logo's gradient only, in `CompanyWordmark.tsx`.
 
 ### Neutral (`slate`, remapped to the company greys)
 - **Paper** (`white`) and **Paper Tint** (`slate-50`): page and alternate band.
@@ -173,14 +172,13 @@ The company's near-neutral greys with one accent, the AydenAIT cyan, and green, 
 - **Night** (`slate-950`, `#08090b`), **Night Panel** (`slate-900`), **Night Raised** (`slate-800`): the night stage and the dark theme's panels.
 
 ### Status
-- **Done Green**: success messages and confirmed states, and the dot on the roadmap's live stage.
-- **Stop Red** (edge `stop-red-edge`): form errors; an invalid field gets the red edge and is described by its error message.
-- **Caution Amber**: warnings, with a pale amber fill.
+- **Done Green** (`emerald-700`, `emerald-400` in dark) and **Done Green Fill** (`emerald-600`): a confirmed state, such as a redeemed code on the till page and the "New" items in release notes; the dot on the roadmap's live stage is `green-600` (`green-500` in dark).
+- **Caution Amber** (`amber-700`, `amber-400` in dark): warnings and errors, with a pale amber fill (`amber-50`, `amber-950` in dark), such as a code the till page can't redeem, and the "Fixed" items in release notes. The site has no red.
 
 ### Named Rules
 **The One Company Rule.** Hey Markham uses the company palette. Don't bring back the old Accent blue-grey, the warm taupe `accent` scale, or any product-only colour.
 
-**The Status Is Not Decoration Rule.** Green, red and amber appear only when they report a real state (sent, invalid, needs attention), never as accents for variety.
+**The Status Is Not Decoration Rule.** Green and amber appear only when they report a real state (done, can't be used, needs attention), never as accents for variety.
 
 ## Typography
 
@@ -253,14 +251,14 @@ The home hero's "try it" moment. From `lg` the right column is a small scene: th
 ### Cards / Containers
 - **Corner Style:** 16px.
 - **Background:** Paper on tinted bands, Paper Tint on white bands; Night Raised at 60% or Night Panel in dark mode.
-- **Shadow Strategy:** none at rest (see Elevation); the featured card in a set gets a 2px Accent border and `shadow-xl`.
+- **Shadow Strategy:** none at rest (see Elevation).
 - **Border:** 1px Rule (slate-700/800 in dark).
 - **Internal Padding:** 24px, 32px from `md` on the larger feature cards.
 
 ### Inputs / Fields
 - **Style:** white fill, 1px Rule Strong border, 8px corners, 12px × 16px padding, slate-500 placeholder. Labels sit above in Body Small 500.
 - **Focus:** a 2px Accent ring at 40% (white at 60% on the dark blue band).
-- **Error:** the border turns Stop Red Edge and the field is described by its error message.
+- **Error:** the field keeps its edge; the problem is shown in an amber message below it (see Caution Amber).
 
 ### Navigation
 - **Header:** fixed, 64px, on the night stage in both themes (97% `slate-950`, solid while the phone menu is open), as aydenait.com's navbar; a hairline appears under it once the page scrolls. Logo and wordmark on the left; Body Small 500 links in Ink Body that turn Accent on hover, each a 44px row; the page you're on is marked in Accent Deep with a 2px underline at a 6px offset. Theme toggle and language switcher at the far right, both 44px tall; no button in the header (the hero carries "Try it"). On phones the bar holds the language switcher and the menu button, and the theme toggle sits at the foot of the menu.
@@ -306,7 +304,7 @@ A small sentence-case label in Ink Faint above a section title. It names the sec
 
 ### Do:
 - **Do** match aydenait.com: night stage at the top and foot, Mona Sans, ink pill keys, neutral greys, the cyan accent for links and marks.
-- **Do** change the shared tokens in both repos together (this site's `tailwind.config.ts`, aydenait-website's `src/index.css`).
+- **Do** change the shared tokens in both repos together (this site's `tailwind.config.ts`, and the `index.css` stylesheet in aydenait-website's `src` folder).
 - **Do** give every light surface its dark pairing, and check both themes.
 - **Do** use 1px rules and neutral bands for structure; keep cards flat.
 - **Do** keep reading columns within `max-w-3xl` and check layouts in English, French and Chinese; French needs the wider breakpoint for navigation.
