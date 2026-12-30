@@ -388,7 +388,7 @@ export default function AppPrivacyPage() {
         <p>Hey Markham is meant for adults 18 and over and is not directed at children.</p>
       </Section>
 
-      <Section title="About the City of Markham">
+      <Section title="Official decisions">
         <Notice />
       </Section>
 
