@@ -25,6 +25,21 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.18.39',
+    date: '2026-12-30',
+    delivery: 'automatic',
+    title: 'Fixes for quick double taps',
+    fixed: [
+      'Tapping Add to calendar twice quickly adds school days off and pickup days once, not twice.',
+      'A quick second tap no longer runs Delete account, Remind me or “Keep track?” twice.',
+      'Tapping a topic row or My Markham twice opens it once.',
+      'Yesterday’s reminder no longer stays in your inbox after the app sits open overnight.',
+      'Screen readers now read the “…” button on a past question as “More actions”, and keep naming the question box after you start typing.',
+      'The button to remove a photo from a report is easier to tap.',
+      'Simplified Chinese uses one word for property tax throughout, and Cantonese reads more consistently.',
+    ],
+  },
+  {
     version: '1.18.38',
     date: '2026-12-30',
     delivery: 'automatic',
