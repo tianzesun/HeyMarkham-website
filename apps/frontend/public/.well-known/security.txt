@@ -1,0 +1,7 @@
+# Security contact for heymarkham.aydenait.com (RFC 9116). Same contact and policy as www.aydenait.com/.well-known/security.txt.
+# Renew Expires before it passes (at most a year ahead).
+Contact: mailto:contact@aydenait.com
+Expires: 2027-12-06T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://heymarkham.aydenait.com/.well-known/security.txt
+Policy: https://www.aydenait.com/security#report
