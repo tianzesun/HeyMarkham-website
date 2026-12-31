@@ -442,12 +442,12 @@ export const releases: Release[] = [
     delivery: 'automatic',
     title: 'Power, water and gas in one place',
     new: [
-      'Power, water and gas: one page with the Alectra outage map and line, the Enbridge Gas emergency line, Markham\'s water lines for daytime and after hours, and Rogers and Bell outages. Open it from Services or My Markham.',
+      'Power, water and gas: one page with the Alectra outage map and line, the Enbridge Gas emergency line, Markham’s water lines for daytime and after hours, and Rogers and Bell outages. Open it from Services or My Markham.',
     ],
     improved: [
       'Roads: each closure says where and which lanes in your language, with the original notice in its ⓘ and the end date once. Highways by number in Chinese and French.',
       'Roads: the same highway closure no longer shows twice, and street parking fits on one line.',
-      'Roads: sections are "Closures now" and "York Region projects", the map pin looks like a button, and the snow forecast is silver-white.',
+      'Roads: sections are “Closures now” and “York Region projects”, the map pin looks like a button, and the snow forecast is silver-white.',
     ],
   },
   {
@@ -476,7 +476,7 @@ export const releases: Release[] = [
     delivery: 'automatic',
     title: 'My Markham opens on what matters this season',
     improved: [
-      'My Markham: the page opens on this season\'s services; your address and ward are at the bottom, where you can change or remove them.',
+      'My Markham: the page opens on this season’s services; your address and ward are at the bottom, where you can change or remove them.',
       'My Markham has a new icon: the Hey Markham hm with its gold star.',
     ],
   },
