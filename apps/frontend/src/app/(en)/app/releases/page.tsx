@@ -17,7 +17,9 @@ const groups = [
 ] as const
 
 const delivery: Record<Release['delivery'], string> = {
-  store: 'App Store and Google Play',
+  // A new version of the app to install, not an automatic update. Not "App Store and Google Play":
+  // the app isn't listed in the stores yet (lib/links.ts, APP_LISTED)
+  store: 'New app version',
   automatic: 'Automatic update',
 }
 
