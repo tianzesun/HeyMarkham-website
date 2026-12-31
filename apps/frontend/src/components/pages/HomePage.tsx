@@ -1,6 +1,6 @@
 import {
   Mic, MessageSquare, Check, AlertCircle, Users, Link2,
-  Navigation, Languages, LayoutGrid, ArrowRight, ArrowUpRight, MapPin,
+  Navigation, Languages, LayoutGrid, ArrowRight, ArrowUpRight, Camera,
   Lock, ListChecks, Search, CornerDownRight
 } from 'lucide-react';
 import Image from 'next/image';
@@ -33,7 +33,7 @@ const en = {
     {
       title: 'Pickup days',
       ask: '“When is my next pickup?”',
-      shotAlt: 'The Hey Markham app’s Curbside pickup card: today, garbage, green bin and three more',
+      shotAlt: 'The Hey Markham app’s Curbside pickup card: Saturday, moved for a holiday, green bin and one more',
       does: [
         'Your next pickup is the main card on the home screen: what goes out, and when',
         'Your exact pickup day from your address, with a calendar of the coming months',
@@ -44,7 +44,7 @@ const en = {
     {
       title: 'Snow & plows',
       ask: '“Are the plows out? Can I park on the street tonight?”',
-      shotAlt: 'My winter Markham in the app: snow plow status, no street parking during snow clearing, and overnight parking',
+      shotAlt: 'My winter Markham in the app: snow plow status, no street parking during snow clearing, overnight parking, and smoke and CO alarms',
       does: [
         'Snow plow status and the City’s plow map, with its latest snow announcement and its date',
         'A heads-up when snow is on the way: no street parking while the City clears snow',
@@ -55,7 +55,7 @@ const en = {
     {
       title: 'School buses & GO trains',
       ask: '“Is my school bus late? Any delays on the GO train?”',
-      shotAlt: 'Alerts in the app: snow on the way, a GO train 5 minutes late at Mount Joy GO on the Stouffville line, and road work on Highway 7',
+      shotAlt: 'The next GO trains in the app: Stouffville line from Markham GO to Old Elm GO, now and in 31 minutes',
       does: [
         'Stouffville line delays, cancellations and service alerts, when you turn on GO train notifications',
         'School bus delays and cancellations, your bus stop and email alerts, from Student Transportation Services of York Region',
@@ -65,7 +65,7 @@ const en = {
     {
       title: 'City news',
       ask: '“What’s new from the City this week?”',
-      shotAlt: 'A City news message in the app’s Inbox: Markham City Clerk certifies 2026 municipal election results',
+      shotAlt: 'Two messages in the app’s Inbox: a traffic disruption on Kennedy Road, with Plan Detour, and a Council meeting on May 25, 2027, with Add to Calendar',
       does: [
         'City news and York Region’s news about Markham, each saying where it’s from',
         'Closures, road work and service updates in your Inbox',
@@ -109,24 +109,24 @@ const en = {
   spotlights: {
     today: {
       title: 'Today, on your home screen',
-      alt: 'The Hey Markham home screen: the weather, tomorrow’s green bin and blue box pickup, a snow warning, a GO train delay and road work, with a box to ask by voice or text',
+      alt: 'The Hey Markham home screen: the weather and air quality, a curbside pickup moved for a holiday, the next GO trains, an event today and a traffic disruption, with a box to ask by voice or text',
     },
-    report: {
-      title: 'Report a problem with a photo',
-      alt: 'Hey Markham Report a problem screen with Take a photo, a problem type, details and Use where I am',
+    services: {
+      title: 'City services in one place',
+      alt: 'Hey Markham Services screen: a search box, Waste, Roads, Events and Library shortcuts, My Markham, and rows to contact the City, check power, gas and water, or report a problem',
     },
-    events: {
-      title: 'What’s on around the city',
-      alt: 'Hey Markham Events screen listing upcoming City events with dates, times and places',
+    myMarkham: {
+      title: 'Your home and ward, in My Markham',
+      alt: 'Hey Markham My Markham screen: snow plow status, no street parking during snow clearing, overnight parking, smoke and CO alarms, and Council meetings',
     },
     inbox: {
       title: 'Service updates in your inbox',
-      alt: 'Hey Markham Inbox with service updates such as a facility closure and road work, and City news',
+      alt: 'Hey Markham Inbox with a traffic disruption on Kennedy Road and upcoming Council meetings, each with buttons such as Plan Detour and Add to Calendar',
     },
   },
   appExtras: [
     { title: 'Ask by voice or text' },
-    { title: 'My Markham' },
+    { title: 'Report a problem with a photo' },
     { title: 'Ask out loud, hear it back' },
     { title: 'Four languages' },
     { title: 'Directions to nearby places' },
@@ -251,7 +251,7 @@ const zh: HomeCopy = {
     {
       title: '收垃圾日',
       ask: '“下次什么时候收垃圾？”',
-      shotAlt: 'Hey Markham 应用的“路边收集”卡片：今天收垃圾、绿色厨余桶等',
+      shotAlt: 'Hey Markham 应用的“路边收集”卡片：因假日改到周六，收绿色厨余桶等',
       does: [
         '下一次路边收集是主屏幕上的主卡片：收什么、什么时候收',
         '根据您的地址查到准确的收集日，并显示未来几个月的日历',
@@ -262,7 +262,7 @@ const zh: HomeCopy = {
     {
       title: '下雪与铲雪',
       ask: '“铲雪车出动了吗？今晚可以在街边停车吗？”',
-      shotAlt: '应用中的“我的冬季万锦”：铲雪状态、清雪期间禁止街边停车和夜间停车规定',
+      shotAlt: '应用中的“我的冬季万锦”：铲雪状态、清雪期间禁止街边停车、夜间停车规定，以及烟雾和一氧化碳警报器',
       does: [
         '铲雪状态和市政府的铲雪地图，以及最新的下雪公告和发布日期',
         '下雪前提醒您：市政府清雪期间不能在街边停车',
@@ -273,7 +273,7 @@ const zh: HomeCopy = {
     {
       title: '校车与 GO 列车',
       ask: '“我的校车晚点了吗？GO 列车有没有延误？”',
-      shotAlt: '应用中的提醒：即将降雪、Stouffville 线 Mount Joy GO 站 GO 列车晚点 5 分钟、7 号公路道路施工',
+      shotAlt: '应用中的下一班 GO 列车：Stouffville 线，Markham GO 站开往 Old Elm GO 站，现在和 31 分钟后各一班',
       does: [
         '开启 GO 列车通知后，接收 Stouffville 线的延误、取消和服务提醒',
         '校车延误和取消信息、您的校车站和电子邮件提醒，来自约克区学生交通服务处（Student Transportation Services of York Region）',
@@ -283,7 +283,7 @@ const zh: HomeCopy = {
     {
       title: '市政新闻',
       ask: '“市政府这周有什么新消息？”',
-      shotAlt: '应用收件箱中的一条市政新闻：万锦市书记官认证 2026 年市政选举结果',
+      shotAlt: '应用收件箱中的两条消息：Kennedy Road 交通受阻（可规划绕行路线），以及 2027 年 5 月 25 日的市议会会议（可加入日历）',
       does: [
         '万锦市新闻和约克区有关万锦的新闻，每条都注明来源',
         '设施关闭、道路施工和服务动态都在您的收件箱里',
@@ -325,24 +325,24 @@ const zh: HomeCopy = {
   spotlights: {
     today: {
       title: '今日要闻，就在首页',
-      alt: 'Hey Markham 首页：天气、明天收绿色厨余桶和蓝色回收箱、降雪提醒、GO 列车晚点和道路施工，下方可用语音或文字提问',
+      alt: 'Hey Markham 首页：天气和空气质量、因假日改期的路边收集、下一班 GO 列车、今天的活动和交通受阻提醒，下方可用语音或文字提问',
     },
-    report: {
-      title: '拍照报告问题',
-      alt: 'Hey Markham 的报告问题页面，包含拍照、问题类型、详细说明和使用我的位置',
+    services: {
+      title: '市政服务，一处找齐',
+      alt: 'Hey Markham 的服务页面：搜索框，垃圾、道路、活动和图书馆快捷入口，“我的万锦”，以及联系市政府、水电燃气和报告问题',
     },
-    events: {
-      title: '城中活动一览',
-      alt: 'Hey Markham 的活动页面，列出市政府近期活动的日期、时间和地点',
+    myMarkham: {
+      title: '您的家和选区，尽在“我的万锦”',
+      alt: 'Hey Markham 的“我的万锦”页面：铲雪状态、清雪期间禁止街边停车、夜间停车、烟雾和一氧化碳警报器，以及市议会会议',
     },
     inbox: {
       title: '服务动态直达收件箱',
-      alt: 'Hey Markham 收件箱，显示设施关闭、道路施工等服务动态和市政新闻',
+      alt: 'Hey Markham 收件箱，显示 Kennedy Road 交通受阻和即将举行的市议会会议，并有规划绕行、加入日历等按钮',
     },
   },
   appExtras: [
     { title: '用语音或文字提问' },
-    { title: '我的万锦' },
+    { title: '拍照报告问题' },
     { title: '开口提问，听取回答' },
     { title: '四种语言' },
     { title: '附近场所导航' },
@@ -459,7 +459,7 @@ const fr: HomeCopy = {
     {
       title: 'Jour de collecte',
       ask: '« Quand a lieu ma prochaine collecte? »',
-      shotAlt: 'La carte Collecte en bordure de rue de l’application Hey Markham : aujourd’hui, ordures, bac vert et trois autres',
+      shotAlt: 'La carte Collecte en bordure de rue de l’application Hey Markham : samedi, reportée en raison d’un jour férié, bac vert et un autre',
       does: [
         'Votre prochaine collecte en vedette sur l’écran d’accueil : ce qui sort, et quand',
         'Votre jour de collecte exact d’après votre adresse, avec un calendrier des prochains mois',
@@ -470,7 +470,7 @@ const fr: HomeCopy = {
     {
       title: 'Neige et chasse-neige',
       ask: '« Les chasse-neige sont-ils passés? Puis-je me garer dans la rue ce soir? »',
-      shotAlt: 'Mon Markham hivernal dans l’application : état du déneigement, stationnement interdit pendant le déneigement et stationnement de nuit',
+      shotAlt: 'Mon Markham hivernal dans l’application : état du déneigement, stationnement interdit pendant le déneigement, stationnement de nuit et avertisseurs de fumée et de CO',
       does: [
         'L’état du déneigement et la carte des chasse-neige de la Ville, avec sa dernière annonce et sa date',
         'Un avertissement quand la neige arrive : pas de stationnement dans la rue pendant que la Ville déneige',
@@ -481,7 +481,7 @@ const fr: HomeCopy = {
     {
       title: 'Autobus scolaires et trains GO',
       ask: '« Mon autobus scolaire est-il en retard? Des retards sur le train GO? »',
-      shotAlt: 'Alertes dans l’application : neige en route, un train GO en retard de 5 minutes à Mount Joy GO sur la ligne Stouffville, et des travaux sur l’autoroute 7',
+      shotAlt: 'Les prochains trains GO dans l’application : ligne Stouffville, de Markham GO à Old Elm GO, maintenant et dans 31 minutes',
       does: [
         'Retards, annulations et avis de service de la ligne Stouffville, si vous activez les notifications du train GO',
         'Retards et annulations des autobus scolaires, votre arrêt et les alertes par courriel, de Student Transportation Services of York Region',
@@ -491,7 +491,7 @@ const fr: HomeCopy = {
     {
       title: 'Nouvelles de la Ville',
       ask: '« Quoi de neuf à la Ville cette semaine? »',
-      shotAlt: 'Une nouvelle de la Ville dans la boîte de réception de l’application : la greffière de Markham certifie les résultats des élections municipales de 2026',
+      shotAlt: 'Deux messages dans la boîte de réception de l’application : une perturbation de la circulation sur Kennedy Road, avec un bouton pour planifier un détour, et une réunion du conseil le 25 mai 2027, à ajouter au calendrier',
       does: [
         'Les nouvelles de la Ville et celles de la Région de York sur Markham, chacune avec sa source',
         'Fermetures, travaux routiers et avis de service dans votre boîte de réception',
@@ -533,24 +533,24 @@ const fr: HomeCopy = {
   spotlights: {
     today: {
       title: 'Aujourd’hui, sur votre écran d’accueil',
-      alt: 'L’écran d’accueil de Hey Markham : la météo, la collecte du bac vert et de la boîte bleue demain, un avis de neige, un train GO en retard et des travaux, avec une zone pour poser une question à voix haute ou par écrit',
+      alt: 'L’écran d’accueil de Hey Markham : la météo et la qualité de l’air, une collecte reportée en raison d’un jour férié, les prochains trains GO, une activité aujourd’hui et une perturbation de la circulation, avec une zone pour poser une question à voix haute ou par écrit',
     },
-    report: {
-      title: 'Signaler un problème avec une photo',
-      alt: 'Écran Signaler un problème de Hey Markham, avec Prendre une photo, un type de problème, des détails et Utiliser ma position',
+    services: {
+      title: 'Les services de la Ville au même endroit',
+      alt: 'Écran Services de Hey Markham : une zone de recherche, des raccourcis Déchets, Routes, Événements et Bibliothèque, Mon Markham, et des rangées pour joindre la Ville, vérifier l’électricité, le gaz et l’eau ou signaler un problème',
     },
-    events: {
-      title: 'Ce qui se passe en ville',
-      alt: 'Écran Événements de Hey Markham listant les prochains événements de la Ville avec dates, heures et lieux',
+    myMarkham: {
+      title: 'Votre domicile et votre quartier, dans Mon Markham',
+      alt: 'Écran Mon Markham de Hey Markham : état du déneigement, stationnement interdit pendant le déneigement, stationnement de nuit, avertisseurs de fumée et de CO, et réunions du conseil',
     },
     inbox: {
       title: 'Les avis de service dans votre boîte de réception',
-      alt: 'Boîte de réception de Hey Markham avec des avis de service, comme une fermeture d’installation et des travaux routiers, et des nouvelles de la Ville',
+      alt: 'Boîte de réception de Hey Markham avec une perturbation de la circulation sur Kennedy Road et les prochaines réunions du conseil, et des boutons pour planifier un détour ou ajouter une date au calendrier',
     },
   },
   appExtras: [
     { title: 'Demandez à voix haute ou par écrit' },
-    { title: 'Mon Markham' },
+    { title: 'Signaler un problème avec une photo' },
     { title: 'Demandez à voix haute, écoutez la réponse' },
     { title: 'Quatre langues' },
     { title: 'Itinéraires vers les lieux proches' },
@@ -661,8 +661,8 @@ const copy: Record<Locale, HomeCopy> = { en, zh, fr };
 const scenarioKeys = ['pickup', 'winter', 'transit', 'news', 'library'];
 // The app, cropped to the part each feature shows; alts are in `scenarios`
 const scenarioShots: (string | null)[] = ['/screenshots/app-pickup.png', '/screenshots/app-winter.png', '/screenshots/app-transit.png', '/screenshots/app-news.png', '/screenshots/app-library.png'];
-const scenarioShotSize = [[1008, 220], [1040, 800], [1000, 512], [1040, 528], [1040, 836]] as const;
-const appExtraIcons = [MessageSquare, MapPin, Mic, Languages, Navigation, Lock, LayoutGrid, Users];
+const scenarioShotSize = [[809, 165], [851, 703], [809, 155], [851, 744], [1040, 836]] as const;
+const appExtraIcons = [MessageSquare, Camera, Mic, Languages, Navigation, Lock, LayoutGrid, Users];
 const trustPointIcons = [Link2, AlertCircle, ListChecks];
 // Roadmap stages by position: the track segment leading out of each stage, its marker, and a type
 // size and column width that step down as the stage gets further away. Only the live stage's dot is
@@ -710,8 +710,8 @@ export function HomePage({ locale }: { locale: Locale }) {
 
   const spotlights: SpotlightFeature[] = [
     { ...t.spotlights.today, src: '/screenshots/app-today.png' },
-    { ...t.spotlights.report, src: '/screenshots/app-report.png' },
-    { ...t.spotlights.events, src: '/screenshots/app-events.png' },
+    { ...t.spotlights.services, src: '/screenshots/app-services.png' },
+    { ...t.spotlights.myMarkham, src: '/screenshots/app-my-markham.png' },
     { ...t.spotlights.inbox, src: '/screenshots/app-inbox.png' },
   ];
 
