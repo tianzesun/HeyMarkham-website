@@ -25,6 +25,19 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.18.44',
+    date: '2026-12-30',
+    delivery: 'automatic',
+    title: 'Fixes for read-aloud minutes, My deals and bus stops',
+    fixed: [
+      'Read-aloud minutes shows what’s left now, not what was left when you opened the app.',
+      'A deal code you get or use shows in My deals as soon as you close the deal, and the pick at the top of Deals follows the time of day.',
+      'Choose stops in Next bus works again after you move: stops chosen near your old home no longer fill the four places.',
+      'The Roads tile says when snow starts in Markham time, even when your phone is set to another time zone.',
+      'A photo for a problem report isn’t sent if you leave before it’s ready, and an email button shows the address when there’s no mail app to open it.',
+    ],
+  },
+  {
     version: '1.18.43',
     date: '2026-12-30',
     delivery: 'automatic',
