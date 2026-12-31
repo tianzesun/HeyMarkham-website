@@ -35,7 +35,7 @@ const copy: Record<Locale, {
     ],
     tryLive: 'Try it',
     getApp: 'The app is coming soon: ask by voice, in English, French, Mandarin or Cantonese',
-    answerAlt: 'The Hey Markham app answering “When is yard waste picked up?”, with five official markham.ca sources',
+    answerAlt: 'The Hey Markham app answering “Who do I contact about missed garbage or green bin collection?”, with phone numbers, emails and a link to markham.ca',
   },
   zh: {
     titleLead: '说出您的需要。',
@@ -53,7 +53,7 @@ const copy: Record<Locale, {
     ],
     tryLive: '试一试',
     getApp: '应用即将推出：支持语音提问，可使用英语、法语、普通话或粤语',
-    answerAlt: 'Hey Markham 应用回答“庭院垃圾什么时候收？”，并附上五个 markham.ca 官方来源',
+    answerAlt: 'Hey Markham 应用回答“垃圾或绿色厨余桶漏收了，该联系谁？”，并附上电话、电子邮件和 markham.ca 链接',
   },
   fr: {
     titleLead: 'Dites ce dont vous avez besoin.',
@@ -71,7 +71,7 @@ const copy: Record<Locale, {
     ],
     tryLive: 'Essayer',
     getApp: 'L’application arrive bientôt\u00a0: posez vos questions à voix haute, en anglais, en français, en mandarin ou en cantonais',
-    answerAlt: 'L’application Hey Markham répond à «\u00a0Quand les résidus de jardin sont-ils ramassés?\u00a0», avec cinq sources officielles de markham.ca',
+    answerAlt: 'L’application Hey Markham répond à «\u00a0Qui contacter si la collecte des ordures ou du bac vert a été oubliée?\u00a0», avec les numéros de téléphone, les courriels et un lien vers markham.ca',
   },
 }
 
