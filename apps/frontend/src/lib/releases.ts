@@ -25,6 +25,18 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.18.41',
+    date: '2026-12-30',
+    delivery: 'automatic',
+    title: 'What you save on your phone stays put',
+    fixed: [
+      'A passing phone error no longer erases your reports, saved schools, saved bus stops or deal codes.',
+      'A report you send while your phone is locked now stays in My reports.',
+      'Signing out while a report or something you saved is being stored no longer leaves it for the next person to sign in.',
+      'A deal code you just claimed no longer disappears, and a used one no longer shows as unused.',
+    ],
+  },
+  {
     version: '1.18.40',
     date: '2026-12-30',
     delivery: 'automatic',
