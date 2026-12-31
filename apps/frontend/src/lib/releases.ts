@@ -25,6 +25,16 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.18.40',
+    date: '2026-12-30',
+    delivery: 'automatic',
+    title: 'What you save on your phone is now encrypted',
+    improved: [
+      'Your reports and their photos, saved schools, saved bus stops, deal codes and guest ID are now encrypted on your phone. They stay on this phone and don’t move to a new one or a restored backup.',
+      'The question bar has a quieter edge, and lights up in the app’s colour while you type.',
+    ],
+  },
+  {
     version: '1.18.39',
     date: '2026-12-30',
     delivery: 'automatic',
