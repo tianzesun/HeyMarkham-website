@@ -3,7 +3,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import {
   answerAlternates,
-  answerParagraphs,
+  answerBlocks,
   answerPath,
   answerSlug,
   appLink,
@@ -13,6 +13,7 @@ import {
   inlineJson,
   isOfficialUrl,
   plainAnswer,
+  shortUrl,
   shorten,
   slugWords,
   toPublicAnswers,
@@ -107,23 +108,66 @@ test('answerAlternates lists the languages an answer has', () => {
   })
 })
 
-test('answerParagraphs turns markers into citations', () => {
-  assert.deepEqual(answerParagraphs('Pay online [1] or by **phone** [2].\n\nOr in person [9].', 2), [
-    [
-      { kind: 'text', text: 'Pay online ' },
-      { kind: 'cite', n: 1 },
-      { kind: 'text', text: ' or by phone ' },
-      { kind: 'cite', n: 2 },
-      { kind: 'text', text: '.' },
-    ],
-    [{ kind: 'text', text: 'Or in person ' }, { kind: 'text', text: '.' }],
+const para = (...parts: unknown[]) => ({ kind: 'paragraph', parts })
+const txt = (t: string) => ({ kind: 'text', text: t })
+
+test('answerBlocks turns markers into citations', () => {
+  assert.deepEqual(answerBlocks('Pay online [1] or by **phone** [2].\n\nOr in person [9].', 2), [
+    para(txt('Pay online '), { kind: 'cite', n: 1 }, txt(' or by phone '), { kind: 'cite', n: 2 }, txt('.')),
+    para(txt('Or in person .')),
   ])
-  assert.deepEqual(answerParagraphs('[1]\n\n\nText', 1), [[{ kind: 'text', text: 'Text' }]])
+  assert.deepEqual(answerBlocks('[1]\n\n\nText', 1), [para(txt('Text'))])
+})
+
+test('answerBlocks makes lists, with one level of nesting', () => {
+  const answer =
+    'How to find your day:\n*   **Online:** Visit the page [1].\n    *   URL: https://www.markham.ca/a/collection-schedules.\n*   **App:** Get reminders.\n\n1. First\n2. Second'
+  assert.deepEqual(answerBlocks(answer, 1), [
+    para(txt('How to find your day:')),
+    {
+      kind: 'list',
+      ordered: false,
+      items: [
+        {
+          parts: [txt('Online: Visit the page '), { kind: 'cite', n: 1 }, txt('.')],
+          children: [
+            [
+              txt('URL: '),
+              { kind: 'link', href: 'https://www.markham.ca/a/collection-schedules', text: 'markham.ca/…/collection-schedules' },
+              txt('.'),
+            ],
+          ],
+        },
+        { parts: [txt('App: Get reminders.')], children: [] },
+      ],
+    },
+    { kind: 'list', ordered: true, items: [{ parts: [txt('First')], children: [] }, { parts: [txt('Second')], children: [] }] },
+  ])
+})
+
+test('answerBlocks links markdown links and bare addresses, and drops heading marks', () => {
+  assert.deepEqual(answerBlocks('## Hours\nSee [the library](https://markhampubliclibrary.ca/hours) [1].', 1), [
+    para(txt('Hours')),
+    para(txt('See '), { kind: 'link', href: 'https://markhampubliclibrary.ca/hours', text: 'the library' }, txt(' '), { kind: 'cite', n: 1 }, txt('.')),
+  ])
+  // Chinese right after an address isn't part of it
+  assert.deepEqual(answerBlocks('请访问https://www.markham.ca/pay了解更多。', 0), [
+    para(txt('请访问'), { kind: 'link', href: 'https://www.markham.ca/pay', text: 'markham.ca/pay' }, txt('了解更多。')),
+  ])
+  // Only http and https become links
+  assert.deepEqual(answerBlocks('Not [this](javascript:alert(1)).', 0), [para(txt('Not [this](javascript:alert(1)).'))])
+})
+
+test('shortUrl', () => {
+  assert.equal(shortUrl('https://www.markham.ca/'), 'markham.ca')
+  assert.equal(shortUrl('https://www.markham.ca/pay'), 'markham.ca/pay')
+  assert.equal(shortUrl('https://www.markham.ca/a/b/collection-schedules'), 'markham.ca/…/collection-schedules')
 })
 
 test('plainAnswer and shorten', () => {
   assert.equal(plainAnswer('Pay **online** [1] or\nby phone [2].'), 'Pay online or by phone.')
   assert.equal(plainAnswer('请缴费 [1]。\n\n如要申诉 [1]。'), '请缴费。如要申诉。')
+  assert.equal(plainAnswer('Ways to pay:\n*   [Online](https://www.markham.ca/pay) [1]\n1. By phone'), 'Ways to pay: Online By phone')
   assert.equal(shorten('short', 10), 'short')
   assert.equal(shorten('Garbage is collected every other week on your day', 30), 'Garbage is collected every…')
   assert.equal(shorten('垃圾隔周收集一次，具体日期请查看收集时间表', 10), '垃圾隔周收集一次…')

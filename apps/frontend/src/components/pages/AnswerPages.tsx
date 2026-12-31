@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import type { ReactNode } from 'react'
 import { shareImage } from '@/app/metadata'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import Link from 'next/link'
@@ -7,7 +8,7 @@ import { notFound, permanentRedirect } from 'next/navigation'
 import {
   ANSWER_TEXT,
   answerAlternates,
-  answerParagraphs,
+  answerBlocks,
   answerPath,
   answerSlug,
   appLink,
@@ -20,6 +21,7 @@ import {
   plainAnswer,
   shorten,
   type AnswerLang,
+  type AnswerPart,
   type PublicAnswer,
 } from '@/lib/answers'
 import { languageAlternates } from '@/lib/i18n'
@@ -49,6 +51,43 @@ function siteOf(url: string): string {
   } catch {
     return ''
   }
+}
+
+/**
+ * A run of answer text: citations as numbered chips that jump to their source, and web addresses
+ * as links that open in a new tab (only http and https, so the API's text can't make other links).
+ */
+function AnswerInline({ parts, label }: { parts: AnswerPart[]; label: string }) {
+  return (
+    <>
+      {parts.map((part, j) => {
+        if (part.kind === 'text') return part.text
+        if (part.kind === 'cite')
+          return (
+            <a
+              key={j}
+              href={`#source-${part.n}`}
+              aria-label={`${label} ${part.n}`}
+              className={`${chip} align-[0.15em] hover:bg-primary-200 dark:hover:bg-slate-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:focus-visible:ring-primary-300`}
+            >
+              {part.n}
+            </a>
+          )
+        return (
+          <a key={j} href={part.href} target="_blank" rel="noopener noreferrer" className={`${link} underline break-words`}>
+            {part.text}
+            <NewTabHint />
+          </a>
+        )
+      })}
+    </>
+  )
+}
+
+/** A list in an answer: bullets, or numbers when the order matters */
+function AnswerList({ ordered, children }: { ordered: boolean; children: ReactNode }) {
+  const className = `space-y-2 pl-6 marker:text-slate-400 dark:marker:text-slate-500 ${ordered ? 'list-decimal marker:tabular-nums' : 'list-disc'}`
+  return ordered ? <ol className={className}>{children}</ol> : <ul className={className}>{children}</ul>
 }
 
 /**
@@ -184,24 +223,30 @@ export async function AnswerPage({ lang, slug }: { lang: AnswerLang; slug: strin
         </h1>
 
         <div className="space-y-5 max-w-[65ch] text-lg leading-[1.7] text-slate-800 dark:text-slate-200 text-pretty">
-          {answerParagraphs(text.answer, text.sources.length).map((parts, i) => (
-            <p key={i}>
-              {parts.map((part, j) =>
-                part.kind === 'text' ? (
-                  part.text
-                ) : (
-                  <a
-                    key={j}
-                    href={`#source-${part.n}`}
-                    aria-label={`${t.sources} ${part.n}`}
-                    className={`${chip} align-[0.15em] hover:bg-primary-200 dark:hover:bg-slate-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:focus-visible:ring-primary-300`}
-                  >
-                    {part.n}
-                  </a>
-                ),
-              )}
-            </p>
-          ))}
+          {answerBlocks(text.answer, text.sources.length).map((block, i) =>
+            block.kind === 'paragraph' ? (
+              <p key={i}>
+                <AnswerInline parts={block.parts} label={t.sources} />
+              </p>
+            ) : (
+              <AnswerList key={i} ordered={block.ordered}>
+                {block.items.map((item, j) => (
+                  <li key={j} className="pl-1.5">
+                    <AnswerInline parts={item.parts} label={t.sources} />
+                    {item.children.length > 0 && (
+                      <ul className="mt-2 space-y-2 list-[circle] pl-6 marker:text-slate-400 dark:marker:text-slate-500">
+                        {item.children.map((child, k) => (
+                          <li key={k} className="pl-1.5">
+                            <AnswerInline parts={child} label={t.sources} />
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </li>
+                ))}
+              </AnswerList>
+            ),
+          )}
         </div>
 
         <section aria-labelledby="sources" className="mt-12 border-t border-slate-300 dark:border-slate-700 pt-5">
