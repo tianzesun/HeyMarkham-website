@@ -25,6 +25,15 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.18.43',
+    date: '2026-12-30',
+    delivery: 'automatic',
+    title: 'The pickup widget shows the date',
+    fixed: [
+      'The pickup widget on Android shows the date of your next pickup, not “Tomorrow”, which could still show for up to an hour after midnight.',
+    ],
+  },
+  {
     version: '1.18.42',
     date: '2026-12-30',
     delivery: 'automatic',
