@@ -25,6 +25,17 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.18.42',
+    date: '2026-12-30',
+    delivery: 'automatic',
+    title: 'Your question, asked as it was after you sign in',
+    fixed: [
+      'If you reach the daily limit as a guest and sign in, your question is asked as you tapped it: about the inbox message or the deal it came from, not just its words.',
+      'Your chats in the side drawer now include the ones you asked since you last opened it, and search finds them.',
+      'In My Markham, after you turn location on in Settings, Use my location is back instead of Open Settings.',
+    ],
+  },
+  {
     version: '1.18.41',
     date: '2026-12-30',
     delivery: 'automatic',
