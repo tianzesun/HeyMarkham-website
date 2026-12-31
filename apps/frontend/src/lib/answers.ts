@@ -151,39 +151,134 @@ export function answerAlternates(answer: PublicAnswer): Record<string, string> {
   return alternates
 }
 
-export type AnswerPart = { kind: 'text'; text: string } | { kind: 'cite'; n: number }
+export type AnswerPart =
+  | { kind: 'text'; text: string }
+  | { kind: 'cite'; n: number }
+  | { kind: 'link'; href: string; text: string }
 
-const MARKER = /\[(\d+)\]/g
+export type AnswerItem = { parts: AnswerPart[]; children: AnswerPart[][] }
+
+export type AnswerBlock =
+  | { kind: 'paragraph'; parts: AnswerPart[] }
+  | { kind: 'list'; ordered: boolean; items: AnswerItem[] }
+
+const BULLET = /^([ \t]*)[*\-+•][ \t]+(.*)$/
+const NUMBERED = /^([ \t]*)\d+[.)][ \t]+(.*)$/
+const HEADING = /^[ \t]*#{1,6}[ \t]+(.*)$/
+
+// One pass over a line of text, in order of precedence: a markdown link [text](url), a bare web
+// address (ASCII only, so Chinese text right after it isn't swallowed), then a citation [n]
+const INLINE =
+  /\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)|(https?:\/\/[A-Za-z0-9\-._~:/?#@!$&*+,;=%]+)|\[(\d+)\]/g
+const TRAILING = /[.,;:!?*]+$/
+
+/** "markham.ca/…/collection-schedules" from a web address: short enough to read, still specific */
+export function shortUrl(href: string): string {
+  try {
+    const url = new URL(href)
+    const host = url.hostname.replace(/^www\./, '')
+    const segments = url.pathname.split('/').filter(Boolean)
+    if (segments.length === 0) return host
+    if (segments.length === 1) return `${host}/${segments[0]}`
+    return `${host}/…/${segments[segments.length - 1]}`
+  } catch {
+    return href
+  }
+}
+
+/** A line's text, citations and links. Citations for a source that isn't listed are dropped. */
+function inlineParts(line: string, sourceCount: number): AnswerPart[] {
+  const parts: AnswerPart[] = []
+  const pushText = (text: string) => {
+    if (!text) return
+    const prev = parts[parts.length - 1]
+    if (prev?.kind === 'text') prev.text += text
+    else parts.push({ kind: 'text', text })
+  }
+  let last = 0
+  for (const match of line.matchAll(INLINE)) {
+    pushText(line.slice(last, match.index))
+    let end = match.index + match[0].length
+    if (match[1] !== undefined) {
+      parts.push({ kind: 'link', href: match[2], text: match[1] })
+    } else if (match[3] !== undefined) {
+      const href = match[3].replace(TRAILING, '')
+      end = match.index + href.length
+      parts.push({ kind: 'link', href, text: shortUrl(href) })
+    } else {
+      const n = Number(match[4])
+      if (n >= 1 && n <= sourceCount) parts.push({ kind: 'cite', n })
+    }
+    last = end
+  }
+  pushText(line.slice(last))
+  return parts
+}
+
+// A citation alone isn't worth a paragraph or a list item: it needs words or a link beside it
+const visible = (parts: AnswerPart[]) => parts.some((p) => p.kind === 'link' || (p.kind === 'text' && p.text.trim()))
 
 /**
- * The answer as paragraphs of text and citations: "[1]" becomes a link to source 1. Markers
- * for a source that isn't listed, and markdown emphasis, are dropped.
+ * The answer as paragraphs and lists, the way its markdown means them: "[1]" becomes a link to
+ * source 1, "* " and "1. " lines become lists (one level of nesting), "[text](url)" and bare web
+ * addresses become links, and "#" headings become plain paragraphs. Bold markers are dropped.
  */
-export function answerParagraphs(answer: string, sourceCount: number): AnswerPart[][] {
-  return answer
-    .replace(/\*\*|__/g, '')
-    .split(/\n\s*\n/)
-    .map((paragraph) => {
-      const parts: AnswerPart[] = []
-      let last = 0
-      for (const match of paragraph.matchAll(MARKER)) {
-        const before = paragraph.slice(last, match.index)
-        if (before) parts.push({ kind: 'text', text: before })
-        const n = Number(match[1])
-        if (n >= 1 && n <= sourceCount) parts.push({ kind: 'cite', n })
-        last = match.index + match[0].length
+export function answerBlocks(answer: string, sourceCount: number): AnswerBlock[] {
+  const blocks: AnswerBlock[] = []
+  for (const chunk of answer.replace(/\*\*|__/g, '').split(/\n\s*\n/)) {
+    let paragraph: string[] = []
+    let list: { ordered: boolean; items: AnswerItem[] } | null = null
+    const flushParagraph = () => {
+      const parts = inlineParts(paragraph.join(' '), sourceCount)
+      if (visible(parts)) blocks.push({ kind: 'paragraph', parts })
+      paragraph = []
+    }
+    const flushList = () => {
+      if (list && list.items.length > 0) blocks.push({ kind: 'list', ...list })
+      list = null
+    }
+    for (const line of chunk.split('\n')) {
+      if (!line.trim()) continue
+      const item = BULLET.exec(line) ?? NUMBERED.exec(line)
+      if (item) {
+        flushParagraph()
+        const [, indent, content] = item
+        const parts = inlineParts(content.trim(), sourceCount)
+        const current = list as { ordered: boolean; items: AnswerItem[] } | null
+        const parent = current?.items[current.items.length - 1]
+        if (indent.replace(/\t/g, '    ').length >= 2 && parent) {
+          if (visible(parts)) parent.children.push(parts)
+          continue
+        }
+        const ordered = !BULLET.test(line)
+        if (current && current.ordered !== ordered) flushList()
+        list ??= { ordered, items: [] }
+        if (visible(parts)) list.items.push({ parts, children: [] })
+        continue
       }
-      const rest = paragraph.slice(last)
-      if (rest) parts.push({ kind: 'text', text: rest })
-      return parts
-    })
-    .filter((parts) => parts.some((p) => p.kind === 'text' && p.text.trim()))
+      const heading = HEADING.exec(line)
+      if (heading) {
+        flushParagraph()
+        flushList()
+        paragraph.push(heading[1].trim())
+        flushParagraph()
+        continue
+      }
+      flushList()
+      paragraph.push(line.trim())
+    }
+    flushParagraph()
+    flushList()
+  }
+  return blocks
 }
 
 /** The answer as plain text, without citation markers (descriptions, structured data, llms.txt) */
 export function plainAnswer(answer: string): string {
   return answer
     .replace(/\*\*|__/g, '')
+    .replace(/\[([^\]\n]+)\]\(https?:\/\/[^\s)]+\)/g, '$1')
+    .replace(/^[ \t]*(?:[*\-+•]|\d+[.)]|#{1,6})[ \t]+/gm, '')
     .replace(/\s*\[\d+\]/g, '')
     .replace(/\s+/g, ' ')
     // Chinese needs no space after its full-width punctuation
