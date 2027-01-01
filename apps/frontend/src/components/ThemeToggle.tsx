@@ -23,8 +23,8 @@ const label: Record<Locale, string> = {
   fr: 'Mode sombre',
 };
 
-// `large` matches the 48px button beside it in the phone menu; otherwise it's 44px tall
-export const ThemeToggle = ({ locale, large = false }: { locale: Locale; large?: boolean }) => {
+// 46px tall in the header and the phone menu, the same as aydenait.com's phone menu
+export const ThemeToggle = ({ locale }: { locale: Locale }) => {
   const theme = useSyncExternalStore<Theme | null>(subscribe, currentTheme, serverTheme);
 
   // Follow the system setting until the visitor picks a theme
@@ -45,7 +45,7 @@ export const ThemeToggle = ({ locale, large = false }: { locale: Locale; large?:
 
   // It sits only in the header, which pins the night colours (the `dark` class), so it's drawn in those; the thumb
   // and the lit icon follow <html class="dark">, the theme actually in use
-  const size = large ? 'h-10 w-10' : 'h-9 w-9';
+  const size = 'h-9 w-9';
   const cell = `relative inline-flex ${size} items-center justify-center rounded-full transition-colors`;
   return (
     <button
@@ -57,9 +57,7 @@ export const ThemeToggle = ({ locale, large = false }: { locale: Locale; large?:
     >
       <span
         aria-hidden="true"
-        className={`absolute left-1 top-1 ${size} rounded-full bg-white/15 transition-transform duration-300 ease-out motion-reduce:transition-none ${
-          large ? '[html.dark_&]:translate-x-10' : '[html.dark_&]:translate-x-9'
-        }`}
+        className={`absolute left-1 top-1 ${size} rounded-full bg-white/15 transition-transform duration-300 ease-out motion-reduce:transition-none [html.dark_&]:translate-x-9`}
       />
       <span aria-hidden="true" className={`${cell} text-white [html.dark_&]:text-slate-400 [html.dark_&]:group-hover:text-white`}>
         <Sun className="w-4 h-4" />

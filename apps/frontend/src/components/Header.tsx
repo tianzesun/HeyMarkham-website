@@ -15,6 +15,7 @@ const copy: Record<Locale, {
   openMenu: string;
   closeMenu: string;
   navLabel: string;
+  theme: string;
 }> = {
   en: {
     nav: [
@@ -26,6 +27,7 @@ const copy: Record<Locale, {
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
     navLabel: 'Main',
+    theme: 'Theme',
   },
   zh: {
     nav: [
@@ -37,6 +39,7 @@ const copy: Record<Locale, {
     openMenu: '打开菜单',
     closeMenu: '关闭菜单',
     navLabel: '主导航',
+    theme: '主题',
   },
   fr: {
     nav: [
@@ -48,6 +51,7 @@ const copy: Record<Locale, {
     openMenu: 'Ouvrir le menu',
     closeMenu: 'Fermer le menu',
     navLabel: 'Navigation principale',
+    theme: 'Thème',
   },
 };
 
@@ -201,8 +205,10 @@ export const Header: React.FC = () => {
                 </ol>
               </nav>
 
-              <div className="mt-auto flex items-center justify-end py-6">
-                <ThemeToggle locale={locale} large />
+              {/* Theme, in a row under the links, as in aydenait.com's phone menu */}
+              <div className="flex items-center justify-between border-b border-slate-200 py-5 dark:border-slate-800">
+                <span className="text-sm font-medium text-slate-500 dark:text-slate-400">{t.theme}</span>
+                <ThemeToggle locale={locale} />
               </div>
             </div>
           </div>
