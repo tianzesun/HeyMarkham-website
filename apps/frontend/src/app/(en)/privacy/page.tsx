@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/privacy' },
 }
 
-const LAST_UPDATED = 'December 29, 2026'
+const LAST_UPDATED = 'January 1, 2027'
 
 const EMAIL = 'contact@aydenait.com'
 const PHONE = '289-859-9523'
@@ -53,8 +53,10 @@ export default function PrivacyPage() {
 
           <h3 className="font-semibold text-slate-900 dark:text-white mb-2">Preferences</h3>
           <p className="mb-4">
-            If you choose light or dark mode, that choice is saved in your browser&rsquo;s local storage so
-            the site remembers it. It never leaves your device.
+            If you choose light or dark mode, the site saves that choice in one cookie, named
+            &ldquo;theme&rdquo;, so that heymarkham.aydenait.com and aydenait.com both open in the mode you
+            chose. It holds only &ldquo;light&rdquo; or &ldquo;dark&rdquo;, is kept for up to a year, and is
+            never used to identify or track you.
           </p>
 
           <h3 className="font-semibold text-slate-900 dark:text-white mb-2">Visit counts</h3>
@@ -72,7 +74,7 @@ export default function PrivacyPage() {
           <h3 className="font-semibold text-slate-900 dark:text-white mb-2">Hosting</h3>
           <p>
             The site is hosted by Vercel, which keeps standard technical logs, such as IP addresses and
-            browser type, to deliver and secure the site. We do not use advertising or tracking cookies.
+            browser type, to deliver and secure the site. We use no other cookies, and no advertising or tracking cookies.
           </p>
         </Section>
 
