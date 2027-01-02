@@ -22,7 +22,7 @@ const copy: Record<Locale, {
     titleLead: 'Say what you need.',
     titleRest: 'Hey Markham handles the city part.',
     intro:
-      'Your city life assistant for Markham. Ask in your own words, by voice or text. It finds the answer in official City information, points you to whoever handles it, and helps you get it done.',
+      'Your city life assistant for Markham. Pickup days, plow status, school bus delays and City news, all in one place: no more checking a different website for each. Ask in your own words, by voice or text. It finds the answer in official City information, points you to whoever handles it, and helps you get it done.',
     honest: 'If it doesn’t know, it says so.',
     examplesLabel: 'Things you can ask',
     // One from each everyday job: pickup, a repair, a permit, a referral, your own ward
@@ -41,7 +41,7 @@ const copy: Record<Locale, {
     titleLead: '说出您的需要。',
     titleRest: '市政的事，交给 Hey Markham。',
     intro:
-      '您的万锦市城市生活助手。用您自己的话提问，语音或文字都可以。它从万锦市官方信息中找到答案，告诉您该找哪个部门或机构，并帮您把事情办好。',
+      '您的万锦市城市生活助手。收垃圾日、铲雪状态、校车延误和市政新闻，全都集中在一处，不用再逐个网站查看。用您自己的话提问，语音或文字都可以。它从万锦市官方信息中找到答案，告诉您该找哪个部门或机构，并帮您把事情办好。',
     honest: '不知道的，它会直接告诉您。',
     examplesLabel: '您可以这样问',
     examples: [
@@ -59,7 +59,7 @@ const copy: Record<Locale, {
     titleLead: 'Dites ce dont vous avez besoin.',
     titleRest: 'Hey Markham s’occupe du côté municipal.',
     intro:
-      'Votre assistant de vie urbaine à Markham. Posez vos questions dans vos propres mots, à voix haute ou par écrit. Il trouve la réponse dans l’information officielle de la Ville, vous indique qui s’en occupe et vous aide à passer à l’action.',
+      'Votre assistant de vie urbaine à Markham. Jours de collecte, déneigement, retards d’autobus scolaires et nouvelles de la Ville, tout au même endroit\u00a0: plus besoin de consulter un site différent pour chacun. Posez vos questions dans vos propres mots, à voix haute ou par écrit. Il trouve la réponse dans l’information officielle de la Ville, vous indique qui s’en occupe et vous aide à passer à l’action.',
     honest: 'S’il ne sait pas, il vous le dit.',
     examplesLabel: 'Exemples de questions',
     examples: [

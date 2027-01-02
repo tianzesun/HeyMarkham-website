@@ -23,7 +23,7 @@ export function AppButton({ href, label }: { href: string; label: string }) {
 /** The page's one line about when it was checked */
 export function PageFoot({ children }: { children: ReactNode }) {
   return (
-    <footer className="mt-12 pt-4 border-t border-slate-200 dark:border-slate-800 text-sm">
+    <footer className="mt-12 pt-4 border-t border-slate-200 dark:border-slate-800 text-sm text-pretty">
       {children}
     </footer>
   )

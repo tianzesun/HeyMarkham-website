@@ -28,7 +28,10 @@ const en = {
   // The four things residents come back for, in the owner's order: pickup, snow, buses and GO, City news.
   // Keep each "does" item to what a release note says
   featuresEyebrow: 'What it does',
-  featuresTitle: 'The things you check every week',
+  featuresTitle: 'Everything you check every week, in one app',
+  // The separate sites the five jobs below would otherwise take; each is named in a scenario
+  insteadOfLabel: 'Instead of checking',
+  insteadOf: ['City of Markham', 'York Region', 'Student Transportation Services', 'GO Transit', 'YRT', 'Markham Public Library', 'Environment Canada'],
   scenarios: [
     {
       title: 'Pickup days',
@@ -233,7 +236,7 @@ const en = {
   ],
 
   // Closing pitch for residents, at the foot of the page
-  closingTitle: 'Better access to City information. Less time searching.',
+  closingTitle: 'One app instead of many websites. Less time searching.',
   closingTagline: 'Ask Hey Markham. Get to know your city.',
   closingAsk: 'Try it',
 };
@@ -246,7 +249,9 @@ const zh: HomeCopy = {
 
 
   featuresEyebrow: '功能介绍',
-  featuresTitle: '您每周都要查看的事',
+  featuresTitle: '每周要查的事，一个应用全搞定',
+  insteadOfLabel: '不用再分别查看',
+  insteadOf: ['万锦市政府', '约克区', '约克区学生交通服务处', 'GO Transit', 'YRT', '万锦公共图书馆', '加拿大环境部'],
   scenarios: [
     {
       title: '收垃圾日',
@@ -442,7 +447,7 @@ const zh: HomeCopy = {
     },
   ],
 
-  closingTitle: '更方便获取市政信息，更少时间在搜索上。',
+  closingTitle: '一个应用，不用再跑多个网站。更少时间在搜索上。',
   closingTagline: '问问 Hey Markham，更了解您的城市。',
   closingAsk: '试一试',
 };
@@ -454,7 +459,9 @@ const fr: HomeCopy = {
 
 
   featuresEyebrow: 'Ce qu’il fait',
-  featuresTitle: 'Ce que vous vérifiez chaque semaine',
+  featuresTitle: 'Tout ce que vous vérifiez chaque semaine, dans une seule application',
+  insteadOfLabel: 'Plutôt que de consulter',
+  insteadOf: ['Ville de Markham', 'Région de York', 'Student Transportation Services', 'GO Transit', 'YRT', 'Bibliothèque publique de Markham', 'Environnement Canada'],
   scenarios: [
     {
       title: 'Jour de collecte',
@@ -650,7 +657,7 @@ const fr: HomeCopy = {
     },
   ],
 
-  closingTitle: 'Un meilleur accès à l’information municipale. Moins de temps à chercher.',
+  closingTitle: 'Une application plutôt que plusieurs sites. Moins de temps à chercher.',
   closingTagline: 'Demandez à Hey Markham. Apprenez à connaître votre ville.',
   closingAsk: 'Essayer',
 };
@@ -732,6 +739,18 @@ export function HomePage({ locale }: { locale: Locale }) {
                 <h2 className="text-3xl md:text-4xl font-display font-semibold tracking-tight text-slate-900 dark:text-white text-balance">
                   {t.featuresTitle}
                 </h2>
+                {/* The sites residents would otherwise check one by one: a ruled list beside the jobs from lg up,
+                    a wrapping line on phones so it doesn't push the first job a screen down */}
+                <p className="mt-6 lg:mt-8 text-sm font-medium text-slate-500 dark:text-slate-400">
+                  {t.insteadOfLabel}
+                </p>
+                <ul className="mt-2 lg:mt-3 flex flex-wrap gap-x-4 gap-y-1 lg:block lg:border-t border-slate-200 dark:border-slate-800">
+                  {t.insteadOf.map(site => (
+                    <li key={site} className="lg:py-2 lg:border-b border-slate-200 dark:border-slate-800 text-sm text-slate-500 dark:text-slate-400">
+                      {site}
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
 
@@ -893,7 +912,7 @@ export function HomePage({ locale }: { locale: Locale }) {
             {/* Ask, answer with its source, then the next step, on a real question */}
             <div className="lg:col-span-7">
               <figure
-                className="lg:sticky lg:top-24 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden"
+                className="lg:sticky lg:top-24 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden"
               >
                 <figcaption className="px-5 sm:px-8 py-4 border-b border-slate-200 dark:border-slate-800 text-xs font-medium text-slate-600 dark:text-slate-400">
                   {t.exampleLabel}
