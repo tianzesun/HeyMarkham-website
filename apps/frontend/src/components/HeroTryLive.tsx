@@ -97,7 +97,7 @@ export function HeroTryLive({ locale = 'en' }: { locale?: Locale }) {
       aria-labelledby="hero-title"
       // The AydenAIT night stage, as on aydenait.com: near-black whatever the theme (the `dark` class pins the
       // night colours inside), with a soft overhead light. The type carries the hero.
-      className="dark relative overflow-hidden bg-slate-950 pt-10 pb-14 md:pt-16 md:pb-20 lg:pt-20 lg:pb-24"
+      className="dark relative overflow-hidden bg-slate-950 pt-8 pb-14 sm:pt-10 md:pt-16 md:pb-20 lg:pt-20 lg:pb-24"
     >
       <div aria-hidden="true" className="stage-light pointer-events-none absolute inset-0" />
       {/* Old links to /#demo land here too */}
@@ -117,13 +117,14 @@ export function HeroTryLive({ locale = 'en' }: { locale?: Locale }) {
           </h1>
 
           {/* The honest limit gets its own line in Ink: it is the promise residents test first */}
-          <p className={`mt-6 max-w-[56ch] text-lg leading-relaxed text-slate-600 text-pretty md:mt-8 md:text-xl dark:text-slate-300 ${cjk}`}>
+          <p className={`mt-6 max-w-[56ch] text-base sm:text-lg leading-relaxed text-slate-600 text-pretty md:mt-8 md:text-xl dark:text-slate-300 ${cjk}`}>
             {t.intro}{' '}
             <span className="mt-3 block font-semibold text-slate-900 dark:text-white">{t.honest}</span>
           </p>
 
-          {/* The one filled button, straight under the promise, so it is on the first screen at every width */}
-          <div className="mt-7 flex items-center gap-2 md:mt-9">
+          {/* The one filled button, straight under the promise, so it is on the first screen at every width
+              (French at 360×640 is the tightest: hence the smaller intro and spacing below sm) */}
+          <div className="mt-6 flex items-center gap-2 sm:mt-7 md:mt-9">
             <a
               href={LIVE_URL}
               target="_blank"
