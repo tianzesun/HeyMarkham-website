@@ -739,14 +739,14 @@ export function HomePage({ locale }: { locale: Locale }) {
                 <h2 className="text-3xl md:text-4xl font-display font-semibold tracking-tight text-slate-900 dark:text-white text-balance">
                   {t.featuresTitle}
                 </h2>
-                {/* The sites residents would otherwise check one by one: a ruled list beside the jobs from lg up,
-                    a wrapping line on phones so it doesn't push the first job a screen down */}
+                {/* The sites residents would otherwise check one by one, as one wrapping line: short enough that
+                    the sticky column still fits a laptop screen under the longest (French) title */}
                 <p className="mt-6 lg:mt-8 text-sm font-medium text-slate-500 dark:text-slate-400">
                   {t.insteadOfLabel}
                 </p>
-                <ul className="mt-2 lg:mt-3 flex flex-wrap gap-x-4 gap-y-1 lg:block lg:border-t border-slate-200 dark:border-slate-800">
+                <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
                   {t.insteadOf.map(site => (
-                    <li key={site} className="lg:py-2 lg:border-b border-slate-200 dark:border-slate-800 text-sm text-slate-500 dark:text-slate-400">
+                    <li key={site} className="text-sm text-slate-500 dark:text-slate-400">
                       {site}
                     </li>
                   ))}
